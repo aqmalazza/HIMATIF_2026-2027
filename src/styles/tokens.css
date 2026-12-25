@@ -1,0 +1,17 @@
+/*
+ * Token tampilan. Sementara netral (hitam, putih, abu-abu) sampai desain diberikan (K-03).
+ * Komponen hanya memakai nama token di bawah, jadi desain cukup diganti di berkas ini.
+ */
+@theme {
+  --color-latar: #ffffff;
+  --color-latar-lembut: #f5f5f5;
+  --color-teks: #171717;
+  --color-teks-lembut: #525252;
+  --color-garis: #d4d4d4;
+  --color-aksen: #171717;
+  --color-aksen-teks: #ffffff;
+
+  --font-utama: ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-navbar: 4rem;
+}

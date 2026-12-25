@@ -1,0 +1,38 @@
+[
+  {
+    "name": "[CONTOH] Nama Ketua",
+    "position": "Ketua",
+    "photo": null,
+    "quote": "[CONTOH] Kutipan singkat dari ketua.",
+    "instagram": "https://example.com/",
+    "linkedin": "https://example.com/",
+    "order": 1
+  },
+  {
+    "name": "[CONTOH] Nama Wakil",
+    "position": "Wakil Ketua",
+    "photo": null,
+    "quote": "[CONTOH] Kutipan singkat dari wakil ketua.",
+    "instagram": null,
+    "linkedin": null,
+    "order": 2
+  },
+  {
+    "name": "[CONTOH] Nama Sekretaris",
+    "position": "Sekretaris",
+    "photo": null,
+    "quote": null,
+    "instagram": "https://example.com/",
+    "linkedin": null,
+    "order": 3
+  },
+  {
+    "name": "[CONTOH] Nama Bendahara",
+    "position": "Bendahara",
+    "photo": null,
+    "quote": null,
+    "instagram": null,
+    "linkedin": null,
+    "order": 4
+  }
+]

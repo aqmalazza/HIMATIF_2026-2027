@@ -1,0 +1,24 @@
+import type { Metadata } from 'next'
+import { headers } from 'next/headers'
+import type { ReactNode } from 'react'
+import { getSite } from '@/server/content'
+import './globals.css'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite()
+  return {
+    title: { default: site.name, template: `%s | ${site.shortName}` },
+    description: site.description,
+  }
+}
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Membuat semua halaman, termasuk 404, dirender per permintaan supaya mendapat nonce CSP (SEC-01).
+  await headers()
+
+  return (
+    <html lang="id" data-scroll-behavior="smooth">
+      <body>{children}</body>
+    </html>
+  )
+}

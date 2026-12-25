@@ -1,0 +1,21 @@
+#!/bin/sh
+# Menolak commit yang memuat kredensial (SEC-07, GIT-07). Isi rahasianya tidak dicetak.
+nama=$(git diff --cached --name-only --diff-filter=ACMR |
+  grep -iE '(^|/)\.env($|\.)|\.(pem|key|p12|pfx|jks|kdbx|ppk)$|(^|/)id_(rsa|dsa|ecdsa|ed25519)|(^|/)credentials?(\.|$)' |
+  grep -vE '(^|/)\.env\.example$')
+if [ -n "$nama" ]; then
+  echo "Commit ditolak: berkas ini biasanya berisi kredensial:"
+  echo "$nama"
+  exit 1
+fi
+
+pola='BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|xox[abp]-[0-9A-Za-z-]{10,}|://[^/ :@]+:[^/ @]+@'
+isi=$(git diff --cached -U0 --diff-filter=ACMR -- . ':!package-lock.json' ':!.githooks/pre-commit' |
+  grep -E '^(\+\+\+ |\+)' |
+  awk '/^\+\+\+ /{berkas=substr($0,7);next}{print berkas ": " $0}' |
+  grep -E "$pola" | cut -d: -f1 | sort -u)
+if [ -n "$isi" ]; then
+  echo "Commit ditolak: ada teks yang mirip kunci atau kata sandi di:"
+  echo "$isi"
+  exit 1
+fi

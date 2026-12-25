@@ -1,0 +1,23 @@
+[
+  {
+    "title": "[CONTOH] Pendaftaran pelatihan pemrograman dibuka",
+    "category": "Pengumuman",
+    "publishedAt": "2026-12-20",
+    "image": null,
+    "url": "https://example.com/"
+  },
+  {
+    "title": "[CONTOH] Pengurus baru resmi dilantik",
+    "category": "Organisasi",
+    "publishedAt": "2026-12-05",
+    "image": null,
+    "url": null
+  },
+  {
+    "title": "[CONTOH] Rangkuman malam keakraban",
+    "category": "Kegiatan",
+    "publishedAt": "2026-11-18",
+    "image": null,
+    "url": "https://example.com/"
+  }
+]

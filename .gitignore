@@ -8,3 +8,20 @@ node_modules
 bahan/**
 !bahan/**/
 !bahan/**/README.md
+
+# Hasil alat bantu
+next-env.d.ts
+*.tsbuildinfo
+test-results
+playwright-report
+
+# Kredensial tidak boleh masuk ke repositori
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+credentials.json
+.claude/settings.local.json

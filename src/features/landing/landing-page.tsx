@@ -1,0 +1,37 @@
+import { Footer } from '@/components/layout/footer'
+import { Navbar } from '@/components/layout/navbar'
+import type { LandingData } from '@/server/content'
+import { About } from './about'
+import { Events } from './events'
+import { formatYear } from './format'
+import { Hero } from './hero'
+import { Officers } from './officers'
+import { Posts } from './posts'
+import { Programs } from './programs'
+import { Projects } from './projects'
+import { visibleSections } from './sections'
+import { Services } from './services'
+
+export function LandingPage({ data }: { data: LandingData }) {
+  const links = visibleSections(data)
+  const isVisible = (id: string) => links.some((link) => link.id === id)
+
+  return (
+    <>
+      <Navbar shortName={data.site.shortName} logo={data.site.logo} links={links} />
+      <main>
+        <Hero site={data.site} landing={data.landing} showPrograms={isVisible('program-kerja')} />
+        <About profile={data.profile} />
+        {isVisible('program-kerja') && <Programs programs={data.programs} />}
+        <Events events={data.events} now={data.now} instagram={data.site.social.instagram} />
+        {isVisible('karya') && <Projects projects={data.projects} />}
+        {isVisible('pengurus') && <Officers officers={data.officers} />}
+        {isVisible('berita') && <Posts posts={data.posts} />}
+        {isVisible('layanan') && (
+          <Services services={data.landing.services} email={data.site.contact.email} />
+        )}
+      </main>
+      <Footer site={data.site} links={links} year={formatYear(data.now)} />
+    </>
+  )
+}
