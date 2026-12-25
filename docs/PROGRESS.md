@@ -27,6 +27,7 @@ Tahap aktif: 1
 - LP-05 Program kerja: tiga kartu dengan label status dan divisi.
 - LP-06 Kegiatan: hitung mundur dan tiga jadwal WIB. Tetap tampil saat tidak ada kegiatan.
 - LP-07 Karya: satu karya utama dan dua lainnya. Tautan demo dan kode hanya tampil jika diisi.
+- LP-08 Pengurus: maksimal 4 kartu, bisa dibuka dengan klik, ketuk, atau Enter. Tanpa foto tampil inisial.
 
 ## Data yang masih memakai contoh
 
