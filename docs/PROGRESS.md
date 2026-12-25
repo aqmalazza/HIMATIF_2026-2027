@@ -46,6 +46,7 @@ Tahap aktif: 2
 - Desain LP-01 Navbar dan menu HP.
 - Desain LP-02 Hero dengan foto gedung fakultas.
 - Desain LP-04 Tentang.
+- Desain LP-05 Program kerja.
 
 ## Data yang masih memakai contoh
 
