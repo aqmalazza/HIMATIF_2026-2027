@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 const styles = {
-  utama: 'bg-teks text-latar hover:bg-white',
+  utama: 'bg-teks text-latar hover:bg-teks/85',
   garis: 'border border-teks/40 hover:border-teks',
 }
 

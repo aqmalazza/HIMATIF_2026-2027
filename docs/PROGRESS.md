@@ -100,6 +100,7 @@ Tahap aktif: 3
 - Revisi UI: hero berisi logo HIMATIF di kiri, logo kabinet di kanan, dan teks di bawahnya. Pembukaannya sekitar 3 detik memakai CSS (`src/styles/hero.css`), jadi berjalan di HP tanpa menunggu JavaScript dan mati saat pengguna memilih gerakan minimal. Foto gedung dilepas dari hero (`heroImage` kosong); berkasnya masih ada di riwayat Git.
 - Revisi UI: hurufnya tetap Plus Jakarta Sans, keluarga huruf yang membulat seperti logo kabinet. Kerapatan dan jarak baris semua judul kini satu aturan di `src/app/globals.css`.
 - Revisi UI: seluruh halaman memakai tema gelap: biru tengah malam turunan navy HIMATIF, teks platinum, garis tipis tanpa kotak kartu, sudut tegas, dan ketebalan huruf sedang. Warna logo hanya untuk penanda kecil. Saat dicetak, warnanya berbalik terang. Foto contoh dibuat ulang mengikuti tema.
+- Tema cerah dan malam dengan tombol di header, atas keputusan pemilik produk. Bawaannya malam. Pilihan disimpan di peramban tanpa cookie, dan dipasang sebelum halaman tampil supaya tidak berkedip.
 
 ## Hasil pemeriksaan akhir
 

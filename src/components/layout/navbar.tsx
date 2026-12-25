@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Logo } from '@/components/ui/logo'
 import type { SectionLink } from '@/features/landing/sections'
 
@@ -64,10 +65,10 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
 
   return (
     <header className="sticky top-0 z-10 border-b border-garis bg-latar">
-      <div className="wadah flex h-navbar items-center justify-between gap-3 xl:gap-8">
-        <a href="#beranda" className="flex min-w-0 items-center gap-2.5 sm:gap-4">
-          <Logo src={logo} size={44} className="size-10 shrink-0 sm:size-11" />
-          <span aria-hidden="true" className="h-8 w-px shrink-0 bg-garis" />
+      <div className="wadah flex h-navbar items-center gap-0.5 sm:gap-3 xl:gap-8">
+        <a href="#beranda" className="mr-auto flex min-w-0 items-center gap-2 sm:gap-4 xl:mr-0">
+          <Logo src={logo} size={44} className="size-9 shrink-0 sm:size-11" />
+          <span aria-hidden="true" className="hidden h-8 w-px shrink-0 bg-garis sm:block" />
           {cabinetLogo && (
             <Logo src={cabinetLogo} size={44} className="hidden h-9 w-auto shrink-0 sm:block" />
           )}
@@ -75,7 +76,7 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
             <span className="block truncate text-sm font-semibold tracking-tight sm:text-base">
               {title}
             </span>{' '}
-            <span className="block truncate text-[0.6875rem] text-teks-lembut sm:text-[0.8125rem]">
+            <span className="block truncate text-[clamp(0.625rem,2.9vw,0.6875rem)] text-teks-lembut sm:text-[0.8125rem]">
               {subtitle}
             </span>
           </span>
@@ -87,11 +88,13 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
           </ul>
         </nav>
 
+        <ThemeToggle />
+
         <button
           type="button"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-kartu border border-teks/40 font-medium sm:px-5 xl:hidden"
+          className="flex min-h-11 min-w-9 shrink-0 items-center justify-center rounded-kartu border-teks/40 sm:border font-medium sm:px-5 xl:hidden"
         >
           {/* Di HP tombolnya berupa ikon, supaya dua baris nama di sebelahnya muat. */}
           <svg viewBox="0 0 20 14" aria-hidden="true" className="w-5 sm:hidden">

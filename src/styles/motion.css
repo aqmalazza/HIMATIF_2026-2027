@@ -1,0 +1,78 @@
+/* Teks pernyataan yang menyala huruf demi huruf. --baca diisi saat halaman digulir (0 sampai 1). */
+.teks-menyala {
+  --baca: 1;
+
+  background: linear-gradient(
+      90deg,
+      var(--color-teks) calc(var(--baca) * 112% - 12%),
+      color-mix(in srgb, var(--color-teks) 20%, transparent) calc(var(--baca) * 112%)
+    )
+    text;
+  color: transparent;
+}
+
+.garis-tambah {
+  --panjang: 1;
+
+  position: relative;
+  height: 1px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    background: var(--color-garis);
+  }
+
+  &::before {
+    inset: 0;
+    transform: scaleX(var(--panjang));
+    transform-origin: left;
+  }
+
+  /* Tanda tambah yang berjalan di ujung garis. */
+  &::after {
+    left: calc(var(--panjang) * 60%);
+    top: -0.5rem;
+    width: 1rem;
+    height: calc(1rem + 1px);
+    background:
+      linear-gradient(var(--color-teks), var(--color-teks)) center / 100% 1px no-repeat,
+      linear-gradient(var(--color-teks), var(--color-teks)) center / 1px 100% no-repeat;
+  }
+}
+
+.bilah {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  pointer-events: none;
+
+  & > span {
+    margin-bottom: -1px;
+    background: var(--color-latar);
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .teks-berjalan {
+    animation: berjalan 26s linear infinite;
+  }
+}
+
+@keyframes berjalan {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media print {
+  .teks-menyala {
+    background: none;
+    color: inherit;
+  }
+}

@@ -1,0 +1,242 @@
+/* Tombol tema: matahari dan bulan yang dibongkar pasang, senada dengan logo di hero. */
+.tombol-tema {
+  & .inti,
+  & .sinar {
+    fill: currentColor;
+  }
+
+  & .inti,
+  & .gigitan,
+  & .sinar {
+    transition:
+      transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1),
+      opacity 0.3s;
+  }
+
+  & .inti {
+    transform-origin: 12px 12px;
+  }
+
+  /* Bulan: sinar terlepas ke luar sambil berputar, lalu inti matahari tergigit. */
+  & .gigitan {
+    transform: translate(3.6px, -2.8px);
+  }
+
+  & .sinar {
+    transform: translateY(-3.5px) rotate(90deg) scale(0.3);
+    transform-origin: 12px 3.3px;
+    opacity: 0;
+  }
+
+  [data-tema='cerah'] & .inti {
+    transform: scale(0.6);
+  }
+
+  [data-tema='cerah'] & .gigitan {
+    transform: translate(16px, -14px);
+  }
+
+  [data-tema='cerah'] & .sinar {
+    transform: none;
+    opacity: 1;
+  }
+
+  &:hover svg {
+    transform: rotate(22.5deg);
+  }
+
+  & svg {
+    transition: transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tombol-tema * {
+    transition: none !important;
+  }
+}
+
+/* Halaman berganti tema lewat bilah mendatar, sama seperti penutup teks berjalan. */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: ganti-tema 0.75s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@keyframes ganti-tema {
+  0% {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 0%,
+      0% 0%,
+      0% 16.67%,
+      100% 16.67%,
+      100% 16.67%,
+      0% 16.67%,
+      0% 33.33%,
+      100% 33.33%,
+      100% 33.33%,
+      0% 33.33%,
+      0% 50%,
+      100% 50%,
+      100% 50%,
+      0% 50%,
+      0% 66.67%,
+      100% 66.67%,
+      100% 66.67%,
+      0% 66.67%,
+      0% 83.33%,
+      100% 83.33%,
+      100% 83.33%,
+      0% 83.33%
+    );
+  }
+
+  20% {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 5.39%,
+      0% 5.39%,
+      0% 16.67%,
+      100% 16.67%,
+      100% 20.03%,
+      0% 20.03%,
+      0% 33.33%,
+      100% 33.33%,
+      100% 34.68%,
+      0% 34.68%,
+      0% 50%,
+      100% 50%,
+      100% 50%,
+      0% 50%,
+      0% 66.67%,
+      100% 66.67%,
+      100% 66.67%,
+      0% 66.67%,
+      0% 83.33%,
+      100% 83.33%,
+      100% 83.33%,
+      0% 83.33%
+    );
+  }
+
+  40% {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 10.77%,
+      0% 10.77%,
+      0% 16.67%,
+      100% 16.67%,
+      100% 25.42%,
+      0% 25.42%,
+      0% 33.33%,
+      100% 33.33%,
+      100% 40.07%,
+      0% 40.07%,
+      0% 50%,
+      100% 50%,
+      100% 54.71%,
+      0% 54.71%,
+      0% 66.67%,
+      100% 66.67%,
+      100% 69.36%,
+      0% 69.36%,
+      0% 83.33%,
+      100% 83.33%,
+      100% 84.01%,
+      0% 84.01%
+    );
+  }
+
+  60% {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 16.16%,
+      0% 16.16%,
+      0% 16.67%,
+      100% 16.67%,
+      100% 30.81%,
+      0% 30.81%,
+      0% 33.33%,
+      100% 33.33%,
+      100% 45.45%,
+      0% 45.45%,
+      0% 50%,
+      100% 50%,
+      100% 60.1%,
+      0% 60.1%,
+      0% 66.67%,
+      100% 66.67%,
+      100% 74.75%,
+      0% 74.75%,
+      0% 83.33%,
+      100% 83.33%,
+      100% 89.39%,
+      0% 89.39%
+    );
+  }
+
+  80% {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 16.83%,
+      0% 16.83%,
+      0% 16.67%,
+      100% 16.67%,
+      100% 33.5%,
+      0% 33.5%,
+      0% 33.33%,
+      100% 33.33%,
+      100% 50.17%,
+      0% 50.17%,
+      0% 50%,
+      100% 50%,
+      100% 65.49%,
+      0% 65.49%,
+      0% 66.67%,
+      100% 66.67%,
+      100% 80.13%,
+      0% 80.13%,
+      0% 83.33%,
+      100% 83.33%,
+      100% 94.78%,
+      0% 94.78%
+    );
+  }
+
+  100% {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 16.83%,
+      0% 16.83%,
+      0% 16.67%,
+      100% 16.67%,
+      100% 33.5%,
+      0% 33.5%,
+      0% 33.33%,
+      100% 33.33%,
+      100% 50.17%,
+      0% 50.17%,
+      0% 50%,
+      100% 50%,
+      100% 66.83%,
+      0% 66.83%,
+      0% 66.67%,
+      100% 66.67%,
+      100% 83.5%,
+      0% 83.5%,
+      0% 83.33%,
+      100% 83.33%,
+      100% 100.17%,
+      0% 100.17%
+    );
+  }
+}

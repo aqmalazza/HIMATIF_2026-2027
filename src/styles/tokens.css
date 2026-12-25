@@ -1,5 +1,5 @@
 /*
- * Token tampilan. Temanya gelap: biru tengah malam yang diturunkan dari navy HIMATIF, teks
+ * Token tampilan. Tema bawaannya malam: biru tengah malam yang diturunkan dari navy HIMATIF, teks
  * platinum, dan garis tipis. Warna logo hanya dipakai untuk hiasan kecil dan penanda, supaya
  * kedua logo tetap paling menonjol. Desain cukup diganti di berkas ini.
  */
@@ -15,6 +15,7 @@
   --color-teks: #ecebf1;
   --color-teks-lembut: #a5a6be;
   --color-garis: #262949;
+  --color-fokus: var(--color-cyan);
 
   --font-utama: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
@@ -23,13 +24,27 @@
 
   /* Tepi halaman: 16 px di HP, 31 px di tablet, 55 px di laptop, paling lebar 80 px. */
   --spacing-tepi: clamp(1rem, 4vw, 5rem);
+  /* Tiga baris hero selalu muat satu baris masing-masing, dari HP kecil sampai monitor lebar. */
+  --ukuran-hero: min(5vw, 6rem);
   /* Lebar isi. Di monitor yang sangat lebar, isi ikut melebar supaya sisinya tidak kosong. */
   --container-isi: max(108rem, 80vw);
 }
 
+/* Tema cerah: abu-abu platinum dengan tinta navy. Dipilih lewat tombol di header. */
+[data-tema='cerah'] {
+  --color-latar: #e8e9f0;
+  --color-panel: #dadce7;
+  --color-navy: #cdd0e1;
+  --color-teks: #0b0c2a;
+  --color-teks-lembut: #50526f;
+  --color-garis: #c0c3d5;
+  --color-fokus: var(--color-royal);
+}
+
 /* Di kertas, warna dibalik supaya teks tetap terbaca dan hemat tinta. */
 @media print {
-  :root {
+  :root,
+  [data-tema] {
     --color-latar: #ffffff;
     --color-panel: #ffffff;
     --color-navy: #ffffff;
