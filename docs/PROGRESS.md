@@ -64,6 +64,7 @@ Tahap aktif: 2
 - Animasi LP-11 Layanan. Animasi mati jika pengguna memilih gerakan minimal, dan ini diuji.
 - Uji halaman mengikuti section yang tampil, dan menu harus sama persis dengannya.
 - Isi contoh: jam sekretariat dan lima media sosial. Tautan peta mencari alamat asli kampus di Google Maps.
+- Isi contoh: kutipan, Instagram, dan LinkedIn pengurus inti, supaya kartunya bisa dibuka.
 
 ## Data yang masih memakai contoh
 
