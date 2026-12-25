@@ -87,6 +87,7 @@ Tahap aktif: 3
 - Image untuk Trivy diambil dengan namanya, karena nomor dari Compose tidak dikenali Docker di GitHub.
 - `/api/health` gagal jika `APP_URL` salah tulis, jadi ketahuan saat dipasang di server.
 - Komentar aturan CSP untuk `/images/` diperjelas.
+- Temuan Trivy ditulis satu baris per celah, supaya terbaca di ringkasan GitHub.
 
 ## Data yang masih memakai contoh
 

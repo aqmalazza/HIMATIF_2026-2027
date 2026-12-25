@@ -93,6 +93,7 @@ jobs:
             docker run --rm --volume "$PWD/image.tar:/image.tar:ro" \
               aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
               image --input /image.tar --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+              --format template --template '{{ range . }}{{ range .Vulnerabilities }}{{ println .Severity .PkgName .InstalledVersion "->" .FixedVersion .VulnerabilityID }}{{ end }}{{ end }}' \
               --exit-code 1
           } 2>&1 | tee catatan/trivy.txt
       - name: Pindai situs dengan OWASP ZAP
