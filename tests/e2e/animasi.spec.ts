@@ -12,6 +12,7 @@ async function recordAnimations(page: Page) {
 }
 
 const cards = '#layanan li'
+const html = (page: Page) => page.locator('html')
 
 test('isi yang dianimasikan tampil penuh setelah di-scroll', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
@@ -196,6 +197,23 @@ test.describe('LP-02 panggung kedua logo', () => {
     await alive(page)
     await expect(logo(page)).toHaveCSS('opacity', '0')
   })
+})
+
+test('gulir roda mouse dihaluskan dan berhenti di tempat yang benar', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await expect(html(page)).toHaveClass(/lenis/)
+  await page.evaluate(() => {
+    const places: number[] = []
+    Object.assign(window, { places })
+    addEventListener('scroll', () => places.push(scrollY))
+  })
+  await page.mouse.move(400, 300)
+  await page.mouse.wheel(0, 400)
+  // Satu putaran roda menempuh 0,85 kali jaraknya, sama dengan referensi.
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(340)
+  const places = await page.evaluate(() => (window as unknown as { places: number[] }).places)
+  expect(places.length).toBeGreaterThan(3)
+  expect(places.toSorted((a, b) => a - b)).toEqual(places)
 })
 
 test.describe('prefers-reduced-motion', () => {

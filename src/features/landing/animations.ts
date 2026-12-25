@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { runWhenIdle } from '@/components/motion/idle-queue'
 import { animateReveals } from '@/components/motion/reveal-animation'
+import { startSmoothScroll } from '@/components/motion/smooth-scroll'
 import { animateAbout } from './about/about-animation'
 import { openStage, prepareLogos, startLogoStage } from './logo-stage/engine'
 import { startRecording } from './logo-stage/recording'
@@ -18,6 +19,7 @@ export default function Animations() {
     // "screen" membatalkan animasi saat halaman dicetak, supaya tidak ada isi yang hilang.
     gsap.matchMedia().add('screen and (prefers-reduced-motion: no-preference)', (context) => {
       const jobs = [
+        startSmoothScroll,
         animateAbout,
         animateMarquee,
         animateReveals,
