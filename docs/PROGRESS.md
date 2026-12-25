@@ -70,6 +70,7 @@ Tahap aktif: 3
 - Foto hero di HP memakai versi lebih kecil dan dimuat lebih dulu.
 - GSAP dimuat setelah halaman tampil, jadi tidak menunda isi utama. Gerakannya tidak berubah.
 - Kata panjang dan alamat email dipatahkan. Judul 120 karakter diuji di lebar 360, 768, 1024, dan 1440 px.
+- Kotak "Belum ada kegiatan terjadwal" terlihat di semua latar.
 
 ## Data yang masih memakai contoh
 
