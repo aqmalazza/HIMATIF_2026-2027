@@ -13,7 +13,7 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: 'npm run start',
-    env: { PORT: String(port) },
+    env: { PORT: String(port), APP_URL: 'https://contoh.kampus.ac.id' },
     url: baseURL,
     reuseExistingServer: false,
   },

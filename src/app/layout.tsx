@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import { headers } from 'next/headers'
 import type { ReactNode } from 'react'
+import { appUrl } from '@/server/app-url'
 import { getSite } from '@/server/content'
 import './globals.css'
 
@@ -11,8 +12,14 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakart
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite()
   return {
-    title: { default: site.name, template: `%s | ${site.shortName}` },
+    metadataBase: appUrl(),
+    title: {
+      default: `${site.shortName} | ${site.name}`,
+      template: `%s | ${site.shortName}`,
+    },
     description: site.description,
+    // Judul, deskripsi, dan gambar bagikan diisi Next.js dari nilai di atas dan opengraph-image.png.
+    openGraph: { type: 'website', locale: 'id_ID', siteName: site.shortName },
   }
 }
 

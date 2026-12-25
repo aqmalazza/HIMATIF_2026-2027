@@ -73,6 +73,7 @@ Tahap aktif: 3
 - Kotak "Belum ada kegiatan terjadwal" terlihat di semua latar.
 - Halaman 404 di bawah `/images/` kini membawa CSP. Aturannya lebih ketat dari contoh di PRD.
 - Ikon situs untuk browser, Android, dan iPhone, dibuat dari logo himpunan.
+- Gambar bagikan 1200 x 630 untuk WhatsApp dan media sosial. Alamat situs dibaca dari `APP_URL` (K-05).
 
 ## Data yang masih memakai contoh
 
