@@ -62,18 +62,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Log baru disusun setelah hero tampil, supaya tidak menunda isi utama. */
   .log-isi {
-    animation: log-naik 40s linear infinite;
+    animation:
+      log-naik 40s linear infinite,
+      log-muncul 1.5s 0.9s ease backwards;
     will-change: transform;
   }
 
   .log-kanan .log-isi {
-    animation-duration: 52s;
+    animation-duration: 52s, 1.5s;
   }
 
   /* Tanpa kartu grafis, log naik baris demi baris seperti terminal. Jauh lebih ringan. */
   [data-datar] .log-isi {
-    animation-timing-function: steps(var(--baris));
+    animation-timing-function: steps(var(--baris)), ease;
   }
 
   /* Begitu halaman digulir, log menghilang supaya tidak lewat di belakang nama di header. */
@@ -89,6 +92,13 @@
 @media print {
   .log {
     display: none;
+  }
+}
+
+@keyframes log-muncul {
+  from {
+    opacity: 0;
+    content-visibility: hidden;
   }
 }
 
