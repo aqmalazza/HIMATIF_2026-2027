@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/layout/navbar'
 import type { LandingData } from '@/server/content'
+import { Hero } from './hero'
 import { visibleSections } from './sections'
 
 export function LandingPage({ data }: { data: LandingData }) {
@@ -9,7 +10,7 @@ export function LandingPage({ data }: { data: LandingData }) {
     <>
       <Navbar shortName={data.site.shortName} logo={data.site.logo} links={links} />
       <main>
-        <h1>{data.site.name}</h1>
+        <Hero site={data.site} landing={data.landing} showPrograms={false} />
       </main>
     </>
   )
