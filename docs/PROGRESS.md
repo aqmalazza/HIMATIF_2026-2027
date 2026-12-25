@@ -17,6 +17,7 @@ Tahap aktif: 1
 - CSP dengan nonce dan header keamanan aktif di semua halaman, termasuk 404, dan diuji di browser.
 - `/api/health` menjawab `{"status":"ok"}` (T-07).
 - Skema untuk 8 berkas isi. Alamat layanan yang mengarah ke situs lain (`//...`) ditolak.
+- GitHub Actions menjalankan semua pemeriksaan di setiap push dan pull request.
 
 ## Data yang masih memakai contoh
 
