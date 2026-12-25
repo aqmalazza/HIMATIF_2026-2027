@@ -19,6 +19,7 @@ Tahap aktif: 1
 - Skema untuk 8 berkas isi. Alamat layanan yang mengarah ke situs lain (`//...`) ditolak.
 - GitHub Actions menjalankan semua pemeriksaan di setiap push dan pull request.
 - Data contoh untuk 8 berkas isi, semuanya lolos skema (T-01).
+- Build berhenti jika isi salah, dengan menyebut nama berkas dan kolomnya.
 
 ## Data yang masih memakai contoh
 
