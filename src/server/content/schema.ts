@@ -1,0 +1,138 @@
+import { z } from 'zod'
+
+const text = (min: number, max: number) => z.string().trim().min(min).max(max)
+const image = z.string().startsWith('/images/').nullable()
+const link = z.url({ protocol: /^https$/ }).nullable()
+const dateTime = z.iso.datetime({ offset: true }) // contoh: 2027-01-15T09:00:00+07:00
+const published = z.boolean().default(true)
+// Alamat di dalam situs sendiri. "//situs-lain.com" ditolak karena browser membacanya sebagai situs lain.
+const internalPath = z
+  .string()
+  .regex(/^\/(?![/\\])/, 'Alamat harus diawali satu garis miring, contoh: /aspirasi')
+
+export const siteSchema = z.object({
+  name: text(3, 120),
+  shortName: text(2, 20),
+  campus: text(3, 120),
+  description: text(20, 160),
+  logo: image,
+  contact: z.object({
+    address: text(5, 200).nullable(),
+    email: z.email().nullable(),
+    officeHours: text(3, 80).nullable(),
+    mapsUrl: link,
+  }),
+  social: z.object({
+    instagram: link,
+    tiktok: link,
+    youtube: link,
+    linkedin: link,
+    github: link,
+  }),
+})
+
+export const landingSchema = z.object({
+  heroSentence: text(10, 140),
+  heroImage: image,
+  services: z
+    .array(
+      z.object({
+        title: text(3, 40),
+        description: text(10, 100),
+        href: internalPath.nullable(), // null = tampil "Segera hadir"
+      }),
+    )
+    .max(4),
+})
+
+export const profileSchema = z.object({
+  summary: text(40, 500),
+  cabinetName: text(3, 60).nullable(),
+  periodLabel: text(4, 20).nullable(),
+  photo: image,
+  photoAlt: z.string().default(''),
+  foundedYear: z.int().min(1945).nullable(),
+  officerCount: z.int().min(0).nullable(),
+  programCount: z.int().min(0).nullable(),
+})
+
+export const programSchema = z.object({
+  title: text(5, 120),
+  summary: text(20, 200),
+  status: z.enum(['PLANNED', 'ONGOING', 'DONE', 'CANCELLED']),
+  division: text(2, 60),
+  image,
+  imageAlt: z.string().default(''),
+  featured: z.boolean().default(false),
+  startDate: z.iso.date().nullable(),
+  published,
+})
+
+export const eventSchema = z
+  .object({
+    title: text(5, 120),
+    startAt: dateTime,
+    endAt: dateTime,
+    location: text(3, 120),
+    url: link,
+    published,
+  })
+  .refine((e) => Date.parse(e.endAt) > Date.parse(e.startAt), {
+    path: ['endAt'],
+    message: 'Waktu selesai harus setelah waktu mulai.',
+  })
+
+export const projectSchema = z.object({
+  title: text(3, 80),
+  members: z.array(text(2, 80)).min(1).max(10),
+  techStack: z.array(text(1, 30)).min(1).max(10),
+  year: z.int().min(2000),
+  image,
+  imageAlt: z.string().default(''),
+  demoUrl: link,
+  repoUrl: link,
+  featured: z.boolean().default(false),
+  published,
+})
+
+export const officerSchema = z.object({
+  name: text(2, 80),
+  position: text(2, 60),
+  photo: image,
+  quote: text(3, 140).nullable(),
+  instagram: link,
+  linkedin: link,
+  order: z.int().min(0),
+  published,
+})
+
+export const postSchema = z.object({
+  title: text(10, 140),
+  category: text(3, 30),
+  publishedAt: z.iso.date(),
+  image,
+  imageAlt: z.string().default(''),
+  url: link, // tautan sumber, misalnya unggahan Instagram
+  published,
+})
+
+// Pasangan berkas di content/ dan skemanya. Dipakai pintu data dan pemeriksa sebelum build.
+export const contentSchemas = {
+  'site.json': siteSchema,
+  'landing.json': landingSchema,
+  'profile.json': profileSchema,
+  'programs.json': z.array(programSchema),
+  'events.json': z.array(eventSchema),
+  'projects.json': z.array(projectSchema),
+  'officers.json': z.array(officerSchema),
+  'posts.json': z.array(postSchema),
+}
+
+export type Site = z.infer<typeof siteSchema>
+export type Landing = z.infer<typeof landingSchema>
+export type Profile = z.infer<typeof profileSchema>
+export type Program = z.infer<typeof programSchema>
+export type LandingEvent = z.infer<typeof eventSchema>
+export type Project = z.infer<typeof projectSchema>
+export type Officer = z.infer<typeof officerSchema>
+export type Post = z.infer<typeof postSchema>

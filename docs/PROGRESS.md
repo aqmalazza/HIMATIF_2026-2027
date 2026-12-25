@@ -16,6 +16,7 @@ Tahap aktif: 1
 - ESLint, Prettier, cek tipe, Vitest, dan Playwright siap. Memakai ESLint 9 dan TypeScript 6 karena `eslint-config-next` belum mendukung versi di atasnya.
 - CSP dengan nonce dan header keamanan aktif di semua halaman, termasuk 404, dan diuji di browser.
 - `/api/health` menjawab `{"status":"ok"}` (T-07).
+- Skema untuk 8 berkas isi. Alamat layanan yang mengarah ke situs lain (`//...`) ditolak.
 
 ## Data yang masih memakai contoh
 
