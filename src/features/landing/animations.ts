@@ -8,8 +8,7 @@ import { runWhenIdle } from '@/components/motion/idle-queue'
 import { animateReveals } from '@/components/motion/reveal-animation'
 import { startSmoothScroll } from '@/components/motion/smooth-scroll'
 import { animateAbout } from './about/about-animation'
-import { openStage, prepareLogos, startLogoStage } from './logo-stage/engine'
-import { startRecording } from './logo-stage/recording'
+import { startLogoStage } from './logo-stage/stage'
 import { animateMarquee } from './marquee/marquee-animation'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -22,14 +21,7 @@ export default function Animations() {
     media.add('screen', (context) => runWhenIdle([() => context.add(startGrain)]))
     // "screen" membatalkan animasi saat halaman dicetak, supaya tidak ada isi yang hilang.
     media.add('screen and (prefers-reduced-motion: no-preference)', (context) => {
-      const jobs = [
-        startSmoothScroll,
-        animateAbout,
-        animateMarquee,
-        animateReveals,
-        () => openStage() && prepareLogos(),
-        () => (openStage() ? startLogoStage() : startRecording()),
-      ]
+      const jobs = [startSmoothScroll, animateAbout, animateMarquee, animateReveals, startLogoStage]
       // Lewat context.add, setiap animasi ikut dibersihkan saat halaman ditinggalkan.
       return runWhenIdle(jobs.map((job) => () => context.add(job)))
     })

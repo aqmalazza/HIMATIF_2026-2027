@@ -120,6 +120,7 @@ Tahap aktif: 3
 - Teks "HIMATIF GLORY" berjalan tetap sekitar 40 piksel per detik seperti trionn.com, tidak lagi dipercepat gulir.
 - Butiran latar dibuat kode di perangkat pengunjung, satu titik tepat satu piksel layar, dan berada di belakang isi. Berkas gambarnya dan skrip pembuatnya dihapus.
 - Log di latar hero kini berbentuk log debug: detik, tingkat, modul, dan pesan bahasa Inggris. Isinya hiasan dan diatur di `src/features/landing/hero/log-entries.ts`.
+- Panggung logo ditulis ulang atas keputusan pemilik produk. Logo terbongkar menjadi 1.565 keping kecil dan ribuan butir debu, bahannya doff, dan kecepatannya mengikuti trionn.com. Menahan klik selama 1,3 detik meledakkannya, dan melepasnya memasangnya lagi. Rekaman AVIF dihapus: jika kartu grafis belum bisa dipakai, hero tertahan di status memuat dan dicoba lagi tiap 4 detik, sementara isi lain tetap bisa dibaca. Putaran bongkar pasang otomatis diganti: logo terpasang saat dibuka, terbongkar saat digulir, dan terpasang lagi di teks berjalan. Logo dipecah lebih dulu oleh `scripts/pecah-logo.mts`, jadi perangkat pengunjung hanya menyusunnya.
 
 ## Hasil pemeriksaan akhir
 

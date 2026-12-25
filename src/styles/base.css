@@ -11,6 +11,8 @@
     background: var(--color-latar);
     color: var(--color-teks);
     font-family: var(--font-utama);
+    /* Yang terhempas keluar layar tidak boleh melebarkan halaman. */
+    overflow-x: clip;
   }
 
   ::selection {

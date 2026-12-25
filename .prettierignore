@@ -6,3 +6,5 @@ docs
 AGENTS.md
 playwright-report
 test-results
+# Dibuat skrip, bukan ditulis tangan.
+src/features/landing/logo-stage/mesh/pieces.json

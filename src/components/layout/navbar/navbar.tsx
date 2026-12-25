@@ -27,7 +27,10 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
       data-ringkas={compact ? (top ? 'atas' : 'lewat') : undefined}
       className="kepala sticky top-0 z-10"
     >
-      <div className="wadah flex h-navbar items-center gap-0.5 sm:gap-3 xl:gap-8">
+      <div
+        data-hempas="kepala"
+        className="wadah flex h-navbar items-center gap-0.5 sm:gap-3 xl:gap-8"
+      >
         <a href="#beranda" className="mr-auto flex min-w-0 items-center gap-2 sm:gap-4 xl:mr-0">
           <Logo src={logo} size={44} className="size-9 shrink-0 sm:size-11" />
           {cabinetLogo && (

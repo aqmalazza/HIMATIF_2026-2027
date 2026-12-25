@@ -1,0 +1,100 @@
+import { TABLE_WIDTH, TEXELS } from '../../mesh/build-mesh'
+import { motion, surface } from './common'
+
+/** Kepingan logo. Bahannya buram: cahaya hanya membentuk volume, tanpa pantulan mengilap. */
+export const shardVertex = `${motion}
+uniform highp sampler2D uTable;
+in vec3 aPosition;
+in vec4 aNormal;
+in vec4 aColor;
+in float aOwner;
+centroid out vec3 vPosition;
+centroid out vec3 vNormal;
+centroid out vec3 vColor;
+centroid out float vMaterial;
+centroid out float vLoose;
+
+vec4 row(int index) {
+  int at = int(aOwner + .5) * ${TEXELS} + index;
+  return texelFetch(uTable, ivec2(at % ${TABLE_WIDTH}, at / ${TABLE_WIDTH}), 0);
+}
+
+mat3 around(vec3 a, float angle) {
+  float c = cos(angle), s = sin(angle), t = 1. - c;
+  return mat3(
+    t * a.x * a.x + c, t * a.x * a.y + s * a.z, t * a.x * a.z - s * a.y,
+    t * a.x * a.y - s * a.z, t * a.y * a.y + c, t * a.y * a.z + s * a.x,
+    t * a.x * a.z + s * a.y, t * a.y * a.z - s * a.x, t * a.z * a.z + c);
+}
+
+void main() {
+  vec4 origin = row(0), scatter = row(1), spin = row(2), trait = row(3);
+  int logo = int(origin.w + .5);
+  vec3 home = uHome[logo];
+  float e = journey(scatter.w);
+  float phase = trait.w * 40.;
+
+  // Saat tenaga dikumpulkan, retakannya terbuka sedikit dan kepingannya bergetar.
+  float crack = uCharge * uCharge * (1. - e);
+  // Ayunannya terbatas, supaya putarannya tetap pelan berapa pun lamanya halaman dibuka.
+  float angle = e * (spin.w + .4 * sin(uTime * .4 + phase)) + crack * .1 * sin(phase);
+  mat3 own = around(spin.xyz, angle);
+  // Kepingan mengecil dan menipis saat terbang, jadi tampak seperti serpihan.
+  float size = mix(1., trait.x, e);
+  vec3 local = own * (aPosition * vec3(size, size, size * mix(1., .5, e)));
+  vec3 world = uTurn[logo] * (origin.xyz * (1. + crack * .045) + local) * home.z;
+  world.xy += home.xy + vec2(cos(phase), sin(uTime * .35 + phase)) * 10. * e;
+  world.xy += crack * 2.2 * vec2(sin(uTime * 71. + phase), cos(uTime * 83. + phase * 1.3));
+  world += fly(scatter.xy, scatter.z, trait.y, e);
+
+  vPosition = world;
+  vNormal = uTurn[logo] * own * aNormal.xyz;
+  vColor = aColor.rgb;
+  vMaterial = aNormal.w * 127.;
+  vLoose = min(e * 4., 1.);
+  gl_Position = project(world);
+}`
+
+export const shardFragment = `${surface}
+centroid in vec3 vPosition;
+centroid in vec3 vNormal;
+centroid in vec3 vColor;
+centroid in float vMaterial;
+centroid in float vLoose;
+out vec4 color;
+
+void main() {
+  vec3 n = normalize(vNormal);
+  vec3 v = normalize(vec3(uView * .5, uFocal * .8) - vPosition);
+  vec3 base = pow(vColor, vec3(2.2));
+  bool acrylic = vMaterial > 1.5 && vMaterial < 2.5;
+  bool core = vMaterial > 2.5;
+  if (acrylic) base = mix(uPaper, base, .62);
+
+  const vec3 KEY = vec3(-.42, -.6, .68);
+  float key = max(dot(n, KEY), 0.);
+  vec3 light = mix(uGround, uSky, .5 - .5 * n.y) * .5 + uKey * key * key * .75;
+  // Kilau lebar yang tipis, seperti cat doff. Mengikuti warna dasarnya, supaya biru tua tidak pucat
+  // saat logonya tepat menghadap ke depan.
+  vec3 sheen = uKey * pow(max(dot(n, normalize(KEY + v)), 0.), 14.) * .05 * (.08 + base);
+  // Garis cahaya tipis di tepi benda.
+  float rim = pow(1. - clamp(dot(n, v), 0., 1.), 4.) * .16;
+
+  // Lampu aksen berjalan pelan di depan panggung dan hanya menerangi yang dekat dengannya.
+  vec3 lamp = vec3(uView * (.5 + vec2(.4 * cos(uTime * .23), .28 * sin(uTime * .31))), uFocal * .2);
+  vec3 toLamp = lamp - vPosition;
+  float reach = .3 * length(uView);
+  float near = exp(-dot(toLamp.xy, toLamp.xy) / (reach * reach)) * max(dot(n, normalize(toLamp)), 0.);
+
+  vec3 shade = base * light + sheen + uSky * rim * (.25 + base);
+  shade += uGlow * near * (.012 + base * .5);
+  // Bekas pecahan menyala redup begitu terbuka, dan makin terang saat tenaga dikumpulkan.
+  vec3 inside = mix(base * light, uCore, .7) * (.5 + key * .5 + near) + uCore * uCharge * 2.4;
+  if (core) shade = mix(shade, inside, max(vLoose, min(uCharge * 3., 1.)));
+
+  shade = pow(1. - exp(-shade * 1.7), vec3(1. / 2.2));
+  // Kepingan yang jauh memudar ke latar.
+  float far = smoothstep(.05, -.3, vPosition.z / uFocal) * vLoose;
+  float alpha = clearing(vLoose) * (1. - .6 * far);
+  color = vec4(shade * alpha, alpha);
+}`

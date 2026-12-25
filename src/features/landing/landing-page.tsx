@@ -6,6 +6,7 @@ import { Events } from './events/events'
 import { formatYear } from './format'
 import { Hero } from './hero/hero'
 import { LogStream } from './hero/log-stream'
+import { LogoCanvas } from './logo-stage/logo-stage'
 import { Marquee } from './marquee/marquee'
 import { Motion } from './motion'
 import { Officers } from './officers'
@@ -31,8 +32,7 @@ export function LandingPage({ data }: { data: LandingData }) {
       <main>
         <div aria-hidden="true" className="cahaya" />
         <LogStream />
-        <canvas data-panggung aria-hidden="true" className="panggung-kanvas" />
-        <div data-rekaman aria-hidden="true" className="rekaman" />
+        <LogoCanvas />
         <Hero site={data.site} profile={data.profile} />
         <About profile={data.profile} sentence={data.landing.heroSentence} />
         <Marquee text={data.landing.marquee} />

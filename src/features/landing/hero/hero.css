@@ -1,133 +1,4 @@
-/*
- * Hero: kedua logo yang dibongkar pasang, lalu dua baris teks di bawahnya.
- * Mesin geraknya ada di ../logo-stage/engine.ts.
- */
-.panggung-kanvas,
-.rekaman {
-  position: fixed;
-  inset: 0 0 auto;
-  width: 100%;
-  height: 100lvh;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.9s;
-
-  [data-panggung-hidup] & {
-    opacity: var(--tampak, 1);
-  }
-}
-
-/* Rekaman animasi yang sama, untuk perangkat tanpa kartu grafis (recording.ts). */
-.rekaman {
-  overflow: clip;
-  transition: none;
-  will-change: opacity;
-
-  & > img {
-    position: absolute;
-    max-width: none;
-    aspect-ratio: 1;
-    animation: tampil 0.6s backwards;
-  }
-}
-
-/* Kepingan rekaman yang lewat di belakang judul dibuat samar supaya teksnya terbaca. */
-[data-datar] .judul-hero {
-  position: relative;
-  isolation: isolate;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -2.5rem 0;
-    z-index: -1;
-    max-width: 46rem;
-    margin: auto;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-latar) 88%, transparent) 45%,
-      transparent
-    );
-  }
-}
-
-.panggung {
-  position: relative;
-  flex: 1;
-  container-type: size;
-}
-
-/* HP dan tablet tegak: logo himpunan di kiri atas, logo kabinet di kanan bawah. */
-.panggung > img {
-  position: absolute;
-  width: min(60cqw, 46cqh);
-  height: auto;
-  transition: opacity 0.6s;
-}
-
-.panggung > img[data-logo='0'] {
-  left: 3cqw;
-  top: 12cqh;
-}
-
-.panggung > img[data-logo='1'] {
-  right: 3cqw;
-  bottom: 5cqh;
-}
-
-/* Layar mendatar: bersebelahan. */
-@container (aspect-ratio > 1.15) {
-  .panggung > img {
-    width: min(32cqw, 78cqh);
-    translate: -50% -50%;
-  }
-
-  .panggung > img[data-logo='0'] {
-    left: 30%;
-    top: 50%;
-  }
-
-  .panggung > img[data-logo='1'] {
-    left: 70%;
-    right: auto;
-    top: 50%;
-    bottom: auto;
-  }
-}
-
-@media screen {
-  [data-panggung-hidup] .panggung > img {
-    opacity: 0;
-  }
-}
-
-/* Perangkat tanpa kartu grafis: kedua logo berayun pelan sampai rekamannya siap diputar. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  [data-datar] .panggung > img {
-    animation: ayun 8s ease-in-out infinite alternate;
-  }
-
-  [data-datar] .panggung > img[data-logo='1'] {
-    animation-delay: -4s;
-  }
-}
-
-@keyframes tampil {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes ayun {
-  from {
-    transform: perspective(60rem) rotateX(8deg) rotateY(-22deg);
-  }
-
-  to {
-    transform: perspective(60rem) rotateX(-4deg) rotateY(22deg);
-  }
-}
-
+/* Dua baris teks hero di bawah kedua logo. Panggung logonya diatur di logo-stage.css. */
 /* Baris pertama selebar 19 kali ukuran hurufnya. Ukuran ini selalu menyisakan ruang, karena
    lebar huruf sedikit berbeda di tiap perangkat. */
 .judul-hero {
@@ -155,9 +26,9 @@
     )
     100% 0 / 320% 100% text;
 
-  /* Kilau menyapu teks setiap kali kedua logo selesai dipasang. */
-  [data-fase='utuh'] & {
-    animation: kilau 2.4s 0.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  /* Kilau menyapu teks sekali, begitu kedua logo selesai dipasang. */
+  [data-panggung='hidup'] & {
+    animation: kilau 2.4s 2.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
   }
 }
 
@@ -180,8 +51,6 @@
 }
 
 @media print {
-  .panggung-kanvas,
-  .rekaman,
   .kursor {
     display: none;
   }
