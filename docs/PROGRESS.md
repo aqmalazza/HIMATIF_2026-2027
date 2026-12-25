@@ -18,10 +18,21 @@ Tahap aktif: 1
 - `/api/health` menjawab `{"status":"ok"}` (T-07).
 - Skema untuk 8 berkas isi. Alamat layanan yang mengarah ke situs lain (`//...`) ditolak.
 - GitHub Actions menjalankan semua pemeriksaan di setiap push dan pull request.
+- Data contoh untuk 8 berkas isi, semuanya lolos skema (T-01).
 
 ## Data yang masih memakai contoh
 
-- (diisi AI)
+Semua berkas di `content/` masih contoh. Teks yang bisa diberi awalan memakai `[CONTOH]`.
+Nilai di bawah tidak bisa diberi awalan, jadi harus diperiksa satu per satu di Tahap 2:
+
+- `site.json`: email `contoh@example.com`, tautan peta, Instagram, dan YouTube.
+- `profile.json`: tahun berdiri 2000, jumlah pengurus 10, jumlah program kerja 5.
+- `programs.json`: status dan tanggal mulai. Satu item sengaja tidak terbit untuk menguji DTA-02.
+- `events.json`: tanggal dan jam. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section tampil kosong.
+- `projects.json`: tahun, teknologi, dan tautan.
+- `officers.json`: jabatan, urutan, dan tautan media sosial.
+- `posts.json`: kategori, tanggal, dan tautan.
+- Semua gambar kosong (`null`) dan tampil sebagai kotak netral.
 
 ## Pertanyaan untuk pemilik produk
 

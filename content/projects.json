@@ -1,0 +1,30 @@
+[
+  {
+    "title": "[CONTOH] Aplikasi Jadwal Kuliah",
+    "members": ["[CONTOH] Mahasiswa Satu", "[CONTOH] Mahasiswa Dua"],
+    "techStack": ["TypeScript", "React", "Node.js", "PostgreSQL"],
+    "year": 2026,
+    "image": null,
+    "demoUrl": "https://example.com/",
+    "repoUrl": "https://example.com/",
+    "featured": true
+  },
+  {
+    "title": "[CONTOH] Alat Pemantau Kelembapan",
+    "members": ["[CONTOH] Mahasiswa Tiga"],
+    "techStack": ["C++", "Arduino"],
+    "year": 2026,
+    "image": null,
+    "demoUrl": null,
+    "repoUrl": "https://example.com/"
+  },
+  {
+    "title": "[CONTOH] Gim Edukasi",
+    "members": ["[CONTOH] Mahasiswa Empat"],
+    "techStack": ["Godot"],
+    "year": 2025,
+    "image": null,
+    "demoUrl": null,
+    "repoUrl": null
+  }
+]

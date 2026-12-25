@@ -1,0 +1,23 @@
+[
+  {
+    "title": "[CONTOH] Pekan Informatika",
+    "startAt": "2027-01-15T09:00:00+07:00",
+    "endAt": "2027-01-15T16:00:00+07:00",
+    "location": "[CONTOH] Aula Kampus",
+    "url": null
+  },
+  {
+    "title": "[CONTOH] Diskusi Karier",
+    "startAt": "2027-02-06T13:00:00+07:00",
+    "endAt": "2027-02-06T15:30:00+07:00",
+    "location": "[CONTOH] Ruang 101",
+    "url": "https://example.com/"
+  },
+  {
+    "title": "[CONTOH] Lomba Dua Hari",
+    "startAt": "2027-03-20T08:00:00+07:00",
+    "endAt": "2027-03-21T17:00:00+07:00",
+    "location": "[CONTOH] Laboratorium Komputer",
+    "url": null
+  }
+]
