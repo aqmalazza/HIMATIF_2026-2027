@@ -1,9 +1,10 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { LandingPage } from '@/features/landing/landing-page'
-import { getLandingData, type LandingData } from '@/server/content'
+import type { LandingData } from '@/server/content'
+import { sampleData } from '../fixtures/contoh'
 
-const base = await getLandingData(new Date('2027-01-01T00:00:00+07:00'))
+const base = sampleData()
 const render = (changes: Partial<LandingData> = {}) =>
   renderToStaticMarkup(<LandingPage data={{ ...base, ...changes }} />)
 
@@ -45,10 +46,18 @@ describe('data kosong lainnya', () => {
     expect(render({ site: { ...base.site, contact } })).not.toContain('mailto:')
   })
 
-  it('kegiatan yang sudah lewat tidak tampil', async () => {
-    const data = await getLandingData(new Date('2030-01-01T00:00:00+07:00'))
+  it('kegiatan yang sudah lewat tidak tampil', () => {
+    const data = sampleData(new Date('2030-01-01T00:00:00+07:00'))
     expect(render(data)).toContain('Belum ada kegiatan terjadwal.')
   })
+})
+
+it('kartu pengurus bisa dibuka hanya jika ada kutipan atau media sosial (LP-08)', () => {
+  const html = render()
+  const openable = base.officers.filter((o) => o.quote || o.instagram || o.linkedin)
+  expect(openable.length).toBeGreaterThan(0)
+  expect(html.match(/<details/g)).toHaveLength(openable.length)
+  expect(html.match(/<summary/g)).toHaveLength(openable.length)
 })
 
 it('maksimal 3 teknologi per karya (LP-07)', () => {

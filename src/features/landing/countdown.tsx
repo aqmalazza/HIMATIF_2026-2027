@@ -15,7 +15,7 @@ export function Countdown({ startAt, endAt, initialNow }: CountdownProps) {
 
   // aria-live="off": pembaca layar tidak membacakan setiap perubahan.
   return (
-    <p role="timer" aria-live="off" className="text-3xl font-bold">
+    <p role="timer" aria-live="off" className="text-4xl font-extrabold text-cyan md:text-6xl">
       {countdownText(now, startAt, endAt)}
     </p>
   )

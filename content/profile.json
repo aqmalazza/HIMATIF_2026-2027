@@ -1,10 +1,10 @@
 {
-  "summary": "[CONTOH] Himpunan ini mewadahi mahasiswa informatika di kampus. Kami mengadakan pelatihan, kegiatan sosial, dan ruang diskusi. Semua mahasiswa boleh ikut.",
-  "cabinetName": "[CONTOH] Kabinet Contoh",
-  "periodLabel": "[CONTOH] 2026/2027",
-  "photo": null,
-  "photoAlt": "",
-  "foundedYear": 2000,
-  "officerCount": 10,
-  "programCount": 5
+  "summary": "HIMATIF UNINUS adalah organisasi intra kampus yang mengoordinasikan seluruh mahasiswa aktif Program Studi Teknik Informatika Universitas Islam Nusantara. Didirikan di Bandung pada 24 Maret 2018, himpunan ini menjadi sarana pembinaan dan pengembangan, sekaligus wadah aspirasi mahasiswa.",
+  "cabinetName": "Kabinet Staging",
+  "periodLabel": "2026/2027",
+  "photo": "/images/contoh-foto-bersama.webp",
+  "photoAlt": "[CONTOH] Tempat foto bersama pengurus",
+  "foundedYear": 2018,
+  "officerCount": 25,
+  "programCount": null
 }

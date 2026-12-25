@@ -1,0 +1,28 @@
+import { readFileSync } from 'node:fs'
+import type { LandingData } from '@/server/content'
+import { contentSchemas } from '@/server/content/schema'
+import {
+  coreOfficers,
+  featuredPrograms,
+  featuredProjects,
+  latestPosts,
+  upcomingEvents,
+} from '@/server/content/select'
+
+const read = (file: keyof typeof contentSchemas) =>
+  JSON.parse(readFileSync(`tests/fixtures/${file}`, 'utf8'))
+
+/** Data contoh lengkap untuk pengujian, terpisah dari isi situs di content/. */
+export function sampleData(now = new Date('2027-01-01T00:00:00+07:00')): LandingData {
+  return {
+    now,
+    site: contentSchemas['site.json'].parse(read('site.json')),
+    landing: contentSchemas['landing.json'].parse(read('landing.json')),
+    profile: contentSchemas['profile.json'].parse(read('profile.json')),
+    programs: featuredPrograms(contentSchemas['programs.json'].parse(read('programs.json'))),
+    events: upcomingEvents(contentSchemas['events.json'].parse(read('events.json')), now),
+    projects: featuredProjects(contentSchemas['projects.json'].parse(read('projects.json'))),
+    officers: coreOfficers(contentSchemas['officers.json'].parse(read('officers.json'))),
+    posts: latestPosts(contentSchemas['posts.json'].parse(read('posts.json'))),
+  }
+}

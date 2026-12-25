@@ -1,0 +1,36 @@
+[
+  {
+    "title": "[CONTOH] Pelatihan Pemrograman",
+    "summary": "[CONTOH] Kelas mingguan untuk mahasiswa baru yang ingin belajar dasar pemrograman.",
+    "status": "ONGOING",
+    "division": "[CONTOH] Divisi Pendidikan",
+    "image": null,
+    "featured": true,
+    "startDate": "2026-10-01"
+  },
+  {
+    "title": "[CONTOH] Bakti Sosial",
+    "summary": "[CONTOH] Kunjungan dan bantuan belajar komputer untuk sekolah di sekitar kampus.",
+    "status": "PLANNED",
+    "division": "[CONTOH] Divisi Sosial",
+    "image": null,
+    "startDate": "2027-03-01"
+  },
+  {
+    "title": "[CONTOH] Malam Keakraban",
+    "summary": "[CONTOH] Acara perkenalan antara mahasiswa baru, pengurus, dan alumni himpunan.",
+    "status": "DONE",
+    "division": "[CONTOH] Divisi Internal",
+    "image": null,
+    "startDate": "2026-09-12"
+  },
+  {
+    "title": "[CONTOH] Program yang Belum Terbit",
+    "summary": "[CONTOH] Item ini tidak boleh terlihat di halaman karena belum diterbitkan.",
+    "status": "PLANNED",
+    "division": "[CONTOH] Divisi Internal",
+    "image": null,
+    "startDate": "2027-06-01",
+    "published": false
+  }
+]

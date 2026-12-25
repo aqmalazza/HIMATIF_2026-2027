@@ -1,5 +1,5 @@
 import { ExternalLink } from '@/components/ui/external-link'
-import { ImageBox } from '@/components/ui/image-box'
+import { Logo } from '@/components/ui/logo'
 import type { SectionLink } from '@/features/landing/sections'
 import type { Site } from '@/server/content'
 
@@ -21,11 +21,11 @@ export function Footer({ site, links, year }: FooterProps) {
   })
 
   return (
-    <footer className="border-t border-garis bg-latar-lembut py-12">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-3">
-        <div className="space-y-3">
-          <ImageBox src={site.logo} alt="" sizes="64px" className="size-16 border border-garis" />
-          <p className="font-bold">{site.name}</p>
+    <footer className="di-atas-navy bg-navy py-16 text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="max-w-md space-y-4">
+          <Logo src={site.logo} size={72} />
+          <p className="text-xl font-bold">{site.name}</p>
           {address && <p>{address}</p>}
           {mapsUrl && (
             <p>
@@ -66,7 +66,7 @@ export function Footer({ site, links, year }: FooterProps) {
           </ul>
         )}
       </div>
-      <p className="mx-auto mt-10 max-w-6xl px-4 text-sm text-teks-lembut">
+      <p className="mx-auto mt-12 max-w-6xl px-4 text-sm text-white/80">
         © {year} {site.name}
       </p>
     </footer>

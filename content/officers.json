@@ -1,38 +1,38 @@
 [
   {
-    "name": "[CONTOH] Nama Ketua",
-    "position": "Ketua",
+    "name": "Muhammad Aqmal Madani",
+    "position": "Ketua Umum",
     "photo": null,
-    "quote": "[CONTOH] Kutipan singkat dari ketua.",
+    "quote": "[CONTOH] Kutipan Ketua Umum ditulis di sini.",
     "instagram": "https://example.com/",
     "linkedin": "https://example.com/",
     "order": 1
   },
   {
-    "name": "[CONTOH] Nama Wakil",
-    "position": "Wakil Ketua",
+    "name": "Muhammad Adzka Fauzan",
+    "position": "Wakil Ketua Umum",
     "photo": null,
-    "quote": "[CONTOH] Kutipan singkat dari wakil ketua.",
-    "instagram": null,
-    "linkedin": null,
+    "quote": "[CONTOH] Kutipan Wakil Ketua Umum ditulis di sini.",
+    "instagram": "https://example.com/",
+    "linkedin": "https://example.com/",
     "order": 2
   },
   {
-    "name": "[CONTOH] Nama Sekretaris",
-    "position": "Sekretaris",
+    "name": "Rianti Nuraeni",
+    "position": "Sekretaris Umum",
     "photo": null,
-    "quote": null,
+    "quote": "[CONTOH] Kutipan Sekretaris Umum ditulis di sini.",
     "instagram": "https://example.com/",
-    "linkedin": null,
+    "linkedin": "https://example.com/",
     "order": 3
   },
   {
-    "name": "[CONTOH] Nama Bendahara",
-    "position": "Bendahara",
+    "name": "Gina Sophiaan",
+    "position": "Bendahara Umum",
     "photo": null,
-    "quote": null,
-    "instagram": null,
-    "linkedin": null,
+    "quote": "[CONTOH] Kutipan Bendahara Umum ditulis di sini.",
+    "instagram": "https://example.com/",
+    "linkedin": "https://example.com/",
     "order": 4
   }
 ]

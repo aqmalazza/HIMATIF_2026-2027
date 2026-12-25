@@ -1,12 +1,12 @@
 # Kemajuan
 
-Tahap aktif: 2
+Tahap aktif: 3
 
 | Tahap | Status | Dikonfirmasi pemilik produk |
 | --- | --- | --- |
 | 1. Fondasi dan kerangka | Selesai | Ya, 25 Desember 2026 |
-| 2. Isi, desain, dan animasi | Menunggu bahan dan persetujuan rencana | Belum |
-| 3. Keamanan, mutu, dan rilis | Menunggu Tahap 2 | Belum |
+| 2. Isi, desain, dan animasi | Selesai, sebagian isi masih contoh | Belum. Pemilik produk meminta langsung lanjut ke Tahap 3 pada 25 Desember 2026 |
+| 3. Keamanan, mutu, dan rilis | Dikerjakan | Belum |
 
 ## Perubahan di tahap aktif
 
@@ -36,46 +36,68 @@ Tahap aktif: 2
 - Skema menolak kolom yang tidak dikenal, atas persetujuan pemilik produk. Salah ketik seperti `publised` kini menghentikan build.
 - Hook `pre-commit` menolak berkas dan teks yang mirip kredensial. Pemindaian seluruh riwayat Git bersih.
 - Tahap 1 dikonfirmasi pemilik produk.
+- Pengujian memakai data contoh sendiri di `tests/fixtures/`, terpisah dari isi situs.
+- Isi asli: nama, kontak, dan logo HIMATIF UNINUS.
+- Isi asli: kalimat pengenal dan foto gedung fakultas di hero.
+- Isi asli: profil, kabinet, tahun berdiri, dan jumlah pengurus. Foto bersama masih contoh.
+- Isi asli: nama dan jabatan empat pengurus inti, tanpa NIM.
+- Desain: warna dari filosofi logo dan huruf Plus Jakarta Sans yang disajikan dari server sendiri.
+- Desain: gaya kartu, label, judul, dan kotak gambar kosong.
+- Desain LP-01 Navbar dan menu HP.
+- Desain LP-02 Hero dengan foto gedung fakultas.
+- Desain LP-04 Tentang.
+- Desain LP-05 Program kerja.
+- Desain LP-06 Kegiatan.
+- Desain LP-07 Karya.
+- Desain LP-08 Pengurus.
+- Desain LP-10 Berita.
+- Desain LP-11 Layanan.
+- Desain LP-12 Footer dan halaman 404.
+- Pustaka animasi GSAP dan `@gsap/react` terpasang. Penerbit resmi, tanpa skrip pemasangan, `npm audit` bersih.
+- Animasi LP-02 Hero. Teks hero tidak digerakkan supaya langsung terbaca.
+- Animasi LP-04 Tentang.
+- Animasi LP-05 Program kerja.
+- Animasi LP-06 Kegiatan.
+- Animasi LP-07 Karya.
+- Animasi LP-08 Pengurus.
+- Animasi LP-10 Berita.
+- Animasi LP-11 Layanan. Animasi mati jika pengguna memilih gerakan minimal, dan ini diuji.
+- Uji halaman mengikuti section yang tampil, dan menu harus sama persis dengannya.
+- Isi contoh: jam sekretariat dan lima media sosial. Tautan peta mencari alamat asli kampus di Google Maps.
+- Isi contoh: kutipan, Instagram, dan LinkedIn pengurus inti, supaya kartunya bisa dibuka.
+- Program contoh yang tidak terbit dihapus dari isi situs. DTA-02 tetap diuji dengan data di `tests/fixtures/`.
 
 ## Data yang masih memakai contoh
 
-Semua berkas di `content/` masih contoh. Teks yang bisa diberi awalan memakai `[CONTOH]`.
-Nilai di bawah tidak bisa diberi awalan, jadi harus diperiksa satu per satu di Tahap 2:
+Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus diganti sebelum rilis.
 
-- `site.json`: email `contoh@example.com`, tautan peta, Instagram, dan YouTube.
-- `profile.json`: tahun berdiri 2000, jumlah pengurus 10, jumlah program kerja 5.
-- `programs.json`: status dan tanggal mulai. Satu item sengaja tidak terbit untuk menguji DTA-02.
-- `events.json`: tanggal dan jam. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section tampil kosong.
-- `projects.json`: tahun, teknologi, dan tautan.
-- `officers.json`: jabatan, urutan, dan tautan media sosial.
-- `posts.json`: kategori, tanggal, dan tautan.
-- Semua gambar kosong (`null`) dan tampil sebagai kotak netral.
+- `site.json`: jam sekretariat dan lima media sosial (`https://example.com/`). Media sosial yang tidak dimiliki himpunan diganti `null`.
+- `profile.json`: foto bersama masih gambar contoh.
+- `programs.json`: seluruh isinya, termasuk status dan tanggal mulai.
+- `events.json`: seluruh isinya. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section menampilkan teks "Belum ada kegiatan terjadwal".
+- `projects.json`: seluruh isinya, termasuk tahun, teknologi, dan tautan.
+- `officers.json`: kutipan, Instagram, dan LinkedIn. Nama dan jabatannya asli.
+- `posts.json`: seluruh isinya, termasuk kategori, tanggal, dan tautan.
 
-## Bahan Tahap 2
+## Data yang belum lengkap
 
-Sudah ada:
-
-- Logo himpunan dan logo kabinet (SVG, tidak memuat skrip atau tautan luar).
-- Nama, singkatan, kampus, tahun berdiri, dan fungsi himpunan, dari draf sidang Mubes 2026.
-- Nama kabinet, periode, dan arti warna logo, dari dokumen filosofi logo.
-- Susunan pengurus 2026-2027, alamat, dan email, dari dokumen susunan pengurus.
-
-Belum ada:
-
-- Desain di `09-desain`: gaya tampilan, huruf, dan animasi (K-03).
-- Program kerja, minimal 3, dan foto bersama. Keduanya wajib sebelum rilis.
+- Jumlah program kerja (`profile.json`). Angka tidak bisa diberi tanda contoh, jadi dibiarkan kosong dan tidak tampil.
 - Foto pengurus inti. Tanpa foto, yang tampil adalah inisial.
-- Kegiatan, karya, berita, tautan media sosial, dan jam sekretariat. Semuanya boleh kosong.
+- Gambar program kerja, karya, dan berita. Tanpa gambar, yang tampil adalah kotak bermotif.
+- Alamat situs (K-05) dan jenis akses server (K-04). Kop surat menyebut `himatif.uninus.ac.id`, perlu dipastikan.
+- Titik peta. Tautannya mencari alamat kampus di Google Maps, jadi titik gedungnya perlu diperiksa.
 
-Perlu dipastikan:
+## Jawaban dan keputusan pemilik produk
 
-- Berkas Mubes masih berjudul draf. Apakah isinya sudah disahkan?
-- Sekretariat: kop surat menulis Gedung Fakultas Teknik dan Pertanian, draf Mubes menulis sekretariat SEMA F-TEK.
-- Email di kop surat memakai nama program studi. Apakah itu email himpunan?
+- Email himpunan: `off.himatifuninus@gmail.com`.
+- Sekretariat: Gedung Fakultas Teknik dan Pertanian.
+- Draf sidang Mubes 2026 sudah disahkan, jadi isinya dipakai sebagai sumber fakta.
+- Desain disusun dari dokumen filosofi logo kabinet dan disetujui (K-03).
+- Dashboard nanti memakai PostgreSQL, sesuai PRD bagian 5. Belum dipasang, karena database di luar lingkup landing page.
 
 ## Pertanyaan untuk pemilik produk
 
-- Lihat "Belum ada" dan "Perlu dipastikan" di atas.
+- Lihat "Data yang belum lengkap" di atas.
 
 ## Catatan untuk tahap berikutnya
 

@@ -1,20 +1,20 @@
 {
-  "name": "[CONTOH] Himpunan Mahasiswa Teknik Informatika",
-  "shortName": "[CONTOH] HIMA",
-  "campus": "[CONTOH] Nama Kampus",
-  "description": "[CONTOH] Situs resmi himpunan mahasiswa: profil, program kerja, dan kegiatan.",
-  "logo": null,
+  "name": "Himpunan Mahasiswa Teknik Informatika Universitas Islam Nusantara",
+  "shortName": "HIMATIF UNINUS",
+  "campus": "Fakultas Teknik dan Pertanian, Universitas Islam Nusantara",
+  "description": "Situs resmi HIMATIF UNINUS, himpunan mahasiswa Teknik Informatika Universitas Islam Nusantara: profil, program kerja, dan kegiatan.",
+  "logo": "/images/logo-himatif.svg",
   "contact": {
-    "address": "[CONTOH] Gedung A, Lantai 1, Jalan Contoh No. 1",
-    "email": "contoh@example.com",
+    "address": "Gedung Fakultas Teknik dan Pertanian, Universitas Islam Nusantara, Jl. Soekarno-Hatta No. 530, Bandung 40286",
+    "email": "off.himatifuninus@gmail.com",
     "officeHours": "[CONTOH] Senin–Jumat, 09.00–15.00 WIB",
-    "mapsUrl": "https://example.com/"
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universitas%20Islam%20Nusantara%2C%20Jl.%20Soekarno-Hatta%20No.%20530%2C%20Bandung"
   },
   "social": {
     "instagram": "https://example.com/",
-    "tiktok": null,
+    "tiktok": "https://example.com/",
     "youtube": "https://example.com/",
-    "linkedin": null,
-    "github": null
+    "linkedin": "https://example.com/",
+    "github": "https://example.com/"
   }
 }
