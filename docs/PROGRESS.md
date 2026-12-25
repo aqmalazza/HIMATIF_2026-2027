@@ -105,6 +105,7 @@ Tahap aktif: 3
 - Huruf hero sedikit diperkecil. Di Linux, baris kedua terlipat pada lebar 1920 px karena sisa ruangnya hanya 4 px. Uji LP-02 kini juga mencakup lebar 320 px.
 - Hero digambar kartu grafis lewat WebGL: 44 kepingan tebal dari SVG logo, bahan enamel dan logam yang memantulkan cahaya, putaran pelan, dan rangka garis di belakangnya. Judul hero diperkecil dan pindah ke bawah logo, dengan animasi huruf seperti kode yang diuraikan. Terminal semu di hero mengikuti kepingan yang bergerak. Latar menjadi gradasi berbutir: onyx dan safir untuk malam, mutiara dan sampanye untuk cerah. Perangkat tanpa kartu grafis mendapat logo yang berayun dengan CSS. Semua ini keputusan pemilik produk di luar PRD, termasuk izin memakai pustaka. `earcut` hanya dipakai skrip pemecah logo, tidak ikut ke situs. Lighthouse seluler tanpa kartu grafis: Performance 90, Accessibility 100.
 - Atas keputusan pemilik produk, header di hero sampai teks berjalan hanya menampilkan kedua logo, nama, dan tombol tema, tanpa garis. Menu tetap muncul bagi pengguna keyboard dan tanpa JavaScript. Memfokuskan menu tidak lagi menggeser halaman.
+- Panggung logo hidup lagi di Safari setelah kartu grafis diambil sistem. Ekstensi WebGL diminta ulang.
 
 ## Hasil pemeriksaan akhir
 

@@ -133,7 +133,7 @@ export function startLogoStage({ onPhase, onProgress }: Listener) {
   const { signal } = stop
   const shape = prepareLogos()
   let program = compile(gl)
-  const parallel = gl.getExtension('KHR_parallel_shader_compile')
+  let parallel = gl.getExtension('KHR_parallel_shader_compile')
   const places = new Map<string, WebGLUniformLocation | null>()
   const at = (name: string) => {
     if (!places.has(name)) places.set(name, gl.getUniformLocation(program, name))
@@ -373,6 +373,8 @@ export function startLogoStage({ onPhase, onProgress }: Listener) {
   )
   listen(canvas, 'webglcontextrestored', () => {
     program = compile(gl)
+    // Ekstensi yang lama ikut hilang. Tanpa diminta ulang, Safari menunggu program ini selamanya.
+    parallel = gl.getExtension('KHR_parallel_shader_compile')
     places.clear()
     begin()
   })
