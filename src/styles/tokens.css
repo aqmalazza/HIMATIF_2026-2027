@@ -1,17 +1,23 @@
 /*
- * Token tampilan. Sementara netral (hitam, putih, abu-abu) sampai desain diberikan (K-03).
- * Komponen hanya memakai nama token di bawah, jadi desain cukup diganti di berkas ini.
+ * Token tampilan, disusun dari dokumen filosofi logo kabinet: navy HIMATIF, biru royal,
+ * biru langit, dan cyan, dengan ujung membulat. Desain cukup diganti di berkas ini.
  */
 @theme {
+  --color-navy: #00007e;
+  --color-royal: #3f4cff;
+  --color-langit: #2ba4ff;
+  --color-cyan: #00d8f0;
+
   --color-latar: #ffffff;
-  --color-latar-lembut: #f5f5f5;
-  --color-teks: #171717;
-  --color-teks-lembut: #525252;
-  --color-garis: #d4d4d4;
-  --color-aksen: #171717;
+  --color-latar-lembut: #f2f5ff;
+  --color-teks: #0c0d3d;
+  --color-teks-lembut: #4b4e7a;
+  --color-garis: #d8def7;
+  --color-aksen: var(--color-navy);
   --color-aksen-teks: #ffffff;
 
-  --font-utama: ui-sans-serif, system-ui, sans-serif;
+  --font-utama: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --spacing-navbar: 4rem;
+  --radius-kartu: 1.25rem;
+  --spacing-navbar: 4.5rem;
 }

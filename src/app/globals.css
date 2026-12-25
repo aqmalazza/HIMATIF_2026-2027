@@ -14,8 +14,13 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-aksen);
+    outline: 3px solid var(--color-royal);
     outline-offset: 3px;
+  }
+
+  /* Di atas latar navy, garis fokus memakai cyan supaya tetap terlihat. */
+  .di-atas-navy :focus-visible {
+    outline-color: var(--color-cyan);
   }
 
   @media (prefers-reduced-motion: no-preference) {

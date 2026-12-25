@@ -41,6 +41,7 @@ Tahap aktif: 2
 - Isi asli: kalimat pengenal dan foto gedung fakultas di hero.
 - Isi asli: profil, kabinet, tahun berdiri, dan jumlah pengurus. Foto bersama masih contoh.
 - Isi asli: nama dan jabatan empat pengurus inti, tanpa NIM.
+- Desain: warna dari filosofi logo dan huruf Plus Jakarta Sans yang disajikan dari server sendiri.
 
 ## Data yang masih memakai contoh
 
