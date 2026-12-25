@@ -47,6 +47,7 @@ Tahap aktif: 2
 - Desain LP-02 Hero dengan foto gedung fakultas.
 - Desain LP-04 Tentang.
 - Desain LP-05 Program kerja.
+- Desain LP-06 Kegiatan.
 
 ## Data yang masih memakai contoh
 
