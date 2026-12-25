@@ -28,6 +28,7 @@ export function LandingPage({ data }: { data: LandingData }) {
         links={links}
       />
       <main>
+        <div aria-hidden="true" className="cahaya" />
         <canvas data-panggung aria-hidden="true" className="panggung-kanvas" />
         <Hero site={data.site} profile={data.profile} />
         <About profile={data.profile} sentence={data.landing.heroSentence} />
@@ -42,6 +43,7 @@ export function LandingPage({ data }: { data: LandingData }) {
         )}
       </main>
       <Footer site={data.site} links={links} year={formatYear(data.now)} />
+      <div aria-hidden="true" className="butiran" />
       <Motion />
     </>
   )

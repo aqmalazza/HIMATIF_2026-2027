@@ -22,10 +22,13 @@ export function About({ profile, sentence }: AboutProps) {
       className="relative flex min-h-svh flex-col justify-center py-24 md:py-32"
     >
       <div className="wadah grid gap-x-8 lg:grid-cols-12">
-        <h2 id="judul-tentang" className="mb-6 text-sm tracking-normal lg:col-span-1 lg:pt-4">
+        <h2 id="judul-tentang" className="mb-6 text-sm tracking-normal lg:col-span-2 lg:pt-4">
           Tentang
+          <span aria-hidden="true" className="mt-1 block font-kode text-xs text-teks-lembut">
+            $ cat tentang.md
+          </span>
         </h2>
-        <div className="lg:col-span-11">
+        <div className="lg:col-span-10">
           <p className="indent-[2.5em] text-[clamp(1.6rem,4.3vw,5rem)] leading-[1.14] font-medium tracking-[-0.03em]">
             <span data-menyala className="teks-menyala">
               {statement}

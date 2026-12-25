@@ -103,6 +103,10 @@ Tahap aktif: 3
 - Tema cerah dan malam dengan tombol di header, atas keputusan pemilik produk. Bawaannya malam. Pilihan disimpan di peramban tanpa cookie, dan dipasang sebelum halaman tampil supaya tidak berkedip.
 - Hero, Tentang, dan teks berjalan "HIMATIF GLORY" mengikuti referensi trionn.com. Ini keputusan pemilik produk di luar PRD: kalimat dan tombol hero serta foto pengurus di Tentang dihapus, dan uji LP-02 disesuaikan. Kepingan dibuat dari berkas SVG logo oleh `scripts/pecah-logo.mts`, tanpa pustaka baru. Animasi mulai setelah halaman selesai dimuat, menurunkan ketajaman di perangkat lambat, dan berhenti setelah dilewati. Lighthouse seluler di komputer yang sedang dipakai: Performance 82, 97, dan 99; Accessibility 100.
 - Huruf hero sedikit diperkecil. Di Linux, baris kedua terlipat pada lebar 1920 px karena sisa ruangnya hanya 4 px. Uji LP-02 kini juga mencakup lebar 320 px.
+- Hero digambar kartu grafis lewat WebGL: 44 kepingan tebal dari SVG logo, bahan enamel dan logam yang memantulkan cahaya, putaran pelan, dan rangka garis di belakangnya. Judul hero diperkecil dan pindah ke bawah logo, dengan animasi huruf seperti kode yang diuraikan. Terminal semu di hero mengikuti kepingan yang bergerak. Latar menjadi gradasi berbutir: onyx dan safir untuk malam, mutiara dan sampanye untuk cerah. Perangkat tanpa kartu grafis mendapat logo yang berayun dengan CSS. Semua ini keputusan pemilik produk di luar PRD, termasuk izin memakai pustaka. `earcut` hanya dipakai skrip pemecah logo, tidak ikut ke situs. Lighthouse seluler tanpa kartu grafis: Performance 90, Accessibility 100.
+- Atas keputusan pemilik produk, header di hero sampai teks berjalan hanya menampilkan kedua logo, nama, dan tombol tema, tanpa garis. Menu tetap muncul bagi pengguna keyboard dan tanpa JavaScript. Memfokuskan menu tidak lagi menggeser halaman.
+- Panggung logo hidup lagi di Safari setelah kartu grafis diambil sistem. Ekstensi WebGL diminta ulang.
+- Pengujian menu menunggu menunya tampil penuh. Sebelumnya alat uji kadang menggulir halaman sendiri.
 
 ## Hasil pemeriksaan akhir
 

@@ -1,0 +1,71 @@
+/*
+ * Header. Di hero, Tentang, dan teks berjalan hanya tampil logo, nama, dan tombol tema. Menu dan
+ * garisnya muncul mulai section Program kerja. Tanpa JavaScript, menu selalu tampil.
+ */
+.kepala {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transition: opacity 0.4s;
+  }
+
+  &::before {
+    background: var(--color-latar);
+    border-bottom: 1px solid var(--color-garis);
+  }
+
+  /* Teks yang lewat di bawah header ringkas memudar, jadi tidak bertabrakan dengan logo. */
+  &::after {
+    bottom: -1rem;
+    background: linear-gradient(var(--color-latar) 62%, transparent);
+    opacity: 0;
+  }
+
+  & .menu-utama,
+  & .tombol-menu {
+    transition:
+      opacity 0.4s,
+      translate 0.4s;
+  }
+}
+
+@media (scripting: enabled) {
+  .kepala[data-ringkas] {
+    &::before {
+      opacity: 0;
+    }
+
+    /* Tetap bisa dicapai dengan tombol Tab: menunya muncul saat mendapat fokus. */
+    & .menu-utama:not(:has(:focus-visible)),
+    & .tombol-menu:not(:focus-visible) {
+      opacity: 0;
+      translate: 0 -0.5rem;
+      pointer-events: none;
+    }
+
+    & .tombol-menu:not(:focus-visible) {
+      position: absolute;
+      right: var(--spacing-tepi);
+    }
+  }
+
+  .kepala[data-ringkas='lewat']::after {
+    opacity: 0.96;
+  }
+
+  /* Di HP, logo kabinet dan tombol menu bergantian memakai tempat yang sama. */
+  .kepala:not([data-ringkas]) .logo-kabinet {
+    @media (width < 40rem) {
+      display: none;
+    }
+  }
+}
+
+@media (width < 22.5rem) {
+  .kepala .logo-kabinet {
+    display: none;
+  }
+}

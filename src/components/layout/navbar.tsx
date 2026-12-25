@@ -38,6 +38,35 @@ function useActiveSection(ids: string) {
   return active
 }
 
+/** Header tampil ringkas selama hero, Tentang, dan teks berjalan di layar. */
+function useCompact() {
+  const [compact, setCompact] = useState(true)
+  /** Benar sebelum ada teks yang lewat di bawah header. */
+  const [top, setTop] = useState(true)
+
+  useEffect(() => {
+    const opening = document.querySelector('[data-akhir-panggung]')
+    if (!opening) return
+    // Selesai begitu tepi bawah teks berjalan melewati tengah layar.
+    const observer = new IntersectionObserver(([entry]) => setCompact(entry!.isIntersecting), {
+      rootMargin: '-50% 0px 1000000px 0px',
+    })
+    observer.observe(opening)
+    const title = new IntersectionObserver(([entry]) => setTop(entry!.isIntersecting), {
+      threshold: 1,
+      rootMargin: '-80px 0px 1000000px 0px',
+    })
+    const heading = document.querySelector('h1')
+    if (heading) title.observe(heading)
+    return () => {
+      observer.disconnect()
+      title.disconnect()
+    }
+  }, [])
+
+  return { compact, top }
+}
+
 type NavLinksProps = { links: SectionLink[]; active: string | null; onSelect?: () => void }
 
 function NavLinks({ links, active, onSelect }: NavLinksProps) {
@@ -63,14 +92,18 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
   const menu = useRef<HTMLDialogElement>(null)
   const active = useActiveSection(links.map((link) => link.id).join(' '))
 
+  const { compact, top } = useCompact()
+
   return (
-    <header className="sticky top-0 z-10 border-b border-garis bg-latar">
+    <header
+      data-ringkas={compact ? (top ? 'atas' : 'lewat') : undefined}
+      className="kepala sticky top-0 z-10"
+    >
       <div className="wadah flex h-navbar items-center gap-0.5 sm:gap-3 xl:gap-8">
         <a href="#beranda" className="mr-auto flex min-w-0 items-center gap-2 sm:gap-4 xl:mr-0">
           <Logo src={logo} size={44} className="size-9 shrink-0 sm:size-11" />
-          <span aria-hidden="true" className="hidden h-8 w-px shrink-0 bg-garis sm:block" />
           {cabinetLogo && (
-            <Logo src={cabinetLogo} size={44} className="hidden h-9 w-auto shrink-0 sm:block" />
+            <Logo src={cabinetLogo} size={44} className="logo-kabinet h-8 w-auto shrink-0 sm:h-9" />
           )}
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-semibold tracking-tight sm:text-base">
@@ -82,7 +115,7 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
           </span>
         </a>
 
-        <nav aria-label="Menu utama" className="hidden flex-1 xl:block">
+        <nav aria-label="Menu utama" className="menu-utama hidden flex-1 xl:block">
           <ul className="flex items-center gap-1 text-[0.9375rem]">
             <NavLinks links={links} active={active} />
           </ul>
@@ -94,7 +127,7 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
           type="button"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className="flex min-h-11 min-w-9 shrink-0 items-center justify-center rounded-kartu border-teks/40 sm:border font-medium sm:px-5 xl:hidden"
+          className="tombol-menu flex min-h-11 min-w-9 shrink-0 items-center justify-center rounded-kartu border-teks/40 font-medium sm:border sm:px-5 xl:hidden"
         >
           {/* Di HP tombolnya berupa ikon, supaya dua baris nama di sebelahnya muat. */}
           <svg viewBox="0 0 20 14" aria-hidden="true" className="w-5 sm:hidden">
