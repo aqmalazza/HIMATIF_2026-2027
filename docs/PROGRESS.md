@@ -79,6 +79,7 @@ Tahap aktif: 3
 - Dockerfile: pengguna biasa, tanpa npm di image akhir, dan hanya berkas yang dibutuhkan yang masuk.
 - Docker Compose sesuai PRD bagian 6. `APP_URL` wajib diisi di `deploy/.env`.
 - Contoh Nginx sesuai PRD bagian 6, ditambah HTTP/2. HSTS dimulai dari 300 detik.
+- GitHub Actions menjalankan kontainer di belakang Nginx dengan HTTPS, lalu mengujinya di Chromium dan WebKit.
 
 ## Data yang masih memakai contoh
 
