@@ -58,6 +58,7 @@ Tahap aktif: 2
 - Animasi LP-04 Tentang.
 - Animasi LP-05 Program kerja.
 - Animasi LP-06 Kegiatan.
+- Animasi LP-07 Karya.
 
 ## Data yang masih memakai contoh
 
