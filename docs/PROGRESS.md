@@ -108,6 +108,7 @@ Tahap aktif: 3
 - Panggung logo hidup lagi di Safari setelah kartu grafis diambil sistem. Ekstensi WebGL diminta ulang.
 - Pengujian menu menunggu menunya tampil penuh. Sebelumnya alat uji kadang menggulir halaman sendiri.
 - Atribut yang ditambahkan ekstensi peramban di `<body>` tidak lagi dilaporkan sebagai galat saat pengembangan.
+- Terminal semu di hero diganti log berjalan yang samar di kiri dan kanan, di belakang logo, dan memudar di keempat ujungnya. Isinya hiasan, bukan catatan sungguhan. Gerak logo kini berulang tanpa sambungan tiap 18 detik, dan kilaunya menyapu seluruh logo saat utuh.
 
 ## Hasil pemeriksaan akhir
 

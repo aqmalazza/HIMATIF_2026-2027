@@ -8,7 +8,7 @@ uniform highp sampler2D uTable;
 uniform vec3 uHome[2];
 uniform mat3 uTurn[2];
 uniform vec2 uView;
-uniform float uFocal, uSpread, uTime, uFrame;
+uniform float uFocal, uSpread, uSway, uFrame;
 in vec3 aPosition;
 in vec4 aNormal;
 in vec4 aColor;
@@ -40,16 +40,17 @@ void main() {
 
   // Ayunannya terbatas, supaya putarannya tetap pelan berapa pun lamanya halaman dibuka.
   float phase = scatter.w * 20.;
-  mat3 own = around(spin.xyz, e * (spin.w + .22 * sin(uTime * .3 + phase)));
+  mat3 own = around(spin.xyz, e * (spin.w + .22 * sin(uSway + phase)));
   vec3 home = uHome[logo];
   vec3 world = uTurn[logo] * (origin.xyz + own * aPosition.xyz) * home.z;
-  world.xy += home.xy + (scatter.xy * uView + vec2(cos(phase), sin(uTime * .35 + phase) * 9.)) * e;
+  world.xy += home.xy + (scatter.xy * uView + vec2(cos(phase), sin(uSway + phase * 1.7) * 9.)) * e;
   world.z += scatter.z * uFocal * .34 * e;
 
   vPosition = world;
   // Muka yang datar dibuat seolah sedikit cembung, supaya pantulannya bergradasi seperti kaca.
+  // Saat utuh, kilaunya menyapu seluruh logo. Saat terlepas, tiap kepingan punya kilaunya sendiri.
   vec3 normal = aNormal.xyz;
-  normal.xy += aPosition.xy * .0011 * abs(normal.z);
+  normal.xy += (origin.xy * .0009 * (1. - e) + aPosition.xy * mix(.0009, .0014, e)) * abs(normal.z);
   vNormal = uTurn[logo] * own * normal;
   vColor = aColor;
   vMaterial = aNormal.w * 127.;
@@ -62,7 +63,7 @@ void main() {
 export const fragmentShader = `#version 300 es
 precision highp float;
 uniform vec2 uView;
-uniform vec4 uQuiet[2];
+uniform vec4 uQuiet;
 uniform vec3 uSky, uGround, uKey, uWarm, uLine;
 uniform float uFocal, uGhost, uFrame, uLift, uRatio;
 centroid in vec3 vPosition;
@@ -85,12 +86,10 @@ vec3 studio(vec3 r) {
 }
 
 void main() {
-  // Kepingan yang lewat di belakang judul dan terminal dibuat samar supaya teksnya terbaca.
+  // Kepingan yang lewat di belakang judul dibuat samar supaya teksnya terbaca.
   // Logo yang sedang utuh tidak ikut meredup.
   vec2 screen = vec2(gl_FragCoord.x, uView.y * uRatio - gl_FragCoord.y) / uRatio;
-  float away = min(
-    length(max(abs(screen - uQuiet[0].xy) - uQuiet[0].zw, 0.)),
-    length(max(abs(screen - uQuiet[1].xy) - uQuiet[1].zw, 0.)));
+  float away = length(max(abs(screen - uQuiet.xy) - uQuiet.zw, 0.));
   float clear = mix(1., mix(.1, 1., smoothstep(8., 90., away)), vLoose);
   if (uFrame > 0.) {
     color = vec4(uLine, 1.) * uFrame * clear;

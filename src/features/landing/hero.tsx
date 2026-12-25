@@ -15,13 +15,6 @@ export function Hero({ site, profile }: HeroProps) {
   return (
     <section id="beranda" className="relative select-none">
       <div className="wadah flex h-[calc(100svh-var(--spacing-navbar))] min-h-72 flex-col pb-[clamp(1.75rem,5svh,3.5rem)]">
-        <p aria-hidden="true" className="terminal">
-          <span className="text-aksen">himatif@uninus</span>:~${' '}
-          <span data-perintah>./pasang.sh himatif.svg kabinet.svg</span>
-          <span className="kursor" />
-          <br />
-          <span data-keluaran>[################] selesai</span>
-        </p>
         <LogoStage logo={site.logo} cabinetLogo={cabinetLogo} />
         <h1 aria-label={lines.join(', ')} className="judul-hero">
           {lines.map((line, i) => (

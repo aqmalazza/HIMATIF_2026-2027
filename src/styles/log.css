@@ -1,0 +1,106 @@
+/*
+ * Log berjalan di latar hero. Samar, dan keempat ujungnya memudar sampai hilang.
+ */
+.log {
+  position: absolute;
+  top: 0;
+  height: min(100svh, 62rem);
+  width: min(27vw, 26rem);
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+  font: clamp(0.625rem, 0.5rem + 0.24vw, 0.8125rem) / 2 var(--font-kode);
+  white-space: pre;
+  color: var(--color-teks);
+  opacity: 0.34;
+  mask:
+    linear-gradient(transparent 6%, #000 34%, #000 58%, transparent 92%),
+    linear-gradient(90deg, var(--pudar));
+  mask-composite: intersect;
+
+  & b {
+    font-weight: 400;
+    color: var(--color-aksen);
+  }
+
+  [data-tema='cerah'] & {
+    opacity: 0.42;
+  }
+}
+
+.log-kiri {
+  --pudar: transparent, #000 12%, #000 45%, transparent;
+
+  left: 0;
+  padding-left: var(--spacing-tepi);
+}
+
+.log-kanan {
+  --pudar: transparent, #000 30%, #000 75%, transparent;
+
+  right: 0;
+  width: min(22vw, 24rem);
+  padding-left: 2vw;
+}
+
+/* Layar tegak: log mengisi dua sudut yang tidak ditempati logo. */
+@media (aspect-ratio < 1.15) {
+  .log {
+    width: 62vw;
+    height: 46svh;
+  }
+
+  .log-kanan {
+    padding-left: 8vw;
+  }
+
+  .log-kiri {
+    top: 48svh;
+    height: 40svh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .log-isi {
+    animation: log-naik 40s linear infinite;
+    will-change: transform;
+  }
+
+  .log-kanan .log-isi {
+    animation-duration: 52s;
+  }
+
+  /* Tanpa kartu grafis, log naik baris demi baris seperti terminal. Jauh lebih ringan. */
+  [data-datar] .log-isi {
+    animation-timing-function: steps(var(--baris));
+  }
+
+  /* Begitu halaman digulir, log menghilang supaya tidak lewat di belakang nama di header. */
+  @supports (animation-timeline: scroll()) {
+    .log {
+      animation: log-hilang linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 28svh;
+    }
+  }
+}
+
+@media print {
+  .log {
+    display: none;
+  }
+}
+
+@keyframes log-hilang {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes log-naik {
+  to {
+    transform: translateY(calc(-100% / 3));
+  }
+}

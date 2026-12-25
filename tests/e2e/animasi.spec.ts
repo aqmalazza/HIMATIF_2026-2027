@@ -95,8 +95,7 @@ test.describe('LP-02 panggung kedua logo', () => {
     await expect(logo(page)).toHaveCSS('opacity', '0')
     const before = await print(page)
     await expect.poll(() => print(page)).not.toBe(before)
-    // Terminal di hero mengikuti kepingan yang sedang terlepas.
-    await expect(page.locator('[data-perintah]')).toHaveText(/^\.\/bongkar\.sh/, { timeout: 15000 })
+    await expect(page.locator('html')).toHaveAttribute('data-fase', 'bongkar', { timeout: 15000 })
 
     // Mesin tidak boleh memakan baterai saat panggungnya sudah tidak terlihat.
     await page.locator('#layanan').scrollIntoViewIfNeeded()

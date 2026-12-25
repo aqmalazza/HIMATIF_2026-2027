@@ -126,27 +126,8 @@
   background: var(--color-aksen);
 }
 
-.terminal {
-  position: absolute;
-  z-index: 1;
-  margin-top: 0.75rem;
-  font: min(0.6875rem, 2.9vw) / 1.7 var(--font-kode);
-  color: var(--color-teks-lembut);
-  white-space: pre;
-
-  @media (width >= 48rem) {
-    font-size: 0.75rem;
-  }
-
-  /* HP mendatar: ruangnya dipakai untuk logo dan judul. */
-  @media (height < 30rem) {
-    display: none;
-  }
-}
-
 @media print {
   .panggung-kanvas,
-  .terminal,
   .kursor {
     display: none;
   }
