@@ -12,7 +12,7 @@ export function ButtonLink({ href, children, variant = 'utama' }: ButtonLinkProp
   return (
     <a
       href={href}
-      className={`inline-flex min-h-12 items-center rounded-full px-6 py-2 font-bold transition-colors ${styles[variant]}`}
+      className={`inline-flex min-h-12 items-center rounded-full px-4.5 py-2 sm:px-6 font-bold transition-colors ${styles[variant]}`}
     >
       {children}
     </a>

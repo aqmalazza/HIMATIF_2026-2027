@@ -4,7 +4,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Logo } from '@/components/ui/logo'
 import type { SectionLink } from '@/features/landing/sections'
 
-type NavbarProps = { shortName: string; logo: string | null; links: SectionLink[] }
+type NavbarProps = {
+  title: string
+  subtitle: string
+  logo: string | null
+  cabinetLogo: string | null
+  links: SectionLink[]
+}
 
 /** Menandai section yang sedang berada di sekitar tengah layar. */
 function useActiveSection(ids: string) {
@@ -35,7 +41,7 @@ type NavLinksProps = { links: SectionLink[]; active: string | null; onSelect?: (
 
 function NavLinks({ links, active, onSelect }: NavLinksProps) {
   return links.map(({ id, label, isButton }) => (
-    <li key={id}>
+    <li key={id} className={isButton ? 'xl:ml-auto' : undefined}>
       <a
         href={`#${id}`}
         aria-current={active === id ? 'true' : undefined}
@@ -52,22 +58,30 @@ function NavLinks({ links, active, onSelect }: NavLinksProps) {
   ))
 }
 
-export function Navbar({ shortName, logo, links }: NavbarProps) {
+export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProps) {
   const menu = useRef<HTMLDialogElement>(null)
   const active = useActiveSection(links.map((link) => link.id).join(' '))
 
   return (
     <header className="sticky top-0 z-10 border-b border-garis bg-latar">
-      <div className="mx-auto flex h-navbar max-w-6xl items-center justify-between gap-4 px-4">
-        <a
-          href="#beranda"
-          className="flex min-w-0 items-center gap-3 text-lg font-extrabold text-navy"
-        >
-          <Logo src={logo} size={44} />
-          <span className="truncate">{shortName}</span>
+      <div className="wadah flex h-navbar items-center justify-between gap-3 xl:gap-8">
+        <a href="#beranda" className="flex min-w-0 items-center gap-2.5 sm:gap-4">
+          <Logo src={logo} size={44} className="size-10 shrink-0 sm:size-11" />
+          <span aria-hidden="true" className="h-8 w-px shrink-0 bg-garis" />
+          {cabinetLogo && (
+            <Logo src={cabinetLogo} size={44} className="hidden h-9 w-auto shrink-0 sm:block" />
+          )}
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-sm font-extrabold tracking-tight text-navy sm:text-base">
+              {title}
+            </span>{' '}
+            <span className="block truncate text-[0.6875rem] font-medium text-teks-lembut sm:text-[0.8125rem]">
+              {subtitle}
+            </span>
+          </span>
         </a>
 
-        <nav aria-label="Menu utama" className="hidden lg:block">
+        <nav aria-label="Menu utama" className="hidden flex-1 xl:block">
           <ul className="flex items-center gap-1 font-semibold">
             <NavLinks links={links} active={active} />
           </ul>
@@ -77,9 +91,18 @@ export function Navbar({ shortName, logo, links }: NavbarProps) {
           type="button"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className="min-h-11 rounded-full border-2 border-navy px-5 font-bold text-navy lg:hidden"
+          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border-2 border-navy font-bold text-navy sm:px-5 xl:hidden"
         >
-          Menu
+          {/* Di HP tombolnya berupa ikon, supaya dua baris nama di sebelahnya muat. */}
+          <svg viewBox="0 0 20 14" aria-hidden="true" className="w-5 sm:hidden">
+            <path
+              d="M1 2h18M1 12h18"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="sr-only sm:not-sr-only">Menu</span>
         </button>
       </div>
 

@@ -95,6 +95,10 @@ Tahap aktif: 3
 - Nginx uji di GitHub dijalankan tepat sebelum pengujian dan ditunggu sampai menjawab, karena pernah tidak berjalan. Catatannya ditampilkan jika gagal.
 - Nginx uji memakai jaringan kontainer situs, karena port 443 di mesin GitHub kadang sudah terpakai program lain.
 - Panduan server meminta memastikan port 80 dan 443 belum dipakai program lain.
+- Revisi UI: tepi halaman 16 px di HP, 31 px di tablet, 55 px di laptop, dan 96 px di layar 1920 px. Diatur di satu tempat, `src/styles/tokens.css`.
+- Revisi UI: header berisi logo HIMATIF, garis tipis, logo kabinet, dan nama dua baris. Di HP logo kabinet disembunyikan dan tombol menu berupa ikon. Menu lengkap tampil mulai lebar 1280 px. Kolom baru: `headerName` di `site.json` dan `cabinetLogo` di `profile.json`.
+- Revisi UI: hero berisi logo HIMATIF di kiri, logo kabinet di kanan, dan teks di bawahnya. Pembukaannya sekitar 3 detik memakai CSS (`src/styles/hero.css`), jadi berjalan di HP tanpa menunggu JavaScript dan mati saat pengguna memilih gerakan minimal. Foto gedung dilepas dari hero (`heroImage` kosong); berkasnya masih ada di riwayat Git.
+- Revisi UI: hurufnya tetap Plus Jakarta Sans, keluarga huruf yang membulat seperti logo kabinet. Kerapatan dan jarak baris semua judul kini satu aturan di `src/app/globals.css`.
 
 ## Hasil pemeriksaan akhir
 

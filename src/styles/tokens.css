@@ -20,4 +20,9 @@
 
   --radius-kartu: 1.25rem;
   --spacing-navbar: 4.5rem;
+
+  /* Tepi halaman: 16 px di HP, 31 px di tablet, 55 px di laptop, paling lebar 80 px. */
+  --spacing-tepi: clamp(1rem, 4vw, 5rem);
+  /* Lebar isi. Di monitor yang sangat lebar, isi ikut melebar supaya sisinya tidak kosong. */
+  --container-isi: max(108rem, 80vw);
 }
