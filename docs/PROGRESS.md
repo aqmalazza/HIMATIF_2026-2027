@@ -111,6 +111,7 @@ Tahap aktif: 3
 - Terminal semu di hero diganti log berjalan yang samar di kiri dan kanan, di belakang logo, dan memudar di keempat ujungnya. Isinya hiasan, bukan catatan sungguhan. Gerak logo kini berulang tanpa sambungan tiap 18 detik, dan kilaunya menyapu seluruh logo saat utuh.
 - Teks hero menjadi dua baris atas keputusan pemilik produk: nama himpunan, lalu nama kampus yang lebih kecil. Nama kabinet tetap ada di header.
 - Perangkat tanpa kartu grafis kini memutar rekaman animasi 3D yang sama, bukan logo yang hanya berayun. Rekamannya dibuat `scripts/rekam-logo.mts` dari mesin aslinya, 1,1 MB per tema, dan hanya diunduh perangkat tersebut setelah halaman tampil. Total halaman di sana 1,43 MB, dengan kartu grafis 0,34 MB. Lighthouse seluler tanpa kartu grafis: 91 tanpa rekaman, 73 sampai 79 dengan rekaman, karena Chrome menghitung rekaman yang menyusul sebagai isi utama. Nilai dengan kartu grafis perlu diukur ulang saat komputer tidak sibuk.
+- Menu header tidak muncul jika halaman digulir tepat saat baru dibuka, karena header membaca laporan posisi yang pertama. Sekarang selalu yang terakhir, dan urutan itu diuji.
 
 ## Hasil pemeriksaan akhir
 

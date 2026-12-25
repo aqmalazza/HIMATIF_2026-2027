@@ -28,6 +28,44 @@ test.describe('LP-01 menu HP', () => {
   })
 })
 
+test('LP-01 menu tetap muncul saat halaman digulir begitu dibuka', async ({ page }) => {
+  // Laporan posisi ditahan, jadi posisi awal dan posisi setelah digulir sampai bersamaan.
+  await page.addInitScript(() => {
+    const held = new Map<IntersectionObserver, [() => void, IntersectionObserverEntry[]]>()
+    const Native = window.IntersectionObserver
+    window.IntersectionObserver = class extends Native {
+      constructor(run: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        super((entries, self) => {
+          const all = [...(held.get(self)?.[1] ?? []), ...entries]
+          held.set(self, [() => run(all, self), all])
+        }, options)
+      }
+    }
+    Object.assign(window, { held })
+  })
+  type Held = Map<unknown, [() => void, { isIntersecting: boolean }[]]>
+  const heldBy = (both: boolean) =>
+    page.waitForFunction((both) => {
+      // Pengamat header adalah yang pernah melaporkan "terlihat", lalu "tidak terlihat".
+      const { held } = window as unknown as { held: Held }
+      return [...held.values()].some(
+        ([, all]) => all[0]!.isIntersecting && (!both || !all.at(-1)!.isIntersecting),
+      )
+    }, both)
+  await page.goto('/')
+  await heldBy(false)
+  await page
+    .locator('#program-kerja')
+    .evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
+  await heldBy(true)
+  await page.waitForTimeout(300)
+  await page.evaluate(() => {
+    const { held } = window as unknown as { held: Held }
+    for (const [run] of held.values()) run()
+  })
+  await expect(page.getByRole('banner')).not.toHaveAttribute('data-ringkas')
+})
+
 test('LP-01 menu tersembunyi di hero dan muncul mulai Program kerja', async ({ page }) => {
   await page.goto('/')
   const header = page.getByRole('banner')
