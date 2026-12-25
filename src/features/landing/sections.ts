@@ -7,6 +7,7 @@ export function visibleSections(data: LandingData): SectionLink[] {
   const sections: (SectionLink & { visible: boolean })[] = [
     { id: 'tentang', label: 'Tentang', visible: true },
     { id: 'program-kerja', label: 'Program Kerja', visible: data.programs.length > 0 },
+    { id: 'kegiatan', label: 'Kegiatan', visible: true },
   ]
   return sections.filter((section) => section.visible)
 }

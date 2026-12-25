@@ -25,6 +25,7 @@ Tahap aktif: 1
 - LP-02 Hero: nama, kampus, kalimat pengenal, dan tombol terlihat tanpa scroll di 360 x 640.
 - LP-04 Tentang: profil, kabinet, dan angka. Angka kosong atau 0 tidak tampil.
 - LP-05 Program kerja: tiga kartu dengan label status dan divisi.
+- LP-06 Kegiatan: hitung mundur dan tiga jadwal WIB. Tetap tampil saat tidak ada kegiatan.
 
 ## Data yang masih memakai contoh
 
