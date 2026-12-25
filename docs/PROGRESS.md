@@ -23,6 +23,7 @@ Tahap aktif: 1
 - Pintu data `@/server/content` dan fungsi pemilih isi siap dan diuji (T-02, T-03).
 - LP-01 Navbar: selalu terlihat, penanda section aktif, dan menu HP yang bisa ditutup dengan Esc (T-05).
 - LP-02 Hero: nama, kampus, kalimat pengenal, dan tombol terlihat tanpa scroll di 360 x 640.
+- LP-04 Tentang: profil, kabinet, dan angka. Angka kosong atau 0 tidak tampil.
 
 ## Data yang masih memakai contoh
 

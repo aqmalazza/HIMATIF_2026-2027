@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const sectionIds = ['beranda']
+const sectionIds = ['beranda', 'tentang']
 
 test('section tampil sesuai urutan, satu h1, dan satu h2 per section', async ({ page }) => {
   await page.goto('/')
