@@ -67,3 +67,11 @@ test('halaman berjalan tanpa pelanggaran CSP, tetapi skrip sisipan ditolak', asy
   expect(ran).toBe(false)
   expect(violations.length).toBeGreaterThan(0)
 })
+
+test('security.txt memuat email pelaporan dan belum kedaluwarsa', async ({ request }) => {
+  const response = await request.get('/.well-known/security.txt')
+  expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8')
+  const text = await response.text()
+  expect(text).toMatch(/^Contact: mailto:\S+@\S+$/m)
+  expect(Date.parse(text.match(/^Expires: (.+)$/m)![1]!)).toBeGreaterThan(Date.now())
+})
