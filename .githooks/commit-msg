@@ -1,0 +1,5 @@
+#!/bin/sh
+if grep -qiE 'co-authored-by:|generated (with|by) ' "$1"; then
+  echo "Commit ditolak: hapus baris atribusi AI dari pesan commit."
+  exit 1
+fi

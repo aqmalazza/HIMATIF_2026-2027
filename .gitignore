@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+
+# Bahan mentah tetap di komputer, hanya petunjuknya yang ikut ke repositori
+bahan/**
+!bahan/**/
+!bahan/**/README.md
