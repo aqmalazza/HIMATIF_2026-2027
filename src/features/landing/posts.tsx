@@ -10,12 +10,12 @@ export function Posts({ posts }: { posts: Post[] }) {
   return (
     <Section id="berita" title="Berita terbaru">
       <Reveal move="naik" target="ul > li">
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
           {posts.map((post, index) => (
             // Berita terbaru paling menonjol: selebar halaman, dengan gambar di samping teks.
             <Card
               key={`${post.publishedAt} ${post.title}`}
-              className="group md:first:col-span-2 md:first:flex-row"
+              className="group md:first:col-span-2 md:first:flex-row md:first:gap-12"
             >
               <ImageBox
                 src={post.image}
@@ -25,12 +25,12 @@ export function Posts({ posts }: { posts: Post[] }) {
                 }
                 className="aspect-video md:group-first:w-3/5"
               />
-              <div className="flex-1 space-y-3 p-6 md:group-first:self-center md:p-8">
-                <p className="text-sm font-semibold text-teks-lembut">
+              <div className="flex-1 space-y-3 pt-6 md:group-first:self-center md:group-first:pt-0">
+                <p className="text-sm text-teks-lembut">
                   {post.category} ·{' '}
                   <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
                 </p>
-                <h3 className="text-xl font-bold text-navy group-first:text-2xl md:group-first:text-3xl">
+                <h3 className="text-xl group-first:text-2xl md:group-first:text-4xl">
                   {post.url ? (
                     <ExternalLink href={post.url}>{post.title}</ExternalLink>
                   ) : (

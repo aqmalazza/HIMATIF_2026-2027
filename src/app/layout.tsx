@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import { headers } from 'next/headers'
 import type { ReactNode } from 'react'
@@ -8,6 +8,9 @@ import './globals.css'
 
 // Huruf diunduh saat build lalu disajikan dari server sendiri, bukan dari Google (SEC-02).
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
+
+// Bilah alamat di HP mengikuti warna latar halaman (--color-latar di tokens.css).
+export const viewport: Viewport = { themeColor: '#08091c', colorScheme: 'dark' }
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite()

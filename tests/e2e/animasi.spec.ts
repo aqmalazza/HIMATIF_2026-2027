@@ -45,7 +45,7 @@ test('LP-02 animasi pembuka berjalan di HP dan berakhir dengan isi utuh', async 
   await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0)
 
   await expect(page.locator('.bingkai')).toHaveCount(2)
-  await expect(page.locator('.hero-gelap')).toHaveCSS('clip-path', 'none')
+  await expect(page.locator('.hero-malam')).toHaveCSS('clip-path', 'none')
   const hidden = await page
     .locator('.hero-kata, .hero-tombol, .bingkai-logo')
     .evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity !== '1').length)

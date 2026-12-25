@@ -21,11 +21,11 @@ export function Footer({ site, links, year }: FooterProps) {
   })
 
   return (
-    <footer className="di-atas-navy bg-navy py-16 text-white">
+    <footer className="border-t border-garis py-16">
       <div className="wadah grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
-        <div className="max-w-md space-y-4">
+        <div className="max-w-md space-y-4 text-teks-lembut">
           <Logo src={site.logo} size={72} />
-          <p className="text-xl font-bold">{site.name}</p>
+          <p className="text-xl font-medium text-teks">{site.name}</p>
           {address && <p>{address}</p>}
           {mapsUrl && (
             <p>
@@ -34,7 +34,7 @@ export function Footer({ site, links, year }: FooterProps) {
           )}
           {email && (
             <p>
-              <a href={`mailto:${email}`} className="underline">
+              <a href={`mailto:${email}`} className="tautan">
                 {email}
               </a>
             </p>
@@ -47,7 +47,7 @@ export function Footer({ site, links, year }: FooterProps) {
             <ul className="space-y-2">
               {links.map(({ id, label }) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="underline">
+                  <a href={`#${id}`} className="tautan">
                     {label}
                   </a>
                 </li>
@@ -66,7 +66,7 @@ export function Footer({ site, links, year }: FooterProps) {
           </ul>
         )}
       </div>
-      <p className="wadah mt-12 text-sm text-white/80">
+      <p className="wadah mt-12 text-sm text-teks-lembut">
         © {year} {site.name}
       </p>
     </footer>

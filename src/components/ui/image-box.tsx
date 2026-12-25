@@ -12,12 +12,12 @@ type ImageBoxProps = {
 export function ImageBox({ src, alt, sizes, className }: ImageBoxProps) {
   return (
     <div
-      className={`relative flex items-center justify-center overflow-hidden bg-latar-lembut ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden rounded-kartu bg-panel ${className}`}
     >
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
       ) : (
-        <Layers className="h-1/3 max-h-24 opacity-40" />
+        <Layers className="h-1/4 max-h-20 opacity-35" />
       )}
     </div>
   )

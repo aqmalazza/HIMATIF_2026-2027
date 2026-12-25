@@ -46,10 +46,10 @@ function NavLinks({ links, active, onSelect }: NavLinksProps) {
         href={`#${id}`}
         aria-current={active === id ? 'true' : undefined}
         onClick={onSelect}
-        className={`inline-block rounded-full px-3 py-2 decoration-cyan decoration-4 underline-offset-8 aria-[current]:underline ${
+        className={`inline-block px-3 py-2 underline-offset-8 transition-colors aria-[current]:underline ${
           isButton
-            ? 'bg-navy px-5 text-white hover:bg-royal in-[dialog]:bg-cyan in-[dialog]:text-navy'
-            : 'hover:text-royal in-[dialog]:hover:text-cyan'
+            ? 'rounded-kartu border border-teks/40 px-5 hover:border-teks in-[dialog]:border-0 in-[dialog]:px-3'
+            : 'text-teks-lembut hover:text-teks aria-[current]:text-teks in-[dialog]:text-teks'
         }`}
       >
         {label}
@@ -72,17 +72,17 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
             <Logo src={cabinetLogo} size={44} className="hidden h-9 w-auto shrink-0 sm:block" />
           )}
           <span className="min-w-0 leading-tight">
-            <span className="block truncate text-sm font-extrabold tracking-tight text-navy sm:text-base">
+            <span className="block truncate text-sm font-semibold tracking-tight sm:text-base">
               {title}
             </span>{' '}
-            <span className="block truncate text-[0.6875rem] font-medium text-teks-lembut sm:text-[0.8125rem]">
+            <span className="block truncate text-[0.6875rem] text-teks-lembut sm:text-[0.8125rem]">
               {subtitle}
             </span>
           </span>
         </a>
 
         <nav aria-label="Menu utama" className="hidden flex-1 xl:block">
-          <ul className="flex items-center gap-1 font-semibold">
+          <ul className="flex items-center gap-1 text-[0.9375rem]">
             <NavLinks links={links} active={active} />
           </ul>
         </nav>
@@ -91,14 +91,14 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
           type="button"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border-2 border-navy font-bold text-navy sm:px-5 xl:hidden"
+          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-kartu border border-teks/40 font-medium sm:px-5 xl:hidden"
         >
           {/* Di HP tombolnya berupa ikon, supaya dua baris nama di sebelahnya muat. */}
           <svg viewBox="0 0 20 14" aria-hidden="true" className="w-5 sm:hidden">
             <path
               d="M1 2h18M1 12h18"
               stroke="currentColor"
-              strokeWidth="2.5"
+              strokeWidth="1.5"
               strokeLinecap="round"
             />
           </svg>
@@ -110,19 +110,19 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
       <dialog
         ref={menu}
         aria-label="Menu utama"
-        className="di-atas-navy m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-navy p-4 text-white"
+        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-latar px-(--spacing-tepi) py-3.5 text-teks"
       >
         <div className="flex justify-end">
           <button
             type="button"
             onClick={() => menu.current?.close()}
-            className="min-h-11 rounded-full border-2 border-white/70 px-5 font-bold"
+            className="min-h-11 rounded-kartu border border-teks/40 px-5 font-medium"
           >
             Tutup
           </button>
         </div>
         <nav aria-label="Menu utama">
-          <ul className="mt-4 flex flex-col items-start gap-4 text-2xl font-bold">
+          <ul className="mt-8 -ml-3 flex flex-col items-start gap-3 text-3xl font-medium tracking-tight">
             <NavLinks links={links} active={active} onSelect={() => menu.current?.close()} />
           </ul>
         </nav>

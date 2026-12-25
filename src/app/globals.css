@@ -10,8 +10,22 @@
   padding-inline: var(--spacing-tepi);
 }
 
+/* Tautan bergaris bawah tipis yang menebal saat disentuh kursor. */
+@utility tautan {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
 @layer base {
   html {
+    color-scheme: dark;
     /* Judul section tidak tertutup navbar saat tautan menu dipilih. */
     scroll-padding-top: calc(var(--spacing-navbar) + 1rem);
   }
@@ -22,10 +36,16 @@
     font-family: var(--font-utama);
   }
 
-  /* Semua judul dirapatkan sedikit dan barisnya dibagi rata, supaya selaras dengan judul hero. */
+  ::selection {
+    background: var(--color-teks);
+    color: var(--color-latar);
+  }
+
+  /* Huruf terang di latar gelap tampak lebih tebal, jadi semua judul memakai ketebalan sedang. */
   h1,
   h2,
   h3 {
+    font-weight: 500;
     letter-spacing: -0.03em;
     line-height: 1.15;
     text-wrap: balance;
@@ -38,13 +58,8 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-royal);
+    outline: 2px solid var(--color-cyan);
     outline-offset: 3px;
-  }
-
-  /* Di atas latar navy, garis fokus memakai cyan supaya tetap terlihat. */
-  .di-atas-navy :focus-visible {
-    outline-color: var(--color-cyan);
   }
 
   @media (prefers-reduced-motion: no-preference) {

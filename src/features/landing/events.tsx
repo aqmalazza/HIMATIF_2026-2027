@@ -15,17 +15,17 @@ export function Events({ events, now, instagram }: EventsProps) {
     <Section id="kegiatan" title="Kegiatan terdekat">
       {nearest ? (
         <Reveal target=":scope > div, li">
-          <div className="mb-6 space-y-3 rounded-kartu bg-navy p-6 text-white md:p-10">
-            <p className="text-lg font-semibold">{nearest.title}</p>
+          <div className="mb-12 space-y-4 border-t border-garis pt-8 md:mb-16 md:pt-12">
+            <p className="text-lg text-teks-lembut">{nearest.title}</p>
             <Countdown startAt={nearest.startAt} endAt={nearest.endAt} initialNow={now.getTime()} />
           </div>
-          <ul className="grid gap-6 md:grid-cols-3">
+          <ul className="grid gap-8 md:grid-cols-3">
             {events.map((event) => (
-              <Card key={`${event.startAt} ${event.title}`} className="gap-2 p-6">
-                <p className="text-sm font-semibold text-royal">
+              <Card key={`${event.startAt} ${event.title}`}>
+                <p className="text-sm text-teks-lembut">
                   <time dateTime={event.startAt}>{formatSchedule(event.startAt, event.endAt)}</time>
                 </p>
-                <h3 className="text-xl font-bold text-navy">
+                <h3 className="text-xl">
                   {event.url ? (
                     <ExternalLink href={event.url}>{event.title}</ExternalLink>
                   ) : (
@@ -38,7 +38,7 @@ export function Events({ events, now, instagram }: EventsProps) {
           </ul>
         </Reveal>
       ) : (
-        <p className="rounded-kartu border border-garis bg-latar p-6 text-lg md:p-10">
+        <p className="border-y border-garis py-8 text-lg md:py-12">
           Belum ada kegiatan terjadwal.
           {instagram && (
             <>
