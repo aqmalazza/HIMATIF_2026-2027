@@ -1,11 +1,11 @@
 # Kemajuan
 
-Tahap aktif: 1
+Tahap aktif: 2
 
 | Tahap | Status | Dikonfirmasi pemilik produk |
 | --- | --- | --- |
-| 1. Fondasi dan kerangka | Selesai, menunggu konfirmasi | Belum |
-| 2. Isi, desain, dan animasi | Menunggu Tahap 1 | Belum |
+| 1. Fondasi dan kerangka | Selesai | Ya, 25 Desember 2026 |
+| 2. Isi, desain, dan animasi | Menunggu bahan dan persetujuan rencana | Belum |
 | 3. Keamanan, mutu, dan rilis | Menunggu Tahap 2 | Belum |
 
 ## Perubahan di tahap aktif
@@ -35,6 +35,7 @@ Tahap aktif: 1
 - Next.js tidak lagi menyisipkan teks ke `AGENTS.md` saat `npm run dev` dijalankan.
 - Skema menolak kolom yang tidak dikenal, atas persetujuan pemilik produk. Salah ketik seperti `publised` kini menghentikan build.
 - Hook `pre-commit` menolak berkas dan teks yang mirip kredensial. Pemindaian seluruh riwayat Git bersih.
+- Tahap 1 dikonfirmasi pemilik produk.
 
 ## Data yang masih memakai contoh
 
@@ -50,9 +51,31 @@ Nilai di bawah tidak bisa diberi awalan, jadi harus diperiksa satu per satu di T
 - `posts.json`: kategori, tanggal, dan tautan.
 - Semua gambar kosong (`null`) dan tampil sebagai kotak netral.
 
+## Bahan Tahap 2
+
+Sudah ada:
+
+- Logo himpunan dan logo kabinet (SVG, tidak memuat skrip atau tautan luar).
+- Nama, singkatan, kampus, tahun berdiri, dan fungsi himpunan, dari draf sidang Mubes 2026.
+- Nama kabinet, periode, dan arti warna logo, dari dokumen filosofi logo.
+- Susunan pengurus 2026-2027, alamat, dan email, dari dokumen susunan pengurus.
+
+Belum ada:
+
+- Desain di `09-desain`: gaya tampilan, huruf, dan animasi (K-03).
+- Program kerja, minimal 3, dan foto bersama. Keduanya wajib sebelum rilis.
+- Foto pengurus inti. Tanpa foto, yang tampil adalah inisial.
+- Kegiatan, karya, berita, tautan media sosial, dan jam sekretariat. Semuanya boleh kosong.
+
+Perlu dipastikan:
+
+- Berkas Mubes masih berjudul draf. Apakah isinya sudah disahkan?
+- Sekretariat: kop surat menulis Gedung Fakultas Teknik dan Pertanian, draf Mubes menulis sekretariat SEMA F-TEK.
+- Email di kop surat memakai nama program studi. Apakah itu email himpunan?
+
 ## Pertanyaan untuk pemilik produk
 
-- Bahan untuk Tahap 2 yang masih kosong: `FORMULIR.md`, semua berkas CSV, dan `09-desain`.
+- Lihat "Belum ada" dan "Perlu dipastikan" di atas.
 
 ## Catatan untuk tahap berikutnya
 
