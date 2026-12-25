@@ -86,6 +86,7 @@ Tahap aktif: 3
 - `npm run check:release` mendaftar data contoh dan kolom kosong sebelum rilis.
 - Image untuk Trivy diambil dengan namanya, karena nomor dari Compose tidak dikenali Docker di GitHub.
 - `/api/health` gagal jika `APP_URL` salah tulis, jadi ketahuan saat dipasang di server.
+- Komentar aturan CSP untuk `/images/` diperjelas.
 
 ## Data yang masih memakai contoh
 

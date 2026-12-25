@@ -28,6 +28,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // images/ ikut dilewati supaya halaman 404 di alamat itu juga membawa CSP.
+  // images/ sengaja tidak dikecualikan, supaya halaman 404 di alamat itu juga membawa CSP.
   matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 }
