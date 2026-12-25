@@ -22,6 +22,15 @@
     font-family: var(--font-utama);
   }
 
+  /* Semua judul dirapatkan sedikit dan barisnya dibagi rata, supaya selaras dengan judul hero. */
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
   /* Kata panjang dan alamat email dipatahkan supaya halaman tidak melebar di HP. */
   main,
   footer {

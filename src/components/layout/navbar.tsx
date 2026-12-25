@@ -72,7 +72,7 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
             <Logo src={cabinetLogo} size={44} className="hidden h-9 w-auto shrink-0 sm:block" />
           )}
           <span className="min-w-0 leading-tight">
-            <span className="block truncate text-sm font-extrabold text-navy sm:text-base">
+            <span className="block truncate text-sm font-extrabold tracking-tight text-navy sm:text-base">
               {title}
             </span>{' '}
             <span className="block truncate text-[0.6875rem] font-medium text-teks-lembut sm:text-[0.8125rem]">

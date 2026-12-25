@@ -46,7 +46,7 @@ export function Hero({ site, landing, cabinetLogo, showPrograms }: HeroProps) {
           <p className="text-xs font-semibold text-balance sm:text-base">
             <Words text={site.campus} />
           </p>
-          <h1 className="text-[1.65rem] leading-[1.1] font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl 2xl:text-6xl">
+          <h1 className="text-[1.65rem] leading-[1.1] font-extrabold sm:text-4xl lg:text-5xl 2xl:text-6xl">
             <Words text={site.name} start={3} />
           </h1>
           <p className="max-w-2xl text-[0.9375rem] text-pretty sm:text-lg">

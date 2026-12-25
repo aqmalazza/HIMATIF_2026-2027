@@ -9,7 +9,7 @@ export function Section({ id, title, children }: SectionProps) {
       <div className="wadah">
         <h2
           id={`judul-${id}`}
-          className="mb-8 text-3xl font-extrabold text-navy md:mb-12 md:text-4xl"
+          className="mb-8 text-3xl font-extrabold text-navy md:mb-12 md:text-4xl 2xl:text-5xl"
         >
           {title}
         </h2>
