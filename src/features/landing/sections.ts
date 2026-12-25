@@ -1,9 +1,12 @@
+import type { LandingData } from '@/server/content'
+
 export type SectionLink = { id: string; label: string; isButton?: boolean }
 
 // Section tanpa data disembunyikan, dan tautannya ikut hilang (LP-R2).
-export function visibleSections(): SectionLink[] {
+export function visibleSections(data: LandingData): SectionLink[] {
   const sections: (SectionLink & { visible: boolean })[] = [
     { id: 'tentang', label: 'Tentang', visible: true },
+    { id: 'program-kerja', label: 'Program Kerja', visible: data.programs.length > 0 },
   ]
   return sections.filter((section) => section.visible)
 }

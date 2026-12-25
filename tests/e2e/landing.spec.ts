@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const sectionIds = ['beranda', 'tentang']
+const sectionIds = ['beranda', 'tentang', 'program-kerja']
 
 test('section tampil sesuai urutan, satu h1, dan satu h2 per section', async ({ page }) => {
   await page.goto('/')
@@ -16,4 +16,5 @@ test('LP-02 isi hero terlihat tanpa scroll di 360 x 640', async ({ page }) => {
   const hero = page.locator('#beranda')
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 })
   await expect(hero.getByRole('link', { name: 'Kenali Kami' })).toBeInViewport({ ratio: 1 })
+  await expect(hero.getByRole('link', { name: 'Lihat Program Kerja' })).toBeInViewport({ ratio: 1 })
 })
