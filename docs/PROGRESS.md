@@ -52,6 +52,7 @@ Tahap aktif: 2
 - Desain LP-08 Pengurus.
 - Desain LP-10 Berita.
 - Desain LP-11 Layanan.
+- Desain LP-12 Footer dan halaman 404.
 
 ## Data yang masih memakai contoh
 
