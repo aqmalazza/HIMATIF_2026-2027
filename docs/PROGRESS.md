@@ -44,6 +44,7 @@ Tahap aktif: 2
 - Desain: warna dari filosofi logo dan huruf Plus Jakarta Sans yang disajikan dari server sendiri.
 - Desain: gaya kartu, label, judul, dan kotak gambar kosong.
 - Desain LP-01 Navbar dan menu HP.
+- Desain LP-02 Hero dengan foto gedung fakultas.
 
 ## Data yang masih memakai contoh
 
