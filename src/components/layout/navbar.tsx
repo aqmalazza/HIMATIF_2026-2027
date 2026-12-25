@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ImageBox } from '@/components/ui/image-box'
+import { Logo } from '@/components/ui/logo'
 import type { SectionLink } from '@/features/landing/sections'
 
 type NavbarProps = { shortName: string; logo: string | null; links: SectionLink[] }
@@ -40,8 +40,10 @@ function NavLinks({ links, active, onSelect }: NavLinksProps) {
         href={`#${id}`}
         aria-current={active === id ? 'true' : undefined}
         onClick={onSelect}
-        className={`inline-block px-3 py-2 aria-[current]:underline ${
-          isButton ? 'bg-aksen text-aksen-teks' : ''
+        className={`inline-block rounded-full px-3 py-2 decoration-cyan decoration-4 underline-offset-8 aria-[current]:underline ${
+          isButton
+            ? 'bg-navy px-5 text-white hover:bg-royal in-[dialog]:bg-cyan in-[dialog]:text-navy'
+            : 'hover:text-royal in-[dialog]:hover:text-cyan'
         }`}
       >
         {label}
@@ -57,13 +59,16 @@ export function Navbar({ shortName, logo, links }: NavbarProps) {
   return (
     <header className="sticky top-0 z-10 border-b border-garis bg-latar">
       <div className="mx-auto flex h-navbar max-w-6xl items-center justify-between gap-4 px-4">
-        <a href="#beranda" className="flex min-w-0 items-center gap-3 font-bold">
-          <ImageBox src={logo} alt="" sizes="40px" className="size-10 shrink-0" />
+        <a
+          href="#beranda"
+          className="flex min-w-0 items-center gap-3 text-lg font-extrabold text-navy"
+        >
+          <Logo src={logo} size={44} />
           <span className="truncate">{shortName}</span>
         </a>
 
         <nav aria-label="Menu utama" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-1 font-semibold">
             <NavLinks links={links} active={active} />
           </ul>
         </nav>
@@ -72,7 +77,7 @@ export function Navbar({ shortName, logo, links }: NavbarProps) {
           type="button"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className="border border-aksen px-4 py-2 lg:hidden"
+          className="min-h-11 rounded-full border-2 border-navy px-5 font-bold text-navy lg:hidden"
         >
           Menu
         </button>
@@ -82,19 +87,19 @@ export function Navbar({ shortName, logo, links }: NavbarProps) {
       <dialog
         ref={menu}
         aria-label="Menu utama"
-        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-latar p-4 text-teks"
+        className="di-atas-navy m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-navy p-4 text-white"
       >
         <div className="flex justify-end">
           <button
             type="button"
             onClick={() => menu.current?.close()}
-            className="border border-aksen px-4 py-2"
+            className="min-h-11 rounded-full border-2 border-white/70 px-5 font-bold"
           >
             Tutup
           </button>
         </div>
         <nav aria-label="Menu utama">
-          <ul className="mt-4 flex flex-col items-start gap-3 text-xl">
+          <ul className="mt-4 flex flex-col items-start gap-4 text-2xl font-bold">
             <NavLinks links={links} active={active} onSelect={() => menu.current?.close()} />
           </ul>
         </nav>
