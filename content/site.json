@@ -7,14 +7,14 @@
   "contact": {
     "address": "Gedung Fakultas Teknik dan Pertanian, Universitas Islam Nusantara, Jl. Soekarno-Hatta No. 530, Bandung 40286",
     "email": "off.himatifuninus@gmail.com",
-    "officeHours": null,
-    "mapsUrl": null
+    "officeHours": "[CONTOH] Senin–Jumat, 09.00–15.00 WIB",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universitas%20Islam%20Nusantara%2C%20Jl.%20Soekarno-Hatta%20No.%20530%2C%20Bandung"
   },
   "social": {
-    "instagram": null,
-    "tiktok": null,
-    "youtube": null,
-    "linkedin": null,
-    "github": null
+    "instagram": "https://example.com/",
+    "tiktok": "https://example.com/",
+    "youtube": "https://example.com/",
+    "linkedin": "https://example.com/",
+    "github": "https://example.com/"
   }
 }
