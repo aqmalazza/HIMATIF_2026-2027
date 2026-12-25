@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { openStage, prepareLogos, startLogoStage } from '@/features/landing/logo-stage/engine'
+import { startRecording } from '@/features/landing/logo-stage/recording'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -115,7 +116,7 @@ export default function Animations() {
           driveMarquee,
           () => document.querySelectorAll<HTMLElement>('[data-gerak]').forEach(reveal),
           () => openStage() && prepareLogos(),
-          () => openStage() && startLogoStage(),
+          () => (openStage() ? startLogoStage() : startRecording()),
         ]),
       )
   })

@@ -32,6 +32,7 @@ export function LandingPage({ data }: { data: LandingData }) {
         <div aria-hidden="true" className="cahaya" />
         <LogStream />
         <canvas data-panggung aria-hidden="true" className="panggung-kanvas" />
+        <div data-rekaman aria-hidden="true" className="rekaman" />
         <Hero site={data.site} profile={data.profile} />
         <About profile={data.profile} sentence={data.landing.heroSentence} />
         <Marquee text={data.landing.marquee} />

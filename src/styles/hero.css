@@ -2,7 +2,8 @@
  * Hero: kedua logo yang dibongkar pasang, lalu dua baris teks di bawahnya.
  * Mesin geraknya ada di src/features/landing/logo-stage/engine.ts.
  */
-.panggung-kanvas {
+.panggung-kanvas,
+.rekaman {
   position: fixed;
   inset: 0 0 auto;
   width: 100%;
@@ -12,7 +13,41 @@
   transition: opacity 0.9s;
 
   [data-panggung-hidup] & {
-    opacity: 1;
+    opacity: var(--tampak, 1);
+  }
+}
+
+/* Rekaman animasi yang sama, untuk perangkat tanpa kartu grafis (recording.ts). */
+.rekaman {
+  overflow: clip;
+  transition: none;
+  will-change: opacity;
+
+  & > img {
+    position: absolute;
+    max-width: none;
+    aspect-ratio: 1;
+    animation: tampil 0.6s backwards;
+  }
+}
+
+/* Kepingan rekaman yang lewat di belakang judul dibuat samar supaya teksnya terbaca. */
+[data-datar] .judul-hero {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2.5rem 0;
+    z-index: -1;
+    max-width: 46rem;
+    margin: auto;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-latar) 88%, transparent) 45%,
+      transparent
+    );
   }
 }
 
@@ -66,7 +101,7 @@
   }
 }
 
-/* Perangkat tanpa kartu grafis: kedua logo berayun pelan, tanpa kanvas 3D. */
+/* Perangkat tanpa kartu grafis: kedua logo berayun pelan sampai rekamannya siap diputar. */
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-datar] .panggung > img {
     animation: ayun 8s ease-in-out infinite alternate;
@@ -74,6 +109,12 @@
 
   [data-datar] .panggung > img[data-logo='1'] {
     animation-delay: -4s;
+  }
+}
+
+@keyframes tampil {
+  from {
+    opacity: 0;
   }
 }
 
@@ -140,6 +181,7 @@
 
 @media print {
   .panggung-kanvas,
+  .rekaman,
   .kursor {
     display: none;
   }
