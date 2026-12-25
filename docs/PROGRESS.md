@@ -88,6 +88,7 @@ Tahap aktif: 3
 - `/api/health` gagal jika `APP_URL` salah tulis, jadi ketahuan saat dipasang di server.
 - Komentar aturan CSP untuk `/images/` diperjelas.
 - Temuan Trivy ditulis satu baris per celah, supaya terbaca di ringkasan GitHub.
+- Tiga celah High di paket Alpine ditutup dengan memasang pembaruannya saat image dibangun.
 
 ## Data yang masih memakai contoh
 
