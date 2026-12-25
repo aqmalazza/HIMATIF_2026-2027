@@ -60,6 +60,7 @@ Tahap aktif: 2
 - Animasi LP-06 Kegiatan.
 - Animasi LP-07 Karya.
 - Animasi LP-08 Pengurus.
+- Animasi LP-10 Berita.
 
 ## Data yang masih memakai contoh
 
