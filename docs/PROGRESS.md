@@ -1,12 +1,12 @@
 # Kemajuan
 
-Tahap aktif: 2
+Tahap aktif: 3
 
 | Tahap | Status | Dikonfirmasi pemilik produk |
 | --- | --- | --- |
 | 1. Fondasi dan kerangka | Selesai | Ya, 25 Desember 2026 |
-| 2. Isi, desain, dan animasi | Menunggu bahan dan persetujuan rencana | Belum |
-| 3. Keamanan, mutu, dan rilis | Menunggu Tahap 2 | Belum |
+| 2. Isi, desain, dan animasi | Selesai, sebagian isi masih contoh | Belum. Pemilik produk meminta langsung lanjut ke Tahap 3 pada 25 Desember 2026 |
+| 3. Keamanan, mutu, dan rilis | Dikerjakan | Belum |
 
 ## Perubahan di tahap aktif
 
@@ -69,42 +69,35 @@ Tahap aktif: 2
 
 ## Data yang masih memakai contoh
 
-Teks contoh di `content/` memakai awalan `[CONTOH]`.
-Nilai di bawah tidak bisa diberi awalan, jadi harus diperiksa satu per satu di Tahap 2:
+Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus diganti sebelum rilis.
 
-- `profile.json`: foto bersama masih gambar contoh. Jumlah program kerja dikosongkan sampai datanya ada.
-- `programs.json`: status dan tanggal mulai. Satu item sengaja tidak terbit untuk menguji DTA-02.
-- `events.json`: tanggal dan jam. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section tampil kosong.
-- `projects.json`: tahun, teknologi, dan tautan.
-- `officers.json`: nama dan jabatan sudah asli. Foto, kutipan, dan media sosial belum ada.
-- `posts.json`: kategori, tanggal, dan tautan.
-- Semua gambar kosong (`null`) dan tampil sebagai kotak netral.
+- `site.json`: jam sekretariat dan lima media sosial (`https://example.com/`). Media sosial yang tidak dimiliki himpunan diganti `null`.
+- `profile.json`: foto bersama masih gambar contoh.
+- `programs.json`: seluruh isinya, termasuk status dan tanggal mulai.
+- `events.json`: seluruh isinya. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section menampilkan teks "Belum ada kegiatan terjadwal".
+- `projects.json`: seluruh isinya, termasuk tahun, teknologi, dan tautan.
+- `officers.json`: kutipan, Instagram, dan LinkedIn. Nama dan jabatannya asli.
+- `posts.json`: seluruh isinya, termasuk kategori, tanggal, dan tautan.
 
-## Bahan Tahap 2
+## Data yang belum lengkap
 
-Sudah ada:
-
-- Logo himpunan dan logo kabinet (SVG, tidak memuat skrip atau tautan luar).
-- Nama, singkatan, kampus, tahun berdiri, dan fungsi himpunan, dari draf sidang Mubes 2026.
-- Nama kabinet, periode, dan arti warna logo, dari dokumen filosofi logo.
-- Susunan pengurus 2026-2027, alamat, dan email, dari dokumen susunan pengurus.
-
-Belum ada:
-
-- Desain di `09-desain`: gaya tampilan, huruf, dan animasi (K-03).
-- Program kerja, minimal 3, dan foto bersama. Keduanya wajib sebelum rilis.
+- Jumlah program kerja (`profile.json`). Angka tidak bisa diberi tanda contoh, jadi dibiarkan kosong dan tidak tampil.
 - Foto pengurus inti. Tanpa foto, yang tampil adalah inisial.
-- Kegiatan, karya, berita, tautan media sosial, dan jam sekretariat. Semuanya boleh kosong.
+- Gambar program kerja, karya, dan berita. Tanpa gambar, yang tampil adalah kotak bermotif.
+- Alamat situs (K-05) dan jenis akses server (K-04). Kop surat menyebut `himatif.uninus.ac.id`, perlu dipastikan.
+- Titik peta. Tautannya mencari alamat kampus di Google Maps, jadi titik gedungnya perlu diperiksa.
 
-Perlu dipastikan:
+## Jawaban dan keputusan pemilik produk
 
-- Berkas Mubes masih berjudul draf. Apakah isinya sudah disahkan?
-- Sekretariat: kop surat menulis Gedung Fakultas Teknik dan Pertanian, draf Mubes menulis sekretariat SEMA F-TEK.
-- Email di kop surat memakai nama program studi. Apakah itu email himpunan?
+- Email himpunan: `off.himatifuninus@gmail.com`.
+- Sekretariat: Gedung Fakultas Teknik dan Pertanian.
+- Draf sidang Mubes 2026 sudah disahkan, jadi isinya dipakai sebagai sumber fakta.
+- Desain disusun dari dokumen filosofi logo kabinet dan disetujui (K-03).
+- Dashboard nanti memakai PostgreSQL, sesuai PRD bagian 5. Belum dipasang, karena database di luar lingkup landing page.
 
 ## Pertanyaan untuk pemilik produk
 
-- Lihat "Belum ada" dan "Perlu dipastikan" di atas.
+- Lihat "Data yang belum lengkap" di atas.
 
 ## Catatan untuk tahap berikutnya
 
