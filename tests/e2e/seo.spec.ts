@@ -31,3 +31,18 @@ test('data bagikan memuat judul, deskripsi, dan gambar', async ({ page, request 
   const response = await request.get(image.pathname + image.search)
   expect(response.headers()['content-type']).toBe('image/png')
 })
+
+test('alamat kanonik, robots.txt, dan sitemap.xml memakai APP_URL', async ({ page, request }) => {
+  await page.goto('/')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', appUrl)
+  const robots = await (await request.get('/robots.txt')).text()
+  expect(robots).toContain(`Sitemap: ${appUrl}/sitemap.xml`)
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).toContain(`<loc>${appUrl}/</loc>`)
+})
+
+test('halaman 404 tidak masuk mesin pencari', async ({ page }) => {
+  await page.goto('/tidak-ada')
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/)
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0)
+})

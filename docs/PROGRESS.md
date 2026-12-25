@@ -74,6 +74,7 @@ Tahap aktif: 3
 - Halaman 404 di bawah `/images/` kini membawa CSP. Aturannya lebih ketat dari contoh di PRD.
 - Ikon situs untuk browser, Android, dan iPhone, dibuat dari logo himpunan.
 - Gambar bagikan 1200 x 630 untuk WhatsApp dan media sosial. Alamat situs dibaca dari `APP_URL` (K-05).
+- `sitemap.xml`, `robots.txt`, dan alamat kanonik mengikuti `APP_URL` tanpa build ulang.
 
 ## Data yang masih memakai contoh
 
