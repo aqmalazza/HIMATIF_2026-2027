@@ -67,6 +67,7 @@ Tahap aktif: 3
 - Isi contoh: kutipan, Instagram, dan LinkedIn pengurus inti, supaya kartunya bisa dibuka.
 - Program contoh yang tidak terbit dihapus dari isi situs. DTA-02 tetap diuji dengan data di `tests/fixtures/`.
 - Pustaka pengolah gambar tertinggal dari hasil build, sehingga foto asli dikirim tanpa diperkecil. Sekarang disertakan dan ukurannya diuji.
+- Foto hero di HP memakai versi lebih kecil dan dimuat lebih dulu.
 
 ## Data yang masih memakai contoh
 

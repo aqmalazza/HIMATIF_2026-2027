@@ -29,7 +29,8 @@ export function Hero({ site, landing, showPrograms }: HeroProps) {
                 alt=""
                 fill
                 preload
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 75vw, 50vw"
                 className="object-cover"
               />
             </div>
