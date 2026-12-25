@@ -42,6 +42,7 @@ Tahap aktif: 2
 - Isi asli: profil, kabinet, tahun berdiri, dan jumlah pengurus. Foto bersama masih contoh.
 - Isi asli: nama dan jabatan empat pengurus inti, tanpa NIM.
 - Desain: warna dari filosofi logo dan huruf Plus Jakarta Sans yang disajikan dari server sendiri.
+- Desain: gaya kartu, label, judul, dan kotak gambar kosong.
 
 ## Data yang masih memakai contoh
 

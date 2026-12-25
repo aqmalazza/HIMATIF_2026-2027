@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 
-export function Label({ children }: { children: ReactNode }) {
+type LabelProps = { children: ReactNode; className?: string }
+
+export function Label({ children, className = 'bg-latar-lembut text-navy' }: LabelProps) {
   return (
-    <span className="inline-block border border-garis px-2 py-1 text-sm text-teks-lembut">
+    <span className={`inline-block rounded-full px-3 py-1 text-sm font-semibold ${className}`}>
       {children}
     </span>
   )
