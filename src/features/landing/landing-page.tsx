@@ -1,7 +1,9 @@
+import { Footer } from '@/components/layout/footer'
 import { Navbar } from '@/components/layout/navbar'
 import type { LandingData } from '@/server/content'
 import { About } from './about'
 import { Events } from './events'
+import { formatYear } from './format'
 import { Hero } from './hero'
 import { Officers } from './officers'
 import { Posts } from './posts'
@@ -29,6 +31,7 @@ export function LandingPage({ data }: { data: LandingData }) {
           <Services services={data.landing.services} email={data.site.contact.email} />
         )}
       </main>
+      <Footer site={data.site} links={links} year={formatYear(data.now)} />
     </>
   )
 }
