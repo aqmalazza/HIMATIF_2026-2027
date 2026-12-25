@@ -1,7 +1,6 @@
-export default function HomePage() {
-  return (
-    <main>
-      <h1>[CONTOH] Himpunan Mahasiswa</h1>
-    </main>
-  )
+import { LandingPage } from '@/features/landing/landing-page'
+import { getLandingData } from '@/server/content'
+
+export default async function HomePage() {
+  return <LandingPage data={await getLandingData()} />
 }

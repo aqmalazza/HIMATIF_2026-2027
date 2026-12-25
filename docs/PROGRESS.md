@@ -21,6 +21,7 @@ Tahap aktif: 1
 - Data contoh untuk 8 berkas isi, semuanya lolos skema (T-01).
 - Build berhenti jika isi salah, dengan menyebut nama berkas dan kolomnya.
 - Pintu data `@/server/content` dan fungsi pemilih isi siap dan diuji (T-02, T-03).
+- LP-01 Navbar: selalu terlihat, penanda section aktif, dan menu HP yang bisa ditutup dengan Esc (T-05).
 
 ## Data yang masih memakai contoh
 
