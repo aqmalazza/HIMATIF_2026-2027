@@ -68,6 +68,7 @@ Tahap aktif: 3
 - Program contoh yang tidak terbit dihapus dari isi situs. DTA-02 tetap diuji dengan data di `tests/fixtures/`.
 - Pustaka pengolah gambar tertinggal dari hasil build, sehingga foto asli dikirim tanpa diperkecil. Sekarang disertakan dan ukurannya diuji.
 - Foto hero di HP memakai versi lebih kecil dan dimuat lebih dulu.
+- GSAP dimuat setelah halaman tampil, jadi tidak menunda isi utama. Gerakannya tidak berubah.
 
 ## Data yang masih memakai contoh
 
