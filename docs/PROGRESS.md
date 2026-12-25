@@ -69,6 +69,7 @@ Tahap aktif: 3
 - Pustaka pengolah gambar tertinggal dari hasil build, sehingga foto asli dikirim tanpa diperkecil. Sekarang disertakan dan ukurannya diuji.
 - Foto hero di HP memakai versi lebih kecil dan dimuat lebih dulu.
 - GSAP dimuat setelah halaman tampil, jadi tidak menunda isi utama. Gerakannya tidak berubah.
+- Kata panjang dan alamat email dipatahkan. Judul 120 karakter diuji di lebar 360, 768, 1024, dan 1440 px.
 
 ## Data yang masih memakai contoh
 
