@@ -92,6 +92,7 @@ Tahap aktif: 3
 - Ringkasan ZAP memuat penjelasan tiap temuan, supaya penyebabnya langsung terbaca.
 - CSP melarang worker. Tanpa aturan ini, skrip yang dipercaya boleh menjalankan worker dari alamat mana pun (temuan ZAP).
 - Panduan rilis, pemantauan, dan pemulihan server di `deploy/README.md`. Perintahnya dijalankan manusia.
+- Nginx uji di GitHub dijalankan tepat sebelum pengujian dan ditunggu sampai menjawab, karena pernah tidak berjalan. Catatannya ditampilkan jika gagal.
 
 ## Hasil pemeriksaan akhir
 
