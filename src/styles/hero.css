@@ -1,0 +1,229 @@
+/*
+ * Hero: dua logo dalam bingkai, lalu teks di bawahnya.
+ *
+ * Gerakan pembuka memakai CSS, bukan GSAP, supaya berjalan sejak halaman pertama kali digambar,
+ * juga di HP lambat, dan tidak berkedip saat JavaScript selesai dimuat. Aturan di luar @media
+ * adalah tampilan akhirnya. Itulah yang tampil tanpa gerakan, tanpa JavaScript, dan saat dicetak.
+ */
+.panggung {
+  --sisi-bingkai: clamp(6.5rem, min(33vw, 34svh), 28rem);
+  --celah: clamp(2rem, 5vw, 4rem);
+
+  display: flex;
+  justify-content: center;
+  gap: var(--celah);
+}
+
+.bingkai {
+  position: relative;
+  width: var(--sisi-bingkai);
+  aspect-ratio: 1;
+}
+
+.bingkai > img {
+  position: absolute;
+  inset: 13%;
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+}
+
+.bingkai-bayang {
+  opacity: 0;
+}
+
+.bingkai-garis {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.bingkai-garis > rect {
+  stroke: currentColor;
+  stroke-opacity: 0.22;
+  vector-effect: non-scaling-stroke;
+}
+
+.bingkai-garis > rect + rect {
+  stroke-opacity: 1;
+  /* Tebal ikut skala, karena non-scaling-stroke membuat panjang garis putusnya meleset. */
+  vector-effect: none;
+  stroke-dasharray: 1;
+  opacity: 0;
+}
+
+/* Tanda tambah kecil di tiap sudut bingkai. */
+.bingkai-sudut {
+  --jauh: 0.55rem;
+
+  position: absolute;
+  left: calc(50% + var(--x) * (50% + var(--jauh)) - 0.25rem);
+  top: calc(50% + var(--y) * (50% + var(--jauh)) - 0.25rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+
+.hero-terang {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-terang {
+    display: block;
+  }
+
+  /* Setelah logo terisi, warna navy melebar dari tengah panggung sampai memenuhi hero. */
+  .hero-gelap {
+    /* Tengah panggung logo: di atas tengah hero sejauh setengah tinggi teks di bawahnya. */
+    --titik: calc(50% - 10rem);
+
+    animation: hero-melebar 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.15s backwards;
+  }
+
+  .hero-isi {
+    animation: hero-warna 0.35s linear 2.4s backwards;
+  }
+
+  /* Tanda sudut datang dari tepi layar, bertemu di satu titik, lalu membelah jadi dua bingkai. */
+  .bingkai-sudut {
+    --ke-tengah: calc(
+      var(--sisi) * -0.5 * (var(--sisi-bingkai) + var(--celah)) - var(--x) *
+        (0.5 * var(--sisi-bingkai) + var(--jauh))
+    );
+    --ke-tengah-y: calc(var(--y) * (-0.5 * var(--sisi-bingkai) - var(--jauh)));
+
+    animation: sudut-bertemu 1.25s backwards;
+  }
+
+  .bingkai-garis {
+    animation: tampil 0.3s 1s backwards;
+  }
+
+  .bingkai-garis > rect + rect {
+    animation: garis-keliling 1.7s 1.05s;
+  }
+
+  .bingkai-bayang {
+    animation: bayang 1.5s 1.05s;
+  }
+
+  .bingkai-logo {
+    animation: logo-terisi 1.05s cubic-bezier(0.45, 0, 0.3, 1) calc(1.1s + var(--sisi) * 0.08s)
+      backwards;
+    mask-image: linear-gradient(
+      to top,
+      #000 calc(var(--isi) - 42%),
+      transparent 0 calc(var(--isi) - 40%),
+      #000 0 calc(var(--isi) - 32%),
+      transparent 0 calc(var(--isi) - 28%),
+      #000 0 calc(var(--isi) - 21%),
+      transparent 0 calc(var(--isi) - 15%),
+      #000 0 calc(var(--isi) - 10%),
+      transparent 0 calc(var(--isi) - 3%),
+      #000 0 var(--isi),
+      transparent 0
+    );
+  }
+
+  /* Teks muncul kata demi kata, dari kabur ke tajam. */
+  .hero-kata {
+    display: inline-block;
+    animation: dari-kabur 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.35s + var(--urutan) * 0.07s)
+      backwards;
+  }
+
+  .hero-tombol {
+    animation: tampil 0.5s 2.6s backwards;
+  }
+}
+
+/* Tinggi garis isian logo. Nilai akhirnya melewati 100% supaya logo terisi penuh. */
+@property --isi {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 142%;
+}
+
+@keyframes hero-melebar {
+  from {
+    clip-path: inset(var(--titik) 50% calc(100% - var(--titik)) 50% round 1.5rem);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+@keyframes hero-warna {
+  from {
+    color: var(--color-navy);
+  }
+}
+
+@keyframes sudut-bertemu {
+  from {
+    transform: translate(
+      calc(var(--ke-tengah) + var(--x) * min(42vw, 40rem)),
+      calc(var(--ke-tengah-y) + var(--y) * min(24svh, 14rem))
+    );
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate(var(--ke-tengah), var(--ke-tengah-y));
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+}
+
+@keyframes garis-keliling {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+
+  65%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes bayang {
+  15%,
+  60% {
+    opacity: 0.14;
+  }
+}
+
+@keyframes logo-terisi {
+  from {
+    --isi: 0%;
+  }
+}
+
+@keyframes dari-kabur {
+  from {
+    filter: blur(10px);
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes tampil {
+  from {
+    opacity: 0;
+  }
+}

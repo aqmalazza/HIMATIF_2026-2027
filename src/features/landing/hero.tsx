@@ -1,51 +1,58 @@
 import Image from 'next/image'
+import type { CSSProperties } from 'react'
 import { ButtonLink } from '@/components/ui/button-link'
 import type { Landing, Site } from '@/server/content'
+import { LogoStage } from './logo-stage'
 
-type HeroProps = { site: Site; landing: Landing; showPrograms: boolean }
+type HeroProps = {
+  site: Site
+  landing: Landing
+  cabinetLogo: string | null
+  showPrograms: boolean
+}
 
-export function Hero({ site, landing, showPrograms }: HeroProps) {
+/** Memecah kalimat supaya tiap kata bisa muncul bergantian. Pembaca layar tetap membaca utuh. */
+function Words({ text, start = 0 }: { text: string; start?: number }) {
+  return text.split(' ').flatMap((word, index) => [
+    index > 0 && ' ',
+    <span key={index} className="hero-kata" style={{ '--urutan': start + index } as CSSProperties}>
+      {word}
+    </span>,
+  ])
+}
+
+export function Hero({ site, landing, cabinetLogo, showPrograms }: HeroProps) {
   return (
     <section
       id="beranda"
-      className="di-atas-navy relative isolate overflow-hidden bg-navy text-white"
+      className="di-atas-navy relative isolate flex min-h-[calc(100svh-var(--spacing-navbar))] overflow-hidden bg-navy text-white"
     >
-      {landing.heroImage && (
-        <div data-latar-hero aria-hidden="true" className="absolute inset-0 -z-10">
-          {/* Dua lengkung di belakang foto mengikuti bentuk berlapis di logo kabinet. */}
-          <div
-            data-lengkung="luar"
-            className="absolute inset-0 hidden bg-royal lg:block lg:[clip-path:ellipse(56%_112%_at_100%_42%)]"
+      <div aria-hidden="true" className="hero-terang absolute inset-0 -z-20 bg-latar-lembut" />
+      <div aria-hidden="true" className="hero-gelap absolute inset-0 -z-10 bg-navy">
+        {landing.heroImage && (
+          <Image
+            src={landing.heroImage}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-15"
           />
-          <div
-            data-lengkung="dalam"
-            className="absolute inset-0 hidden bg-cyan lg:block lg:[clip-path:ellipse(53%_106%_at_100%_46%)]"
-          />
-          <div className="absolute inset-0 lg:[clip-path:ellipse(50%_100%_at_100%_50%)]">
-            <div data-foto className="absolute inset-0 lg:left-1/2">
-              <Image
-                src={landing.heroImage}
-                alt=""
-                fill
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 75vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            {/* Di layar kecil teks berada di atas foto, jadi foto digelapkan. */}
-            <div className="absolute inset-0 bg-navy/80 lg:hidden" />
-          </div>
-        </div>
-      )}
-      <div className="wadah flex flex-col justify-center py-10 sm:py-20 lg:min-h-[38rem]">
-        <div className="space-y-4 sm:space-y-6 lg:max-w-[26rem] xl:max-w-[29rem]">
-          <p className="text-sm font-semibold text-cyan sm:text-base">{site.campus}</p>
-          <h1 className="text-[1.7rem] leading-tight font-extrabold text-balance sm:text-4xl xl:text-[2.75rem]">
-            {site.name}
+        )}
+      </div>
+
+      <div className="hero-isi wadah flex flex-col items-center justify-center gap-5 py-6 text-center sm:gap-9 sm:py-10">
+        <LogoStage logos={[site.logo, cabinetLogo]} />
+        <div className="flex max-w-6xl flex-col items-center gap-3 sm:gap-5">
+          <p className="text-xs font-semibold text-balance sm:text-base">
+            <Words text={site.campus} />
+          </p>
+          <h1 className="text-[1.65rem] leading-[1.1] font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl 2xl:text-6xl">
+            <Words text={site.name} start={3} />
           </h1>
-          <p className="max-w-xl text-white/90 sm:text-lg">{landing.heroSentence}</p>
-          <div className="flex flex-wrap gap-3 pt-1">
+          <p className="max-w-2xl text-[0.9375rem] text-pretty sm:text-lg">
+            <Words text={landing.heroSentence} start={8} />
+          </p>
+          <div className="hero-tombol flex flex-wrap justify-center gap-3 pt-1">
             <ButtonLink href="#tentang" variant="terang">
               Kenali Kami
             </ButtonLink>

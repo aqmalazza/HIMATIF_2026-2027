@@ -27,7 +27,12 @@ export function LandingPage({ data }: { data: LandingData }) {
         links={links}
       />
       <main>
-        <Hero site={data.site} landing={data.landing} showPrograms={isVisible('program-kerja')} />
+        <Hero
+          site={data.site}
+          landing={data.landing}
+          cabinetLogo={data.profile.cabinetLogo}
+          showPrograms={isVisible('program-kerja')}
+        />
         <About profile={data.profile} />
         {isVisible('program-kerja') && <Programs programs={data.programs} />}
         <Events events={data.events} now={data.now} instagram={data.site.social.instagram} />

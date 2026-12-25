@@ -31,28 +31,23 @@ function reveal(element: HTMLElement) {
   })
 }
 
-/**
- * Saat halaman digulir, lapisan lengkung hero merenggang dan fotonya membesar perlahan.
- * Posisi awalnya sama dengan tampilan dari server, jadi tidak ada yang melompat saat dibuka.
- */
-function stretchHero() {
-  const trigger = document.querySelector('[data-latar-hero]')
-  if (!trigger) return
-  gsap
-    .timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger, start: 0, end: 'bottom top', scrub: true },
-    })
-    .to('[data-lengkung="luar"]', { xPercent: -5 }, 0)
-    .to('[data-lengkung="dalam"]', { xPercent: -2 }, 0)
-    .to('[data-foto]', { scale: 1.12 }, 0)
+/** Saat halaman digulir, kedua logo di hero saling menjauh, lalu kembali saat digulir naik. */
+function spreadLogos() {
+  const frames = gsap.utils.toArray<HTMLElement>('.bingkai')
+  if (frames.length < 2) return
+  gsap.to(frames, {
+    xPercent: (index: number) => (index === 0 ? -18 : 18),
+    rotation: (index: number) => (index === 0 ? -6 : 6),
+    ease: 'none',
+    scrollTrigger: { trigger: '#beranda', start: 0, end: 'bottom top', scrub: true },
+  })
 }
 
 export default function Animations() {
   useGSAP(() => {
     // "screen" membatalkan animasi saat halaman dicetak, supaya tidak ada isi yang hilang.
     gsap.matchMedia().add('screen and (prefers-reduced-motion: no-preference)', () => {
-      stretchHero()
+      spreadLogos()
       document.querySelectorAll<HTMLElement>('[data-gerak]').forEach(reveal)
     })
   })

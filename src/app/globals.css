@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '../styles/tokens.css';
+@import '../styles/hero.css';
 
 /* Wadah isi yang dipakai header, semua section, dan footer, supaya tepinya selalu sejajar. */
 @utility wadah {
