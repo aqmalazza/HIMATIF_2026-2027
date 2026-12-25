@@ -11,6 +11,7 @@ export function visibleSections(data: LandingData): SectionLink[] {
     { id: 'karya', label: 'Karya', visible: data.projects.length > 0 },
     { id: 'pengurus', label: 'Pengurus', visible: data.officers.length > 0 },
     { id: 'berita', label: 'Berita', visible: data.posts.length > 0 },
+    { id: 'layanan', label: 'Layanan', visible: data.landing.services.length > 0, isButton: true },
   ]
   return sections.filter((section) => section.visible)
 }

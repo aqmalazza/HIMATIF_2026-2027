@@ -8,6 +8,7 @@ const sectionIds = [
   'karya',
   'pengurus',
   'berita',
+  'layanan',
 ]
 
 test('section tampil sesuai urutan, satu h1, dan satu h2 per section', async ({ page }) => {

@@ -8,6 +8,7 @@ import { Posts } from './posts'
 import { Programs } from './programs'
 import { Projects } from './projects'
 import { visibleSections } from './sections'
+import { Services } from './services'
 
 export function LandingPage({ data }: { data: LandingData }) {
   const links = visibleSections(data)
@@ -24,6 +25,9 @@ export function LandingPage({ data }: { data: LandingData }) {
         {isVisible('karya') && <Projects projects={data.projects} />}
         {isVisible('pengurus') && <Officers officers={data.officers} />}
         {isVisible('berita') && <Posts posts={data.posts} />}
+        {isVisible('layanan') && (
+          <Services services={data.landing.services} email={data.site.contact.email} />
+        )}
       </main>
     </>
   )

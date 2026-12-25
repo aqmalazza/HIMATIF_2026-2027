@@ -29,6 +29,7 @@ Tahap aktif: 1
 - LP-07 Karya: satu karya utama dan dua lainnya. Tautan demo dan kode hanya tampil jika diisi.
 - LP-08 Pengurus: maksimal 4 kartu, bisa dibuka dengan klik, ketuk, atau Enter. Tanpa foto tampil inisial.
 - LP-10 Berita: tiga berita terbaru, yang paling baru paling menonjol.
+- LP-11 Layanan: empat layanan berlabel "Segera hadir" dan tombol Hubungi kami.
 
 ## Data yang masih memakai contoh
 
