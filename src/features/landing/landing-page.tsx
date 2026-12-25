@@ -46,7 +46,6 @@ export function LandingPage({ data }: { data: LandingData }) {
         )}
       </main>
       <Footer site={data.site} links={links} year={formatYear(data.now)} />
-      <div aria-hidden="true" className="butiran" />
       <Motion />
     </>
   )

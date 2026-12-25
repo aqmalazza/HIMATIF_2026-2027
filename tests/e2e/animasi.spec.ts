@@ -216,6 +216,16 @@ test('gulir roda mouse dihaluskan dan berhenti di tempat yang benar', async ({ p
   expect(places.toSorted((a, b) => a - b)).toEqual(places)
 })
 
+test('butiran latar dibuat kode, bukan berkas gambar', async ({ page }) => {
+  const images: string[] = []
+  page.on('request', (request) => {
+    if (request.resourceType() === 'image') images.push(request.url())
+  })
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await expect(page.locator('.cahaya')).toHaveCSS('background-image', /url\("data:image\/png/)
+  expect(images.filter((url) => /butiran/.test(url))).toEqual([])
+})
+
 test.describe('prefers-reduced-motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 

@@ -118,6 +118,7 @@ Tahap aktif: 3
 - Warna latar dan aksen tidak lagi kuning atau sampanye, atas keputusan pemilik produk. Kedua tema kini diturunkan dari tiga biru logo kabinet, dan cukup diubah di `src/styles/tokens.css`.
 - Gulir roda mouse dan touchpad dihaluskan dengan pustaka Lenis 1.3.32 (MIT), atas izin pemilik produk. Durasi dan jaraknya sama dengan trionn.com. Layar sentuh tetap memakai gulir bawaan, dan gerakan minimal mematikannya.
 - Teks "HIMATIF GLORY" berjalan tetap sekitar 40 piksel per detik seperti trionn.com, tidak lagi dipercepat gulir.
+- Butiran latar dibuat kode di perangkat pengunjung, satu titik tepat satu piksel layar, dan berada di belakang isi. Berkas gambarnya dan skrip pembuatnya dihapus.
 
 ## Hasil pemeriksaan akhir
 

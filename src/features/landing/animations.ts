@@ -3,6 +3,7 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { startGrain } from '@/components/background/grain'
 import { runWhenIdle } from '@/components/motion/idle-queue'
 import { animateReveals } from '@/components/motion/reveal-animation'
 import { startSmoothScroll } from '@/components/motion/smooth-scroll'
@@ -16,8 +17,11 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 /** Urutan persiapan seluruh animasi halaman. Tiap animasi punya berkas sendiri. */
 export default function Animations() {
   useGSAP(() => {
+    const media = gsap.matchMedia()
+    // Butiran latar tidak bergerak, jadi tampil juga saat pengunjung memilih gerakan minimal.
+    media.add('screen', (context) => runWhenIdle([() => context.add(startGrain)]))
     // "screen" membatalkan animasi saat halaman dicetak, supaya tidak ada isi yang hilang.
-    gsap.matchMedia().add('screen and (prefers-reduced-motion: no-preference)', (context) => {
+    media.add('screen and (prefers-reduced-motion: no-preference)', (context) => {
       const jobs = [
         startSmoothScroll,
         animateAbout,
