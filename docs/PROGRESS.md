@@ -93,6 +93,7 @@ Tahap aktif: 3
 - CSP melarang worker. Tanpa aturan ini, skrip yang dipercaya boleh menjalankan worker dari alamat mana pun (temuan ZAP).
 - Panduan rilis, pemantauan, dan pemulihan server di `deploy/README.md`. Perintahnya dijalankan manusia.
 - Nginx uji di GitHub dijalankan tepat sebelum pengujian dan ditunggu sampai menjawab, karena pernah tidak berjalan. Catatannya ditampilkan jika gagal.
+- Nginx uji memakai jaringan kontainer situs, karena port 443 di mesin GitHub kadang sudah terpakai program lain.
 
 ## Hasil pemeriksaan akhir
 
