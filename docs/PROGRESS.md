@@ -85,6 +85,7 @@ Tahap aktif: 3
 - Uji ukuran gambar kini gagal jika tidak menemukan gambar sama sekali.
 - `npm run check:release` mendaftar data contoh dan kolom kosong sebelum rilis.
 - Image untuk Trivy diambil dengan namanya, karena nomor dari Compose tidak dikenali Docker di GitHub.
+- `/api/health` gagal jika `APP_URL` salah tulis, jadi ketahuan saat dipasang di server.
 
 ## Data yang masih memakai contoh
 
