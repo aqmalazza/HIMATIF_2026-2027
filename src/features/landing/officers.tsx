@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/motion/reveal'
 import { Card } from '@/components/ui/card'
 import { ExternalLink } from '@/components/ui/external-link'
 import { ImageBox } from '@/components/ui/image-box'
@@ -34,46 +35,48 @@ function OfficerSummary({ officer }: { officer: Officer }) {
 export function Officers({ officers }: { officers: Officer[] }) {
   return (
     <Section id="pengurus" title="Pengurus inti">
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {officers.map((officer) => {
-          const { name, quote, instagram, linkedin } = officer
-          const hasDetails = quote || instagram || linkedin
-          return (
-            <Card key={`${officer.order} ${name}`}>
-              {hasDetails ? (
-                // <details> bisa dibuka dengan klik, ketuk, dan Enter tanpa JavaScript.
-                <details>
-                  <summary className="cursor-pointer list-none">
-                    <OfficerSummary officer={officer} />
-                    <span className="block px-6 pb-6 text-sm font-semibold text-royal underline">
-                      Kutipan dan kontak
-                    </span>
-                  </summary>
-                  <div className="space-y-3 px-6 pb-6">
-                    {quote && <blockquote>“{quote}”</blockquote>}
-                    {instagram && (
-                      <p>
-                        <ExternalLink href={instagram}>
-                          Instagram<span className="sr-only"> {name}</span>
-                        </ExternalLink>
-                      </p>
-                    )}
-                    {linkedin && (
-                      <p>
-                        <ExternalLink href={linkedin}>
-                          LinkedIn<span className="sr-only"> {name}</span>
-                        </ExternalLink>
-                      </p>
-                    )}
-                  </div>
-                </details>
-              ) : (
-                <OfficerSummary officer={officer} />
-              )}
-            </Card>
-          )
-        })}
-      </ul>
+      <Reveal move="naik" target="ul > li">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {officers.map((officer) => {
+            const { name, quote, instagram, linkedin } = officer
+            const hasDetails = quote || instagram || linkedin
+            return (
+              <Card key={`${officer.order} ${name}`}>
+                {hasDetails ? (
+                  // <details> bisa dibuka dengan klik, ketuk, dan Enter tanpa JavaScript.
+                  <details>
+                    <summary className="cursor-pointer list-none">
+                      <OfficerSummary officer={officer} />
+                      <span className="block px-6 pb-6 text-sm font-semibold text-royal underline">
+                        Kutipan dan kontak
+                      </span>
+                    </summary>
+                    <div className="space-y-3 px-6 pb-6">
+                      {quote && <blockquote>“{quote}”</blockquote>}
+                      {instagram && (
+                        <p>
+                          <ExternalLink href={instagram}>
+                            Instagram<span className="sr-only"> {name}</span>
+                          </ExternalLink>
+                        </p>
+                      )}
+                      {linkedin && (
+                        <p>
+                          <ExternalLink href={linkedin}>
+                            LinkedIn<span className="sr-only"> {name}</span>
+                          </ExternalLink>
+                        </p>
+                      )}
+                    </div>
+                  </details>
+                ) : (
+                  <OfficerSummary officer={officer} />
+                )}
+              </Card>
+            )
+          })}
+        </ul>
+      </Reveal>
     </Section>
   )
 }
