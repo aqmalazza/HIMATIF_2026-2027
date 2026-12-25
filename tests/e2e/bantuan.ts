@@ -5,5 +5,9 @@ export async function showMenu(page: Page) {
   await page
     .locator('#program-kerja')
     .evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
-  await expect(page.getByRole('banner')).not.toHaveAttribute('data-ringkas')
+  const header = page.getByRole('banner')
+  await expect(header).not.toHaveAttribute('data-ringkas')
+  // Diklik saat masih memudar masuk, Playwright mencoba ulang sambil menggulir halaman.
+  const menu = header.locator('.menu-utama, .tombol-menu').filter({ visible: true })
+  await expect(menu).toHaveCSS('opacity', '1')
 }
