@@ -39,6 +39,7 @@ test('LP-02 tiga baris hero masing-masing satu baris dan terlihat tanpa scroll',
   const title = page.getByRole('heading', { level: 1 })
   await expect(title.locator('> span')).toHaveCount(3)
   for (const [width, height] of [
+    [320, 568],
     [360, 640],
     [768, 1024],
     [1366, 768],

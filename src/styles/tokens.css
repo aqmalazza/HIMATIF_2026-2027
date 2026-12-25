@@ -24,8 +24,9 @@
 
   /* Tepi halaman: 16 px di HP, 31 px di tablet, 55 px di laptop, paling lebar 80 px. */
   --spacing-tepi: clamp(1rem, 4vw, 5rem);
-  /* Tiga baris hero selalu muat satu baris masing-masing, dari HP kecil sampai monitor lebar. */
-  --ukuran-hero: min(5vw, 6rem);
+  /* Tiga baris hero selalu muat satu baris masing-masing. Sisakan ruang, karena lebar huruf
+     sedikit berbeda di tiap perangkat. */
+  --ukuran-hero: min(4.9vw, 5.75rem);
   /* Lebar isi. Di monitor yang sangat lebar, isi ikut melebar supaya sisinya tidak kosong. */
   --container-isi: max(108rem, 80vw);
 }
