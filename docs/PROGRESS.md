@@ -84,6 +84,7 @@ Tahap aktif: 3
 - OWASP ZAP baseline memindai situs di setiap push. Temuan High atau Medium menggagalkan pemeriksaan.
 - Uji ukuran gambar kini gagal jika tidak menemukan gambar sama sekali.
 - `npm run check:release` mendaftar data contoh dan kolom kosong sebelum rilis.
+- Image untuk Trivy diambil dengan namanya, karena nomor dari Compose tidak dikenali Docker di GitHub.
 
 ## Data yang masih memakai contoh
 
