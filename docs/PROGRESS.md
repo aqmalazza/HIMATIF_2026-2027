@@ -119,6 +119,7 @@ Tahap aktif: 3
 - Gulir roda mouse dan touchpad dihaluskan dengan pustaka Lenis 1.3.32 (MIT), atas izin pemilik produk. Durasi dan jaraknya sama dengan trionn.com. Layar sentuh tetap memakai gulir bawaan, dan gerakan minimal mematikannya.
 - Teks "HIMATIF GLORY" berjalan tetap sekitar 40 piksel per detik seperti trionn.com, tidak lagi dipercepat gulir.
 - Butiran latar dibuat kode di perangkat pengunjung, satu titik tepat satu piksel layar, dan berada di belakang isi. Berkas gambarnya dan skrip pembuatnya dihapus.
+- Log di latar hero kini berbentuk log debug: detik, tingkat, modul, dan pesan bahasa Inggris. Isinya hiasan dan diatur di `src/features/landing/hero/log-entries.ts`.
 
 ## Hasil pemeriksaan akhir
 

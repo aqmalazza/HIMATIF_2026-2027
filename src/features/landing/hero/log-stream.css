@@ -10,7 +10,7 @@
   contain: strict;
   pointer-events: none;
   user-select: none;
-  font: clamp(0.625rem, 0.5rem + 0.24vw, 0.8125rem) / 2 var(--font-kode);
+  font: clamp(0.75rem, 0.6rem + 0.18vw, 0.8125rem) / 2 var(--font-kode);
   white-space: pre;
   color: var(--color-teks);
   opacity: 0.34;
@@ -22,6 +22,10 @@
   & b {
     font-weight: 400;
     color: var(--color-aksen);
+  }
+
+  & [data-tingkat='WARN'] {
+    color: var(--color-kilau);
   }
 
   [data-tema='cerah'] & {
