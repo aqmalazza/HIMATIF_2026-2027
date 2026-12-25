@@ -18,10 +18,7 @@ export function Marquee({ text }: { text: string }) {
       data-akhir-panggung
       className="relative flex h-[70svh] items-center overflow-hidden md:h-[88svh]"
     >
-      <div
-        data-berjalan
-        className="teks-berjalan flex w-max text-[clamp(5rem,17vw,19rem)] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap"
-      >
+      <div className="teks-berjalan flex w-max text-[clamp(5rem,17vw,19rem)] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap">
         {half(false)}
         {half(true)}
       </div>
