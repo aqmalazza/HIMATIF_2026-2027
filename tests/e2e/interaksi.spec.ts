@@ -57,10 +57,13 @@ test('LP-01 memilih tautan di menu HP menutup menu, dan halaman belakang tidak b
 
 test('LP-08 kartu pengurus bisa dibuka dengan Enter', async ({ page }) => {
   await page.goto('/')
-  const card = page.locator('#pengurus details').first()
+  const cards = page.locator('#pengurus details')
+  // Aktif lagi otomatis setelah kutipan pengurus diisi. Susunan kartunya selalu diuji di tests/unit.
+  test.skip((await cards.count()) === 0, 'Belum ada kutipan atau media sosial pengurus.')
+  const card = cards.first()
   await card.locator('summary').focus()
   await page.keyboard.press('Enter')
-  await expect(card.locator('blockquote')).toBeVisible()
+  await expect(card).toHaveAttribute('open')
 })
 
 test.describe('tanpa JavaScript', () => {

@@ -1,34 +1,34 @@
 [
   {
-    "name": "[CONTOH] Nama Ketua",
-    "position": "Ketua",
+    "name": "Muhammad Aqmal Madani",
+    "position": "Ketua Umum",
     "photo": null,
-    "quote": "[CONTOH] Kutipan singkat dari ketua.",
-    "instagram": "https://example.com/",
-    "linkedin": "https://example.com/",
+    "quote": null,
+    "instagram": null,
+    "linkedin": null,
     "order": 1
   },
   {
-    "name": "[CONTOH] Nama Wakil",
-    "position": "Wakil Ketua",
+    "name": "Muhammad Adzka Fauzan",
+    "position": "Wakil Ketua Umum",
     "photo": null,
-    "quote": "[CONTOH] Kutipan singkat dari wakil ketua.",
+    "quote": null,
     "instagram": null,
     "linkedin": null,
     "order": 2
   },
   {
-    "name": "[CONTOH] Nama Sekretaris",
-    "position": "Sekretaris",
+    "name": "Rianti Nuraeni",
+    "position": "Sekretaris Umum",
     "photo": null,
     "quote": null,
-    "instagram": "https://example.com/",
+    "instagram": null,
     "linkedin": null,
     "order": 3
   },
   {
-    "name": "[CONTOH] Nama Bendahara",
-    "position": "Bendahara",
+    "name": "Gina Sophiaan",
+    "position": "Bendahara Umum",
     "photo": null,
     "quote": null,
     "instagram": null,

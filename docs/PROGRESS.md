@@ -40,6 +40,7 @@ Tahap aktif: 2
 - Isi asli: nama, kontak, dan logo HIMATIF UNINUS.
 - Isi asli: kalimat pengenal dan foto gedung fakultas di hero.
 - Isi asli: profil, kabinet, tahun berdiri, dan jumlah pengurus. Foto bersama masih contoh.
+- Isi asli: nama dan jabatan empat pengurus inti, tanpa NIM.
 
 ## Data yang masih memakai contoh
 
@@ -50,7 +51,7 @@ Nilai di bawah tidak bisa diberi awalan, jadi harus diperiksa satu per satu di T
 - `programs.json`: status dan tanggal mulai. Satu item sengaja tidak terbit untuk menguji DTA-02.
 - `events.json`: tanggal dan jam. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section tampil kosong.
 - `projects.json`: tahun, teknologi, dan tautan.
-- `officers.json`: jabatan, urutan, dan tautan media sosial.
+- `officers.json`: nama dan jabatan sudah asli. Foto, kutipan, dan media sosial belum ada.
 - `posts.json`: kategori, tanggal, dan tautan.
 - Semua gambar kosong (`null`) dan tampil sebagai kotak netral.
 
