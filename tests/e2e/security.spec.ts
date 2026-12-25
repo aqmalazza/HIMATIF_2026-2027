@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 const nonceOf = (csp: string | undefined) => csp?.match(/script-src [^;]*'nonce-([^']+)'/)?.[1]
 
-for (const path of ['/', '/alamat-yang-tidak-ada']) {
+for (const path of ['/', '/alamat-yang-tidak-ada', '/images/tidak-ada.webp']) {
   test(`SEC-01 ${path} memakai nonce baru di setiap permintaan`, async ({ request }) => {
     const nonces: string[] = []
     for (let i = 0; i < 2; i++) {
@@ -22,6 +22,7 @@ for (const path of ['/', '/alamat-yang-tidak-ada']) {
 test('CSP produksi tidak mengizinkan eval atau skrip sisipan', async ({ request }) => {
   const csp = (await request.get('/')).headers()['content-security-policy'] ?? ''
   expect(csp).toContain("default-src 'none'")
+  expect(csp).toContain("worker-src 'none'")
   expect(csp).not.toContain('unsafe-eval')
   expect(csp).not.toMatch(/script-src [^;]*unsafe-inline/)
   expect(csp).not.toMatch(/style-src [^;]*unsafe-inline/)
@@ -66,4 +67,12 @@ test('halaman berjalan tanpa pelanggaran CSP, tetapi skrip sisipan ditolak', asy
   })
   expect(ran).toBe(false)
   expect(violations.length).toBeGreaterThan(0)
+})
+
+test('security.txt memuat email pelaporan dan belum kedaluwarsa', async ({ request }) => {
+  const response = await request.get('/.well-known/security.txt')
+  expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8')
+  const text = await response.text()
+  expect(text).toMatch(/^Contact: mailto:\S+@\S+$/m)
+  expect(Date.parse(text.match(/^Expires: (.+)$/m)![1]!)).toBeGreaterThan(Date.now())
 })

@@ -38,7 +38,7 @@ export function Events({ events, now, instagram }: EventsProps) {
           </ul>
         </Reveal>
       ) : (
-        <p className="rounded-kartu bg-latar-lembut p-6 text-lg md:p-10">
+        <p className="rounded-kartu border border-garis bg-latar p-6 text-lg md:p-10">
           Belum ada kegiatan terjadwal.
           {instagram && (
             <>

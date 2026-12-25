@@ -12,6 +12,8 @@ export function proxy(request: NextRequest) {
     "font-src 'self'",
     "connect-src 'self'",
     "manifest-src 'self'",
+    // Tanpa baris ini, 'strict-dynamic' mengizinkan worker dari alamat mana pun.
+    "worker-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
     "frame-ancestors 'none'",
@@ -28,5 +30,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|images/|favicon.ico).*)'],
+  // images/ sengaja tidak dikecualikan, supaya halaman 404 di alamat itu juga membawa CSP.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 }

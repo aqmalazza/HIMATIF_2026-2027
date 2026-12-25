@@ -6,7 +6,7 @@ Tahap aktif: 3
 | --- | --- | --- |
 | 1. Fondasi dan kerangka | Selesai | Ya, 25 Desember 2026 |
 | 2. Isi, desain, dan animasi | Selesai, sebagian isi masih contoh | Belum. Pemilik produk meminta langsung lanjut ke Tahap 3 pada 25 Desember 2026 |
-| 3. Keamanan, mutu, dan rilis | Dikerjakan | Belum |
+| 3. Keamanan, mutu, dan rilis | Kode selesai. Rilis menunggu data asli dan server | Belum |
 
 ## Perubahan di tahap aktif
 
@@ -66,6 +66,61 @@ Tahap aktif: 3
 - Isi contoh: jam sekretariat dan lima media sosial. Tautan peta mencari alamat asli kampus di Google Maps.
 - Isi contoh: kutipan, Instagram, dan LinkedIn pengurus inti, supaya kartunya bisa dibuka.
 - Program contoh yang tidak terbit dihapus dari isi situs. DTA-02 tetap diuji dengan data di `tests/fixtures/`.
+- Pustaka pengolah gambar tertinggal dari hasil build, sehingga foto asli dikirim tanpa diperkecil. Sekarang disertakan dan ukurannya diuji.
+- Foto hero di HP memakai versi lebih kecil dan dimuat lebih dulu.
+- GSAP dimuat setelah halaman tampil, jadi tidak menunda isi utama. Gerakannya tidak berubah.
+- Kata panjang dan alamat email dipatahkan. Judul 120 karakter diuji di lebar 360, 768, 1024, dan 1440 px.
+- Kotak "Belum ada kegiatan terjadwal" terlihat di semua latar.
+- Halaman 404 di bawah `/images/` kini membawa CSP. Aturannya lebih ketat dari contoh di PRD.
+- Ikon situs untuk browser, Android, dan iPhone, dibuat dari logo himpunan.
+- Gambar bagikan 1200 x 630 untuk WhatsApp dan media sosial. Alamat situs dibaca dari `APP_URL` (K-05).
+- `sitemap.xml`, `robots.txt`, dan alamat kanonik mengikuti `APP_URL` tanpa build ulang.
+- `/.well-known/security.txt` berisi email himpunan untuk melaporkan celah.
+- Dockerfile: pengguna biasa, tanpa npm di image akhir, dan hanya berkas yang dibutuhkan yang masuk.
+- Docker Compose sesuai PRD bagian 6. `APP_URL` wajib diisi di `deploy/.env`.
+- Contoh Nginx sesuai PRD bagian 6, ditambah HTTP/2. HSTS dimulai dari 300 detik.
+- GitHub Actions menjalankan kontainer di belakang Nginx dengan HTTPS, lalu mengujinya di Chromium dan WebKit.
+- Trivy memindai image di setiap push. Celah High atau Critical yang sudah punya perbaikan menggagalkan pemeriksaan.
+- OWASP ZAP baseline memindai situs di setiap push. Temuan High atau Medium menggagalkan pemeriksaan.
+- Uji ukuran gambar kini gagal jika tidak menemukan gambar sama sekali.
+- `npm run check:release` mendaftar data contoh dan kolom kosong sebelum rilis.
+- Image untuk Trivy diambil dengan namanya, karena nomor dari Compose tidak dikenali Docker di GitHub.
+- `/api/health` gagal jika `APP_URL` salah tulis, jadi ketahuan saat dipasang di server.
+- Komentar aturan CSP untuk `/images/` diperjelas.
+- Temuan Trivy ditulis satu baris per celah, supaya terbaca di ringkasan GitHub.
+- Tiga celah High di paket Alpine ditutup dengan memasang pembaruannya saat image dibangun.
+- Ringkasan ZAP memuat penjelasan tiap temuan, supaya penyebabnya langsung terbaca.
+- CSP melarang worker. Tanpa aturan ini, skrip yang dipercaya boleh menjalankan worker dari alamat mana pun (temuan ZAP).
+- Panduan rilis, pemantauan, dan pemulihan server di `deploy/README.md`. Perintahnya dijalankan manusia.
+
+## Hasil pemeriksaan akhir
+
+Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lighthouse dijalankan empat kali.
+
+| Pemeriksaan | Syarat | Hasil |
+| --- | --- | --- |
+| Lighthouse HP, Performance | Minimal 85 | 87 sampai 90 |
+| Lighthouse HP, Accessibility dan SEO | Minimal 95 | 100 dan 100 |
+| LCP di HP | Maksimal 2,5 detik | 1,0 sampai 1,8 detik |
+| CLS | Maksimal 0,1 | 0 |
+| Berat halaman di HP | Maksimal 1,5 MB | 291 KiB |
+| Pengujian otomatis di Chromium dan WebKit | Lulus | Lulus, termasuk lewat kontainer dan Nginx |
+| Keyboard | Semua bisa dipakai, fokus terlihat | Lulus di 360 dan 1366 px |
+| axe | Tanpa pelanggaran | 0 di 360, 768, 1366 px, dan halaman 404 |
+| Mozilla HTTP Observatory | A | A+ di komputer pengembang |
+| OWASP ZAP baseline | Tanpa High atau Medium | Tidak ada. Satu temuan Medium tentang worker sudah ditutup |
+| Trivy dan `npm audit` | Tanpa High atau Critical | Tidak ada. Tiga celah High di paket bawaan Alpine sudah ditutup |
+| POST ke `/` | 405 | 405 |
+| Gambar dari situs lain | 400 | 400 |
+| Konsol browser | Tanpa pelanggaran CSP | Lulus |
+
+## Yang menunggu manusia
+
+- Ganti semua data contoh, lalu jalankan `npm run check:release` sampai lulus.
+- Pastikan alamat situs (K-05) dan jenis akses server (K-04), lalu ikuti `deploy/README.md`.
+- Setelah tayang: SSL Labs, Mozilla HTTP Observatory, pemindaian port dari luar, serta coba di Chrome Android dan Safari iPhone.
+- Lindungi branch `main` (SEC-16), aktifkan pemindaian rahasia dan peringatan pustaka di GitHub (SEC-17), dan pakai verifikasi dua langkah (SEC-15).
+- Simpan salinan `bahan/` di tempat lain, karena isinya tidak ikut ke repositori.
 
 ## Data yang masih memakai contoh
 
@@ -98,9 +153,14 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 ## Pertanyaan untuk pemilik produk
 
 - Lihat "Data yang belum lengkap" di atas.
+- Foto hero memuat spanduk bergambar tangan yang menggerakkan lima tokoh berjaket Senat dan himpunan seperti boneka tali. Tetap dipakai atau diganti?
 
 ## Catatan untuk tahap berikutnya
 
 - ESLint 9 sudah tidak didukung pembuatnya. Naikkan versinya setelah plugin `eslint-config-next` mendukung ESLint 10.
 - Node.js di komputer pengembang masih versi 24. GitHub Actions sudah memakai versi 26 sesuai PRD.
 - CSP produksi mengalihkan permintaan ke HTTPS, jadi hasil build perlu HTTPS jika dibuka dari HP.
+- Lighthouse bisa menampilkan `NO_NAVSTART` karena header `Cross-Origin-Opener-Policy`. Header itu wajib menurut PRD, jadi tetap dipasang. Ukur lewat Nginx yang menyembunyikan header itu hanya untuk pengukuran.
+- CSP lebih ketat dari contoh di PRD: worker dilarang (`worker-src 'none'`) dan `/images/` tidak dikecualikan.
+- Nginx memakai HTTP/2, tambahan dari contoh di PRD, supaya halaman lebih cepat di jaringan seluler.
+- Hapus `outputFileTracingIncludes` di `next.config.ts` setelah Next.js memperbaiki [masalah 97973](https://github.com/vercel/next.js/issues/97973). `tests/e2e/gambar.spec.ts` akan gagal jika dihapus terlalu cepat.

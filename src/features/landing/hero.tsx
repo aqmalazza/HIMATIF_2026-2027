@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { HeroMotion } from '@/components/motion/hero-motion'
 import { ButtonLink } from '@/components/ui/button-link'
 import type { Landing, Site } from '@/server/content'
 
@@ -12,7 +11,7 @@ export function Hero({ site, landing, showPrograms }: HeroProps) {
       className="di-atas-navy relative isolate overflow-hidden bg-navy text-white"
     >
       {landing.heroImage && (
-        <HeroMotion>
+        <div data-latar-hero aria-hidden="true" className="absolute inset-0 -z-10">
           {/* Dua lengkung di belakang foto mengikuti bentuk berlapis di logo kabinet. */}
           <div
             data-lengkung="luar"
@@ -29,14 +28,15 @@ export function Hero({ site, landing, showPrograms }: HeroProps) {
                 alt=""
                 fill
                 preload
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 75vw, 50vw"
                 className="object-cover"
               />
             </div>
             {/* Di layar kecil teks berada di atas foto, jadi foto digelapkan. */}
             <div className="absolute inset-0 bg-navy/80 lg:hidden" />
           </div>
-        </HeroMotion>
+        </div>
       )}
       <div className="mx-auto flex max-w-6xl flex-col justify-center px-4 py-10 sm:py-20 lg:min-h-[38rem]">
         <div className="space-y-4 sm:space-y-6 lg:max-w-[26rem] xl:max-w-[29rem]">

@@ -1,5 +1,6 @@
 import { Footer } from '@/components/layout/footer'
 import { Navbar } from '@/components/layout/navbar'
+import { Motion } from '@/components/motion/motion'
 import type { LandingData } from '@/server/content'
 import { About } from './about'
 import { Events } from './events'
@@ -32,6 +33,7 @@ export function LandingPage({ data }: { data: LandingData }) {
         )}
       </main>
       <Footer site={data.site} links={links} year={formatYear(data.now)} />
+      <Motion />
     </>
   )
 }

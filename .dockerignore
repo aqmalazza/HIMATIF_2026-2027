@@ -1,0 +1,11 @@
+# Hanya berkas yang dibutuhkan untuk build yang masuk, jadi bahan/ dan .env tidak pernah ikut.
+*
+!content
+!public
+!scripts
+!src
+!next.config.ts
+!package.json
+!package-lock.json
+!postcss.config.mjs
+!tsconfig.json

@@ -19,6 +19,9 @@ const config: NextConfig = {
   // Pengingat celah keamanan tetap ada lewat npm audit di GitHub Actions.
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // Pustaka gambar milik sharp 0.35 tertinggal dari hasil build (vercel/next.js#97973).
+  // Tanpa baris ini, gambar asli dikirim ke pengunjung tanpa diperkecil.
+  outputFileTracingIncludes: { '/*': ['./node_modules/@img/**/*'] },
   images: {
     localPatterns: [{ pathname: '/images/**', search: '' }],
     remotePatterns: [],
