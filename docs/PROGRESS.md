@@ -80,6 +80,7 @@ Tahap aktif: 3
 - Docker Compose sesuai PRD bagian 6. `APP_URL` wajib diisi di `deploy/.env`.
 - Contoh Nginx sesuai PRD bagian 6, ditambah HTTP/2. HSTS dimulai dari 300 detik.
 - GitHub Actions menjalankan kontainer di belakang Nginx dengan HTTPS, lalu mengujinya di Chromium dan WebKit.
+- Trivy memindai image di setiap push. Celah High atau Critical yang sudah punya perbaikan menggagalkan pemeriksaan.
 
 ## Data yang masih memakai contoh
 

@@ -86,7 +86,13 @@ jobs:
       - run: npm run test:e2e
       - name: Pastikan kontainer tidak mencatat galat
         run: if docker compose logs --no-color web | grep --ignore-case --extended-regexp 'error|erofs|eacces'; then exit 1; fi
-
+      - name: Pindai image dengan Trivy (SEC-18)
+        run: |
+          docker save "$(docker compose images --quiet web)" --output image.tar
+          docker run --rm --volume "$PWD/image.tar:/image.tar:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --input /image.tar --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --exit-code 1 2>&1 | tee catatan/trivy.txt
       # Catatan ditampilkan di halaman ringkasan, jadi penyebabnya terbaca tanpa membuka log.
       - name: Tampilkan catatan jika gagal
         if: failure()
