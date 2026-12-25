@@ -115,6 +115,7 @@ Tahap aktif: 3
 - Baris nama himpunan terlipat di Linux pada lebar 320 px setelah hurufnya ditebalkan. Ukurannya diperkecil sedikit.
 - Log berjalan baru disusun sesaat setelah hero tampil, jadi tidak menunda pembukaan halaman.
 - Struktur berkas dirapikan: komponen, gaya, dan animasi tiap bagian halaman berada di satu folder. Header dan urutan animasi dipecah menjadi berkas kecil. ESLint menolak komponen bersama yang bergantung pada halaman.
+- Warna latar dan aksen tidak lagi kuning atau sampanye, atas keputusan pemilik produk. Kedua tema kini diturunkan dari tiga biru logo kabinet, dan cukup diubah di `src/styles/tokens.css`.
 
 ## Hasil pemeriksaan akhir
 
