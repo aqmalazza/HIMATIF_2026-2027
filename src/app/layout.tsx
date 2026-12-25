@@ -11,7 +11,7 @@ import './globals.css'
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
 
 // Bilah alamat di HP mengikuti warna latar halaman. Tombol tema menggantinya saat tema berubah.
-export const viewport: Viewport = { themeColor: '#08091c' }
+export const viewport: Viewport = { themeColor: '#08080f' }
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite()

@@ -2,7 +2,7 @@
 export function Marquee({ text }: { text: string }) {
   const half = (hidden: boolean) => (
     <div aria-hidden={hidden} className="flex shrink-0">
-      {[0, 1, 2].map((index) => (
+      {[0, 1].map((index) => (
         <span key={index} aria-hidden={index > 0} className="flex shrink-0 items-center">
           {text}
           <svg viewBox="0 0 20 20" aria-hidden="true" className="mx-[0.45em] w-[0.3em] opacity-60">
@@ -20,7 +20,7 @@ export function Marquee({ text }: { text: string }) {
     >
       <div
         data-berjalan
-        className="teks-berjalan flex w-max text-[clamp(5rem,17vw,19rem)] leading-none font-medium tracking-[-0.055em] whitespace-nowrap"
+        className="teks-berjalan flex w-max text-[clamp(5rem,17vw,19rem)] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap"
       >
         {half(false)}
         {half(true)}

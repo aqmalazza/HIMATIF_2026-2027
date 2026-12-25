@@ -1,7 +1,7 @@
 /*
- * Token tampilan. Tema bawaannya malam: biru tengah malam yang diturunkan dari navy HIMATIF, teks
- * platinum, dan garis tipis. Warna logo hanya dipakai untuk hiasan kecil dan penanda, supaya
- * kedua logo tetap paling menonjol. Desain cukup diganti di berkas ini.
+ * Token tampilan. Tema bawaannya malam: onyx dengan cahaya safir dan perunggu. Tema cerahnya
+ * mutiara dengan cahaya sampanye. Aksennya emas sampanye, supaya biru kedua logo tetap paling
+ * menonjol. Desain cukup diganti di berkas ini.
  */
 @theme {
   /* Warna dari dokumen filosofi logo kabinet. */
@@ -9,37 +9,48 @@
   --color-langit: #2ba4ff;
   --color-cyan: #00d8f0;
 
-  --color-latar: #08091c;
-  --color-panel: #0f1130;
-  --color-navy: #0d0f3e;
-  --color-teks: #ecebf1;
-  --color-teks-lembut: #a5a6be;
-  --color-garis: #262949;
-  --color-fokus: var(--color-cyan);
+  --color-latar: #08080f;
+  --color-panel: #12121e;
+  --color-navy: #171a35;
+  --color-teks: #f0ece4;
+  --color-teks-lembut: #a8a5b0;
+  --color-garis: #2a2934;
+  --color-aksen: #dcc08c;
+  --color-kilau: #fffaf0;
+  --color-fokus: var(--color-aksen);
+
+  /* Cahaya di latar. */
+  --color-cahaya-1: #1d2560;
+  --color-cahaya-2: #46301c;
+  --color-cahaya-3: #100f2b;
 
   --font-utama: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  /* Huruf kode bawaan perangkat, jadi tidak ada unduhan tambahan. */
+  --font-kode: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
   --radius-kartu: 0.25rem;
   --spacing-navbar: 4.5rem;
 
-  /* Tepi halaman: 16 px di HP, 31 px di tablet, 55 px di laptop, paling lebar 80 px. */
-  --spacing-tepi: clamp(1rem, 4vw, 5rem);
-  /* Tiga baris hero selalu muat satu baris masing-masing. Sisakan ruang, karena lebar huruf
-     sedikit berbeda di tiap perangkat. */
-  --ukuran-hero: min(4.9vw, 5.75rem);
+  /* Tepi halaman: 16 px di HP, 20 px di tablet, 34 px di laptop, paling lebar 56 px. */
+  --spacing-tepi: clamp(1rem, 2.5vw, 3.5rem);
   /* Lebar isi. Di monitor yang sangat lebar, isi ikut melebar supaya sisinya tidak kosong. */
-  --container-isi: max(108rem, 80vw);
+  --container-isi: max(112rem, 86vw);
 }
 
-/* Tema cerah: abu-abu platinum dengan tinta navy. Dipilih lewat tombol di header. */
+/* Tema cerah. Dipilih lewat tombol di header. */
 [data-tema='cerah'] {
-  --color-latar: #e8e9f0;
-  --color-panel: #dadce7;
-  --color-navy: #cdd0e1;
-  --color-teks: #0b0c2a;
-  --color-teks-lembut: #50526f;
-  --color-garis: #c0c3d5;
-  --color-fokus: var(--color-royal);
+  --color-latar: #efece7;
+  --color-panel: #e2ddd5;
+  --color-navy: #d3d1dc;
+  --color-teks: #10112b;
+  --color-teks-lembut: #55535f;
+  --color-garis: #cbc5bb;
+  --color-aksen: #7d5a22;
+  --color-kilau: #c79a4e;
+
+  --color-cahaya-1: #c3cbec;
+  --color-cahaya-2: #e9d3ad;
+  --color-cahaya-3: #ffffff;
 }
 
 /* Di kertas, warna dibalik supaya teks tetap terbaca dan hemat tinta. */
@@ -52,5 +63,6 @@
     --color-teks: #0c0d3d;
     --color-teks-lembut: #4b4e7a;
     --color-garis: #c9cde4;
+    --color-aksen: #0c0d3d;
   }
 }

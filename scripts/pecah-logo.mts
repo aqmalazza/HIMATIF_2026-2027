@@ -1,27 +1,29 @@
 /*
- * Memecah kedua logo SVG menjadi kepingan untuk animasi bongkar pasang di hero.
+ * Memecah kedua logo SVG menjadi kepingan 3D untuk animasi bongkar pasang di hero.
  * Jalankan ulang hanya jika logonya berganti: node scripts/pecah-logo.mts
  */
 import { readFileSync, writeFileSync } from 'node:fs'
+import earcut from 'earcut'
 
 type Point = [number, number]
 type Ring = Point[]
-type Shape = {
-  /** Garis luar dan lubangnya, tiap cincin berupa [x, y, x, y, ...]. */
-  p: number[][]
-  /** Isi dan garis: nomor warna di `colors`. */
-  f?: number
-  s?: number
-  w?: number
-  /** Tembus pandang. */
-  a?: number
-  /** Garis terbuka, bukan bidang. */
-  o?: 1
-  /** Gradasi: x0, y0, warna0, x1, y1, warna1. */
-  g?: number[]
+/** Bahan: 0 enamel mengilap, 1 logam, 2 kaca. */
+type Material = 0 | 1 | 2
+/** Satu bidang yang ditebalkan. `z` = tinggi muka depannya, `d` = tebal, `b` = lebar tepi miring. */
+type Part = {
+  z: number
+  d: number
+  b: number
+  m: Material
+  /** Nomor warna di `colors`, atau gradasi: x0, y0, warna0, x1, y1, warna1. */
+  c: number | number[]
+  /** Garis luar lalu lubangnya, tiap cincin berupa [x, y, x, y, ...]. */
+  r: number[][]
+  /** Segitiga muka depan: nomor titik, berurutan dari cincin pertama. */
+  t: number[]
 }
-/** `z` = lapisan (makin besar makin depan), `d` = tebal. */
-type Piece = { z: number; d: number; s: Shape[] }
+/** Benda kaku yang bergerak sendiri. Bagian pertama adalah badannya, sisanya menempel di atasnya. */
+type Body = Part[]
 
 const colors: string[] = []
 const color = (hex: string) => {
@@ -113,8 +115,53 @@ function cut(r: Ring, a: number, b: number, c: number): Ring {
   })
 }
 
-const pack = (r: Ring, tolerance = 0.7) =>
-  simplify(r, tolerance).flatMap(([x, y]) => [Math.round(x * 2) / 2, Math.round(y * 2) / 2])
+const area = (r: Ring) =>
+  r.reduce((sum, [x, y], i) => {
+    const [nx, ny] = r[(i + 1) % r.length]!
+    return sum + (x * ny - nx * y) / 2
+  }, 0)
+
+/** Merapikan cincin: titik berlebih dibuang, dan arahnya diseragamkan (lubang berlawanan arah). */
+function tidy(ring: Ring, hole: boolean, tolerance: number): Ring {
+  const points = simplify(ring, tolerance)
+    .map(([x, y]): Point => [Math.round(x * 2) / 2, Math.round(y * 2) / 2])
+    .filter(([x, y], i, all) => {
+      const [px, py] = all[(i + all.length - 1) % all.length]!
+      return Math.hypot(x - px, y - py) > 0.6
+    })
+  return area(points) > 0 === hole ? points.reverse() : points
+}
+
+type Style = Omit<Part, 'r' | 't'>
+function part(rings: Ring[], style: Style, tolerance = 0.5): Part {
+  const r = rings.map((ring, i) => tidy(ring, i > 0, tolerance)).filter((ring) => ring.length > 2)
+  const holes = r.slice(0, -1).map((_, i) => r.slice(0, i + 1).flat().length)
+  return { ...style, r: r.map((ring) => ring.flat()), t: earcut(r.flat(2), holes) }
+}
+
+/** Mengubah garis menjadi pita selebar `width`. */
+function ribbon(line: Ring, width: number, closed: boolean): Ring[] {
+  const p = line.filter(([x, y], i) => {
+    const [px, py] = line[i - 1] ?? (closed ? line.at(-1)! : [Infinity, 0])
+    return Math.hypot(x - px, y - py) > 0.01
+  })
+  const normal = (i: number): Point | undefined => {
+    if (!closed && (i < 0 || i >= p.length - 1)) return
+    const [a, b] = [p[(i + p.length) % p.length]!, p[(i + 1) % p.length]!]
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+    return [(b[1] - a[1]) / length, (a[0] - b[0]) / length]
+  }
+  const side = (sign: number) =>
+    p.map(([x, y], i): Point => {
+      const next = normal(i) ?? normal(i - 1)!
+      const before = normal(i - 1) ?? next
+      const miter = ((sign * width) / 2) * (1 / (1 + before[0] * next[0] + before[1] * next[1]))
+      return [x + (before[0] + next[0]) * miter, y + (before[1] + next[1]) * miter]
+    })
+  const [left, right] = [side(1), side(-1)]
+  if (!closed) return [[...left, ...right.reverse()]]
+  return Math.abs(area(left)) > Math.abs(area(right)) ? [left, right] : [right, left]
+}
 
 const arc = (cx: number, cy: number, radius: number, from: number, to: number, steps: number) =>
   Array.from({ length: steps + 1 }, (_, i): Point => {
@@ -122,19 +169,19 @@ const arc = (cx: number, cy: number, radius: number, from: number, to: number, s
     return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
   })
 
-function sectors(inner: number, outer: number, count: number, turn: number, f: number, z: number) {
-  return Array.from({ length: count }, (_, i): Piece => {
+/** Cincin atau piringan logo HIMATIF, dibagi rata menjadi beberapa juring. */
+function sectors(inner: number, outer: number, count: number, turn: number, style: Style) {
+  return Array.from({ length: count }, (_, i): Body => {
     const from = turn + (i * 2 * Math.PI) / count
     const to = from + (2 * Math.PI) / count
-    const steps = Math.ceil(64 / count)
+    const steps = Math.ceil(96 / count)
     const back = inner ? arc(570, 570, inner, to, from, steps) : [[570, 570] as Point]
-    return {
-      z,
-      d: 34,
-      s: [{ p: [pack([...arc(570, 570, outer, from, to, steps), ...back], 0.3)], f }],
-    }
+    return [part([[...arc(570, 570, outer, from, to, steps), ...back]], style, 0.05)]
   })
 }
+
+const centre = (ring: Ring) =>
+  [0, 1].map((k) => ring.reduce((sum, p) => sum + p[k]!, 0) / ring.length) as Point
 
 type Path = { d: string; get: (name: string) => string | undefined }
 const pathsOf = (file: string): Path[] =>
@@ -143,79 +190,118 @@ const pathsOf = (file: string): Path[] =>
     return { d: get('d')!, get }
   })
 
-function himatif(): Piece[] {
+const LETTER: Style = { z: 13, d: 14, b: 3, m: 1, c: WHITE }
+const CIRCUIT: Style = { z: 14, d: 15, b: 2, m: 1, c: WHITE }
+const TRACE: Style = { z: 43, d: 6, b: 1.5, m: 0, c: NAVY }
+
+function himatif(): Body[] {
   // 0 lingkaran, 1 salinan untuk mask, 2 cincin putih; sisanya isi logo sesuai urutan di berkas.
   const paths = pathsOf('public/images/logo-himatif.svg')
   const at = (start: string) => {
-    const found = paths.filter((path) => path.d.startsWith(start))
-    if (!found.length) throw new Error(`Bagian logo tidak ditemukan: ${start}`)
-    return found[0]!
+    const found = paths.find((path) => path.d.startsWith(start))
+    if (!found) throw new Error(`Bagian logo tidak ditemukan: ${start}`)
+    return found
   }
-  const lines = (start: string, s: number, z: number, clip = Infinity): Piece[] =>
-    flatten(at(start).d).map(({ ring }) => ({
-      z,
-      d: 0,
-      s: [{ p: [pack(ring.map(([x, y]): Point => [x, Math.min(y, clip)]))], s, w: 6, o: 1 }],
-    }))
-  const node = (start: string, s: number, z: number, f?: number): Piece => ({
-    z,
-    d: 0,
-    s: [{ p: [pack(flatten(at(start).d)[0]!.ring)], s, w: 6, f }],
-  })
+  const enamel: Style = { z: 0, d: 120, b: 5, m: 0, c: NAVY }
+  const rim = sectors(537, 570, 6, 0.2, { z: 18, d: 156, b: 9, m: 1, c: WHITE })
+  const band = sectors(331, 537, 8, 0.05, enamel)
+  const core = sectors(0, 331, 5, 0.4, enamel)
 
+  // Tulisan melingkar menempel di juring tempatnya. Cincin di dalam huruf lain adalah lubangnya.
+  const glyphs = flatten(paths.at(-1)!.d).map(({ ring }) => ring)
+  for (const ring of glyphs.filter((r) => !glyphs.some((o) => o !== r && contains(o, r[0]!)))) {
+    const holes = glyphs.filter((r) => r !== ring && contains(ring, r[0]!))
+    const [x, y] = centre(ring)
+    const turn = (Math.atan2(y - 570, x - 570) - 0.05 + 4 * Math.PI) % (2 * Math.PI)
+    band[Math.floor((turn / (2 * Math.PI)) * band.length)]!.push(
+      part([ring, ...holes], LETTER, 0.9),
+    )
+  }
+
+  // Jalur sirkuit putih di kiri dan kanan bohlam.
+  const circuits: [Body, Body] = [[], []]
+  for (const start of [
+    'M330.074',
+    'M340.366',
+    'M820.218',
+    'M371.777 723.78C',
+    'M788.807',
+    'M379.463 870.475C',
+    'M781.121',
+  ])
+    for (const { ring, closed } of flatten(at(start).d))
+      circuits[centre(ring)[0] < 570 ? 0 : 1].push(part(ribbon(ring, 7, closed), CIRCUIT))
+
+  // Bohlam diiris mendatar. Jalur di atasnya ikut terpotong di tempat yang sama.
   const bulb = flatten(at('M570 255.891').d)[0]!.ring
   const cuts = [250, 400, 520, 640, 800]
-  const bulbSlices = cuts.slice(1).map((bottom, i): Piece => {
-    const slice = cut(cut(bulb, 0, 1, cuts[i]!), 0, -1, -bottom)
-    return { z: 24, d: 22, s: [{ p: [pack(slice)], f: WHITE }] }
+  const traces = ['M484.989', 'M471.223', 'M484.589', 'M570 451.374', 'M533.911 725.584']
+    .flatMap((start) => flatten(at(start).d))
+    .map(({ ring }) => ring)
+  const nodes = ['M484.99 ', 'M662.761', 'M569.999', 'M464.405', 'M675.594', 'M477.771', 'M662.227']
+    .flatMap((start) => flatten(at(start).d))
+    .map(({ ring }) => ring)
+  const slices = cuts.slice(1).map((bottom, i): Body => {
+    const top = cuts[i]!
+    const inside = ([, y]: Point) => y >= top && y <= bottom
+    const slice = cut(cut(bulb, 0, 1, top), 0, -1, -bottom)
+    const clipped = traces.flatMap((line) => {
+      const out: Ring[] = []
+      line.slice(1).forEach((q, k) => {
+        const p = line[k]!
+        const [a, b] = [p, q].map(([x, y]): Point => [x, Math.min(bottom, Math.max(top, y))])
+        if ((p[1] === q[1] && !inside(p)) || Math.hypot(a![0] - b![0], a![1] - b![1]) < 1) return
+        const last = out.at(-1)?.at(-1)
+        if (last && last[0] === a![0] && last[1] === a![1]) out.at(-1)!.push(b!)
+        else out.push([a!, b!])
+      })
+      return out
+    })
+    return [
+      part([slice], { z: 38, d: 42, b: 5, m: 1, c: WHITE }),
+      ...clipped.map((line) => part(ribbon(line, 7, false), TRACE)),
+      ...nodes
+        .filter((ring) => inside(centre(ring)))
+        .flatMap((ring) => [
+          part([ring], { ...TRACE, z: 44, b: 1 }),
+          part(ribbon(ring, 7, true), { ...TRACE, z: 46, d: 8, b: 1.5 }),
+        ]),
+    ]
   })
 
-  // Tulisan melingkar: cincin yang berada di dalam huruf lain adalah lubangnya.
-  const glyphs = flatten(paths.at(-1)!.d).map(({ ring }) => ring)
-  const outer = glyphs.filter((r) => !glyphs.some((o) => o !== r && contains(o, r[0]!)))
-  const letters = outer.map((ring): Piece => {
-    const holes = glyphs.filter((r) => r !== ring && contains(ring, r[0]!))
-    return { z: 22, d: 16, s: [{ p: [ring, ...holes].map((r) => pack(r, 1.5)), f: WHITE }] }
-  })
-
+  // Cip di tengah bohlam.
   const chip = ['M624.468', 'M616.782', 'M547.945', 'M602.881', 'M554.294', 'M579.089']
-  const chipShapes = chip.flatMap((start): Shape[] => {
+  const chipParts = chip.flatMap((start, i): Part[] => {
     const path = at(start)
     const width = Number(path.get('stroke-width') ?? 0)
     const fill = path.get('fill')
-    return flatten(path.d).map(({ ring, closed }) => ({
-      p: [pack(ring, 0.4)],
-      ...(fill && { f: color(fill === 'white' ? '#ffffff' : fill) }),
-      ...(width && { s: NAVY, w: width }),
-      ...(!closed && { o: 1 as const }),
-    }))
+    const z = 62 + i * 2.5
+    return flatten(path.d).flatMap(({ ring, closed }) => [
+      ...(fill
+        ? [
+            part(
+              [ring],
+              {
+                z,
+                d: i ? 3 : 28,
+                b: i ? 0.6 : 4,
+                m: fill === 'white' ? 1 : 0,
+                c: color(fill === 'white' ? '#ffffff' : fill),
+              },
+              0.3,
+            ),
+          ]
+        : []),
+      ...(width
+        ? [part(ribbon(ring, width + 1, closed), { z: z + 1, d: 3, b: 0.4, m: 0, c: NAVY }, 0.3)]
+        : []),
+    ])
   })
 
-  return [
-    ...sectors(538, 570, 9, 0.2, WHITE, 0),
-    ...sectors(330, 541, 11, 0.05, NAVY, 0),
-    ...sectors(0, 332, 7, 0.4, NAVY, 0),
-    ...letters,
-    ...bulbSlices,
-    ...lines('M330.074 671.785', WHITE, 22),
-    ...[
-      'M340.366',
-      'M820.218',
-      'M371.777 723.78C',
-      'M788.807',
-      'M379.463 870.475C',
-      'M781.121',
-    ].map((start) => node(start, WHITE, 24)),
-    ...['M484.989', 'M471.223', 'M484.589', 'M570 451.374'].flatMap((s) => lines(s, NAVY, 40)),
-    ...lines('M533.911 725.584', NAVY, 40, 788),
-    ...['M484.99 ', 'M662.761', 'M569.999', 'M464.405', 'M675.594', 'M477.771', 'M662.227'].map(
-      (s) => node(s, NAVY, 42, WHITE),
-    ),
-    { z: 50, d: 26, s: chipShapes },
-  ]
+  return [...rim, ...band, ...core, ...circuits, ...slices, chipParts]
 }
 
-function kabinet(): Piece[] {
+function kabinet(): Body[] {
   const [arm0, arm1, arm2, rhombus, middle, bottom] = pathsOf('public/images/logo-kabinet.svg') as [
     Path,
     Path,
@@ -269,63 +355,51 @@ function kabinet(): Piece[] {
     }
     const all = ring.map(angle)
     const [low, high] = [Math.min(...all), Math.max(...all)]
-    const count = 7
-    return Array.from({ length: count }, (_, i): Piece => {
+    const count = 5
+    return Array.from({ length: count }, (_, i): Body => {
       const [from, till] = [i, i + 1].map((n) => mid + low + ((high - low) * n) / count) as Point
-      const part = cut(
+      const section = cut(
         cut(ring, -Math.sin(from), Math.cos(from), -Math.sin(from) * cx + Math.cos(from) * cy),
         Math.sin(till),
         -Math.cos(till),
         Math.sin(till) * cx - Math.cos(till) * cy,
       )
       const [vx, vy] = [end[0]! - sx, end[1]! - sy]
-      const along = part.map(([x, y]) => ((x - sx) * vx + (y - sy) * vy) / (vx * vx + vy * vy))
+      const along = section.map(([x, y]) => ((x - sx) * vx + (y - sy) * vy) / (vx * vx + vy * vy))
       const [t0, t1] = [Math.min(...along), Math.max(...along)]
       const g = [t0, t1].flatMap((t) => [
         Math.round(sx + vx * t),
         Math.round(sy + vy * t),
         mix(to, t),
       ])
-      return { z: 0, d: 70, s: [{ p: [pack(part)], f: g[2], g }] }
-    }).filter((piece) => piece.s[0]!.p[0]!.length > 5)
+      return [part([section], { z: 62, d: 124, b: 15, m: 0, c: g }, 0.3)]
+    })
   })
 
-  const top = flatten(rhombus.d)[0]!.ring.slice(0, 4)
-  const centre: Point = [675.366, 405.9]
-  const facets = top.map((p, i): Piece => ({
-    z: 60,
-    d: 0,
-    s: [{ p: [pack([p, top[(i + 1) % 4]!, centre], 0)], f: color(cyan), a: 0.35 }],
-  }))
-  const chevron = (path: Path, hex: string, a: number, z: number) => {
-    const [p, q, r] = flatten(path.d)[0]!.ring as [Point, Point, Point]
-    return [
-      [p, q],
-      [q, r],
-    ].map((line): Piece => ({
-      z,
-      d: 0,
-      s: [{ p: [pack(line as Ring, 0)], s: color(hex), w: 14.5, a, o: 1 }],
-    }))
-  }
+  const glass = (rings: Ring[], hex: string, z: number, d: number): Body => [
+    part(rings, { z, d, b: 5, m: 2, c: color(hex) }, 0.1),
+  ]
+  const chevron = (path: Path, hex: string, z: number) =>
+    glass(ribbon(flatten(path.d)[0]!.ring, 16, false), hex, z, 34)
   return [
     ...armPieces,
-    ...facets,
-    ...chevron(middle, langit, 0.45, 30),
-    ...chevron(bottom, royal, 0.3, 0),
+    chevron(bottom, royal, -10),
+    chevron(middle, langit, 34),
+    glass([flatten(rhombus.d)[0]!.ring.slice(0, 4)], cyan, 82, 38),
   ]
 }
 
 const logos = [
-  { width: 1140, height: 1140, pieces: himatif() },
-  { width: 1080, height: 922, pieces: kabinet() },
+  { width: 1140, height: 1140, bodies: himatif() },
+  { width: 1080, height: 922, bodies: kabinet() },
 ]
-const numbers = logos.flatMap(({ pieces }) =>
-  pieces.flatMap((piece) => piece.s.flatMap((s) => s.p)),
-)
-if (numbers.some((ring) => ring.length < 4 || ring.some(Number.isNaN)))
-  throw new Error('Kepingan rusak')
+for (const { r, t } of logos.flatMap(({ bodies }) => bodies.flat()))
+  if (!r.length || !t.length || r.flat().some(Number.isNaN)) throw new Error('Kepingan rusak')
 
 const target = 'src/features/landing/logo-stage/pieces.json'
 writeFileSync(target, `${JSON.stringify({ colors, logos })}\n`)
-console.log(logos.map((logo) => `${logo.pieces.length} keping`).join(', '), '→', target)
+console.log(
+  logos.map(({ bodies }) => `${bodies.length} keping, ${bodies.flat().length} bagian`).join(', '),
+  '→',
+  target,
+)

@@ -41,6 +41,7 @@ test('LP-02 tiga baris hero masing-masing satu baris dan terlihat tanpa scroll',
   for (const [width, height] of [
     [320, 568],
     [360, 640],
+    [844, 390],
     [768, 1024],
     [1366, 768],
     [1920, 1080],
