@@ -20,6 +20,7 @@ Tahap aktif: 1
 - GitHub Actions menjalankan semua pemeriksaan di setiap push dan pull request.
 - Data contoh untuk 8 berkas isi, semuanya lolos skema (T-01).
 - Build berhenti jika isi salah, dengan menyebut nama berkas dan kolomnya.
+- Pintu data `@/server/content` dan fungsi pemilih isi siap dan diuji (T-02, T-03).
 
 ## Data yang masih memakai contoh
 

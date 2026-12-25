@@ -1,10 +1,15 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import type { ReactNode } from 'react'
+import { getSite } from '@/server/content'
 import './globals.css'
 
-export const metadata: Metadata = {
-  title: '[CONTOH] Himpunan Mahasiswa',
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite()
+  return {
+    title: { default: site.name, template: `%s | ${site.shortName}` },
+    description: site.description,
+  }
 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
