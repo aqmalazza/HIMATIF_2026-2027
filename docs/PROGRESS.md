@@ -53,6 +53,7 @@ Tahap aktif: 2
 - Desain LP-10 Berita.
 - Desain LP-11 Layanan.
 - Desain LP-12 Footer dan halaman 404.
+- Pustaka animasi GSAP dan `@gsap/react` terpasang. Penerbit resmi, tanpa skrip pemasangan, `npm audit` bersih.
 
 ## Data yang masih memakai contoh
 
