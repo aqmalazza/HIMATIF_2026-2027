@@ -107,6 +107,7 @@ Tahap aktif: 3
 - Atas keputusan pemilik produk, header di hero sampai teks berjalan hanya menampilkan kedua logo, nama, dan tombol tema, tanpa garis. Menu tetap muncul bagi pengguna keyboard dan tanpa JavaScript. Memfokuskan menu tidak lagi menggeser halaman.
 - Panggung logo hidup lagi di Safari setelah kartu grafis diambil sistem. Ekstensi WebGL diminta ulang.
 - Pengujian menu menunggu menunya tampil penuh. Sebelumnya alat uji kadang menggulir halaman sendiri.
+- Atribut yang ditambahkan ekstensi peramban di `<body>` tidak lagi dilaporkan sebagai galat saat pengembangan.
 
 ## Hasil pemeriksaan akhir
 
