@@ -4,13 +4,14 @@ Tahap aktif: 1
 
 | Tahap | Status | Dikonfirmasi pemilik produk |
 | --- | --- | --- |
-| 1. Fondasi dan kerangka | Belum mulai | Belum |
+| 1. Fondasi dan kerangka | Sedang dikerjakan | Belum |
 | 2. Isi, desain, dan animasi | Menunggu Tahap 1 | Belum |
 | 3. Keamanan, mutu, dan rilis | Menunggu Tahap 2 | Belum |
 
 ## Perubahan di tahap aktif
 
-- (diisi AI setiap selesai commit)
+- Paket awal sudah ada di `main`. Pekerjaan Tahap 1 berjalan di branch `landing-page`.
+- Akhir baris berkas diseragamkan menjadi LF.
 
 ## Data yang masih memakai contoh
 
