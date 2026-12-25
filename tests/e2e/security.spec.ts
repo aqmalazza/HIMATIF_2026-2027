@@ -22,6 +22,7 @@ for (const path of ['/', '/alamat-yang-tidak-ada', '/images/tidak-ada.webp']) {
 test('CSP produksi tidak mengizinkan eval atau skrip sisipan', async ({ request }) => {
   const csp = (await request.get('/')).headers()['content-security-policy'] ?? ''
   expect(csp).toContain("default-src 'none'")
+  expect(csp).toContain("worker-src 'none'")
   expect(csp).not.toContain('unsafe-eval')
   expect(csp).not.toMatch(/script-src [^;]*unsafe-inline/)
   expect(csp).not.toMatch(/style-src [^;]*unsafe-inline/)

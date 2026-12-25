@@ -90,6 +90,7 @@ Tahap aktif: 3
 - Temuan Trivy ditulis satu baris per celah, supaya terbaca di ringkasan GitHub.
 - Tiga celah High di paket Alpine ditutup dengan memasang pembaruannya saat image dibangun.
 - Ringkasan ZAP memuat penjelasan tiap temuan, supaya penyebabnya langsung terbaca.
+- CSP melarang worker. Tanpa aturan ini, skrip yang dipercaya boleh menjalankan worker dari alamat mana pun (temuan ZAP).
 
 ## Data yang masih memakai contoh
 

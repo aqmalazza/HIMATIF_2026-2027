@@ -12,6 +12,8 @@ export function proxy(request: NextRequest) {
     "font-src 'self'",
     "connect-src 'self'",
     "manifest-src 'self'",
+    // Tanpa baris ini, 'strict-dynamic' mengizinkan worker dari alamat mana pun.
+    "worker-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
     "frame-ancestors 'none'",
