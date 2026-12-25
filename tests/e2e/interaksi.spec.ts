@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { showMenu } from './bantuan'
 
 test('T-06 semua tautan di halaman punya tujuan', async ({ page, request }) => {
   await page.goto('/')
@@ -24,6 +25,7 @@ test('LP-01 tautan menu menuju section, judul tidak tertutup, dan menu ditandai'
   page,
 }) => {
   await page.goto('/')
+  await showMenu(page)
   const link = page.getByRole('banner').getByRole('link', { name: 'Pengurus' })
   await link.click()
   await expect(link).toHaveAttribute('aria-current', 'true')
@@ -41,6 +43,8 @@ test('LP-01 memilih tautan di menu HP menutup menu, dan halaman belakang tidak b
 }) => {
   await page.setViewportSize({ width: 360, height: 640 })
   await page.goto('/')
+  await showMenu(page)
+  const position = await page.evaluate(() => window.scrollY)
   await page.getByRole('button', { name: 'Menu' }).click()
   const menu = page.getByRole('dialog')
   await expect(menu).toBeVisible()
@@ -48,7 +52,7 @@ test('LP-01 memilih tautan di menu HP menutup menu, dan halaman belakang tidak b
   await page.mouse.move(180, 500)
   await page.mouse.wheel(0, 800)
   await page.waitForTimeout(300)
-  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  expect(await page.evaluate(() => window.scrollY)).toBe(position)
 
   await menu.getByRole('link', { name: 'Pengurus' }).click()
   await expect(menu).toBeHidden()
@@ -71,6 +75,7 @@ test.describe('tanpa JavaScript', () => {
 
   test('isi semua section tetap terbaca', async ({ page }) => {
     await page.goto('/')
+    await expect(page.getByRole('navigation', { name: 'Menu utama' })).toHaveCSS('opacity', '1')
     for (const heading of await page.locator('h1, h2').all()) await expect(heading).toBeVisible()
     await expect(page.locator('#kegiatan')).toContainText(
       /\d+ hari|Sedang berlangsung|Belum ada kegiatan terjadwal/,
