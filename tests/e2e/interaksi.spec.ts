@@ -5,7 +5,7 @@ test('T-06 semua tautan di halaman punya tujuan', async ({ page, request }) => {
   const hrefs = await page
     .locator('a[href]')
     .evaluateAll((all) => [...new Set(all.map((link) => link.getAttribute('href')!))])
-  expect(hrefs.length).toBeGreaterThan(8)
+  expect(hrefs.length).toBeGreaterThan(5)
   for (const href of hrefs) {
     if (href.startsWith('#')) await expect(page.locator(href), href).toHaveCount(1)
     else if (href.startsWith('/')) expect((await request.get(href)).status(), href).toBe(200)

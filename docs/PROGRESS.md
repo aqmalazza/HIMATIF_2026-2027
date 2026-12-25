@@ -37,13 +37,13 @@ Tahap aktif: 2
 - Hook `pre-commit` menolak berkas dan teks yang mirip kredensial. Pemindaian seluruh riwayat Git bersih.
 - Tahap 1 dikonfirmasi pemilik produk.
 - Pengujian memakai data contoh sendiri di `tests/fixtures/`, terpisah dari isi situs.
+- Isi asli: nama, kontak, dan logo HIMATIF UNINUS.
 
 ## Data yang masih memakai contoh
 
-Semua berkas di `content/` masih contoh. Teks yang bisa diberi awalan memakai `[CONTOH]`.
+Teks contoh di `content/` memakai awalan `[CONTOH]`.
 Nilai di bawah tidak bisa diberi awalan, jadi harus diperiksa satu per satu di Tahap 2:
 
-- `site.json`: email `contoh@example.com`, tautan peta, Instagram, dan YouTube.
 - `profile.json`: tahun berdiri 2000, jumlah pengurus 10, jumlah program kerja 5.
 - `programs.json`: status dan tanggal mulai. Satu item sengaja tidak terbit untuk menguji DTA-02.
 - `events.json`: tanggal dan jam. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section tampil kosong.
