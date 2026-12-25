@@ -95,8 +95,7 @@ test.describe('LP-02 panggung kedua logo', () => {
     await expect(logo(page)).toHaveCSS('opacity', '0')
     const before = await print(page)
     await expect.poll(() => print(page)).not.toBe(before)
-    // Terminal di hero mengikuti kepingan yang sedang terlepas.
-    await expect(page.locator('[data-perintah]')).toHaveText(/^\.\/bongkar\.sh/, { timeout: 15000 })
+    await expect(page.locator('html')).toHaveAttribute('data-fase', 'bongkar', { timeout: 15000 })
 
     // Mesin tidak boleh memakan baterai saat panggungnya sudah tidak terlihat.
     await page.locator('#layanan').scrollIntoViewIfNeeded()
@@ -109,12 +108,71 @@ test.describe('LP-02 panggung kedua logo', () => {
     await expect.poll(draws).toBeGreaterThan(after)
   })
 
-  test('tanpa kartu grafis, kedua logo berayun sebagai gambar', async ({ page }) => {
+  /** Meniru peramban yang kartu grafisnya mati: WebGL ditolak, kanvas biasa tetap bisa dipakai. */
+  const disableGpu = (page: Page) =>
+    page.addInitScript(() => {
+      const { getContext } = HTMLCanvasElement.prototype
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string) {
+        return type === '2d' ? getContext.call(this, type) : null
+      } as typeof getContext
+    })
+
+  test('tanpa kartu grafis, rekaman bongkar pasangnya yang diputar', async ({
+    page,
+    browserName,
+  }) => {
+    await disableGpu(page)
+    const recording = page.waitForResponse(/himatif-malam.*avif/)
+    await page.goto('/')
+    const supported = await page.evaluate(
+      (src) => {
+        const image = Object.assign(new Image(), { src })
+        return image.decode().then(
+          () => true,
+          () => false,
+        )
+      },
+      (await recording).url(),
+    )
+    test.skip(!supported && browserName === 'webkit', 'WebKit di mesin ini tidak mengenal AVIF.')
+    await alive(page)
+    await expect(logo(page)).toHaveCSS('opacity', '0')
+    const stage = page.locator('[data-rekaman]')
+    await expect(stage.locator('img')).toHaveCount(2)
+    // Letaknya persis di tempat gambar logo yang digantikannya.
+    for (const index of [0, 1]) {
+      const [film, still] = await Promise.all([
+        stage.locator('img').nth(index).boundingBox(),
+        page.locator('[data-logo]').nth(index).boundingBox(),
+      ])
+      expect(Math.abs(film!.x + film!.width / 2 - still!.x - still!.width / 2)).toBeLessThan(6)
+      expect(Math.abs(film!.y + film!.height / 2 - still!.y - still!.height / 2)).toBeLessThan(6)
+    }
+    // Gambarnya benar-benar bergerak. Isi lain yang ikut bergerak disembunyikan dulu.
+    await page.evaluate(() => {
+      for (const el of document.querySelectorAll<HTMLElement>('.log, h1'))
+        el.style.visibility = 'hidden'
+    })
+    const before = await stage.screenshot()
+    await expect.poll(async () => before.equals(await stage.screenshot())).toBe(false)
+
+    // Rekaman tema lain menggantikannya tanpa berhenti.
+    await page.getByRole('button', { name: /tema/i }).click()
+    await expect(stage.locator('img').first()).toHaveAttribute('src', /himatif-cerah/)
+    await alive(page)
+
+    // Rekamannya ikut berhenti setelah panggungnya terlewati.
+    await page.locator('#layanan').scrollIntoViewIfNeeded()
+    await expect(stage).toBeHidden()
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+    await expect(stage).toBeVisible()
+  })
+
+  test('tanpa kartu grafis dan rekaman, kedua logo berayun sebagai gambar', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
-    await page.addInitScript(() => {
-      HTMLCanvasElement.prototype.getContext = () => null
-    })
+    await disableGpu(page)
+    await page.route(/\.avif/, (route) => route.abort())
     await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('data-datar', '')
     await expect(page.locator('html')).not.toHaveAttribute('data-panggung-hidup')

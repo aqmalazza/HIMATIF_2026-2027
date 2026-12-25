@@ -44,7 +44,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           {restoreTheme}
         </script>
       </head>
-      <body>{children}</body>
+      {/* Ekstensi peramban sering menambahkan atribut di <body>. Itu bukan galat situs. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   )
 }

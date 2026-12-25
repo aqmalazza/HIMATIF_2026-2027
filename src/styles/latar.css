@@ -29,6 +29,22 @@
   }
 }
 
+/* Tanpa kartu grafis, lapisan butiran di atas isi membuat gulir berat. Butirannya dipindah ke latar. */
+[data-datar] {
+  & .butiran {
+    display: none;
+  }
+
+  & :is(.cahaya, .bidang)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('./butiran.png') 0 0 / 128px;
+    opacity: 0.5;
+  }
+}
+
 /* Section setelah teks berjalan punya cahaya sendiri, bergantian kiri dan kanan. */
 .bidang {
   position: relative;

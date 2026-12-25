@@ -5,15 +5,12 @@ import { fragmentShader, vertexShader } from './shaders'
  * Mesin animasi bongkar pasang kedua logo, digambar kartu grafis lewat WebGL. Kepingannya dibuat
  * dari berkas SVG logo oleh scripts/pecah-logo.mts. Tanpa pustaka 3D supaya unduhannya kecil.
  */
-export type Phase = 'utuh' | 'bongkar' | 'pasang'
-type Listener = {
-  onPhase: (phase: Phase) => void
-  /** Bagian logo yang sedang terpasang, 0 sampai 1. */
-  onProgress: (assembled: number) => void
-}
+type Phase = 'utuh' | 'bongkar' | 'pasang'
 
 /** Satu putaran, dalam detik: utuh, dibongkar, melayang, dipasang, lalu utuh lagi. */
 const LOOP = 18
+/** Semua ayunan selesai tepat satu putaran, jadi rekamannya bisa diulang tanpa sambungan. */
+const SWAY = (2 * Math.PI) / LOOP
 const [APART, FLOAT, TOGETHER, WHOLE] = [3.2, 7.6, 9.6, 14.4]
 
 // Cahaya studio tiap tema: langit-langit, lantai, lampu utama, lampu hangat, garis, terang bahan.
@@ -46,9 +43,11 @@ let geometry: Geometry | undefined
 
 /**
  * Membuka kanvas 3D. Tanpa kartu grafis yang layak, WebGL dikerjakan prosesor dan seluruh halaman
- * ikut tersendat. Perangkat seperti itu mendapat kedua logo yang berayun dengan CSS saja.
+ * ikut tersendat. Perangkat seperti itu memutar rekaman animasinya (recording.ts).
  */
 export function openStage() {
+  const { dataset } = document.documentElement
+  if ('datar' in dataset) return
   const gl = document
     .querySelector<HTMLCanvasElement>('[data-panggung]')
     ?.getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'low-power' })
@@ -56,7 +55,8 @@ export function openStage() {
   const names = gl?.getExtension('WEBGL_debug_renderer_info')
   const card = String(gl?.getParameter(names?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER))
   if (gl && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(card)) return gl
-  document.documentElement.dataset.datar = ''
+  gl?.getExtension('WEBGL_lose_context')?.loseContext()
+  dataset.datar = ''
 }
 
 /** Menyusun kepingan sekali saja. Dipisah supaya bisa dikerjakan lebih dulu saat senggang. */
@@ -118,7 +118,7 @@ function upload(gl: WebGL2RenderingContext, program: WebGLProgram, shape: Geomet
 }
 
 /** Menjalankan animasi. Mengembalikan fungsi untuk menghentikannya. */
-export function startLogoStage({ onPhase, onProgress }: Listener) {
+export function startLogoStage() {
   const root = document.documentElement
   const canvas = document.querySelector<HTMLCanvasElement>('[data-panggung]')
   const images = [...document.querySelectorAll<HTMLElement>('[data-logo]')]
@@ -146,7 +146,7 @@ export function startLogoStage({ onPhase, onProgress }: Listener) {
     [0, 0, 0],
     [0, 0, 0],
   ] as [number, number, number][]
-  /** Kotak judul dan kotak terminal: titik tengah, lalu setengah lebar dan setengah tingginya. */
+  /** Kotak judul: titik tengah, lalu setengah lebar dan setengah tingginya. */
   let quiet: number[] = []
   let endTop = 0
   let [frame, last, time, slow, frames] = [0, 0, 0, 0, 0]
@@ -172,15 +172,13 @@ export function startLogoStage({ onPhase, onProgress }: Listener) {
         box.width / logoSizes[logo]!.width,
       ]
     }
-    quiet = [title!.children, hero!.querySelectorAll('.terminal')].flatMap((lines) => {
-      const boxes = [...lines].map((line) => line.getBoundingClientRect())
-      const [left, right] = [
-        Math.min(...boxes.map((box) => box.left)),
-        Math.max(...boxes.map((box) => box.right)),
-      ]
-      const [top, bottom] = [boxes[0]!.top + scrollY, boxes.at(-1)!.bottom + scrollY]
-      return [(left + right) / 2, (top + bottom) / 2, (right - left) / 2, (bottom - top) / 2]
-    })
+    const lines = [...title!.children].map((line) => line.getBoundingClientRect())
+    const [left, right] = [
+      Math.min(...lines.map((line) => line.left)),
+      Math.max(...lines.map((line) => line.right)),
+    ]
+    const [top, bottom] = [lines[0]!.top + scrollY, lines.at(-1)!.bottom + scrollY]
+    quiet = [(left + right) / 2, (top + bottom) / 2, (right - left) / 2, (bottom - top) / 2]
     endTop = end!.offsetTop
   }
 
@@ -195,10 +193,7 @@ export function startLogoStage({ onPhase, onProgress }: Listener) {
   function loop() {
     const now = time % LOOP
     const next = now < APART || now > WHOLE ? 'utuh' : now < TOGETHER ? 'bongkar' : 'pasang'
-    if (next !== phase) {
-      root.dataset.fase = phase = next
-      onPhase(next)
-    }
+    if (next !== phase) root.dataset.fase = phase = next
     return now < FLOAT
       ? clamp((now - APART) / (FLOAT - APART))
       : 1 - clamp((now - TOGETHER) / (WHOLE - TOGETHER))
@@ -211,7 +206,6 @@ export function startLogoStage({ onPhase, onProgress }: Listener) {
     const spread = Math.max(loop(), press, smooth(0.02, 0.75, page) * 0.85) * (1 - ending)
     const awake = smooth(0.2, 3, time)
     const focal = Math.max(width, height) * 1.35
-    onProgress(1 - spread)
 
     gl!.viewport(0, 0, canvas!.width, canvas!.height)
     gl!.clear(gl!.COLOR_BUFFER_BIT | gl!.DEPTH_BUFFER_BIT)
@@ -219,12 +213,10 @@ export function startLogoStage({ onPhase, onProgress }: Listener) {
     gl!.uniform1f(at('uRatio'), ratio)
     gl!.uniform1f(at('uFocal'), focal)
     gl!.uniform1f(at('uSpread'), spread)
-    gl!.uniform1f(at('uTime'), time)
+    gl!.uniform1f(at('uSway'), time * SWAY)
     gl!.uniform1f(at('uGhost'), ghost * (1 - 0.35 * ending))
-    gl!.uniform4fv(
-      at('uQuiet'),
-      quiet.map((v, i) => (i % 4 === 1 ? v - scroll : v)),
-    )
+    const [quietX, quietY, quietW, quietH] = quiet
+    gl!.uniform4f(at('uQuiet'), quietX!, quietY! - scroll, quietW!, quietH!)
 
     // Setelah hero terlewati, kedua logo bergeser ke tengah layar.
     const middle = height / 2 - (homes[0]![1] + homes[1]![1]) / 2
@@ -238,9 +230,9 @@ export function startLogoStage({ onPhase, onProgress }: Listener) {
       false,
       [1, -1].flatMap((side) =>
         turn(
-          (side * (0.34 + 0.24 * Math.sin(time * 0.3)) + tiltX * 0.3 + side * ending * 0.35) *
+          (side * (0.34 + 0.24 * Math.sin(time * SWAY)) + tiltX * 0.3 + side * ending * 0.35) *
             awake,
-          (0.2 + 0.08 * Math.sin(time * 0.22 + side) - tiltY * 0.2) * awake,
+          (0.2 + 0.08 * Math.sin(time * SWAY + side) - tiltY * 0.2) * awake,
         ),
       ),
     )

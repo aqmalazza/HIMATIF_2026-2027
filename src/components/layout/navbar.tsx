@@ -47,12 +47,13 @@ function useCompact() {
   useEffect(() => {
     const opening = document.querySelector('[data-akhir-panggung]')
     if (!opening) return
-    // Selesai begitu tepi bawah teks berjalan melewati tengah layar.
-    const observer = new IntersectionObserver(([entry]) => setCompact(entry!.isIntersecting), {
+    // Selesai begitu tepi bawah teks berjalan melewati tengah layar. Beberapa laporan bisa datang
+    // sekaligus saat halaman digulir begitu dibuka, jadi yang dipakai selalu yang terakhir.
+    const observer = new IntersectionObserver((all) => setCompact(all.at(-1)!.isIntersecting), {
       rootMargin: '-50% 0px 1000000px 0px',
     })
     observer.observe(opening)
-    const title = new IntersectionObserver(([entry]) => setTop(entry!.isIntersecting), {
+    const title = new IntersectionObserver((all) => setTop(all.at(-1)!.isIntersecting), {
       threshold: 1,
       rootMargin: '-80px 0px 1000000px 0px',
     })

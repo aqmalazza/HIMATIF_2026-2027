@@ -1,8 +1,9 @@
 /*
- * Hero: kedua logo yang dibongkar pasang, lalu tiga baris teks di bawahnya.
+ * Hero: kedua logo yang dibongkar pasang, lalu dua baris teks di bawahnya.
  * Mesin geraknya ada di src/features/landing/logo-stage/engine.ts.
  */
-.panggung-kanvas {
+.panggung-kanvas,
+.rekaman {
   position: fixed;
   inset: 0 0 auto;
   width: 100%;
@@ -12,7 +13,41 @@
   transition: opacity 0.9s;
 
   [data-panggung-hidup] & {
-    opacity: 1;
+    opacity: var(--tampak, 1);
+  }
+}
+
+/* Rekaman animasi yang sama, untuk perangkat tanpa kartu grafis (recording.ts). */
+.rekaman {
+  overflow: clip;
+  transition: none;
+  will-change: opacity;
+
+  & > img {
+    position: absolute;
+    max-width: none;
+    aspect-ratio: 1;
+    animation: tampil 0.6s backwards;
+  }
+}
+
+/* Kepingan rekaman yang lewat di belakang judul dibuat samar supaya teksnya terbaca. */
+[data-datar] .judul-hero {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2.5rem 0;
+    z-index: -1;
+    max-width: 46rem;
+    margin: auto;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-latar) 88%, transparent) 45%,
+      transparent
+    );
   }
 }
 
@@ -66,7 +101,7 @@
   }
 }
 
-/* Perangkat tanpa kartu grafis: kedua logo berayun pelan, tanpa kanvas 3D. */
+/* Perangkat tanpa kartu grafis: kedua logo berayun pelan sampai rekamannya siap diputar. */
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-datar] .panggung > img {
     animation: ayun 8s ease-in-out infinite alternate;
@@ -74,6 +109,12 @@
 
   [data-datar] .panggung > img[data-logo='1'] {
     animation-delay: -4s;
+  }
+}
+
+@keyframes tampil {
+  from {
+    opacity: 0;
   }
 }
 
@@ -87,28 +128,30 @@
   }
 }
 
-/* Baris terpanjang selebar 18 kali ukuran hurufnya. Ukuran ini selalu menyisakan ruang, karena
+/* Baris pertama selebar 19 kali ukuran hurufnya. Ukuran ini selalu menyisakan ruang, karena
    lebar huruf sedikit berbeda di tiap perangkat. */
 .judul-hero {
-  font-size: min(4.6vw, 1.05rem + 0.55vw);
-  font-weight: 500;
-  line-height: 1.42;
-  letter-spacing: -0.015em;
+  font-size: min(4.4vw, 1.1rem + 0.75vw);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   text-align: center;
 }
 
 .baris-hero {
+  --warna: var(--color-teks);
+
   display: block;
   width: fit-content;
   margin-inline: auto;
   color: transparent;
   background: linear-gradient(
       100deg,
-      var(--color-teks) 40%,
+      var(--warna) 40%,
       var(--color-aksen) 47%,
       var(--color-kilau) 50%,
       var(--color-aksen) 53%,
-      var(--color-teks) 60%
+      var(--warna) 60%
     )
     100% 0 / 320% 100% text;
 
@@ -116,6 +159,16 @@
   [data-fase='utuh'] & {
     animation: kilau 2.4s 0.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
   }
+}
+
+/* Nama kampus: lebih kecil dan lebih tenang daripada nama himpunan. */
+.baris-hero + .baris-hero {
+  --warna: var(--color-teks-lembut);
+
+  margin-top: 0.15em;
+  font-size: 0.76em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .kursor {
@@ -126,27 +179,9 @@
   background: var(--color-aksen);
 }
 
-.terminal {
-  position: absolute;
-  z-index: 1;
-  margin-top: 0.75rem;
-  font: min(0.6875rem, 2.9vw) / 1.7 var(--font-kode);
-  color: var(--color-teks-lembut);
-  white-space: pre;
-
-  @media (width >= 48rem) {
-    font-size: 0.75rem;
-  }
-
-  /* HP mendatar: ruangnya dipakai untuk logo dan judul. */
-  @media (height < 30rem) {
-    display: none;
-  }
-}
-
 @media print {
   .panggung-kanvas,
-  .terminal,
+  .rekaman,
   .kursor {
     display: none;
   }

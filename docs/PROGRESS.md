@@ -107,6 +107,13 @@ Tahap aktif: 3
 - Atas keputusan pemilik produk, header di hero sampai teks berjalan hanya menampilkan kedua logo, nama, dan tombol tema, tanpa garis. Menu tetap muncul bagi pengguna keyboard dan tanpa JavaScript. Memfokuskan menu tidak lagi menggeser halaman.
 - Panggung logo hidup lagi di Safari setelah kartu grafis diambil sistem. Ekstensi WebGL diminta ulang.
 - Pengujian menu menunggu menunya tampil penuh. Sebelumnya alat uji kadang menggulir halaman sendiri.
+- Atribut yang ditambahkan ekstensi peramban di `<body>` tidak lagi dilaporkan sebagai galat saat pengembangan.
+- Terminal semu di hero diganti log berjalan yang samar di kiri dan kanan, di belakang logo, dan memudar di keempat ujungnya. Isinya hiasan, bukan catatan sungguhan. Gerak logo kini berulang tanpa sambungan tiap 18 detik, dan kilaunya menyapu seluruh logo saat utuh.
+- Teks hero menjadi dua baris atas keputusan pemilik produk: nama himpunan, lalu nama kampus yang lebih kecil. Nama kabinet tetap ada di header.
+- Perangkat tanpa kartu grafis kini memutar rekaman animasi 3D yang sama, bukan logo yang hanya berayun. Rekamannya dibuat `scripts/rekam-logo.mts` dari mesin aslinya, 1,1 MB per tema, dan hanya diunduh perangkat tersebut setelah halaman tampil. Total halaman di sana 1,43 MB, dengan kartu grafis 0,34 MB. Lighthouse seluler tanpa kartu grafis: 91 tanpa rekaman, 73 sampai 79 dengan rekaman, karena Chrome menghitung rekaman yang menyusul sebagai isi utama. Nilai dengan kartu grafis perlu diukur ulang saat komputer tidak sibuk.
+- Menu header tidak muncul jika halaman digulir tepat saat baru dibuka, karena header membaca laporan posisi yang pertama. Sekarang selalu yang terakhir, dan urutan itu diuji.
+- Baris nama himpunan terlipat di Linux pada lebar 320 px setelah hurufnya ditebalkan. Ukurannya diperkecil sedikit.
+- Log berjalan baru disusun sesaat setelah hero tampil, jadi tidak menunda pembukaan halaman.
 
 ## Hasil pemeriksaan akhir
 
