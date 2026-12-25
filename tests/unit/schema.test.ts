@@ -23,7 +23,7 @@ describe('alamat layanan', () => {
 
 describe('kolom yang tidak dikenal ditolak', () => {
   it.each(Object.entries(contentSchemas))('%s', (file, schema) => {
-    const content = JSON.parse(readFileSync(`content/${file}`, 'utf8'))
+    const content = JSON.parse(readFileSync(`tests/fixtures/${file}`, 'utf8'))
     const target = Array.isArray(content) ? content[0] : content
     target.publised = false
 
@@ -33,12 +33,12 @@ describe('kolom yang tidak dikenal ditolak', () => {
   })
 
   it('juga di dalam kontak, media sosial, dan layanan', () => {
-    const site = JSON.parse(readFileSync('content/site.json', 'utf8'))
+    const site = JSON.parse(readFileSync('tests/fixtures/site.json', 'utf8'))
     site.contact.telepon = '-'
     site.social.facebook = null
     expect(siteSchema.safeParse(site).error?.issues).toHaveLength(2)
 
-    const landing = JSON.parse(readFileSync('content/landing.json', 'utf8'))
+    const landing = JSON.parse(readFileSync('tests/fixtures/landing.json', 'utf8'))
     landing.services[0].link = null
     expect(landingSchema.safeParse(landing).success).toBe(false)
   })

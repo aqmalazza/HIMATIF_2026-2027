@@ -13,7 +13,7 @@ describe('DTA-04 pemeriksa isi sebelum build', { timeout: 30_000 }, () => {
 
   beforeEach(() => {
     folder = mkdtempSync(join(tmpdir(), 'cek-isi-'))
-    cpSync('content', folder, { recursive: true })
+    cpSync('tests/fixtures', folder, { recursive: true })
   })
   afterEach(() => rmSync(folder, { recursive: true }))
 

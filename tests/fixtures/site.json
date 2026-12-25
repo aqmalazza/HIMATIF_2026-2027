@@ -1,0 +1,20 @@
+{
+  "name": "[CONTOH] Himpunan Mahasiswa Teknik Informatika",
+  "shortName": "[CONTOH] HIMA",
+  "campus": "[CONTOH] Nama Kampus",
+  "description": "[CONTOH] Situs resmi himpunan mahasiswa: profil, program kerja, dan kegiatan.",
+  "logo": null,
+  "contact": {
+    "address": "[CONTOH] Gedung A, Lantai 1, Jalan Contoh No. 1",
+    "email": "contoh@example.com",
+    "officeHours": "[CONTOH] Senin–Jumat, 09.00–15.00 WIB",
+    "mapsUrl": "https://example.com/"
+  },
+  "social": {
+    "instagram": "https://example.com/",
+    "tiktok": null,
+    "youtube": "https://example.com/",
+    "linkedin": null,
+    "github": null
+  }
+}

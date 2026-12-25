@@ -36,6 +36,7 @@ Tahap aktif: 2
 - Skema menolak kolom yang tidak dikenal, atas persetujuan pemilik produk. Salah ketik seperti `publised` kini menghentikan build.
 - Hook `pre-commit` menolak berkas dan teks yang mirip kredensial. Pemindaian seluruh riwayat Git bersih.
 - Tahap 1 dikonfirmasi pemilik produk.
+- Pengujian memakai data contoh sendiri di `tests/fixtures/`, terpisah dari isi situs.
 
 ## Data yang masih memakai contoh
 
