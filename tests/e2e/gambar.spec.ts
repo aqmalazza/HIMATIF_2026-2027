@@ -12,5 +12,6 @@ test('gambar diperkecil sesuai ukuran yang diminta', async ({ page }) => {
       }),
     ),
   )
+  expect(images.length).toBeGreaterThan(0)
   for (const { url, width, requested } of images) expect(width, url).toBeLessThanOrEqual(requested)
 })

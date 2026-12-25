@@ -82,6 +82,7 @@ Tahap aktif: 3
 - GitHub Actions menjalankan kontainer di belakang Nginx dengan HTTPS, lalu mengujinya di Chromium dan WebKit.
 - Trivy memindai image di setiap push. Celah High atau Critical yang sudah punya perbaikan menggagalkan pemeriksaan.
 - OWASP ZAP baseline memindai situs di setiap push. Temuan High atau Medium menggagalkan pemeriksaan.
+- Uji ukuran gambar kini gagal jika tidak menemukan gambar sama sekali.
 
 ## Data yang masih memakai contoh
 
