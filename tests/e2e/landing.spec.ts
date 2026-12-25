@@ -32,12 +32,12 @@ test('section tampil sesuai urutan, satu h1, dan satu h2 per section', async ({ 
   for (const id of ids.slice(1)) await expect(page.locator(`#${id} h2`)).toHaveCount(1)
 })
 
-test('LP-02 tiga baris hero masing-masing satu baris dan terlihat tanpa scroll', async ({
+test('LP-02 dua baris hero masing-masing satu baris dan terlihat tanpa scroll', async ({
   page,
 }) => {
   await page.goto('/')
   const title = page.getByRole('heading', { level: 1 })
-  await expect(title.locator('> span')).toHaveCount(3)
+  await expect(title.locator('> span')).toHaveCount(2)
   for (const [width, height] of [
     [320, 568],
     [360, 640],
@@ -55,7 +55,7 @@ test('LP-02 tiga baris hero masing-masing satu baris dan terlihat tanpa scroll',
         ),
       ),
     )
-    expect(rows, `lebar ${width}`).toEqual([1, 1, 1])
+    expect(rows, `lebar ${width}`).toEqual([1, 1])
   }
 })
 

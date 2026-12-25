@@ -109,6 +109,7 @@ Tahap aktif: 3
 - Pengujian menu menunggu menunya tampil penuh. Sebelumnya alat uji kadang menggulir halaman sendiri.
 - Atribut yang ditambahkan ekstensi peramban di `<body>` tidak lagi dilaporkan sebagai galat saat pengembangan.
 - Terminal semu di hero diganti log berjalan yang samar di kiri dan kanan, di belakang logo, dan memudar di keempat ujungnya. Isinya hiasan, bukan catatan sungguhan. Gerak logo kini berulang tanpa sambungan tiap 18 detik, dan kilaunya menyapu seluruh logo saat utuh.
+- Teks hero menjadi dua baris atas keputusan pemilik produk: nama himpunan, lalu nama kampus yang lebih kecil. Nama kabinet tetap ada di header.
 
 ## Hasil pemeriksaan akhir
 

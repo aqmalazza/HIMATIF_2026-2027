@@ -8,14 +8,12 @@ type HeroProps = { site: Site; profile: Profile }
 const CODE = '01<>/{}[]#$%=+*;'
 
 export function Hero({ site, profile }: HeroProps) {
-  const { cabinetName, periodLabel, cabinetLogo } = profile
-  const cabinet = [cabinetName, periodLabel && `Periode ${periodLabel}`].filter(Boolean).join(' ')
-  const lines = [cabinet, site.headerName, site.campus].filter(Boolean)
+  const lines = [site.headerName, site.campus]
 
   return (
     <section id="beranda" className="relative select-none">
       <div className="wadah flex h-[calc(100svh-var(--spacing-navbar))] min-h-72 flex-col pb-[clamp(1.75rem,5svh,3.5rem)]">
-        <LogoStage logo={site.logo} cabinetLogo={cabinetLogo} />
+        <LogoStage logo={site.logo} cabinetLogo={profile.cabinetLogo} />
         <h1 aria-label={lines.join(', ')} className="judul-hero">
           {lines.map((line, i) => (
             <span key={line} aria-hidden="true" className="baris-hero">

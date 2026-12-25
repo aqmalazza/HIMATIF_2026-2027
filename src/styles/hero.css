@@ -1,5 +1,5 @@
 /*
- * Hero: kedua logo yang dibongkar pasang, lalu tiga baris teks di bawahnya.
+ * Hero: kedua logo yang dibongkar pasang, lalu dua baris teks di bawahnya.
  * Mesin geraknya ada di src/features/landing/logo-stage/engine.ts.
  */
 .panggung-kanvas {
@@ -87,28 +87,30 @@
   }
 }
 
-/* Baris terpanjang selebar 18 kali ukuran hurufnya. Ukuran ini selalu menyisakan ruang, karena
+/* Baris pertama selebar 18 kali ukuran hurufnya. Ukuran ini selalu menyisakan ruang, karena
    lebar huruf sedikit berbeda di tiap perangkat. */
 .judul-hero {
-  font-size: min(4.6vw, 1.05rem + 0.55vw);
-  font-weight: 500;
-  line-height: 1.42;
-  letter-spacing: -0.015em;
+  font-size: min(4.7vw, 1.1rem + 0.75vw);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   text-align: center;
 }
 
 .baris-hero {
+  --warna: var(--color-teks);
+
   display: block;
   width: fit-content;
   margin-inline: auto;
   color: transparent;
   background: linear-gradient(
       100deg,
-      var(--color-teks) 40%,
+      var(--warna) 40%,
       var(--color-aksen) 47%,
       var(--color-kilau) 50%,
       var(--color-aksen) 53%,
-      var(--color-teks) 60%
+      var(--warna) 60%
     )
     100% 0 / 320% 100% text;
 
@@ -116,6 +118,16 @@
   [data-fase='utuh'] & {
     animation: kilau 2.4s 0.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
   }
+}
+
+/* Nama kampus: lebih kecil dan lebih tenang daripada nama himpunan. */
+.baris-hero + .baris-hero {
+  --warna: var(--color-teks-lembut);
+
+  margin-top: 0.15em;
+  font-size: 0.76em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .kursor {
