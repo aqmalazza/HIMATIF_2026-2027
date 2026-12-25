@@ -55,6 +55,7 @@ Tahap aktif: 2
 - Desain LP-12 Footer dan halaman 404.
 - Pustaka animasi GSAP dan `@gsap/react` terpasang. Penerbit resmi, tanpa skrip pemasangan, `npm audit` bersih.
 - Animasi LP-02 Hero. Teks hero tidak digerakkan supaya langsung terbaca.
+- Animasi LP-04 Tentang.
 
 ## Data yang masih memakai contoh
 

@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/motion/reveal'
 import { ImageBox } from '@/components/ui/image-box'
 import { Section } from '@/components/ui/section'
 import type { Profile } from '@/server/content'
@@ -13,7 +14,7 @@ export function About({ profile }: { profile: Profile }) {
 
   return (
     <Section id="tentang" title="Tentang">
-      <div className={profile.photo ? 'grid items-center gap-10 lg:grid-cols-2 lg:gap-16' : ''}>
+      <Reveal className={profile.photo ? 'grid items-center gap-10 lg:grid-cols-2 lg:gap-16' : ''}>
         <div className="space-y-8">
           <p className="max-w-[65ch] text-lg leading-relaxed">{profile.summary}</p>
           {cabinet && (
@@ -38,7 +39,7 @@ export function About({ profile }: { profile: Profile }) {
             className="aspect-video rounded-kartu"
           />
         )}
-      </div>
+      </Reveal>
     </Section>
   )
 }
