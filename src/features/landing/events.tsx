@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/motion/reveal'
 import { Card } from '@/components/ui/card'
 import { ExternalLink } from '@/components/ui/external-link'
 import { Section } from '@/components/ui/section'
@@ -13,7 +14,7 @@ export function Events({ events, now, instagram }: EventsProps) {
   return (
     <Section id="kegiatan" title="Kegiatan terdekat">
       {nearest ? (
-        <>
+        <Reveal target=":scope > div, li">
           <div className="mb-6 space-y-3 rounded-kartu bg-navy p-6 text-white md:p-10">
             <p className="text-lg font-semibold">{nearest.title}</p>
             <Countdown startAt={nearest.startAt} endAt={nearest.endAt} initialNow={now.getTime()} />
@@ -35,7 +36,7 @@ export function Events({ events, now, instagram }: EventsProps) {
               </Card>
             ))}
           </ul>
-        </>
+        </Reveal>
       ) : (
         <p className="rounded-kartu bg-latar-lembut p-6 text-lg md:p-10">
           Belum ada kegiatan terjadwal.
