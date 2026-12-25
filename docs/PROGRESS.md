@@ -50,6 +50,7 @@ Tahap aktif: 2
 - Desain LP-06 Kegiatan.
 - Desain LP-07 Karya.
 - Desain LP-08 Pengurus.
+- Desain LP-10 Berita.
 
 ## Data yang masih memakai contoh
 
