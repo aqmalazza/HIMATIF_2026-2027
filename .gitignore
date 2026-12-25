@@ -8,3 +8,9 @@ node_modules
 bahan/**
 !bahan/**/
 !bahan/**/README.md
+
+# Hasil alat bantu
+next-env.d.ts
+*.tsbuildinfo
+test-results
+playwright-report

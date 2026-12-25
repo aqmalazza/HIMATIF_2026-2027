@@ -12,6 +12,7 @@ Tahap aktif: 1
 
 - Paket awal sudah ada di `main`. Pekerjaan Tahap 1 berjalan di branch `landing-page`.
 - Akhir baris berkas diseragamkan menjadi LF.
+- Proyek Next.js 16.5, TypeScript, dan Tailwind siap, dengan token tampilan netral.
 
 ## Data yang masih memakai contoh
 

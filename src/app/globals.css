@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+@layer base {
+  html {
+    /* Judul section tidak tertutup navbar saat tautan menu dipilih. */
+    scroll-padding-top: calc(var(--spacing-navbar) + 1rem);
+  }
+
+  body {
+    background: var(--color-latar);
+    color: var(--color-teks);
+    font-family: var(--font-utama);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-aksen);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
