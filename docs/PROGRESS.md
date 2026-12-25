@@ -83,6 +83,7 @@ Tahap aktif: 3
 - Trivy memindai image di setiap push. Celah High atau Critical yang sudah punya perbaikan menggagalkan pemeriksaan.
 - OWASP ZAP baseline memindai situs di setiap push. Temuan High atau Medium menggagalkan pemeriksaan.
 - Uji ukuran gambar kini gagal jika tidak menemukan gambar sama sekali.
+- `npm run check:release` mendaftar data contoh dan kolom kosong sebelum rilis.
 
 ## Data yang masih memakai contoh
 

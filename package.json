@@ -10,6 +10,7 @@
     "dev": "next dev",
     "build": "npm run check:content && next build",
     "check:content": "node scripts/cek-isi.mts",
+    "check:release": "node scripts/cek-rilis.mts",
     "start": "node scripts/start.mjs",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
