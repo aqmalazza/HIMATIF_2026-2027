@@ -7,7 +7,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 const check = (folder: string) =>
   spawnSync(process.execPath, ['scripts/cek-isi.mts', folder], { encoding: 'utf8' })
 
-describe('DTA-04 pemeriksa isi sebelum build', () => {
+// Setiap uji menjalankan proses Node terpisah, jadi batas waktunya lebih longgar dari bawaan.
+describe('DTA-04 pemeriksa isi sebelum build', { timeout: 30_000 }, () => {
   let folder: string
 
   beforeEach(() => {

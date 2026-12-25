@@ -4,7 +4,7 @@ Tahap aktif: 1
 
 | Tahap | Status | Dikonfirmasi pemilik produk |
 | --- | --- | --- |
-| 1. Fondasi dan kerangka | Sedang dikerjakan | Belum |
+| 1. Fondasi dan kerangka | Selesai, menunggu konfirmasi | Belum |
 | 2. Isi, desain, dan animasi | Menunggu Tahap 1 | Belum |
 | 3. Keamanan, mutu, dan rilis | Menunggu Tahap 2 | Belum |
 
@@ -31,6 +31,7 @@ Tahap aktif: 1
 - LP-10 Berita: tiga berita terbaru, yang paling baru paling menonjol.
 - LP-11 Layanan: empat layanan berlabel "Segera hadir" dan tombol Hubungi kami.
 - LP-12 Footer dan halaman 404 selesai.
+- Uji daftar kosong (T-04), semua tautan (T-06), keyboard, dan tampilan tanpa JavaScript.
 
 ## Data yang masih memakai contoh
 
@@ -48,4 +49,12 @@ Nilai di bawah tidak bisa diberi awalan, jadi harus diperiksa satu per satu di T
 
 ## Pertanyaan untuk pemilik produk
 
-- (diisi AI)
+- Skema di PRD mengabaikan nama kolom yang salah ketik. Contoh: `publised: false` tidak ditolak,
+  sehingga item tetap terbit. Bolehkah skema dibuat menolak kolom yang tidak dikenal?
+- Bahan untuk Tahap 2 yang masih kosong: `FORMULIR.md`, semua berkas CSV, dan `09-desain`.
+
+## Catatan untuk tahap berikutnya
+
+- ESLint 9 sudah tidak didukung pembuatnya. Naikkan versinya setelah plugin `eslint-config-next` mendukung ESLint 10.
+- Node.js di komputer pengembang masih versi 24. GitHub Actions sudah memakai versi 26 sesuai PRD.
+- CSP produksi mengalihkan permintaan ke HTTPS, jadi hasil build perlu HTTPS jika dibuka dari HP.
