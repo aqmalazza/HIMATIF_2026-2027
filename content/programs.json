@@ -23,14 +23,5 @@
     "division": "[CONTOH] Divisi Internal",
     "image": null,
     "startDate": "2026-09-12"
-  },
-  {
-    "title": "[CONTOH] Program yang Belum Terbit",
-    "summary": "[CONTOH] Item ini tidak boleh terlihat di halaman karena belum diterbitkan.",
-    "status": "PLANNED",
-    "division": "[CONTOH] Divisi Internal",
-    "image": null,
-    "startDate": "2027-06-01",
-    "published": false
   }
 ]

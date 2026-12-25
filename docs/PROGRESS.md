@@ -65,6 +65,7 @@ Tahap aktif: 2
 - Uji halaman mengikuti section yang tampil, dan menu harus sama persis dengannya.
 - Isi contoh: jam sekretariat dan lima media sosial. Tautan peta mencari alamat asli kampus di Google Maps.
 - Isi contoh: kutipan, Instagram, dan LinkedIn pengurus inti, supaya kartunya bisa dibuka.
+- Program contoh yang tidak terbit dihapus dari isi situs. DTA-02 tetap diuji dengan data di `tests/fixtures/`.
 
 ## Data yang masih memakai contoh
 
