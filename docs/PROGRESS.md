@@ -114,6 +114,7 @@ Tahap aktif: 3
 - Menu header tidak muncul jika halaman digulir tepat saat baru dibuka, karena header membaca laporan posisi yang pertama. Sekarang selalu yang terakhir, dan urutan itu diuji.
 - Baris nama himpunan terlipat di Linux pada lebar 320 px setelah hurufnya ditebalkan. Ukurannya diperkecil sedikit.
 - Log berjalan baru disusun sesaat setelah hero tampil, jadi tidak menunda pembukaan halaman.
+- Struktur berkas dirapikan: komponen, gaya, dan animasi tiap bagian halaman berada di satu folder. Header dan urutan animasi dipecah menjadi berkas kecil. ESLint menolak komponen bersama yang bergantung pada halaman.
 
 ## Hasil pemeriksaan akhir
 

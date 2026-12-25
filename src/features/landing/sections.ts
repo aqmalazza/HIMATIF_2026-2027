@@ -1,6 +1,5 @@
+import type { SectionLink } from '@/components/layout/section-link'
 import type { LandingData } from '@/server/content'
-
-export type SectionLink = { id: string; label: string; isButton?: boolean }
 
 // Section tanpa data disembunyikan, dan tautannya ikut hilang (LP-R2).
 export function visibleSections(data: LandingData): SectionLink[] {

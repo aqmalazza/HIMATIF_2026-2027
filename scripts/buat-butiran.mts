@@ -15,7 +15,7 @@ for (let i = 0; i < pixels.length; i += 4) {
   pixels.fill(next() < 0.5 ? 0 : 255, i, i + 3)
   pixels[i + 3] = LEVELS[Math.floor(next() ** 1.6 * LEVELS.length)]!
 }
-const target = 'src/styles/butiran.png'
+const target = 'src/components/background/butiran.png'
 const { size } = await sharp(pixels, { raw: { width: SIZE, height: SIZE, channels: 4 } })
   .png({ palette: true, colours: 8, compressionLevel: 9 })
   .toFile(target)

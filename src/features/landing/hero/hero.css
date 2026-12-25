@@ -1,6 +1,6 @@
 /*
  * Hero: kedua logo yang dibongkar pasang, lalu dua baris teks di bawahnya.
- * Mesin geraknya ada di src/features/landing/logo-stage/engine.ts.
+ * Mesin geraknya ada di ../logo-stage/engine.ts.
  */
 .panggung-kanvas,
 .rekaman {

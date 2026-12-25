@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { countdownText } from './format'
+import { countdownText } from '../format'
 
 type CountdownProps = { startAt: string; endAt: string; initialNow: number }
 

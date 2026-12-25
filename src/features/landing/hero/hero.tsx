@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Profile, Site } from '@/server/content'
-import { LogoStage } from './logo-stage/logo-stage'
+import { LogoStage } from '../logo-stage/logo-stage'
 
 type HeroProps = { site: Site; profile: Profile }
 

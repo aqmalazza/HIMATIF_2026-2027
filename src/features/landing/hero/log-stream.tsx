@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 
 /*
  * Log semu di kiri dan kanan hero, di belakang kedua logo. Isinya hiasan, bukan catatan sungguhan,
- * jadi tidak dibacakan pembaca layar. Geraknya hanya CSS (src/styles/log.css).
+ * jadi tidak dibacakan pembaca layar. Geraknya hanya CSS (log-stream.css).
  */
 const streams = {
   kiri: `$ ssh tamu@himatif

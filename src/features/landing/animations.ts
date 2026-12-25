@@ -1,0 +1,32 @@
+'use client'
+
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { runWhenIdle } from '@/components/motion/idle-queue'
+import { animateReveals } from '@/components/motion/reveal-animation'
+import { animateAbout } from './about/about-animation'
+import { openStage, prepareLogos, startLogoStage } from './logo-stage/engine'
+import { startRecording } from './logo-stage/recording'
+import { animateMarquee } from './marquee/marquee-animation'
+
+gsap.registerPlugin(useGSAP, ScrollTrigger)
+
+/** Urutan persiapan seluruh animasi halaman. Tiap animasi punya berkas sendiri. */
+export default function Animations() {
+  useGSAP(() => {
+    // "screen" membatalkan animasi saat halaman dicetak, supaya tidak ada isi yang hilang.
+    gsap.matchMedia().add('screen and (prefers-reduced-motion: no-preference)', (context) => {
+      const jobs = [
+        animateAbout,
+        animateMarquee,
+        animateReveals,
+        () => openStage() && prepareLogos(),
+        () => (openStage() ? startLogoStage() : startRecording()),
+      ]
+      // Lewat context.add, setiap animasi ikut dibersihkan saat halaman ditinggalkan.
+      return runWhenIdle(jobs.map((job) => () => context.add(job)))
+    })
+  })
+  return null
+}

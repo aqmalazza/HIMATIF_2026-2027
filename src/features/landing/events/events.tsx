@@ -4,7 +4,7 @@ import { ExternalLink } from '@/components/ui/external-link'
 import { Section } from '@/components/ui/section'
 import type { LandingEvent } from '@/server/content'
 import { Countdown } from './countdown'
-import { formatSchedule } from './format'
+import { formatSchedule } from '../format'
 
 type EventsProps = { events: LandingEvent[]; now: Date; instagram: string | null }
 
