@@ -1,0 +1,29 @@
+/* Teks raksasa yang berjalan, dan bilah yang menutupnya dari bawah. */
+.bilah {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  pointer-events: none;
+
+  & > span {
+    margin-bottom: -1px;
+    background: var(--color-latar);
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .teks-berjalan {
+    /* Sekitar 40 piksel per detik di laptop, sama dengan referensi trionn.com. Lajunya ikut lebar
+       layar karena ukuran hurufnya juga begitu. Sesuaikan jika teksnya berganti. */
+    animation: berjalan 96s linear infinite;
+  }
+}
+
+@keyframes berjalan {
+  to {
+    transform: translateX(-50%);
+  }
+}

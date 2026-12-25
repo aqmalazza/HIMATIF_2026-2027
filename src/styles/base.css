@@ -1,0 +1,56 @@
+@layer base {
+  html {
+    color-scheme: dark;
+
+    &[data-tema='cerah'] {
+      color-scheme: light;
+    }
+  }
+
+  body {
+    background: var(--color-latar);
+    color: var(--color-teks);
+    font-family: var(--font-utama);
+    /* Yang terhempas keluar layar tidak boleh melebarkan halaman. */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-teks);
+    color: var(--color-latar);
+  }
+
+  /* Huruf terang di latar gelap tampak lebih tebal, jadi semua judul memakai ketebalan sedang. */
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* Yang dituju tautan menu atau tombol Tab tidak tertutup header. Jaraknya dipasang di isi, bukan
+     di <html>, supaya memfokuskan menu di header tidak ikut menggeser halaman. */
+  main > section,
+  main :is(a, button, summary) {
+    scroll-margin-top: calc(var(--spacing-navbar) + 1rem);
+  }
+
+  /* Kata panjang dan alamat email dipatahkan supaya halaman tidak melebar di HP. */
+  main,
+  footer {
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-fokus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

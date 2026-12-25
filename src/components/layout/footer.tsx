@@ -1,6 +1,6 @@
 import { ExternalLink } from '@/components/ui/external-link'
 import { Logo } from '@/components/ui/logo'
-import type { SectionLink } from '@/features/landing/sections'
+import type { SectionLink } from './section-link'
 import type { Site } from '@/server/content'
 
 const socialNames = {

@@ -2,6 +2,11 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import nextVitals from 'eslint-config-next/core-web-vitals'
 import nextTs from 'eslint-config-next/typescript'
 
+const contentOnly = {
+  group: ['**/content/*.json'],
+  message: 'Ambil data lewat @/server/content.',
+}
+
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -18,12 +23,18 @@ export default defineConfig([
     // ARC-01: komponen hanya mengambil data lewat @/server/content.
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/server/content/**'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [contentOnly] }] },
+  },
+  {
+    // Komponen bersama tidak boleh bergantung pada halaman yang memakainya.
+    files: ['src/components/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
           patterns: [
-            { group: ['**/content/*.json'], message: 'Ambil data lewat @/server/content.' },
+            contentOnly,
+            { group: ['@/features/*', '@/app/*'], message: 'Arah impornya terbalik.' },
           ],
         },
       ],

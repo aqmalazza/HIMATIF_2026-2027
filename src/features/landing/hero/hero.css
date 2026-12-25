@@ -1,0 +1,116 @@
+/* Dua baris teks hero di bawah kedua logo. Panggung logonya diatur di logo-stage.css. */
+/* Baris pertama selebar 19 kali ukuran hurufnya. Ukuran ini selalu menyisakan ruang, karena
+   lebar huruf sedikit berbeda di tiap perangkat. */
+.judul-hero {
+  font-size: min(4.4vw, 1.1rem + 0.75vw);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.baris-hero {
+  --warna: var(--color-teks);
+
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  color: transparent;
+  background: linear-gradient(
+      100deg,
+      var(--warna) 40%,
+      var(--color-aksen) 47%,
+      var(--color-kilau) 50%,
+      var(--color-aksen) 53%,
+      var(--warna) 60%
+    )
+    100% 0 / 320% 100% text;
+
+  /* Kilau menyapu teks sekali, begitu kedua logo selesai dipasang. */
+  [data-panggung='hidup'] & {
+    animation: kilau 2.4s 2.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+}
+
+/* Nama kampus: lebih kecil dan lebih tenang daripada nama himpunan. */
+.baris-hero + .baris-hero {
+  --warna: var(--color-teks-lembut);
+
+  margin-top: 0.15em;
+  font-size: 0.76em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.kursor {
+  position: absolute;
+  width: 0.5em;
+  height: 1em;
+  margin: 0.2em 0 0 0.25em;
+  background: var(--color-aksen);
+}
+
+@media print {
+  .kursor {
+    display: none;
+  }
+
+  .baris-hero {
+    color: inherit;
+    background: none;
+  }
+}
+
+/* Teks diuraikan huruf demi huruf: lambang kode tampil sekejap, lalu huruf aslinya. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .huruf-hero {
+    --mulai: calc(var(--urutan) * 26ms + 0.35s);
+
+    animation: terurai 1ms var(--mulai) backwards;
+
+    &::before {
+      content: attr(data-kode);
+      font-size: 0.86em;
+      position: absolute;
+      visibility: hidden;
+      color: var(--color-aksen);
+      font-family: var(--font-kode);
+      animation: kode 0.2s calc(var(--mulai) - 0.2s);
+    }
+  }
+
+  .kursor {
+    animation: kedip 1.1s steps(1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .judul-hero .kursor {
+    display: none;
+  }
+}
+
+@keyframes terurai {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes kode {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes kedip {
+  50% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kilau {
+  to {
+    background-position: 0 0;
+  }
+}

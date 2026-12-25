@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Move } from './animations'
+import type { Move } from './reveal-animation'
 
 type RevealProps = {
   children: ReactNode
@@ -9,7 +9,7 @@ type RevealProps = {
   className?: string
 }
 
-/** Menandai isi yang muncul saat masuk layar. Gerakannya diatur di `animations.tsx`. */
+/** Menandai isi yang muncul saat masuk layar. Gerakannya diatur di `reveal-animation.ts`. */
 export function Reveal({ children, move = 'naik', target = ':scope > *', className }: RevealProps) {
   return (
     <div data-gerak={move} data-sasaran={target} className={className}>

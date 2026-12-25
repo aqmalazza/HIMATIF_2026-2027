@@ -114,18 +114,26 @@ Tahap aktif: 3
 - Menu header tidak muncul jika halaman digulir tepat saat baru dibuka, karena header membaca laporan posisi yang pertama. Sekarang selalu yang terakhir, dan urutan itu diuji.
 - Baris nama himpunan terlipat di Linux pada lebar 320 px setelah hurufnya ditebalkan. Ukurannya diperkecil sedikit.
 - Log berjalan baru disusun sesaat setelah hero tampil, jadi tidak menunda pembukaan halaman.
+- Struktur berkas dirapikan: komponen, gaya, dan animasi tiap bagian halaman berada di satu folder. Header dan urutan animasi dipecah menjadi berkas kecil. ESLint menolak komponen bersama yang bergantung pada halaman.
+- Warna latar dan aksen tidak lagi kuning atau sampanye, atas keputusan pemilik produk. Kedua tema kini diturunkan dari tiga biru logo kabinet, dan cukup diubah di `src/styles/tokens.css`.
+- Gulir roda mouse dan touchpad dihaluskan dengan pustaka Lenis 1.3.32 (MIT), atas izin pemilik produk. Durasi dan jaraknya sama dengan trionn.com. Layar sentuh tetap memakai gulir bawaan, dan gerakan minimal mematikannya.
+- Teks "HIMATIF GLORY" berjalan tetap sekitar 40 piksel per detik seperti trionn.com, tidak lagi dipercepat gulir.
+- Butiran latar dibuat kode di perangkat pengunjung, satu titik tepat satu piksel layar, dan berada di belakang isi. Berkas gambarnya dan skrip pembuatnya dihapus.
+- Log di latar hero kini berbentuk log debug: detik, tingkat, modul, dan pesan bahasa Inggris. Isinya hiasan dan diatur di `src/features/landing/hero/log-entries.ts`.
+- Panggung logo ditulis ulang atas keputusan pemilik produk. Logo terbongkar menjadi 1.565 keping kecil dan ribuan butir debu, bahannya doff, dan kecepatannya mengikuti trionn.com. Menahan klik selama 1,3 detik meledakkannya, dan melepasnya memasangnya lagi. Rekaman AVIF dihapus: jika kartu grafis belum bisa dipakai, hero tertahan di status memuat dan dicoba lagi tiap 4 detik, sementara isi lain tetap bisa dibaca. Putaran bongkar pasang otomatis diganti: logo terpasang saat dibuka, terbongkar saat digulir, dan terpasang lagi di teks berjalan. Logo dipecah lebih dulu oleh `scripts/pecah-logo.mts`, jadi perangkat pengunjung hanya menyusunnya.
+- Panduan struktur proyek dan daftar "ingin mengubah apa, buka berkas mana" ada di `docs/STRUKTUR.md`.
 
 ## Hasil pemeriksaan akhir
 
-Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lighthouse dijalankan empat kali.
+Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Empat baris pertama diukur ulang 26 Desember 2026 setelah animasi diperbarui, pada hasil build produksi tanpa Nginx.
 
 | Pemeriksaan | Syarat | Hasil |
 | --- | --- | --- |
-| Lighthouse HP, Performance | Minimal 85 | 87 sampai 90 |
+| Lighthouse HP, Performance | Minimal 85 | 96 sampai 97 tanpa kartu grafis, setelah satu kali 81 dan dua kali 91. Dengan kartu grafis 62 sampai 76, lihat catatan |
 | Lighthouse HP, Accessibility dan SEO | Minimal 95 | 100 dan 100 |
-| LCP di HP | Maksimal 2,5 detik | 1,0 sampai 1,8 detik |
+| LCP di HP | Maksimal 2,5 detik | 2,1 dan 2,3 detik dengan jaringan yang benar-benar dilambatkan, 2,6 sampai 2,9 detik menurut perkiraan Lighthouse |
 | CLS | Maksimal 0,1 | 0 |
-| Berat halaman di HP | Maksimal 1,5 MB | 291 KiB |
+| Berat halaman di HP | Maksimal 1,5 MB | 359 KiB |
 | Pengujian otomatis di Chromium dan WebKit | Lulus | Lulus, termasuk lewat kontainer dan Nginx |
 | Keyboard | Semua bisa dipakai, fokus terlihat | Lulus di 360 dan 1366 px |
 | axe | Tanpa pelanggaran | 0 di 360, 768, 1366 px, dan halaman 404 |
@@ -179,6 +187,7 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 
 ## Catatan untuk tahap berikutnya
 
+- Lighthouse di Chrome berkartu grafis bernilai 62, 63, dan 76 di laptop pengembang, di bawah syarat 85. Dengan animasi diblokir pun nilainya hanya 73 dan 84, jadi animasi memakan sekitar 10 poin dan sisanya dari Chrome yang baru dinyalakan. Di laptop yang sama halaman digulir 60 frame per detik tanpa tersendat. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
 - ESLint 9 sudah tidak didukung pembuatnya. Naikkan versinya setelah plugin `eslint-config-next` mendukung ESLint 10.
 - Node.js di komputer pengembang masih versi 24. GitHub Actions sudah memakai versi 26 sesuai PRD.
 - CSP produksi mengalihkan permintaan ke HTTPS, jadi hasil build perlu HTTPS jika dibuka dari HP.

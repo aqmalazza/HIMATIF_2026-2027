@@ -1,7 +1,7 @@
 /*
- * Token tampilan. Tema bawaannya malam: onyx dengan cahaya safir dan perunggu. Tema cerahnya
- * mutiara dengan cahaya sampanye. Aksennya emas sampanye, supaya biru kedua logo tetap paling
- * menonjol. Desain cukup diganti di berkas ini.
+ * Token tampilan. Semua warna diturunkan dari tiga biru logo kabinet: royal, langit, dan cyan.
+ * Tema bawaannya malam: biru tengah malam dengan cahaya royal dan laut dalam. Tema cerahnya
+ * kabut pagi dengan cahaya yang sama. Desain cukup diganti di berkas ini.
  */
 @theme {
   /* Warna dari dokumen filosofi logo kabinet. */
@@ -9,20 +9,20 @@
   --color-langit: #2ba4ff;
   --color-cyan: #00d8f0;
 
-  --color-latar: #08080f;
-  --color-panel: #12121e;
-  --color-navy: #171a35;
-  --color-teks: #f0ece4;
-  --color-teks-lembut: #a8a5b0;
-  --color-garis: #2a2934;
-  --color-aksen: #dcc08c;
-  --color-kilau: #fffaf0;
+  --color-latar: #070910;
+  --color-panel: #10131f;
+  --color-navy: #141d42;
+  --color-teks: #e9edf6;
+  --color-teks-lembut: #9da5b8;
+  --color-garis: #252b3a;
+  --color-aksen: #85bdff;
+  --color-kilau: #f2f9ff;
   --color-fokus: var(--color-aksen);
 
   /* Cahaya di latar. */
-  --color-cahaya-1: #1d2560;
-  --color-cahaya-2: #46301c;
-  --color-cahaya-3: #100f2b;
+  --color-cahaya-1: #1c2a78;
+  --color-cahaya-2: #07404f;
+  --color-cahaya-3: #0d1130;
 
   --font-utama: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   /* Huruf kode bawaan perangkat, jadi tidak ada unduhan tambahan. */
@@ -39,17 +39,17 @@
 
 /* Tema cerah. Dipilih lewat tombol di header. */
 [data-tema='cerah'] {
-  --color-latar: #efece7;
-  --color-panel: #e2ddd5;
-  --color-navy: #d3d1dc;
-  --color-teks: #10112b;
-  --color-teks-lembut: #55535f;
-  --color-garis: #cbc5bb;
-  --color-aksen: #7d5a22;
-  --color-kilau: #c79a4e;
+  --color-latar: #edf0f6;
+  --color-panel: #dfe4ee;
+  --color-navy: #ccd4e9;
+  --color-teks: #0d1129;
+  --color-teks-lembut: #4c546b;
+  --color-garis: #c2c9d8;
+  --color-aksen: #2a3ad0;
+  --color-kilau: #2b8fe8;
 
-  --color-cahaya-1: #c3cbec;
-  --color-cahaya-2: #e9d3ad;
+  --color-cahaya-1: #bac7fa;
+  --color-cahaya-2: #b3e2ed;
   --color-cahaya-3: #ffffff;
 }
 
