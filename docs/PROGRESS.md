@@ -61,6 +61,7 @@ Tahap aktif: 2
 - Animasi LP-07 Karya.
 - Animasi LP-08 Pengurus.
 - Animasi LP-10 Berita.
+- Animasi LP-11 Layanan. Animasi mati jika pengguna memilih gerakan minimal, dan ini diuji.
 
 ## Data yang masih memakai contoh
 
