@@ -21,7 +21,7 @@ export function Footer({ site, links, year }: FooterProps) {
   })
 
   return (
-    <footer className="border-t border-garis py-16">
+    <footer className="relative border-t border-garis bg-latar py-16">
       <div className="wadah grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
         <div className="max-w-md space-y-4 text-teks-lembut">
           <Logo src={site.logo} size={72} />

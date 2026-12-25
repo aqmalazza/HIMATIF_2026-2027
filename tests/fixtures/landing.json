@@ -1,6 +1,6 @@
 {
   "heroSentence": "[CONTOH] Tempat mahasiswa informatika belajar, berkarya, dan bergerak bersama.",
-  "heroImage": null,
+  "marquee": "[CONTOH] SEMBOYAN",
   "services": [
     { "title": "Aspirasi", "description": "Sampaikan masukan, boleh tanpa nama", "href": null },
     { "title": "Bank materi", "description": "Cari catatan dan bahan kuliah", "href": null },

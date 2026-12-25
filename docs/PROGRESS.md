@@ -101,6 +101,7 @@ Tahap aktif: 3
 - Revisi UI: hurufnya tetap Plus Jakarta Sans, keluarga huruf yang membulat seperti logo kabinet. Kerapatan dan jarak baris semua judul kini satu aturan di `src/app/globals.css`.
 - Revisi UI: seluruh halaman memakai tema gelap: biru tengah malam turunan navy HIMATIF, teks platinum, garis tipis tanpa kotak kartu, sudut tegas, dan ketebalan huruf sedang. Warna logo hanya untuk penanda kecil. Saat dicetak, warnanya berbalik terang. Foto contoh dibuat ulang mengikuti tema.
 - Tema cerah dan malam dengan tombol di header, atas keputusan pemilik produk. Bawaannya malam. Pilihan disimpan di peramban tanpa cookie, dan dipasang sebelum halaman tampil supaya tidak berkedip.
+- Hero, Tentang, dan teks berjalan "HIMATIF GLORY" mengikuti referensi trionn.com. Ini keputusan pemilik produk di luar PRD: kalimat dan tombol hero serta foto pengurus di Tentang dihapus, dan uji LP-02 disesuaikan. Kepingan dibuat dari berkas SVG logo oleh `scripts/pecah-logo.mts`, tanpa pustaka baru. Animasi mulai setelah halaman selesai dimuat, menurunkan ketajaman di perangkat lambat, dan berhenti setelah dilewati. Lighthouse seluler di komputer yang sedang dipakai: Performance 82, 97, dan 99; Accessibility 100.
 
 ## Hasil pemeriksaan akhir
 
