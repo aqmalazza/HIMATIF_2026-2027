@@ -4,6 +4,7 @@ import { About } from './about'
 import { Events } from './events'
 import { Hero } from './hero'
 import { Programs } from './programs'
+import { Projects } from './projects'
 import { visibleSections } from './sections'
 
 export function LandingPage({ data }: { data: LandingData }) {
@@ -18,6 +19,7 @@ export function LandingPage({ data }: { data: LandingData }) {
         <About profile={data.profile} />
         {isVisible('program-kerja') && <Programs programs={data.programs} />}
         <Events events={data.events} now={data.now} instagram={data.site.social.instagram} />
+        {isVisible('karya') && <Projects projects={data.projects} />}
       </main>
     </>
   )

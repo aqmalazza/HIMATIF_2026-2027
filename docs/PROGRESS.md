@@ -26,6 +26,7 @@ Tahap aktif: 1
 - LP-04 Tentang: profil, kabinet, dan angka. Angka kosong atau 0 tidak tampil.
 - LP-05 Program kerja: tiga kartu dengan label status dan divisi.
 - LP-06 Kegiatan: hitung mundur dan tiga jadwal WIB. Tetap tampil saat tidak ada kegiatan.
+- LP-07 Karya: satu karya utama dan dua lainnya. Tautan demo dan kode hanya tampil jika diisi.
 
 ## Data yang masih memakai contoh
 
