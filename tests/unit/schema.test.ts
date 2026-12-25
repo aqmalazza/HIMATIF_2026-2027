@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { landingSchema } from '@/server/content/schema'
+import { contentSchemas, landingSchema, siteSchema } from '@/server/content/schema'
 
 describe('alamat layanan', () => {
   const landing = (href: string | null) => ({
@@ -18,4 +19,27 @@ describe('alamat layanan', () => {
       expect(landingSchema.safeParse(landing(href)).success).toBe(false)
     },
   )
+})
+
+describe('kolom yang tidak dikenal ditolak', () => {
+  it.each(Object.entries(contentSchemas))('%s', (file, schema) => {
+    const content = JSON.parse(readFileSync(`content/${file}`, 'utf8'))
+    const target = Array.isArray(content) ? content[0] : content
+    target.publised = false
+
+    const issues = schema.safeParse(content).error?.issues ?? []
+    expect(issues).toHaveLength(1)
+    expect(issues[0]).toMatchObject({ code: 'unrecognized_keys', keys: ['publised'] })
+  })
+
+  it('juga di dalam kontak, media sosial, dan layanan', () => {
+    const site = JSON.parse(readFileSync('content/site.json', 'utf8'))
+    site.contact.telepon = '-'
+    site.social.facebook = null
+    expect(siteSchema.safeParse(site).error?.issues).toHaveLength(2)
+
+    const landing = JSON.parse(readFileSync('content/landing.json', 'utf8'))
+    landing.services[0].link = null
+    expect(landingSchema.safeParse(landing).success).toBe(false)
+  })
 })

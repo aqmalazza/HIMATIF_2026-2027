@@ -33,6 +33,7 @@ Tahap aktif: 1
 - LP-12 Footer dan halaman 404 selesai.
 - Uji daftar kosong (T-04), semua tautan (T-06), keyboard, dan tampilan tanpa JavaScript.
 - Next.js tidak lagi menyisipkan teks ke `AGENTS.md` saat `npm run dev` dijalankan.
+- Skema menolak kolom yang tidak dikenal, atas persetujuan pemilik produk. Salah ketik seperti `publised` kini menghentikan build.
 
 ## Data yang masih memakai contoh
 
@@ -50,8 +51,6 @@ Nilai di bawah tidak bisa diberi awalan, jadi harus diperiksa satu per satu di T
 
 ## Pertanyaan untuk pemilik produk
 
-- Skema di PRD mengabaikan nama kolom yang salah ketik. Contoh: `publised: false` tidak ditolak,
-  sehingga item tetap terbit. Bolehkah skema dibuat menolak kolom yang tidak dikenal?
 - Bahan untuk Tahap 2 yang masih kosong: `FORMULIR.md`, semua berkas CSV, dan `09-desain`.
 
 ## Catatan untuk tahap berikutnya

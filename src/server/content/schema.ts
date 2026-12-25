@@ -10,19 +10,19 @@ const internalPath = z
   .string()
   .regex(/^\/(?![/\\])/, 'Alamat harus diawali satu garis miring, contoh: /aspirasi')
 
-export const siteSchema = z.object({
+export const siteSchema = z.strictObject({
   name: text(3, 120),
   shortName: text(2, 20),
   campus: text(3, 120),
   description: text(20, 160),
   logo: image,
-  contact: z.object({
+  contact: z.strictObject({
     address: text(5, 200).nullable(),
     email: z.email().nullable(),
     officeHours: text(3, 80).nullable(),
     mapsUrl: link,
   }),
-  social: z.object({
+  social: z.strictObject({
     instagram: link,
     tiktok: link,
     youtube: link,
@@ -31,12 +31,12 @@ export const siteSchema = z.object({
   }),
 })
 
-export const landingSchema = z.object({
+export const landingSchema = z.strictObject({
   heroSentence: text(10, 140),
   heroImage: image,
   services: z
     .array(
-      z.object({
+      z.strictObject({
         title: text(3, 40),
         description: text(10, 100),
         href: internalPath.nullable(), // null = tampil "Segera hadir"
@@ -45,7 +45,7 @@ export const landingSchema = z.object({
     .max(4),
 })
 
-export const profileSchema = z.object({
+export const profileSchema = z.strictObject({
   summary: text(40, 500),
   cabinetName: text(3, 60).nullable(),
   periodLabel: text(4, 20).nullable(),
@@ -56,7 +56,7 @@ export const profileSchema = z.object({
   programCount: z.int().min(0).nullable(),
 })
 
-export const programSchema = z.object({
+export const programSchema = z.strictObject({
   title: text(5, 120),
   summary: text(20, 200),
   status: z.enum(['PLANNED', 'ONGOING', 'DONE', 'CANCELLED']),
@@ -69,7 +69,7 @@ export const programSchema = z.object({
 })
 
 export const eventSchema = z
-  .object({
+  .strictObject({
     title: text(5, 120),
     startAt: dateTime,
     endAt: dateTime,
@@ -82,7 +82,7 @@ export const eventSchema = z
     message: 'Waktu selesai harus setelah waktu mulai.',
   })
 
-export const projectSchema = z.object({
+export const projectSchema = z.strictObject({
   title: text(3, 80),
   members: z.array(text(2, 80)).min(1).max(10),
   techStack: z.array(text(1, 30)).min(1).max(10),
@@ -95,7 +95,7 @@ export const projectSchema = z.object({
   published,
 })
 
-export const officerSchema = z.object({
+export const officerSchema = z.strictObject({
   name: text(2, 80),
   position: text(2, 60),
   photo: image,
@@ -106,7 +106,7 @@ export const officerSchema = z.object({
   published,
 })
 
-export const postSchema = z.object({
+export const postSchema = z.strictObject({
   title: text(10, 140),
   category: text(3, 30),
   publishedAt: z.iso.date(),
@@ -116,6 +116,7 @@ export const postSchema = z.object({
   published,
 })
 
+// Semua objek memakai strictObject: kolom yang salah ketik ditolak, bukan diabaikan.
 // Pasangan berkas di content/ dan skemanya. Dipakai pintu data dan pemeriksa sebelum build.
 export const contentSchemas = {
   'site.json': siteSchema,
