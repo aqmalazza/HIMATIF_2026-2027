@@ -34,7 +34,7 @@ export const siteSchema = z.strictObject({
 
 export const landingSchema = z.strictObject({
   heroSentence: text(10, 140),
-  heroImage: image,
+  marquee: text(3, 30), // teks besar yang berjalan setelah section Tentang
   services: z
     .array(
       z.strictObject({
@@ -51,8 +51,6 @@ export const profileSchema = z.strictObject({
   cabinetName: text(3, 60).nullable(),
   cabinetLogo: image,
   periodLabel: text(4, 20).nullable(),
-  photo: image,
-  photoAlt: z.string().default(''),
   foundedYear: z.int().min(1945).nullable(),
   officerCount: z.int().min(0).nullable(),
   programCount: z.int().min(0).nullable(),

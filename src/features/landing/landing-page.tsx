@@ -6,6 +6,7 @@ import { About } from './about'
 import { Events } from './events'
 import { formatYear } from './format'
 import { Hero } from './hero'
+import { Marquee } from './marquee'
 import { Officers } from './officers'
 import { Posts } from './posts'
 import { Programs } from './programs'
@@ -27,13 +28,10 @@ export function LandingPage({ data }: { data: LandingData }) {
         links={links}
       />
       <main>
-        <Hero
-          site={data.site}
-          landing={data.landing}
-          cabinetLogo={data.profile.cabinetLogo}
-          showPrograms={isVisible('program-kerja')}
-        />
-        <About profile={data.profile} />
+        <canvas data-panggung aria-hidden="true" className="panggung-kanvas" />
+        <Hero site={data.site} profile={data.profile} />
+        <About profile={data.profile} sentence={data.landing.heroSentence} />
+        <Marquee text={data.landing.marquee} />
         {isVisible('program-kerja') && <Programs programs={data.programs} />}
         <Events events={data.events} now={data.now} instagram={data.site.social.instagram} />
         {isVisible('karya') && <Projects projects={data.projects} />}

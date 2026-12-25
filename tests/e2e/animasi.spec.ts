@@ -35,21 +35,27 @@ test('semua isi terlihat saat halaman dicetak', async ({ page }) => {
     await expect(card).toHaveCSS('opacity', '1')
 })
 
-test('LP-02 animasi pembuka berjalan di HP dan berakhir dengan isi utuh', async ({ page }) => {
+/** Sidik gambar kanvas, untuk mengetahui apakah gambarnya berubah. */
+const canvasPrint = (page: Page) =>
+  page.locator('[data-panggung]').evaluate((el) => (el as HTMLCanvasElement).toDataURL())
+
+test('LP-02 kedua logo dibongkar pasang di HP, lalu berhenti setelah dilewati', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 360, height: 640 })
-  const names = await recordAnimations(page)
   await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-panggung-hidup', '')
+  // Gambar logo diam diganti kepingan di kanvas.
+  await expect(page.locator('[data-logo]').first()).toBeHidden()
+  const before = await canvasPrint(page)
+  await expect.poll(() => canvasPrint(page)).not.toBe(before)
 
-  const steps = ['sudut-bertemu', 'garis-keliling', 'logo-terisi', 'dari-kabur', 'hero-melebar']
-  for (const step of steps) await expect.poll(names).toContain(step)
-  await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0)
-
-  await expect(page.locator('.bingkai')).toHaveCount(2)
-  await expect(page.locator('.hero-malam')).toHaveCSS('clip-path', 'none')
-  const hidden = await page
-    .locator('.hero-kata, .hero-tombol, .bingkai-logo')
-    .evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity !== '1').length)
-  expect(hidden).toBe(0)
+  // Mesin tidak boleh memakan baterai saat panggungnya sudah tidak terlihat.
+  await page.locator('#layanan').scrollIntoViewIfNeeded()
+  await expect(page.locator('[data-panggung]')).toBeHidden()
+  const after = await canvasPrint(page)
+  await page.waitForTimeout(300)
+  expect(await canvasPrint(page)).toBe(after)
 })
 
 test.describe('prefers-reduced-motion', () => {
@@ -59,12 +65,14 @@ test.describe('prefers-reduced-motion', () => {
     const names = await recordAnimations(page)
     await page.goto('/', { waitUntil: 'networkidle' })
     const items = await page
-      .locator('main li, .bingkai, .bingkai-logo, .bingkai-sudut, .hero-kata')
+      .locator('main li, .hero-kata')
       .evaluateAll((all) =>
         all.map((item) => getComputedStyle(item)).map((s) => s.opacity + s.transform),
       )
     expect(items.length).toBeGreaterThan(0)
     expect(items.filter((style) => style !== '1none')).toEqual([])
     expect(await names()).toEqual([])
+    // Logo tampil utuh sebagai gambar biasa.
+    for (const logo of await page.locator('[data-logo]').all()) await expect(logo).toBeVisible()
   })
 })

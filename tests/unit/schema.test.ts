@@ -5,7 +5,7 @@ import { contentSchemas, landingSchema, siteSchema } from '@/server/content/sche
 describe('alamat layanan', () => {
   const landing = (href: string | null) => ({
     heroSentence: 'Kalimat pengenal',
-    heroImage: null,
+    marquee: 'SEMBOYAN',
     services: [{ title: 'Aspirasi', description: 'Sampaikan masukan', href }],
   })
 

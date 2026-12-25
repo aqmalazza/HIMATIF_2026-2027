@@ -1,10 +1,13 @@
-import { Reveal } from '@/components/motion/reveal'
-import { ImageBox } from '@/components/ui/image-box'
-import { Section } from '@/components/ui/section'
 import type { Profile } from '@/server/content'
 
-export function About({ profile }: { profile: Profile }) {
-  const cabinet = [profile.cabinetName, profile.periodLabel].filter(Boolean).join(' · ')
+type AboutProps = { profile: Profile; sentence: string }
+
+export function About({ profile, sentence }: AboutProps) {
+  // Kalimat pertama menjadi pernyataan besar, sisanya menjadi keterangan di bawah garis.
+  const [, statement, rest] = profile.summary.match(/^(.+?[.!?])(?:\s+(.+))?$/s) ?? [
+    '',
+    profile.summary,
+  ]
   // Angka kosong atau 0 tidak ditampilkan.
   const numbers = [
     { label: 'Pengurus', value: profile.officerCount },
@@ -13,33 +16,40 @@ export function About({ profile }: { profile: Profile }) {
   ].filter((item) => item.value)
 
   return (
-    <Section id="tentang" title="Tentang">
-      <Reveal className={profile.photo ? 'grid items-center gap-10 lg:grid-cols-2 lg:gap-16' : ''}>
-        <div className="space-y-8">
-          <p className="max-w-[65ch] text-lg leading-relaxed text-teks-lembut md:text-xl md:leading-relaxed">
-            {profile.summary}
+    <section
+      id="tentang"
+      aria-labelledby="judul-tentang"
+      className="relative flex min-h-svh flex-col justify-center py-24 md:py-32"
+    >
+      <div className="wadah grid gap-x-8 lg:grid-cols-12">
+        <h2 id="judul-tentang" className="mb-6 text-sm tracking-normal lg:col-span-1 lg:pt-4">
+          Tentang
+        </h2>
+        <div className="lg:col-span-11">
+          <p className="indent-[2.5em] text-[clamp(1.6rem,4.3vw,5rem)] leading-[1.14] font-medium tracking-[-0.03em]">
+            <span data-menyala className="teks-menyala">
+              {statement}
+            </span>
           </p>
-          {cabinet && <p className="text-xl font-medium">{cabinet}</p>}
-          {numbers.length > 0 && (
-            <dl className="flex flex-wrap gap-x-12 gap-y-6">
-              {numbers.map(({ label, value }) => (
-                <div key={label} className="flex flex-col-reverse">
-                  <dt className="text-teks-lembut">{label}</dt>
-                  <dd className="text-5xl tracking-tight md:text-6xl">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          <div data-garis className="garis-tambah mt-12 md:mt-20" />
+          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
+            <div className="space-y-8">
+              <p className="max-w-[22rem] font-medium">{sentence}</p>
+              {numbers.length > 0 && (
+                <dl className="flex flex-wrap gap-x-10 gap-y-4">
+                  {numbers.map(({ label, value }) => (
+                    <div key={label} className="flex flex-col-reverse">
+                      <dt className="text-sm text-teks-lembut">{label}</dt>
+                      <dd className="text-3xl tracking-tight">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+            {rest && <p className="max-w-[34rem] text-lg text-pretty">{rest}</p>}
+          </div>
         </div>
-        {profile.photo && (
-          <ImageBox
-            src={profile.photo}
-            alt={profile.photoAlt}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="aspect-video"
-          />
-        )}
-      </Reveal>
-    </Section>
+      </div>
+    </section>
   )
 }

@@ -100,6 +100,9 @@ Tahap aktif: 3
 - Revisi UI: hero berisi logo HIMATIF di kiri, logo kabinet di kanan, dan teks di bawahnya. Pembukaannya sekitar 3 detik memakai CSS (`src/styles/hero.css`), jadi berjalan di HP tanpa menunggu JavaScript dan mati saat pengguna memilih gerakan minimal. Foto gedung dilepas dari hero (`heroImage` kosong); berkasnya masih ada di riwayat Git.
 - Revisi UI: hurufnya tetap Plus Jakarta Sans, keluarga huruf yang membulat seperti logo kabinet. Kerapatan dan jarak baris semua judul kini satu aturan di `src/app/globals.css`.
 - Revisi UI: seluruh halaman memakai tema gelap: biru tengah malam turunan navy HIMATIF, teks platinum, garis tipis tanpa kotak kartu, sudut tegas, dan ketebalan huruf sedang. Warna logo hanya untuk penanda kecil. Saat dicetak, warnanya berbalik terang. Foto contoh dibuat ulang mengikuti tema.
+- Tema cerah dan malam dengan tombol di header, atas keputusan pemilik produk. Bawaannya malam. Pilihan disimpan di peramban tanpa cookie, dan dipasang sebelum halaman tampil supaya tidak berkedip.
+- Hero, Tentang, dan teks berjalan "HIMATIF GLORY" mengikuti referensi trionn.com. Ini keputusan pemilik produk di luar PRD: kalimat dan tombol hero serta foto pengurus di Tentang dihapus, dan uji LP-02 disesuaikan. Kepingan dibuat dari berkas SVG logo oleh `scripts/pecah-logo.mts`, tanpa pustaka baru. Animasi mulai setelah halaman selesai dimuat, menurunkan ketajaman di perangkat lambat, dan berhenti setelah dilewati. Lighthouse seluler di komputer yang sedang dipakai: Performance 82, 97, dan 99; Accessibility 100.
+- Huruf hero sedikit diperkecil. Di Linux, baris kedua terlipat pada lebar 1920 px karena sisa ruangnya hanya 4 px. Uji LP-02 kini juga mencakup lebar 320 px.
 
 ## Hasil pemeriksaan akhir
 

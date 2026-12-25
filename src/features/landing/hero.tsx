@@ -1,68 +1,47 @@
-import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import { ButtonLink } from '@/components/ui/button-link'
-import type { Landing, Site } from '@/server/content'
-import { LogoStage } from './logo-stage'
+import type { Profile, Site } from '@/server/content'
+import { LogoStage } from './logo-stage/logo-stage'
 
-type HeroProps = {
-  site: Site
-  landing: Landing
-  cabinetLogo: string | null
-  showPrograms: boolean
-}
+type HeroProps = { site: Site; profile: Profile }
 
-/** Memecah kalimat supaya tiap kata bisa muncul bergantian. Pembaca layar tetap membaca utuh. */
-function Words({ text, start = 0 }: { text: string; start?: number }) {
-  return text.split(' ').flatMap((word, index) => [
-    index > 0 && ' ',
-    <span key={index} className="hero-kata" style={{ '--urutan': start + index } as CSSProperties}>
-      {word}
-    </span>,
-  ])
-}
+export function Hero({ site, profile }: HeroProps) {
+  const { cabinetName, periodLabel, cabinetLogo } = profile
+  const cabinet = [cabinetName, periodLabel && `Periode ${periodLabel}`].filter(Boolean).join(' ')
+  const lines = [cabinet, site.headerName, site.campus].filter(Boolean)
+  // Nomor urut kata, supaya tiap kata muncul bergantian dari baris pertama sampai terakhir.
+  const firstWord = lines.map(
+    (_, i) => lines.slice(0, i).join(' ').split(' ').filter(Boolean).length,
+  )
 
-export function Hero({ site, landing, cabinetLogo, showPrograms }: HeroProps) {
   return (
-    <section
-      id="beranda"
-      className="relative isolate flex min-h-[calc(100svh-var(--spacing-navbar))] overflow-hidden"
-    >
-      <div
-        aria-hidden="true"
-        className="hero-malam absolute inset-0 -z-10 bg-linear-to-b from-navy to-latar"
-      >
-        {landing.heroImage && (
-          <Image
-            src={landing.heroImage}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover opacity-15"
-          />
-        )}
-      </div>
-
-      <div className="wadah flex flex-col items-center justify-center gap-5 py-6 text-center sm:gap-9 sm:py-10">
-        <LogoStage logos={[site.logo, cabinetLogo]} />
-        <div className="flex max-w-6xl flex-col items-center gap-3 sm:gap-5">
-          <p className="text-xs text-balance text-teks-lembut sm:text-base">
-            <Words text={site.campus} />
-          </p>
-          <h1 className="text-[1.65rem] leading-[1.1] sm:text-4xl lg:text-[3.25rem] 2xl:text-6xl">
-            <Words text={site.name} start={3} />
-          </h1>
-          <p className="max-w-2xl text-[0.9375rem] text-pretty text-teks-lembut sm:text-lg">
-            <Words text={landing.heroSentence} start={8} />
-          </p>
-          <div className="hero-tombol flex flex-wrap justify-center gap-3 pt-1">
-            <ButtonLink href="#tentang">Kenali Kami</ButtonLink>
-            {showPrograms && (
-              <ButtonLink href="#program-kerja" variant="garis">
-                Lihat Program Kerja
-              </ButtonLink>
-            )}
-          </div>
-        </div>
+    <section id="beranda" className="relative select-none">
+      <div className="wadah flex h-[calc(100svh-var(--spacing-navbar))] min-h-[26rem] flex-col pt-6 pb-6 sm:pt-10">
+        <h1 className="text-(length:--ukuran-hero) leading-[1.12]">
+          {lines.map((line, i) => (
+            <span key={line} className="block">
+              {line.split(' ').flatMap((word, index) => [
+                index > 0 && ' ',
+                <span
+                  key={index}
+                  className="hero-kata"
+                  style={{ '--urutan': firstWord[i]! + index } as CSSProperties}
+                >
+                  {word}
+                </span>,
+              ])}{' '}
+            </span>
+          ))}
+        </h1>
+        <LogoStage logo={site.logo} cabinetLogo={cabinetLogo} />
+        <a
+          href="#tentang"
+          aria-label="Gulir ke Tentang"
+          className="absolute bottom-6 flex size-11 items-center justify-center rounded-full border border-teks/40 transition-colors hover:border-teks"
+        >
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="w-4">
+            <path d="M8 2v12M3 9l5 5 5-5" stroke="currentColor" strokeWidth="1.25" />
+          </svg>
+        </a>
       </div>
     </section>
   )

@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import '../styles/tokens.css';
 @import '../styles/hero.css';
+@import '../styles/motion.css';
+@import '../styles/theme-toggle.css';
 
 /* Wadah isi yang dipakai header, semua section, dan footer, supaya tepinya selalu sejajar. */
 @utility wadah {
@@ -26,6 +28,10 @@
 @layer base {
   html {
     color-scheme: dark;
+
+    &[data-tema='cerah'] {
+      color-scheme: light;
+    }
     /* Judul section tidak tertutup navbar saat tautan menu dipilih. */
     scroll-padding-top: calc(var(--spacing-navbar) + 1rem);
   }
@@ -58,7 +64,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--color-fokus);
     outline-offset: 3px;
   }
 

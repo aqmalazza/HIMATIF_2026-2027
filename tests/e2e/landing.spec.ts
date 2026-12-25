@@ -32,13 +32,30 @@ test('section tampil sesuai urutan, satu h1, dan satu h2 per section', async ({ 
   for (const id of ids.slice(1)) await expect(page.locator(`#${id} h2`)).toHaveCount(1)
 })
 
-test('LP-02 isi hero terlihat tanpa scroll di 360 x 640', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 640 })
+test('LP-02 tiga baris hero masing-masing satu baris dan terlihat tanpa scroll', async ({
+  page,
+}) => {
   await page.goto('/')
-  const hero = page.locator('#beranda')
-  await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 })
-  await expect(hero.getByRole('link', { name: 'Kenali Kami' })).toBeInViewport({ ratio: 1 })
-  await expect(hero.getByRole('link', { name: 'Lihat Program Kerja' })).toBeInViewport({ ratio: 1 })
+  const title = page.getByRole('heading', { level: 1 })
+  await expect(title.locator('> span')).toHaveCount(3)
+  for (const [width, height] of [
+    [320, 568],
+    [360, 640],
+    [768, 1024],
+    [1366, 768],
+    [1920, 1080],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await expect(title).toBeInViewport({ ratio: 1 })
+    const rows = await title.evaluate((el) =>
+      [...el.children].map((line) =>
+        Math.round(
+          line.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight),
+        ),
+      ),
+    )
+    expect(rows, `lebar ${width}`).toEqual([1, 1, 1])
+  }
 })
 
 test('judul 120 karakter dan kata panjang tetap muat di setiap lebar layar', async ({ page }) => {
