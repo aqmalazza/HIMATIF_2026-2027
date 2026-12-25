@@ -19,13 +19,13 @@ function OfficerSummary({ officer }: { officer: Officer }) {
       ) : (
         <div
           aria-hidden="true"
-          className="flex aspect-square items-center justify-center bg-linear-to-br from-navy to-royal text-5xl font-extrabold text-white"
+          className="flex aspect-square items-center justify-center rounded-kartu bg-linear-to-b from-navy to-panel text-6xl font-light tracking-tight text-teks/80"
         >
           {initials(officer.name)}
         </div>
       )}
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-navy">{officer.name}</h3>
+      <div className="pt-5">
+        <h3 className="text-xl">{officer.name}</h3>
         <p className="text-teks-lembut">{officer.position}</p>
       </div>
     </>
@@ -36,22 +36,22 @@ export function Officers({ officers }: { officers: Officer[] }) {
   return (
     <Section id="pengurus" title="Pengurus inti">
       <Reveal move="naik" target="ul > li">
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {officers.map((officer) => {
             const { name, quote, instagram, linkedin } = officer
             const hasDetails = quote || instagram || linkedin
             return (
-              <Card key={`${officer.order} ${name}`}>
+              <Card key={`${officer.order} ${name}`} className="">
                 {hasDetails ? (
                   // <details> bisa dibuka dengan klik, ketuk, dan Enter tanpa JavaScript.
                   <details>
                     <summary className="cursor-pointer list-none">
                       <OfficerSummary officer={officer} />
-                      <span className="block px-6 pb-6 text-sm font-semibold text-royal underline">
+                      <span className="tautan mt-3 inline-block text-sm text-teks-lembut">
                         Kutipan dan kontak
                       </span>
                     </summary>
-                    <div className="space-y-3 px-6 pb-6">
+                    <div className="space-y-3 pt-4 text-teks-lembut">
                       {quote && <blockquote>“{quote}”</blockquote>}
                       {instagram && (
                         <p>

@@ -62,29 +62,17 @@
   width: 0.5rem;
   height: 0.5rem;
   background:
-    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
-}
-
-.hero-terang {
-  display: none;
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .hero-terang {
-    display: block;
-  }
-
   /* Setelah logo terisi, warna navy melebar dari tengah panggung sampai memenuhi hero. */
-  .hero-gelap {
+  .hero-malam {
     /* Tengah panggung logo: di atas tengah hero sejauh setengah tinggi teks di bawahnya. */
     --titik: calc(50% - 10rem);
 
     animation: hero-melebar 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.15s backwards;
-  }
-
-  .hero-isi {
-    animation: hero-warna 0.35s linear 2.4s backwards;
   }
 
   /* Tanda sudut datang dari tepi layar, bertemu di satu titik, lalu membelah jadi dua bingkai. */
@@ -149,17 +137,11 @@
 
 @keyframes hero-melebar {
   from {
-    clip-path: inset(var(--titik) 50% calc(100% - var(--titik)) 50% round 1.5rem);
+    clip-path: inset(var(--titik) 50% calc(100% - var(--titik)) 50% round 0.25rem);
   }
 
   to {
     clip-path: inset(0 0 0 0 round 0);
-  }
-}
-
-@keyframes hero-warna {
-  from {
-    color: var(--color-navy);
   }
 }
 

@@ -25,10 +25,12 @@ export function Hero({ site, landing, cabinetLogo, showPrograms }: HeroProps) {
   return (
     <section
       id="beranda"
-      className="di-atas-navy relative isolate flex min-h-[calc(100svh-var(--spacing-navbar))] overflow-hidden bg-navy text-white"
+      className="relative isolate flex min-h-[calc(100svh-var(--spacing-navbar))] overflow-hidden"
     >
-      <div aria-hidden="true" className="hero-terang absolute inset-0 -z-20 bg-latar-lembut" />
-      <div aria-hidden="true" className="hero-gelap absolute inset-0 -z-10 bg-navy">
+      <div
+        aria-hidden="true"
+        className="hero-malam absolute inset-0 -z-10 bg-linear-to-b from-navy to-latar"
+      >
         {landing.heroImage && (
           <Image
             src={landing.heroImage}
@@ -40,22 +42,20 @@ export function Hero({ site, landing, cabinetLogo, showPrograms }: HeroProps) {
         )}
       </div>
 
-      <div className="hero-isi wadah flex flex-col items-center justify-center gap-5 py-6 text-center sm:gap-9 sm:py-10">
+      <div className="wadah flex flex-col items-center justify-center gap-5 py-6 text-center sm:gap-9 sm:py-10">
         <LogoStage logos={[site.logo, cabinetLogo]} />
         <div className="flex max-w-6xl flex-col items-center gap-3 sm:gap-5">
-          <p className="text-xs font-semibold text-balance sm:text-base">
+          <p className="text-xs text-balance text-teks-lembut sm:text-base">
             <Words text={site.campus} />
           </p>
-          <h1 className="text-[1.65rem] leading-[1.1] font-extrabold sm:text-4xl lg:text-5xl 2xl:text-6xl">
+          <h1 className="text-[1.65rem] leading-[1.1] sm:text-4xl lg:text-[3.25rem] 2xl:text-6xl">
             <Words text={site.name} start={3} />
           </h1>
-          <p className="max-w-2xl text-[0.9375rem] text-pretty sm:text-lg">
+          <p className="max-w-2xl text-[0.9375rem] text-pretty text-teks-lembut sm:text-lg">
             <Words text={landing.heroSentence} start={8} />
           </p>
           <div className="hero-tombol flex flex-wrap justify-center gap-3 pt-1">
-            <ButtonLink href="#tentang" variant="terang">
-              Kenali Kami
-            </ButtonLink>
+            <ButtonLink href="#tentang">Kenali Kami</ButtonLink>
             {showPrograms && (
               <ButtonLink href="#program-kerja" variant="garis">
                 Lihat Program Kerja

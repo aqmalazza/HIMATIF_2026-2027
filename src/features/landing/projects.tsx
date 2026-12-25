@@ -10,10 +10,13 @@ export function Projects({ projects }: { projects: Project[] }) {
   return (
     <Section id="karya" title="Karya mahasiswa">
       <Reveal move="naik" target="ul > li">
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
           {projects.map((project, index) => (
             // Karya pertama adalah karya utama: selebar halaman, dengan gambar di samping teks.
-            <Card key={project.title} className="group md:first:col-span-2 md:first:flex-row">
+            <Card
+              key={project.title}
+              className="group md:first:col-span-2 md:first:flex-row md:first:gap-12"
+            >
               <ImageBox
                 src={project.image}
                 alt={project.imageAlt}
@@ -22,10 +25,8 @@ export function Projects({ projects }: { projects: Project[] }) {
                 }
                 className="aspect-video md:group-first:w-3/5"
               />
-              <div className="flex-1 space-y-4 p-6 md:group-first:self-center md:p-8">
-                <h3 className="text-xl font-bold text-navy md:group-first:text-3xl">
-                  {project.title}
-                </h3>
+              <div className="flex-1 space-y-4 pt-6 md:group-first:self-center md:group-first:pt-0">
+                <h3 className="text-xl md:group-first:text-4xl">{project.title}</h3>
                 <p className="text-teks-lembut">
                   {project.members.join(', ')} · {project.year}
                 </p>
@@ -37,7 +38,7 @@ export function Projects({ projects }: { projects: Project[] }) {
                   ))}
                 </ul>
                 {(project.demoUrl || project.repoUrl) && (
-                  <p className="flex gap-6 font-semibold text-royal">
+                  <p className="flex gap-6">
                     {project.demoUrl && (
                       <ExternalLink href={project.demoUrl}>
                         Lihat demo<span className="sr-only"> {project.title}</span>

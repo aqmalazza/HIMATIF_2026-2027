@@ -28,8 +28,8 @@ export function LogoStage({ logos }: LogoStageProps) {
           style={{ '--sisi': shown.length === 1 ? 0 : index * 2 - 1 } as CSSProperties}
         >
           <svg viewBox="0 0 100 100" fill="none" className="bingkai-garis">
-            <rect x="0.5" y="0.5" width="99" height="99" rx="7" />
-            <rect x="0.5" y="0.5" width="99" height="99" rx="7" pathLength="1" />
+            <rect x="0.5" y="0.5" width="99" height="99" rx="2" />
+            <rect x="0.5" y="0.5" width="99" height="99" rx="2" pathLength="1" />
           </svg>
           {corners.map(([x, y]) => (
             <span

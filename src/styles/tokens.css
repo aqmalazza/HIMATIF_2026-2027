@@ -1,28 +1,40 @@
 /*
- * Token tampilan, disusun dari dokumen filosofi logo kabinet: navy HIMATIF, biru royal,
- * biru langit, dan cyan, dengan ujung membulat. Desain cukup diganti di berkas ini.
+ * Token tampilan. Temanya gelap: biru tengah malam yang diturunkan dari navy HIMATIF, teks
+ * platinum, dan garis tipis. Warna logo hanya dipakai untuk hiasan kecil dan penanda, supaya
+ * kedua logo tetap paling menonjol. Desain cukup diganti di berkas ini.
  */
 @theme {
-  --color-navy: #00007e;
+  /* Warna dari dokumen filosofi logo kabinet. */
   --color-royal: #3f4cff;
   --color-langit: #2ba4ff;
   --color-cyan: #00d8f0;
 
-  --color-latar: #ffffff;
-  --color-latar-lembut: #f2f5ff;
-  --color-teks: #0c0d3d;
-  --color-teks-lembut: #4b4e7a;
-  --color-garis: #d8def7;
-  --color-aksen: var(--color-navy);
-  --color-aksen-teks: #ffffff;
+  --color-latar: #08091c;
+  --color-panel: #0f1130;
+  --color-navy: #0d0f3e;
+  --color-teks: #ecebf1;
+  --color-teks-lembut: #a5a6be;
+  --color-garis: #262949;
 
   --font-utama: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-kartu: 1.25rem;
+  --radius-kartu: 0.25rem;
   --spacing-navbar: 4.5rem;
 
   /* Tepi halaman: 16 px di HP, 31 px di tablet, 55 px di laptop, paling lebar 80 px. */
   --spacing-tepi: clamp(1rem, 4vw, 5rem);
   /* Lebar isi. Di monitor yang sangat lebar, isi ikut melebar supaya sisinya tidak kosong. */
   --container-isi: max(108rem, 80vw);
+}
+
+/* Di kertas, warna dibalik supaya teks tetap terbaca dan hemat tinta. */
+@media print {
+  :root {
+    --color-latar: #ffffff;
+    --color-panel: #ffffff;
+    --color-navy: #ffffff;
+    --color-teks: #0c0d3d;
+    --color-teks-lembut: #4b4e7a;
+    --color-garis: #c9cde4;
+  }
 }

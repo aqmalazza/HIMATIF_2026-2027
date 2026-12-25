@@ -16,16 +16,16 @@ export function About({ profile }: { profile: Profile }) {
     <Section id="tentang" title="Tentang">
       <Reveal className={profile.photo ? 'grid items-center gap-10 lg:grid-cols-2 lg:gap-16' : ''}>
         <div className="space-y-8">
-          <p className="max-w-[65ch] text-lg leading-relaxed">{profile.summary}</p>
-          {cabinet && (
-            <p className="border-l-4 border-cyan pl-4 text-xl font-bold text-navy">{cabinet}</p>
-          )}
+          <p className="max-w-[65ch] text-lg leading-relaxed text-teks-lembut md:text-xl md:leading-relaxed">
+            {profile.summary}
+          </p>
+          {cabinet && <p className="text-xl font-medium">{cabinet}</p>}
           {numbers.length > 0 && (
             <dl className="flex flex-wrap gap-x-12 gap-y-6">
               {numbers.map(({ label, value }) => (
                 <div key={label} className="flex flex-col-reverse">
                   <dt className="text-teks-lembut">{label}</dt>
-                  <dd className="text-5xl font-extrabold text-royal">{value}</dd>
+                  <dd className="text-5xl tracking-tight md:text-6xl">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -36,7 +36,7 @@ export function About({ profile }: { profile: Profile }) {
             src={profile.photo}
             alt={profile.photoAlt}
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="aspect-video rounded-kartu"
+            className="aspect-video"
           />
         )}
       </Reveal>
