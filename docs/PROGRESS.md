@@ -45,6 +45,7 @@ Tahap aktif: 2
 - Desain: gaya kartu, label, judul, dan kotak gambar kosong.
 - Desain LP-01 Navbar dan menu HP.
 - Desain LP-02 Hero dengan foto gedung fakultas.
+- Desain LP-04 Tentang.
 
 ## Data yang masih memakai contoh
 
