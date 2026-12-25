@@ -24,11 +24,11 @@ test('LP-01 tautan menu menuju section, judul tidak tertutup, dan menu ditandai'
   page,
 }) => {
   await page.goto('/')
-  const link = page.getByRole('banner').getByRole('link', { name: 'Karya' })
+  const link = page.getByRole('banner').getByRole('link', { name: 'Pengurus' })
   await link.click()
   await expect(link).toHaveAttribute('aria-current', 'true')
 
-  const heading = page.locator('#karya h2')
+  const heading = page.locator('#pengurus h2')
   await expect(heading).toBeInViewport({ ratio: 1 })
   const navbar = await page.getByRole('banner').boundingBox()
   await expect
@@ -72,6 +72,8 @@ test.describe('tanpa JavaScript', () => {
   test('isi semua section tetap terbaca', async ({ page }) => {
     await page.goto('/')
     for (const heading of await page.locator('h1, h2').all()) await expect(heading).toBeVisible()
-    await expect(page.getByRole('timer')).toHaveText(/hari|Sedang berlangsung/)
+    await expect(page.locator('#kegiatan')).toContainText(
+      /\d+ hari|Sedang berlangsung|Belum ada kegiatan terjadwal/,
+    )
   })
 })
