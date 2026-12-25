@@ -38,7 +38,7 @@ export function Hero({ site, landing, showPrograms }: HeroProps) {
           </div>
         </div>
       )}
-      <div className="mx-auto flex max-w-6xl flex-col justify-center px-4 py-10 sm:py-20 lg:min-h-[38rem]">
+      <div className="wadah flex flex-col justify-center py-10 sm:py-20 lg:min-h-[38rem]">
         <div className="space-y-4 sm:space-y-6 lg:max-w-[26rem] xl:max-w-[29rem]">
           <p className="text-sm font-semibold text-cyan sm:text-base">{site.campus}</p>
           <h1 className="text-[1.7rem] leading-tight font-extrabold text-balance sm:text-4xl xl:text-[2.75rem]">

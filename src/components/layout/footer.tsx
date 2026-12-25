@@ -22,7 +22,7 @@ export function Footer({ site, links, year }: FooterProps) {
 
   return (
     <footer className="di-atas-navy bg-navy py-16 text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-[2fr_1fr_1fr]">
+      <div className="wadah grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
         <div className="max-w-md space-y-4">
           <Logo src={site.logo} size={72} />
           <p className="text-xl font-bold">{site.name}</p>
@@ -66,7 +66,7 @@ export function Footer({ site, links, year }: FooterProps) {
           </ul>
         )}
       </div>
-      <p className="mx-auto mt-12 max-w-6xl px-4 text-sm text-white/80">
+      <p className="wadah mt-12 text-sm text-white/80">
         © {year} {site.name}
       </p>
     </footer>

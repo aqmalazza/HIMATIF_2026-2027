@@ -58,7 +58,7 @@ export function Navbar({ shortName, logo, links }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-10 border-b border-garis bg-latar">
-      <div className="mx-auto flex h-navbar max-w-6xl items-center justify-between gap-4 px-4">
+      <div className="wadah flex h-navbar items-center justify-between gap-4">
         <a
           href="#beranda"
           className="flex min-w-0 items-center gap-3 text-lg font-extrabold text-navy"
