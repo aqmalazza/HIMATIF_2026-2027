@@ -14,6 +14,7 @@ Tahap aktif: 1
 - Akhir baris berkas diseragamkan menjadi LF.
 - Proyek Next.js 16.5, TypeScript, dan Tailwind siap, dengan token tampilan netral.
 - ESLint, Prettier, cek tipe, Vitest, dan Playwright siap. Memakai ESLint 9 dan TypeScript 6 karena `eslint-config-next` belum mendukung versi di atasnya.
+- CSP dengan nonce dan header keamanan aktif di semua halaman, termasuk 404, dan diuji di browser.
 
 ## Data yang masih memakai contoh
 
