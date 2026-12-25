@@ -34,6 +34,7 @@ Tahap aktif: 1
 - Uji daftar kosong (T-04), semua tautan (T-06), keyboard, dan tampilan tanpa JavaScript.
 - Next.js tidak lagi menyisipkan teks ke `AGENTS.md` saat `npm run dev` dijalankan.
 - Skema menolak kolom yang tidak dikenal, atas persetujuan pemilik produk. Salah ketik seperti `publised` kini menghentikan build.
+- Hook `pre-commit` menolak berkas dan teks yang mirip kredensial. Pemindaian seluruh riwayat Git bersih.
 
 ## Data yang masih memakai contoh
 
