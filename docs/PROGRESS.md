@@ -76,6 +76,7 @@ Tahap aktif: 3
 - Gambar bagikan 1200 x 630 untuk WhatsApp dan media sosial. Alamat situs dibaca dari `APP_URL` (K-05).
 - `sitemap.xml`, `robots.txt`, dan alamat kanonik mengikuti `APP_URL` tanpa build ulang.
 - `/.well-known/security.txt` berisi email himpunan untuk melaporkan celah.
+- Dockerfile: pengguna biasa, tanpa npm di image akhir, dan hanya berkas yang dibutuhkan yang masuk.
 
 ## Data yang masih memakai contoh
 
