@@ -89,6 +89,7 @@ Tahap aktif: 3
 - Komentar aturan CSP untuk `/images/` diperjelas.
 - Temuan Trivy ditulis satu baris per celah, supaya terbaca di ringkasan GitHub.
 - Tiga celah High di paket Alpine ditutup dengan memasang pembaruannya saat image dibangun.
+- Ringkasan ZAP memuat penjelasan tiap temuan, supaya penyebabnya langsung terbaca.
 
 ## Data yang masih memakai contoh
 

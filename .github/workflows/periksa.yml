@@ -102,7 +102,7 @@ jobs:
           docker run --rm --network host --volume "$PWD/zap:/zap/wrk" \
             ghcr.io/zaproxy/zaproxy:stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c \
             zap-baseline.py -t https://localhost -I -J laporan.json
-          jq --raw-output '.site[].alerts[] | "\(.riskdesc) | \(.alertRef) \(.alert) | \(.count)"' \
+          jq --raw-output '.site[].alerts[] | "\(.riskdesc) | \(.alertRef) \(.alert) | \(.count) | \(.otherinfo)"' \
             zap/laporan.json | sort --reverse | tee catatan/zap.txt
           if grep --extended-regexp '^(High|Medium) ' catatan/zap.txt; then exit 1; fi
       # Catatan ditampilkan di halaman ringkasan, jadi penyebabnya terbaca tanpa membuka log.
