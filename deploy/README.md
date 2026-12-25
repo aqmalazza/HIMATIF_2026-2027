@@ -12,6 +12,7 @@ Kontainer dan konfigurasi Nginx di folder ini diuji otomatis di GitHub Actions p
 | RAM 2 GB atau lebih, ruang kosong 5 GB                            | `free -h` dan `df -h /`                                                           |
 | `ALAMAT` sudah mengarah ke server                                 | `getent hosts ALAMAT` menampilkan IP server                                       |
 | Port 80 dan 443 dibuka di jaringan kampus                         | Tanyakan ke pengelola jaringan                                                    |
+| Port 80 dan 443 belum dipakai program lain, misalnya Apache       | `sudo ss -ltnp '( sport = :80 or sport = :443 )'` hanya menampilkan baris judul   |
 | Akses keluar ke GitHub, Docker Hub, npm, Alpine, dan Google Fonts | Tanyakan ke pengelola jaringan. Situs mengunduh dari sana hanya saat dibangun     |
 | Dua orang yang bisa dihubungi jika situs mati                     | Catat nama dan nomornya di luar repositori                                        |
 

@@ -94,6 +94,7 @@ Tahap aktif: 3
 - Panduan rilis, pemantauan, dan pemulihan server di `deploy/README.md`. Perintahnya dijalankan manusia.
 - Nginx uji di GitHub dijalankan tepat sebelum pengujian dan ditunggu sampai menjawab, karena pernah tidak berjalan. Catatannya ditampilkan jika gagal.
 - Nginx uji memakai jaringan kontainer situs, karena port 443 di mesin GitHub kadang sudah terpakai program lain.
+- Panduan server meminta memastikan port 80 dan 443 belum dipakai program lain.
 
 ## Hasil pemeriksaan akhir
 
