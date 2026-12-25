@@ -38,6 +38,7 @@ Tahap aktif: 2
 - Tahap 1 dikonfirmasi pemilik produk.
 - Pengujian memakai data contoh sendiri di `tests/fixtures/`, terpisah dari isi situs.
 - Isi asli: nama, kontak, dan logo HIMATIF UNINUS.
+- Isi asli: kalimat pengenal dan foto gedung fakultas di hero.
 
 ## Data yang masih memakai contoh
 
