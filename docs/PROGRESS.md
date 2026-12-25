@@ -91,6 +91,7 @@ Tahap aktif: 3
 - Tiga celah High di paket Alpine ditutup dengan memasang pembaruannya saat image dibangun.
 - Ringkasan ZAP memuat penjelasan tiap temuan, supaya penyebabnya langsung terbaca.
 - CSP melarang worker. Tanpa aturan ini, skrip yang dipercaya boleh menjalankan worker dari alamat mana pun (temuan ZAP).
+- Panduan rilis, pemantauan, dan pemulihan server di `deploy/README.md`. Perintahnya dijalankan manusia.
 
 ## Data yang masih memakai contoh
 
