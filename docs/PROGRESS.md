@@ -72,6 +72,7 @@ Tahap aktif: 3
 - Kata panjang dan alamat email dipatahkan. Judul 120 karakter diuji di lebar 360, 768, 1024, dan 1440 px.
 - Kotak "Belum ada kegiatan terjadwal" terlihat di semua latar.
 - Halaman 404 di bawah `/images/` kini membawa CSP. Aturannya lebih ketat dari contoh di PRD.
+- Ikon situs untuk browser, Android, dan iPhone, dibuat dari logo himpunan.
 
 ## Data yang masih memakai contoh
 
