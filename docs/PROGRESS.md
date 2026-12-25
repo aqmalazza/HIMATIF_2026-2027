@@ -96,6 +96,7 @@ Tahap aktif: 3
 - Nginx uji memakai jaringan kontainer situs, karena port 443 di mesin GitHub kadang sudah terpakai program lain.
 - Panduan server meminta memastikan port 80 dan 443 belum dipakai program lain.
 - Revisi UI: tepi halaman 16 px di HP, 31 px di tablet, 55 px di laptop, dan 96 px di layar 1920 px. Diatur di satu tempat, `src/styles/tokens.css`.
+- Revisi UI: header berisi logo HIMATIF, garis tipis, logo kabinet, dan nama dua baris. Di HP logo kabinet disembunyikan dan tombol menu berupa ikon. Menu lengkap tampil mulai lebar 1280 px. Kolom baru: `headerName` di `site.json` dan `cabinetLogo` di `profile.json`.
 
 ## Hasil pemeriksaan akhir
 

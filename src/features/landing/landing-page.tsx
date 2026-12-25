@@ -19,7 +19,13 @@ export function LandingPage({ data }: { data: LandingData }) {
 
   return (
     <>
-      <Navbar shortName={data.site.shortName} logo={data.site.logo} links={links} />
+      <Navbar
+        title={data.profile.cabinetName ?? data.site.shortName}
+        subtitle={data.site.headerName}
+        logo={data.site.logo}
+        cabinetLogo={data.profile.cabinetLogo}
+        links={links}
+      />
       <main>
         <Hero site={data.site} landing={data.landing} showPrograms={isVisible('program-kerja')} />
         <About profile={data.profile} />

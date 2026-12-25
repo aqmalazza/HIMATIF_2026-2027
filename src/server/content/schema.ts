@@ -13,6 +13,7 @@ const internalPath = z
 export const siteSchema = z.strictObject({
   name: text(3, 120),
   shortName: text(2, 20),
+  headerName: text(3, 60), // baris kedua di header, di bawah nama kabinet
   campus: text(3, 120),
   description: text(20, 160),
   logo: image,
@@ -48,6 +49,7 @@ export const landingSchema = z.strictObject({
 export const profileSchema = z.strictObject({
   summary: text(40, 500),
   cabinetName: text(3, 60).nullable(),
+  cabinetLogo: image,
   periodLabel: text(4, 20).nullable(),
   photo: image,
   photoAlt: z.string().default(''),
