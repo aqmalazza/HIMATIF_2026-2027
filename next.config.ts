@@ -15,6 +15,10 @@ const securityHeaders = [
 const config: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  // AGENTS.md milik pemilik produk, jadi tidak boleh diubah otomatis oleh `next dev`.
+  // Pengingat celah keamanan tetap ada lewat npm audit di GitHub Actions.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
     localPatterns: [{ pathname: '/images/**', search: '' }],
     remotePatterns: [],

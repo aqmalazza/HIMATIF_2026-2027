@@ -32,6 +32,7 @@ Tahap aktif: 1
 - LP-11 Layanan: empat layanan berlabel "Segera hadir" dan tombol Hubungi kami.
 - LP-12 Footer dan halaman 404 selesai.
 - Uji daftar kosong (T-04), semua tautan (T-06), keyboard, dan tampilan tanpa JavaScript.
+- Next.js tidak lagi menyisipkan teks ke `AGENTS.md` saat `npm run dev` dijalankan.
 
 ## Data yang masih memakai contoh
 
