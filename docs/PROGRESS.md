@@ -48,6 +48,7 @@ Tahap aktif: 2
 - Desain LP-04 Tentang.
 - Desain LP-05 Program kerja.
 - Desain LP-06 Kegiatan.
+- Desain LP-07 Karya.
 
 ## Data yang masih memakai contoh
 

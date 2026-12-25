@@ -10,16 +10,20 @@ export function Projects({ projects }: { projects: Project[] }) {
     <Section id="karya" title="Karya mahasiswa">
       <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((project, index) => (
-          // Karya pertama adalah karya utama dan memakai lebar penuh.
-          <Card key={project.title} className="md:first:col-span-2">
+          // Karya pertama adalah karya utama: selebar halaman, dengan gambar di samping teks.
+          <Card key={project.title} className="group md:first:col-span-2 md:first:flex-row">
             <ImageBox
               src={project.image}
               alt={project.imageAlt}
-              sizes={index === 0 ? '100vw' : '(min-width: 768px) 50vw, 100vw'}
-              className="aspect-video"
+              sizes={
+                index === 0 ? '(min-width: 768px) 60vw, 100vw' : '(min-width: 768px) 50vw, 100vw'
+              }
+              className="aspect-video md:group-first:w-3/5"
             />
-            <div className="space-y-3 p-4">
-              <h3 className="text-lg font-bold">{project.title}</h3>
+            <div className="flex-1 space-y-4 p-6 md:group-first:self-center md:p-8">
+              <h3 className="text-xl font-bold text-navy md:group-first:text-3xl">
+                {project.title}
+              </h3>
               <p className="text-teks-lembut">
                 {project.members.join(', ')} · {project.year}
               </p>
@@ -31,7 +35,7 @@ export function Projects({ projects }: { projects: Project[] }) {
                 ))}
               </ul>
               {(project.demoUrl || project.repoUrl) && (
-                <p className="flex gap-4">
+                <p className="flex gap-6 font-semibold text-royal">
                   {project.demoUrl && (
                     <ExternalLink href={project.demoUrl}>
                       Lihat demo<span className="sr-only"> {project.title}</span>
