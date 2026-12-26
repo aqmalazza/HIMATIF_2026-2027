@@ -35,7 +35,8 @@ Komponen, gaya, dan animasi satu bagian disimpan berdekatan. Contohnya `hero/her
 | Departement, kepala, divisi, staf, dan fotonya | `content/departments.json`. Letak judulnya selang-seling sendiri |
 | Kartu pengurus dan garis pohonnya | `officers.css`, `tree.css`, dan `officers-animation.ts` di `src/features/landing/officers/` |
 | Visi, misi, dan judul satu katanya | `content/vision.json` |
-| Efek glitch saat tema berganti: lama, banyaknya pita, dan warnanya | `src/components/theme/glitch.ts` dan `theme-toggle.css` |
+| Efek glitch saat tema berganti: lama, tebal baris, banyaknya garis, dan warnanya | `src/components/theme/glitch.ts` dan `theme-toggle.css` |
+| Bagian yang diistirahatkan selama tema berganti | `src/components/theme/rest-sections.ts` |
 | Benda mesin di Visi Misi dan pergantian petaknya | `src/features/landing/vision/shaders/`: `objects.ts` untuk bentuk, `scene.ts` untuk logam, cahaya, dan petak. Urutan bendanya mengikuti urutan misi |
 | Kapan benda di Visi Misi berganti | `SWAP` di `src/features/landing/vision/vision-stage.ts` |
 | Menyembunyikan atau menampilkan section | `hiddenSections` di `content/landing.json`, lihat di bawah |

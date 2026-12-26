@@ -164,7 +164,9 @@ Tahap aktif: 3
 - Kegiatan terdekat masuk dengan tema yang sama dengan halamannya. Pergantian terang ke gelapnya dihapus (LP-05).
 - Kalimat keterangan di bawah kisi berita dihapus, dan berita sebelumnya digulir biasa tanpa transisi (LP-10).
 - Baris hak cipta di footer ditebalkan dan sedikit dibesarkan (LP-12).
-- Tema berganti lewat efek glitch: layar bergeser per pita, warnanya terpisah menjadi cyan dan biru, lalu merapat lagi. Pada gerakan minimal, temanya langsung berganti. Di Safari dan Firefox pita yang bergeser mungkin tidak tampil, jadi yang terlihat hanya sapuan baris dan garis warnanya.
+- Tema berganti lewat efek glitch: ratusan baris tipis menyapu layar, ditemani garis yang menggeser isi di belakangnya dan serpih cyan serta biru. Tema aslinya diganti di tengah sapuan. Pada gerakan minimal, temanya langsung berganti.
+- Pergantian tema tidak lagi memakai View Transitions, karena fitur itu menghentikan layar 107–178 ms. Bagian yang di luar layar juga diistirahatkan selama temanya dihitung. Jeda terpanjang sekarang biasanya 17–40 ms, dan pernah 59 ms pada percobaan pertama (laptop i3, 1366×768).
+- Efek glitch belum dilihat di Safari asli. WebKit untuk Windows tidak menggambar `backdrop-filter`, jadi di sana hanya serpih warnanya yang tampak, dan temanya tetap berganti dengan benar.
 
 ## Hasil pemeriksaan akhir
 
