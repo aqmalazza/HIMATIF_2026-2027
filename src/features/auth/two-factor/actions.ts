@@ -44,10 +44,12 @@ export const startTwoFactor = defineAction({
     await audit(
       ownEntry(session, twoFactorEnabled ? 'account.two-factor-reset' : 'account.two-factor-start'),
     )
+    // Pustakanya menulis spasi sebagai "+", yang tampil apa adanya di aplikasi autentikator.
+    const uri = answer.totpURI.replaceAll('+', '%20')
     return done({
-      qr: qrPath(answer.totpURI),
-      uri: answer.totpURI,
-      key: new URL(answer.totpURI).searchParams.get('secret') ?? '',
+      qr: qrPath(uri),
+      uri,
+      key: new URL(uri).searchParams.get('secret') ?? '',
       recoveryCodes: answer.backupCodes,
     })
   },

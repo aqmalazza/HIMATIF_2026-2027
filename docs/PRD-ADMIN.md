@@ -430,6 +430,7 @@ Setiap tahap berakhir dengan laporan. Tahap berikutnya dimulai setelah pemilik p
 | `fix(keamanan): sembunyikan nilai database dari catatan (AMN-18)` | Ditemukan saat mencoba keadaan database mati |
 | `docs(admin): tulis panduan login dan struktur dashboard (STR-04)` | Tiga dokumen mulai diisi |
 | `fix(dashboard): cegah dialog tertutup sendiri di npm run dev (TMP-02)` | Ditemukan saat mencoba mode pengembangan |
+| `fix(akun): tulis spasi dengan benar di kode QR (MSK-07)` | Ditemukan saat membaca isi kode QR |
 
 Selesai jika: Ketua bisa masuk di komputer lokal dengan kode dua langkah dan melihat kerangka dashboard. Semua uji landing page tetap hijau.
 

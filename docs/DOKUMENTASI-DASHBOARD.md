@@ -296,6 +296,6 @@ Jika databasenya mati, uji yang membutuhkannya dilewati di komputer sendiri dan 
 
 ## 13. Yang belum terbukti
 
-- Pemindaian kode QR dengan HP dan aplikasi asli. Kodenya sudah diuji dengan hitungan RFC 6238 yang ditulis terpisah.
+- Pemindaian kode QR dengan HP dan aplikasi asli. Isi kode QR sudah dibaca dengan pembaca yang ditulis terpisah, dan kodenya cocok dengan hitungan RFC 6238.
 - Masuk lewat Safari. Tampilannya diuji di WebKit, tetapi masuknya baru bisa diuji setelah POST dibuka di Nginx (`AMN-03`, Tahap 5).
 - Foto dari `/media/` lewat pengolah gambar Next.js (`AMN-06`). Dibuktikan di awal Tahap 3, saat fotonya mulai ada.

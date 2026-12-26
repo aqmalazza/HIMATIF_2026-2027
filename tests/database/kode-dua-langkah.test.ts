@@ -58,6 +58,10 @@ describeDatabase('MSK-07 kode dua langkah', { timeout: 20_000 }, () => {
     const started = await startTwoFactor(idle, form({ password: PASSWORD }))
     if (started.status !== 'ok') throw new Error('Belum mulai')
     ;({ key, recoveryCodes } = started.data)
+    // Nama situsnya harus sama di kedua tempat, dan spasinya ditulis %20.
+    expect(started.data.uri).toMatch(
+      /^otpauth:\/\/totp\/HIMATIF%20UNINUS:.+&issuer=HIMATIF%20UNINUS&/,
+    )
     expect(new Set(recoveryCodes).size).toBe(10)
     expect(recoveryCodes.join()).toMatch(/^([a-hjkmnp-z2-9]{5}-[a-hjkmnp-z2-9]{5},?){10}$/)
 
