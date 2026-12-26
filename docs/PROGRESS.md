@@ -134,6 +134,17 @@ Tahap aktif: 3
 - Di HP, logo kabinet tetap tampil di header bersama tombol menu. Nama himpunan dilipat dua baris supaya tidak terpotong. Kotak di sekeliling tombol tema dihapus.
 - Section Pengurus pindah ke setelah galeri dan memuat ke-25 pengurus, atas keputusan pemilik produk di luar PRD (LP-08 membatasi 4 orang). Nama, jabatan, dan divisinya dari PDF susunan pengurus, tanpa NIM. Datanya di `content/departments.json`, dan pengujian menolak NIM atau nomor telepon di `content/`.
 - Di Safari, halaman tidak lagi melompat mundur sendiri setelah digulir. Browser mengoreksi posisi gulir saat isinya bergerak, dan koreksi itu kini dimatikan. Pengujian roda mouse memeriksa posisinya sekali lagi setelah gulir berhenti.
+- Seluruh halaman dikecilkan atas keputusan pemilik produk: 92,5% di laptop dan 95% di HP. Diatur satu angka di `src/styles/tokens.css`.
+- Menu header muncul lagi mulai section Pengurus, tanpa garis, dengan jarak antarmenu yang lebih longgar.
+- Teks "HIMATIF GLORY" selalu tampil utuh satu layar, melaju saat digulir, dan berhenti utuh. Pecahan logo yang lewat di depannya membiaskan hurufnya seperti kaca.
+- Section Pengurus menjadi pohon: tiga pengurus harian terpusat ke Ketua Umum, dan staf tiap divisi terpusat ke kepala departementnya. Setiap orang punya tempat foto. Kolom baru `photo` di `content/departments.json`.
+- Section Visi Misi ditambahkan setelah Pengurus, atas keputusan pemilik produk di luar PRD. Benda 3D di sampingnya pecah menjadi petak lalu berganti di setiap langkah. Teksnya dari Pasal 14 dan 15 draf Mubes yang sudah disahkan. Judul satu kata tiap misi diambil dari kalimatnya sendiri.
+- Program kerja menjadi jalur mendatar dan menampilkan semua program, sebelumnya paling banyak tiga (LP-05).
+- Kegiatan terdekat punya kalender yang hari, minggu, dan bulannya berganti sendiri mengikuti WIB. Semua kegiatan terlihat di tanggalnya, dan memilih tanggal menampilkan rinciannya (LP-06).
+- Karya menjadi lembaran besar yang saling menumpuk (LP-07).
+- Berita menampilkan enam yang terbaru sebagai cincin 3D yang menjadi kisi. Berita yang lebih lama pindah ke daftar di bawahnya, sebelumnya paling banyak tiga berita (LP-10).
+- Layanan menjadi baris-baris besar, dan footer ditutup nama HIMATIF dari garis mendatar yang tersibak oleh kursor (LP-11, LP-12).
+- Isi tanpa foto kini memakai sampul abstrak biru yang dibuat CSS, dengan ukuran kotak yang sama (LP-R6).
 - Pemeriksaan rilis di GitHub menjalankan pengujian satu per satu, karena mesinnya tidak punya kartu grafis dan dua browser sekaligus saling memperlambat.
 
 ## Hasil pemeriksaan akhir
@@ -172,17 +183,17 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 - `site.json`: jam sekretariat dan lima media sosial (`https://example.com/`). Media sosial yang tidak dimiliki himpunan diganti `null`.
 - `profile.json`: foto bersama masih gambar contoh.
 - `gallery.json`: ketujuh foto dan keterangannya. Gambarnya siluet buatan, `contoh-galeri-1.webp` sampai `contoh-galeri-7.webp`. Dua kalimat di atasnya diambil dari dokumen filosofi logo kabinet.
-- `programs.json`: seluruh isinya, termasuk status dan tanggal mulai.
-- `events.json`: seluruh isinya. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section menampilkan teks "Belum ada kegiatan terjadwal".
+- `programs.json`: kedelapan programnya, termasuk status, divisi, dan tanggal mulai.
+- `events.json`: keenam kegiatannya. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section menampilkan teks "Belum ada kegiatan terjadwal".
 - `projects.json`: seluruh isinya, termasuk tahun, teknologi, dan tautan.
 - `officers.json`: kutipan, Instagram, dan LinkedIn. Nama dan jabatannya asli.
-- `posts.json`: seluruh isinya, termasuk kategori, tanggal, dan tautan.
+- `posts.json`: kesembilan beritanya, termasuk kategori, tanggal, dan tautan.
 
 ## Data yang belum lengkap
 
 - Jumlah program kerja (`profile.json`). Angka tidak bisa diberi tanda contoh, jadi dibiarkan kosong dan tidak tampil.
-- Foto pengurus inti. Tanpa foto, yang tampil adalah inisial.
-- Gambar program kerja, karya, dan berita. Tanpa gambar, yang tampil adalah kotak bermotif.
+- Foto ke-25 pengurus. Tanpa foto, yang tampil adalah inisial. Alamatnya ditulis di kolom `photo` pada `officers.json` dan `departments.json`.
+- Gambar program kerja, karya, dan berita. Tanpa gambar, yang tampil adalah sampul abstrak.
 - Alamat situs (K-05) dan jenis akses server (K-04). Kop surat menyebut `himatif.uninus.ac.id`, perlu dipastikan.
 - Titik peta. Tautannya mencari alamat kampus di Google Maps, jadi titik gedungnya perlu diperiksa.
 
