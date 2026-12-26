@@ -1,41 +1,25 @@
-import gsap from 'gsap'
+import { markEntering } from '@/components/motion/enter'
 
-/** Kalender menyala dari hari ini ke segala arah, lalu daftar kegiatannya naik satu per satu. */
+/**
+ * Kalender menyala dari hari ini ke segala arah, lalu daftar kegiatannya naik satu per satu.
+ * Geraknya diatur events.css. Tanggalnya puluhan, jadi di sini hanya dihitung gilirannya.
+ */
 export function animateEvents() {
   const section = document.getElementById('kegiatan')
-  if (!section) return
+  const month = section?.querySelector('.kalender tbody')
+  if (!section || !month) return
 
-  gsap.from(section.querySelectorAll('[data-agenda]'), {
-    opacity: 0,
-    y: 48,
-    duration: 0.9,
-    ease: 'power3.out',
-    stagger: 0.12,
-    clearProps: 'opacity,transform',
-    scrollTrigger: { trigger: '.agenda', start: 'top 78%', once: true },
-  })
-
-  const days = [...section.querySelectorAll<HTMLElement>('[data-hari]')]
+  const days = [...month.querySelectorAll<HTMLElement>('[data-hari]')]
   const today = days.findIndex((day) => day.ariaCurrent === 'date')
-  const steps = (index: number) =>
-    Math.hypot((index % 7) - (today % 7), Math.floor(index / 7) - Math.floor(today / 7))
-  gsap.from(days, {
-    opacity: 0,
-    scale: 0.6,
-    duration: 0.55,
-    ease: 'back.out(1.6)',
-    delay: (index) => steps(index) * 0.07,
-    clearProps: 'opacity,transform',
-    scrollTrigger: { trigger: '.kalender', start: 'top 72%', once: true },
+  const [row, column] = [Math.floor(today / 7), today % 7]
+  days.forEach((day, index) => {
+    const steps = Math.hypot((index % 7) - column, Math.floor(index / 7) - row)
+    day.style.setProperty('--jarak', steps.toFixed(2))
   })
 
-  gsap.from(section.querySelectorAll('.agenda-baris'), {
-    opacity: 0,
-    y: 56,
-    duration: 0.8,
-    ease: 'power3.out',
-    stagger: 0.12,
-    clearProps: 'opacity,transform',
-    scrollTrigger: { trigger: '.agenda-daftar', start: 'top 85%', once: true },
-  })
+  const stops = [
+    markEntering(section.querySelectorAll('[data-agenda], .agenda-baris'), 15),
+    markEntering([month], 28),
+  ]
+  return () => stops.forEach((stop) => stop())
 }

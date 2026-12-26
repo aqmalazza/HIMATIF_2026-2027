@@ -331,7 +331,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   /* Gelombangnya hanya memakai scale dan opacity, supaya tidak melukis ulang kalendernya. */
   .kalender [aria-current='date'] time::before {
     content: '';
@@ -341,6 +341,20 @@
     border-radius: 50%;
     background: var(--color-royal);
     animation: hari-berdenyut 2.8s ease-out infinite;
+  }
+
+  /* Muncul sekali saat masuk layar. Tandanya dipasang events-animation.ts. */
+  .agenda [data-menunggu] {
+    opacity: 0;
+  }
+
+  .agenda :is([data-agenda], .agenda-baris)[data-masuk] {
+    animation: agenda-naik 0.9s cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+  }
+
+  .kalender tbody[data-masuk] td {
+    animation: hari-menyala 0.55s cubic-bezier(0.3, 1.5, 0.6, 1) calc(var(--jarak, 0) * 70ms)
+      backwards;
   }
 
   /* Setelah bulannya diganti, tanggalnya masuk bergelombang dari arah tombolnya. */
@@ -359,6 +373,20 @@
   to {
     opacity: 0;
     scale: 1.8;
+  }
+}
+
+@keyframes agenda-naik {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes hari-menyala {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
   }
 }
 
