@@ -12,9 +12,9 @@ import visionJson from '../../../content/vision.json'
 import { contentSchemas } from './schema'
 import {
   coreOfficers,
-  featuredPrograms,
   featuredProjects,
   latestPosts,
+  publishedPrograms,
   upcomingEvents,
 } from './select'
 
@@ -41,8 +41,8 @@ export async function getVision() {
   return contentSchemas['vision.json'].parse(visionJson)
 }
 
-export async function getFeaturedPrograms() {
-  return featuredPrograms(contentSchemas['programs.json'].parse(programsJson))
+export async function getPrograms() {
+  return publishedPrograms(contentSchemas['programs.json'].parse(programsJson))
 }
 
 export async function getUpcomingEvents(now = new Date()) {
@@ -86,7 +86,7 @@ export async function getLandingData(now = new Date()) {
     getGallery(),
     getProfile(),
     getVision(),
-    getFeaturedPrograms(),
+    getPrograms(),
     getUpcomingEvents(now),
     getFeaturedProjects(),
     getCoreOfficers(),

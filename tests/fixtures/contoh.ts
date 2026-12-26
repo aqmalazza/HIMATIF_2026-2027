@@ -3,9 +3,9 @@ import type { LandingData } from '@/server/content'
 import { contentSchemas } from '@/server/content/schema'
 import {
   coreOfficers,
-  featuredPrograms,
   featuredProjects,
   latestPosts,
+  publishedPrograms,
   upcomingEvents,
 } from '@/server/content/select'
 
@@ -21,7 +21,7 @@ export function sampleData(now = new Date('2027-01-01T00:00:00+07:00')): Landing
     gallery: contentSchemas['gallery.json'].parse(read('gallery.json')),
     profile: contentSchemas['profile.json'].parse(read('profile.json')),
     vision: contentSchemas['vision.json'].parse(read('vision.json')),
-    programs: featuredPrograms(contentSchemas['programs.json'].parse(read('programs.json'))),
+    programs: publishedPrograms(contentSchemas['programs.json'].parse(read('programs.json'))),
     events: upcomingEvents(contentSchemas['events.json'].parse(read('events.json')), now),
     projects: featuredProjects(contentSchemas['projects.json'].parse(read('projects.json'))),
     officers: coreOfficers(contentSchemas['officers.json'].parse(read('officers.json'))),

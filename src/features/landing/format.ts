@@ -9,6 +9,11 @@ const plainDate = new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', dateStyle:
 /** Tanggal tanpa jam, contoh: 2027-01-15 menjadi "15 Januari 2027". */
 export const formatDate = (isoDate: string) => plainDate.format(new Date(isoDate))
 
+const month = new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', month: 'long', year: 'numeric' })
+
+/** Bulan dan tahunnya saja, contoh: 2027-01-15 menjadi "Januari 2027". */
+export const formatMonth = (isoDate: string) => month.format(new Date(isoDate))
+
 export const formatYear = (value: Date) => year.format(value)
 
 export function formatSchedule(startAt: string, endAt: string) {

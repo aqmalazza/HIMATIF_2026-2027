@@ -46,7 +46,7 @@ describe('data kosong lainnya', () => {
 
   it('angka kosong atau 0 tidak tampil (LP-04)', () => {
     const profile = { ...base.profile, officerCount: 0, programCount: null, foundedYear: null }
-    const html = render({ profile, departments: [] })
+    const html = render({ profile, programs: [] })
     expect(html).not.toContain('<dl')
   })
 

@@ -9,6 +9,7 @@
 @import '../components/background/background.css';
 @import '../components/layout/navbar/navbar.css';
 @import '../components/theme/theme-toggle.css';
+@import '../components/ui/cover.css';
 
 /* Bagian landing page. */
 @import '../features/landing/opening/opening.css';
@@ -21,3 +22,4 @@
 @import '../features/landing/officers/officers.css';
 @import '../features/landing/officers/tree.css';
 @import '../features/landing/vision/vision.css';
+@import '../features/landing/programs/programs.css';

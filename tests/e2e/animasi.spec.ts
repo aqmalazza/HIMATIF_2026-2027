@@ -335,6 +335,41 @@ test('Visi Misi: gambar di sampingnya berganti sesuai langkah yang dibaca', asyn
   }
 })
 
+test('LP-05 semua program lewat di layar, sebanyak apa pun jumlahnya', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [1366, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const section = page.locator('#program-kerja')
+    const cards = await section.locator('li').all()
+    test.skip(cards.length === 0, 'Program kerja belum diisi.')
+    // Selama digulir, layarnya tertahan dan setiap kartu lewat dalam keadaan terbuka penuh.
+    for (const [index, card] of cards.entries()) {
+      await section.evaluate((el, index) => {
+        const cards = [...el.querySelectorAll('li')]
+        const track = el.querySelector('[data-jalur]')!
+        const { offsetLeft, offsetWidth } = cards[index]!
+        const share =
+          (offsetLeft + offsetWidth / 2 - innerWidth * 0.4) / (track.scrollWidth - innerWidth)
+        const length = (el as HTMLElement).offsetHeight - innerHeight
+        const top = el.getBoundingClientRect().top + scrollY + length * Math.min(1, share)
+        scrollTo({ top, behavior: 'instant' })
+      }, index)
+      await expect(card.locator('h3')).toBeInViewport({ ratio: 0.95 })
+      await expect(card.locator('[data-teks]')).toHaveCSS('opacity', '1')
+      await expect(card.locator('.program-gambar')).toHaveCSS('--buka', '1')
+    }
+    // Tautan di ujungnya bisa dicapai dengan keyboard tanpa menggeser jalurnya.
+    await openPage(page, { waitUntil: 'networkidle' })
+    await page.keyboard.press('Tab')
+    await section.getByRole('link').focus()
+    await expect(section.getByRole('link')).toBeInViewport({ ratio: 1 })
+    expect(await section.locator('[data-layar]').evaluate((el) => el.scrollLeft)).toBe(0)
+  }
+})
+
 test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', async ({ page }) => {
   const position = () => page.evaluate(() => scrollY)
   await openPage(page, { waitUntil: 'networkidle' })

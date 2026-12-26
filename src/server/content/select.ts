@@ -16,11 +16,8 @@ export const upcomingEvents = (events: LandingEvent[], now: Date, limit = 3) =>
     .sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt))
     .slice(0, limit)
 
-export const featuredPrograms = (programs: Program[], limit = 3) =>
-  programs
-    .filter(isPublished)
-    .sort(featuredFirst((a, b) => newestDate(a.startDate, b.startDate)))
-    .slice(0, limit)
+export const publishedPrograms = (programs: Program[]) =>
+  programs.filter(isPublished).sort(featuredFirst((a, b) => newestDate(a.startDate, b.startDate)))
 
 export const featuredProjects = (projects: Project[], limit = 3) =>
   projects

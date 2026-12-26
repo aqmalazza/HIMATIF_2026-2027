@@ -14,6 +14,7 @@ import { createInk } from './marquee/ink'
 import { animateMarquee } from './marquee/marquee-animation'
 import { animateOfficers } from './officers/officers-animation'
 import { createOpening } from './opening/curtain'
+import { animatePrograms } from './programs/programs-animation'
 import { animateVision } from './vision/vision-animation'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -36,6 +37,7 @@ export default function Animations() {
         animateGallery,
         animateOfficers,
         animateVision,
+        animatePrograms,
         animateReveals,
       ]
       // Lewat context.add, setiap animasi ikut dibersihkan saat halaman ditinggalkan.

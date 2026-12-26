@@ -20,6 +20,8 @@ export function Projects({ projects }: { projects: Project[] }) {
               <ImageBox
                 src={project.image}
                 alt={project.imageAlt}
+                title={project.title}
+                order={index + 2}
                 sizes={
                   index === 0 ? '(min-width: 768px) 60vw, 100vw' : '(min-width: 768px) 50vw, 100vw'
                 }

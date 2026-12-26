@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import type { LandingEvent, Officer, Post, Program, Project } from '@/server/content/schema'
 import {
   coreOfficers,
-  featuredPrograms,
   featuredProjects,
   latestPosts,
+  publishedPrograms,
   upcomingEvents,
 } from '@/server/content/select'
 
@@ -48,7 +48,7 @@ describe('T-02 upcomingEvents', () => {
   })
 })
 
-describe('T-03 featuredPrograms', () => {
+describe('T-03 publishedPrograms', () => {
   const program = (
     title: string,
     startDate: string | null,
@@ -66,7 +66,7 @@ describe('T-03 featuredPrograms', () => {
     ...rest,
   })
 
-  it('unggulan yang kurang dari 3 dilengkapi yang terbaru', () => {
+  it('semua yang terbit tampil: unggulan dulu, lalu yang terbaru', () => {
     const programs = [
       program('tanpa tanggal', null),
       program('lama', '2025-01-01'),
@@ -74,12 +74,17 @@ describe('T-03 featuredPrograms', () => {
       program('baru', '2026-01-01'),
       program('draf', '2027-01-01', { published: false }),
     ]
-    expect(titles(featuredPrograms(programs))).toEqual(['unggulan', 'baru', 'lama'])
+    expect(titles(publishedPrograms(programs))).toEqual([
+      'unggulan',
+      'baru',
+      'lama',
+      'tanpa tanggal',
+    ])
   })
 
   it('tanggal kosong ditaruh paling akhir', () => {
     const programs = [program('tanpa tanggal', null), program('lama', '2025-01-01')]
-    expect(titles(featuredPrograms(programs))).toEqual(['lama', 'tanpa tanggal'])
+    expect(titles(publishedPrograms(programs))).toEqual(['lama', 'tanpa tanggal'])
   })
 })
 

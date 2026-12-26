@@ -20,6 +20,8 @@ export function Posts({ posts }: { posts: Post[] }) {
               <ImageBox
                 src={post.image}
                 alt={post.imageAlt}
+                title={post.title}
+                order={index + 3}
                 sizes={
                   index === 0 ? '(min-width: 768px) 60vw, 100vw' : '(min-width: 768px) 50vw, 100vw'
                 }
