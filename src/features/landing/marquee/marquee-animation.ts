@@ -26,7 +26,7 @@ export function animateMarquee(ink: Ink) {
     const scrolled = scrollY - last
     last = scrollY
     if (!visible) return
-    place(motion.step(Math.min(milliseconds, 60) / 1000, scrolled, ink.width))
+    place(motion.step(milliseconds / 1000, scrolled, ink.width))
     ink.left = start + motion.x
   }
 

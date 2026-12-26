@@ -22,8 +22,9 @@ export function createMarqueeMotion() {
       const run = -(Math.sign(speed) * CRUISE + speed * PUSH) * seconds
       const rest = Math.round(state.x / period) * period
       state.x += run * moving + (rest - state.x) * approach(seconds, 5) * (1 - moving)
-      // Digulung kembali, karena setiap ulangan tampak sama.
-      if (Math.abs(state.x) > period / 2) state.x -= Math.sign(state.x) * period
+      // Digulung kembali, karena setiap ulangan tampak sama. Di perangkat lambat, satu langkah bisa
+      // melewati beberapa ulangan sekaligus.
+      state.x -= Math.round(state.x / period) * period
       return state.x
     },
   }

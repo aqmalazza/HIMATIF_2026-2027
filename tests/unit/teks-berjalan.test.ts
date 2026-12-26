@@ -39,4 +39,13 @@ describe('teks berjalan', () => {
       expect(Math.abs(motion.x)).toBeLessThan(1)
     }
   })
+
+  test('di perangkat lambat pun sudah utuh lagi tiga detik setelah digulir', () => {
+    for (const rate of [2, 5, 12, 60]) {
+      const motion = createMarqueeMotion()
+      motion.step(1 / rate, 900, PERIOD)
+      for (let i = 0; i < rate * 3; i++) motion.step(1 / rate, 0, PERIOD)
+      expect(Math.abs(motion.x), `${rate} frame per detik`).toBeLessThan(1)
+    }
+  })
 })
