@@ -1,35 +1,82 @@
 import { describe, expect, it } from 'vitest'
 import { seedOf } from '@/components/ui/cover'
-import { nearestTurn, poseOf, radiusOf, settled } from '@/features/landing/posts/ring'
+import {
+  arrival,
+  facesUs,
+  flightAt,
+  openness,
+  pathAt,
+  sliceTransform,
+  travelled,
+  uprightOf,
+  wrapped,
+} from '@/features/landing/posts/ribbon'
 
-describe('LP-10 cincin berita', () => {
-  const pose = { x: 300, y: -120, angle: 1, radius: 400, size: 0.6 }
+const shape = { radius: 400, slope: 0.24, rise: 0.05 }
+const eye = 850
 
-  it('semua kartu di cincin dulu, lalu semuanya di kisi sebelum panggungnya lewat', () => {
-    for (const count of [1, 2, 6])
-      for (let index = 0; index < count; index++) {
-        expect(settled(0.3, index, count)).toBe(0)
-        expect(settled(0.85, index, count)).toBe(1)
-      }
+describe('LP-10 pita berita', () => {
+  it('cincinnya tertutup selama belum digulir, lalu separuh belakangnya terurai ke kanan atas', () => {
+    expect([openness(0), travelled(0)]).toEqual([0, 0])
+    const [start, end] = [pathAt(0, 0, shape), pathAt(Math.PI * 2, 0, shape)]
+    end.forEach((part, axis) => expect(part).toBeCloseTo(start[axis]!))
+
+    expect(openness(0.5)).toBe(1)
+    const [x, y] = pathAt(Math.PI * 2.2, 1, shape)
+    expect(x).toBeGreaterThan(shape.radius)
+    expect(y).toBeLessThan(-shape.radius / 2)
   })
 
-  it('kartu berangkat bergiliran', () => {
-    expect(settled(0.5, 0, 6)).toBeGreaterThan(settled(0.5, 5, 6))
+  it('pitanya tidak terputus di tempat berbelok dan di tempat lepas dari lingkaran', () => {
+    for (const angle of [Math.PI, Math.PI * 1.56]) {
+      const [before, after] = [pathAt(angle - 1e-5, 1, shape), pathAt(angle + 1e-5, 1, shape)]
+      after.forEach((part, axis) => expect(part).toBeCloseTo(before[axis]!, 1))
+    }
   })
 
-  it('kartu yang sudah tiba tidak lagi digeser, supaya teksnya tajam dan bisa diklik', () => {
-    expect(poseOf({ ...pose, open: 1 })).toBe('none')
-    expect(poseOf({ ...pose, open: 0 })).toContain('translate3d(300.0px, -120.0px, 0)')
+  it('di depan menghadap pengunjung, di belakang tidak', () => {
+    const at = (angle: number) => [pathAt(angle, 0, shape), pathAt(angle + 0.1, 0, shape)] as const
+    expect(facesUs(...at(Math.PI / 2), eye)).toBe(true)
+    expect(facesUs(...at(Math.PI * 1.5), eye)).toBe(false)
   })
 
-  it('putaran penuh dibuang supaya kartunya tidak berputar berkali-kali saat pindah', () => {
-    for (const angle of [0, 2, 9, -14, 100])
-      expect(Math.abs(angle - nearestTurn(angle))).toBeLessThanOrEqual(Math.PI)
+  it('irisan yang bersebelahan selalu bertemu di sisi yang sama', () => {
+    const points = [0, 1, 2].map((step) => pathAt(1.2 + step * 0.1, 0, shape))
+    const up = uprightOf(points)
+    const size = { width: 40, height: 160, eye, up }
+    const [first, second] = [0, 1].map((at) =>
+      sliceTransform(points[at]!, points[at + 1]!, size)
+        .match(/matrix3d\((.*)\)/)![1]!
+        .split(',')
+        .map(Number),
+    ) as [number[], number[]]
+    // Sudut kanan atas irisan pertama adalah sudut kiri atas irisan kedua.
+    for (const axis of [0, 1, 2])
+      expect(first[axis]! * size.width + first[12 + axis]!).toBeCloseTo(second[12 + axis]!, 1)
   })
 
-  it('cincinnya melebar mengikuti jumlah kartu', () => {
-    expect(radiusOf(6, 200)).toBeGreaterThan(radiusOf(5, 200))
-    expect(radiusOf(1, 200)).toBeGreaterThan(0)
+  it('putaran penuh dibuang supaya pitanya bisa berputar selamanya', () => {
+    for (const angle of [0, 2, 9, -14, 100]) {
+      expect(wrapped(angle)).toBeGreaterThanOrEqual(0)
+      expect(wrapped(angle)).toBeLessThan(Math.PI * 2)
+    }
+  })
+
+  it('kartu datang bergiliran, dan semuanya sudah tiba sebelum panggungnya ditutup', () => {
+    expect(arrival(0.2, 0)).toBe(0)
+    expect(arrival(0.4, 0)).toBeGreaterThan(arrival(0.4, 1))
+    expect(arrival(0.95, 5)).toBe(1)
+  })
+
+  it('kartu yang tiba tepat menempati petaknya, tanpa lengkungan', () => {
+    const flight = { x: 300, y: -90, width: 340, height: 240, side: 1, from: -1 }
+    const { points, up } = flightAt({ ...flight, stage: { width: 1366, height: 768 } }, 1, 4)
+    const edges = [points[0]!, points[4]!].map((point) => point.map((part) => Math.round(part) + 0))
+    expect(edges).toEqual([
+      [130, -90, 0],
+      [470, -90, 0],
+    ])
+    expect(up[1]).toBe(-1)
   })
 })
 

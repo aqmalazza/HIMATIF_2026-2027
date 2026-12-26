@@ -419,38 +419,57 @@ test('LP-07 setiap karya terlihat utuh sebelum ditutupi karya berikutnya', async
   }
 })
 
-test('LP-10 berita berputar sebagai cincin, lalu tersusun utuh di satu layar', async ({ page }) => {
+/** Menggulir sampai kartu berita terakhir tiba di kisi. */
+const scrollStage = (page: Page) =>
+  page.locator('[data-berita]').evaluate((el) => {
+    const { bottom } = el.getBoundingClientRect()
+    scrollBy({ top: bottom - innerHeight * 2, behavior: 'instant' })
+  })
+
+test('LP-10 pita berita berputar, terurai, lalu kartunya tersusun utuh di satu layar', async ({
+  page,
+}) => {
   for (const [width, height] of [
     [360, 640],
     [1366, 768],
   ] as const) {
     await page.setViewportSize({ width, height })
     await openPage(page, { waitUntil: 'networkidle' })
-    const cards = page.locator('[data-cincin] > li')
+    const cards = page.locator('[data-kisi] > li')
     test.skip((await cards.count()) === 0, 'Berita belum diisi.')
+    const band = page.locator('.berita-irisan:not([data-terbang])').filter({ visible: true })
 
     await scrollInside(page, '[data-berita]', 0)
-    await expect(cards.first()).toHaveCSS('transform', /matrix3d/)
+    await expect(band.first()).toHaveCSS('transform', /matrix3d/)
+    await expect(cards.first()).toHaveCSS('opacity', '0')
     await expect(page.locator('#berita h2')).toBeInViewport()
 
-    await scrollInside(page, '[data-berita]', 1)
+    // Panggungnya selesai satu layar sebelum lintasannya habis. Sisanya dipakai lanjutannya naik.
+    await scrollStage(page)
+    await expect(band).toHaveCount(0)
     for (const card of await cards.all()) {
-      await expect(card).toHaveCSS('transform', 'none')
+      await expect(card).toHaveCSS('opacity', '1')
       await expect(card).toBeInViewport({ ratio: 1 })
       await expect(card.locator('.berita-teks')).toHaveCSS('opacity', '1')
       await expect(card.locator('h3')).toBeInViewport({ ratio: 1 })
     }
   }
   // Tautan berita yang dipilih dengan keyboard selalu tampil di susunan akhirnya.
-  const link = page.locator('[data-cincin] a').first()
+  const link = page.locator('[data-kisi] a').first()
   test.skip((await link.count()) === 0, 'Belum ada berita yang punya tautan.')
-  const title = page.locator('[data-cincin] h3', { has: page.locator('a') }).first()
+  const title = page.locator('[data-kisi] h3', { has: page.locator('a') }).first()
   await scrollInside(page, '[data-berita]', 0)
   await page.keyboard.press('Tab')
   await link.focus()
   await expect(link).toBeFocused()
   await expect(title).toBeInViewport({ ratio: 1 })
-  await expect(page.locator('[data-cincin] > li').first()).toHaveCSS('transform', 'none')
+  await expect(page.locator('[data-kisi] > li').first()).toHaveCSS('opacity', '1')
+
+  // Setelah itu lanjutannya naik menutupi seluruh panggung.
+  await scrollInside(page, '[data-berita]', 1)
+  const top = () =>
+    page.locator('.berita-lanjutan').evaluate((el) => el.getBoundingClientRect().top)
+  await expect.poll(top).toBeLessThan(2)
 })
 
 test('LP-12 kata raksasa di footer tersibak oleh kursor lalu merapat lagi', async ({ page }) => {

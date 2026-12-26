@@ -1,13 +1,18 @@
+import type { CSSProperties } from 'react'
 import { RisingTitle } from '@/components/motion/rising-title'
 import { ExternalLink } from '@/components/ui/external-link'
 import { ImageBox } from '@/components/ui/image-box'
 import type { Post } from '@/server/content'
-import { formatDate } from '../format'
+import { formatDate, numberWord } from '../format'
 
 /** Banyaknya berita di panggung. Sisanya masuk daftar di bawahnya. */
 const ON_STAGE = 6
 /** Banyaknya baris daftar yang langsung terlihat. */
 const IN_LIST = 4
+/** Banyaknya bilah yang menutup panggung dari bawah. */
+const BLINDS = 5
+
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 function Title({ post }: { post: Post }) {
   return (
@@ -26,8 +31,8 @@ function Row({ post }: { post: Post }) {
 }
 
 /**
- * Berita terbaru. Enam yang terbaru berputar sebagai cincin 3D di depan judul besar, lalu tersusun
- * menjadi kisi saat halaman digulir. Berita yang lebih lama pindah sendiri ke daftar di bawahnya,
+ * Berita terbaru. Gambar enam yang terbaru berputar sebagai pita melengkung di depan judulnya. Saat
+ * digulir, pitanya terurai, lalu kartunya datang satu per satu menjadi kisi. Berita yang lebih lama pindah sendiri ke daftar di bawahnya,
  * jadi sebanyak apa pun beritanya halamannya tetap rapi. Geraknya di posts-animation.ts.
  */
 export function Posts({ posts }: { posts: Post[] }) {
@@ -41,7 +46,11 @@ export function Posts({ posts }: { posts: Post[] }) {
       <div data-berita className="berita-lintasan">
         <div className="berita-panggung">
           <RisingTitle id="judul-berita" text="Berita terbaru" />
-          <ul data-cincin data-banyak={stage.length} className="berita-kisi">
+          <p data-takarir className="berita-takarir">
+            Kabar dan cerita dari kegiatan himpunan
+          </p>
+          <div data-pita aria-hidden="true" className="berita-pita" />
+          <ul data-kisi data-banyak={stage.length} className="berita-kisi">
             {stage.map((post, index) => (
               <li key={keyOf(post)} className="berita-kartu">
                 <ImageBox
@@ -62,29 +71,47 @@ export function Posts({ posts }: { posts: Post[] }) {
               </li>
             ))}
           </ul>
+          <div className="berita-tepi">
+            <p>
+              {capital(numberWord(stage.length))} berita terbaru
+              {list.length > 0 && ', yang lebih lama ada di daftar di bawah'}.
+            </p>
+            {list.length > 0 && (
+              <a href="#berita-sebelumnya">
+                Berita sebelumnya <span aria-hidden="true">↓</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
 
-      {list.length > 0 && (
-        <div className="berita-arsip wadah">
-          <p>Berita sebelumnya</p>
-          <ul>
-            {list.map((post) => (
-              <Row key={keyOf(post)} post={post} />
-            ))}
-          </ul>
-          {older.length > 0 && (
-            <details>
-              <summary>Tampilkan {older.length} berita lagi</summary>
-              <ul>
-                {older.map((post) => (
-                  <Row key={keyOf(post)} post={post} />
-                ))}
-              </ul>
-            </details>
-          )}
+      <div className="bidang berita-lanjutan">
+        <div aria-hidden="true" className="berita-bilah">
+          {Array.from({ length: BLINDS }, (_, index) => (
+            <i key={index} style={{ '--ke': index } as CSSProperties} />
+          ))}
         </div>
-      )}
+        {list.length > 0 && (
+          <div id="berita-sebelumnya" className="berita-arsip wadah">
+            <p>Berita sebelumnya</p>
+            <ul>
+              {list.map((post) => (
+                <Row key={keyOf(post)} post={post} />
+              ))}
+            </ul>
+            {older.length > 0 && (
+              <details>
+                <summary>Tampilkan {older.length} berita lagi</summary>
+                <ul>
+                  {older.map((post) => (
+                    <Row key={keyOf(post)} post={post} />
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   )
 }
