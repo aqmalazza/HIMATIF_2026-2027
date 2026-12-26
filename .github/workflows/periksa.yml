@@ -2,7 +2,7 @@ name: Periksa
 
 on:
   push:
-    branches: [main, landing-page]
+    branches: [main, landing-page, dashboard]
   pull_request:
     branches: [main]
 
