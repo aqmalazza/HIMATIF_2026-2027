@@ -25,26 +25,34 @@ ${object}
 const float FAR = 5.;
 const float BALL = 1.46;
 
+/** Ditulis sebagai putaran supaya map() tidak disalin empat kali, jadi programnya lebih cepat jadi. */
 vec3 slope(vec3 p) {
-  const vec2 e = vec2(1., -1.) * .0012;
-  return normalize(e.xyy * map(p + e.xyy).x + e.yyx * map(p + e.yyx).x +
-    e.yxy * map(p + e.yxy).x + e.xxx * map(p + e.xxx).x);
+  vec3 sum = vec3(0.);
+  for (int i = min(0, int(uTime)); i < 4; i++) {
+    vec3 e = vec3(((i + 3) >> 1) & 1, (i >> 1) & 1, i & 1) * 2. - 1.;
+    sum += e * map(p + e * .0012).x;
+  }
+  return normalize(sum);
 }
 
-vec3 paint(float id) {
-  if (id < .5) return vec3(.05, .075, 1.);
-  if (id < 1.5) return vec3(.02, .3, 1.);
-  if (id < 2.5) return vec3(0., .62, .85);
-  if (id < 3.5) return vec3(.62, .72, .95);
-  return vec3(.02, .035, .24);
+/** Warna logam, dan sekasar apa permukaannya: 0 seperti cermin, 1 buram. */
+vec4 metal(float id) {
+  if (id < .5) return vec4(.27, .32, .42, .3);
+  if (id < 1.5) return vec4(.06, .075, .12, .42);
+  if (id < 2.5) return vec4(.035, .07, .62, .26);
+  if (id < 3.5) return vec4(0., .3, .5, .2);
+  if (id < 4.5) return vec4(.66, .73, .86, .05);
+  return vec4(.05, .09, .2, 0.);
 }
 
-/** Pantulan lampu studio: satu bidang lebar dan satu garis tipis, sama dengan panggung logo. */
-float studio(vec3 ray) {
-  float at = ray.x * .55 - ray.y * .85;
-  float wide = smoothstep(-.75, -.6, at) * smoothstep(-.2, -.42, at);
-  float thin = smoothstep(-.08, -.05, at) * smoothstep(.03, 0., at);
-  return (wide + thin * .7) * smoothstep(-.2, .3, ray.z);
+/** Ruang studio yang dipantulkan logamnya: lantai gelap, dinding terang, dan dua lampu panjang. */
+vec3 room(vec3 ray, float rough) {
+  float wall = smoothstep(-.12 - rough, .1 + rough, ray.y);
+  vec3 seen = mix(uGround * .3, uSky * mix(.95, .4, clamp(ray.y, 0., 1.)), wall);
+  float at = ray.x * .55 - ray.y * .85, soft = .03 + rough * .3;
+  float wide = smoothstep(-.72 - soft, -.62 + soft, at) * smoothstep(-.22 + soft, -.34 - soft, at);
+  float thin = smoothstep(-.06 - soft, -.03, at) * smoothstep(.05 + soft, .02, at);
+  return seen + uKey * (wide * 1.9 + thin * 1.1) * (1. - rough * .7) * smoothstep(-.3, .3, ray.z);
 }
 
 /** Warna benda di titik layar ini. Kosong jika sinarnya tidak mengenai apa pun. */
@@ -67,18 +75,29 @@ vec4 trace(vec2 spot) {
 
   vec3 p = from + way * t;
   vec3 inner = slope(p), n = pose * inner, v = -ray;
-  vec3 base = paint(map(p).y);
+  float id = map(p).y;
+  vec4 look = metal(id);
   // Celah dan sudut dalam lebih gelap, supaya bentuknya terbaca.
-  float shade = clamp(map(p + inner * .09).x / .09, 0., 1.) * .55 + clamp(map(p + inner * .3).x / .3, 0., 1.) * .45;
+  float shade = clamp(map(p + inner * .07).x / .07, 0., 1.) * .5 + clamp(map(p + inner * .26).x / .26, 0., 1.) * .5;
   const vec3 LAMP = vec3(-.42, .6, .68);
-  float key = max(dot(n, LAMP), 0.);
-  vec3 light = mix(uGround, uSky, .5 + .5 * n.y) * .55 + uKey * key * .75;
-  float mirror = mix(.05, 1., pow(1. - max(dot(n, v), 0.), 4.));
-  vec3 bounce = reflect(ray, n);
-  vec3 gloss = uKey * studio(bounce) * 2.4 + mix(uGround, uSky, .5 + .5 * bounce.y) * .22;
-  float spark = pow(max(dot(n, normalize(LAMP + v)), 0.), 60.);
-  vec3 lit = (base * light + gloss * mirror + uKey * spark * .4) * mix(.25, 1., shade);
-  lit += uGlow * pow(1. - max(dot(n, v), 0.), 3.) * .35;
+  vec3 half_ = normalize(LAMP + v);
+  float edge = pow(1. - abs(dot(n, v)), 5.);
+  vec3 lit = look.rgb * (room(reflect(ray, n), look.a) + uKey * max(dot(n, LAMP), 0.) * .5);
+  lit += uKey * pow(max(dot(n, half_), 0.), mix(220., 24., look.a)) * mix(1.4, .35, look.a);
+  // Muka yang dibubut memantulkan cahaya sebagai kipas, mengikuti bekas pahatnya.
+  if (abs(inner.z) > .93 && id < 1.5) {
+    float along = dot(pose * normalize(vec3(-p.y, p.x, 0.)), half_);
+    lit += look.rgb * uKey * pow(1. - along * along, 36.) * 1.8;
+    lit *= 1. + .07 * sin(length(p.xy) * 150.);
+  }
+  lit += mix(uGround, uSky, .7) * edge * .7;
+  lit *= mix(.12, 1., shade);
+  if (id > 2.5 && id < 3.5) lit += uGlow * .55;
+  // Lensa: gelap di tepi, dengan cahaya jauh di dalamnya.
+  if (id > 4.5) {
+    float deep = length(p.xy + v.xy * .5);
+    lit += uGlow * (.5 * exp(-deep * deep * 9.) + .05 * smoothstep(.75, 1., cos(deep * 34.)) + .04);
+  }
   return vec4(pow(1. - exp(-lit * 1.7), vec3(1. / 2.2)), 1.);
 }
 
