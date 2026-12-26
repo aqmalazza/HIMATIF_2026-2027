@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openPage, showMenu } from './bantuan'
+import { openPage, showMenu, skipOpening } from './bantuan'
 
 /** Mencatat nama semua animasi CSS yang berjalan sejak halaman mulai dibuka. */
 async function recordAnimations(page: Page) {
@@ -263,6 +263,23 @@ test('galeri: satu foto memenuhi layar, lalu ketujuh fotonya tampil bersama', as
   for (const photo of await photos.all()) await expect(photo).toBeInViewport()
   for (const sentence of await page.locator('[data-kalimat]').all())
     await expect(sentence).toBeAttached()
+})
+
+test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', async ({ page }) => {
+  const position = () => page.evaluate(() => scrollY)
+  await openPage(page, { waitUntil: 'networkidle' })
+  await page.evaluate(() => scrollTo({ top: innerHeight * 3, behavior: 'instant' }))
+  await page.reload({ waitUntil: 'networkidle' })
+  await skipOpening(page)
+  expect(await position()).toBe(0)
+
+  await page.goto('about:blank')
+  await page.goto('/#kegiatan', { waitUntil: 'networkidle' })
+  await skipOpening(page)
+  expect(await position()).toBeGreaterThan(1000)
+  await page.reload({ waitUntil: 'networkidle' })
+  await skipOpening(page)
+  expect(await position()).toBe(0)
 })
 
 test('gulir roda mouse dihaluskan dan berhenti di tempat yang benar', async ({ page }) => {

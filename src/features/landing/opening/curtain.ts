@@ -16,6 +16,8 @@ export function createOpening() {
   const isOpen = () => root.hasAttribute('data-dibuka')
   function open() {
     root.toggleAttribute('data-dibuka', true)
+    // Ditahan restart.ts supaya mulai dari atas. Tombol Kembali tetap mengingat posisi terakhir.
+    history.scrollRestoration = 'auto'
     stop.abort()
   }
 
@@ -26,6 +28,13 @@ export function createOpening() {
 
   if (curtain && !isOpen()) {
     curtain.toggleAttribute('data-siap', true)
+    // Halaman yang dimuat ulang mulai lagi dari atas (restart.ts). Sebagian browser baru mengembalikan
+    // posisi gulirnya setelah halaman selesai dimuat, jadi dilakukan sekali lagi saat itu.
+    if (history.scrollRestoration === 'manual') {
+      const rewind = () => scrollTo({ top: 0, behavior: 'instant' })
+      rewind()
+      window.addEventListener('load', rewind, { signal, once: true })
+    }
     curtain.querySelector('[data-lewati]')?.addEventListener('click', open, { signal })
     // Halaman di balik tirai tidak ikut bergulir.
     for (const name of ['wheel', 'touchmove'])
