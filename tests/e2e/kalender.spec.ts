@@ -42,7 +42,10 @@ test('LP-06 bulan bisa diganti, dan memilih tanggal menampilkan kegiatannya', as
   await page.keyboard.press('Enter')
   await expect(day).toHaveAttribute('aria-pressed', 'true')
   const list = page.locator('.agenda-daftar')
-  await expect(list.locator('.agenda-judul')).toContainText(label.split(':')[0]!)
+  const heading = await list.locator('.agenda-judul > span').textContent()
+  expect(label.endsWith(heading!), `${label} memuat ${heading}`).toBe(true)
+  // Namanya diawali tanggal yang terlihat, supaya bisa dipilih dengan perintah suara.
+  expect(label.startsWith((await day.locator('time').textContent())!)).toBe(true)
   for (const title of await list.locator('h3').all())
     expect(label).toContain((await title.textContent())!.replace(' (membuka tab baru)', ''))
   await page.getByRole('button', { name: 'Kembali ke yang terdekat' }).click()

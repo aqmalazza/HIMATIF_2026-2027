@@ -60,7 +60,8 @@ export function MonthGrid({ month, today, events, selected, direction, onSelect 
                     <button
                       type="button"
                       aria-pressed={selected === day}
-                      aria-label={`${dayName(day)}: ${found.map(({ title }) => title).join(', ')}`}
+                      // Diawali teks yang terlihat, supaya bisa dipilih dengan perintah suara.
+                      aria-label={`${dateOf(day)} ${found.map(({ title }) => title).join(', ')}, ${dayName(day)}`}
                       onClick={() => onSelect(day)}
                     >
                       {date}
