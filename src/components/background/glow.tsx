@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect } from 'react'
-import { startGrain } from './grain'
+import { startFaintGrain } from './grain'
 
 /** Latar halaman di luar landing page: cahaya yang sama, dengan tempat yang berbeda. */
 export function Glow({ gradient }: { gradient: string }) {
-  useEffect(startGrain, [])
+  useEffect(startFaintGrain, [])
   return (
     <div
       aria-hidden="true"
