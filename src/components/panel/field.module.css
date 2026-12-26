@@ -1,0 +1,85 @@
+.kolom {
+  display: grid;
+  gap: 0.55rem;
+
+  & > label {
+    font-weight: 500;
+  }
+}
+
+.bingkai {
+  position: relative;
+}
+
+.isi {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-batas);
+  border-radius: 0.75rem;
+  outline-offset: 2px;
+  background: color-mix(in srgb, var(--color-panel) 72%, transparent);
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: var(--color-teks-lembut);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: var(--color-teks-lembut);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-fokus);
+    border-color: transparent;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-galat);
+  }
+
+  /* Isian yang diisi peramban tetap memakai warna tema, bukan biru muda bawaan peramban. */
+  &:autofill {
+    box-shadow: inset 0 0 0 4rem var(--color-panel);
+    -webkit-text-fill-color: var(--color-teks);
+  }
+}
+
+.sandi {
+  padding-right: 7.75rem;
+
+  /* Edge punya tombol mata sendiri, yang akan bertumpuk dengan tombol kita. */
+  &::-ms-reveal {
+    display: none;
+  }
+}
+
+.lihat {
+  position: absolute;
+  inset: 0 0.35rem 0 auto;
+  height: 2.5rem;
+  margin-block: auto;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--color-teks-lembut);
+  font-size: 0.875rem;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-teks);
+  }
+}
+
+.petunjuk,
+.salah {
+  font-size: 0.9375rem;
+}
+
+.petunjuk {
+  color: var(--color-teks-lembut);
+}
+
+.salah {
+  color: var(--color-galat);
+}

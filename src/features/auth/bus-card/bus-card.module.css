@@ -1,0 +1,377 @@
+/* Kartu selalu kebalikan tema halaman: terang di tema malam, gelap di tema cerah (MSK-02). */
+.kartu {
+  --k-dasar: #e4ebfc;
+  --k-cahaya-1: #7f94ff;
+  --k-cahaya-2: #5fd9ec;
+  --k-cahaya-3: #ffffff;
+  --k-cahaya-4: #a3b6ff;
+  --k-garis: #131d68;
+  --k-arus: 0.2;
+  --k-butir: 0.5;
+  --k-simpul: #f4f7ff;
+  --k-keping: #0b1450;
+  --k-keping-garis: #dbe6ff;
+  --k-denyut: #2f3dff;
+  --k-denyut-lebar: #00b6dc;
+  --k-kaca: #ffffff;
+  --k-kaca-kuat: 0.8;
+  --k-lampu: #ffffff;
+  --k-pendar-1: #ffffff;
+  --k-pendar-2: #4c6bff;
+  --k-pendar-3: #00b6dc;
+  --k-teks: #18214f;
+  --k-waktu: #525e8a;
+  --k-tingkat: #2435d6;
+  --k-tingkat-kuat: #0d1129;
+  /* Selubung di belakang log supaya tulisannya terbaca. */
+  --k-tabir:
+    radial-gradient(56% 46% at 50% 43%, rgb(255 255 255 / 50%), transparent 76%),
+    linear-gradient(transparent 55%, rgb(236 242 255 / 90%) 90%);
+  --k-tabir-hp: linear-gradient(90deg, rgb(236 242 255 / 90%), transparent 74%);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  contain: strict;
+  min-height: 26rem;
+  border-radius: 1.75rem;
+  background: var(--k-dasar);
+  color: var(--k-teks);
+}
+
+[data-tema='cerah'] .kartu {
+  --k-dasar: #0a1036;
+  --k-cahaya-1: #3f4cff;
+  --k-cahaya-2: #0a95b8;
+  --k-cahaya-3: #1f3fd0;
+  --k-cahaya-4: #1b2388;
+  --k-garis: #dfe9ff;
+  --k-arus: 0.23;
+  --k-butir: 0.9;
+  --k-simpul: #0b1240;
+  --k-keping: #070c33;
+  --k-keping-garis: #dfe9ff;
+  --k-denyut: #ffffff;
+  --k-denyut-lebar: #00d8f0;
+  --k-kaca: #a9c6ff;
+  --k-kaca-kuat: 0.26;
+  --k-lampu: #f4f8ff;
+  --k-pendar-1: #9ccbff;
+  --k-pendar-2: #4c7dff;
+  --k-pendar-3: #3f4cff;
+  --k-teks: #c9d5f6;
+  --k-waktu: #8fa0d8;
+  --k-tingkat: #7fd8ff;
+  --k-tingkat-kuat: #f2f9ff;
+  --k-tabir:
+    radial-gradient(58% 48% at 50% 43%, rgb(9 14 52 / 72%), transparent 76%),
+    linear-gradient(transparent 52%, rgb(6 9 34 / 88%) 92%);
+  --k-tabir-hp: linear-gradient(90deg, rgb(6 9 34 / 82%), transparent 74%);
+}
+
+.cahaya {
+  position: absolute;
+  inset: -35%;
+  z-index: -4;
+  background:
+    radial-gradient(34% 30% at 68% 26%, var(--k-cahaya-1), transparent 72%),
+    radial-gradient(30% 27% at 27% 70%, var(--k-cahaya-2), transparent 72%),
+    radial-gradient(28% 24% at 45% 38%, var(--k-cahaya-3), transparent 74%),
+    radial-gradient(40% 30% at 74% 80%, var(--k-cahaya-4), transparent 74%), var(--k-dasar);
+  will-change: transform;
+}
+
+.arus {
+  position: absolute;
+  top: 0;
+  left: -6%;
+  z-index: -3;
+  width: 112%;
+  max-width: none;
+  fill: none;
+  stroke: var(--k-garis);
+  stroke-width: 1.7;
+  opacity: var(--k-arus);
+  will-change: transform;
+
+  & circle {
+    fill: var(--k-simpul);
+  }
+}
+
+.tabir {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--k-tabir);
+}
+
+/* Butirannya dibuat grain.ts, sama seperti latar landing page. */
+.butir {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--butiran, none) 0 0 / var(--ubin, auto);
+  image-rendering: pixelated;
+  opacity: var(--k-butir);
+}
+
+.lambang {
+  position: absolute;
+  top: 4.5%;
+  left: 50%;
+  height: 68%;
+  max-width: none;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+
+.jalur,
+.denyut,
+.denyutLebar {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jalur {
+  stroke: var(--k-garis);
+  stroke-width: 3.1;
+  stroke-dasharray: 1;
+  opacity: 0.62;
+  transition:
+    stroke 0.5s,
+    opacity 0.5s;
+}
+
+.denyut,
+.denyutLebar {
+  stroke-dasharray: 0.14 3;
+  stroke-dashoffset: 0.15;
+  opacity: 0;
+}
+
+.denyut {
+  stroke: var(--k-denyut);
+  stroke-width: 4.6;
+}
+
+.denyutLebar {
+  stroke: var(--k-denyut-lebar);
+  stroke-width: 13;
+}
+
+.simpul {
+  fill: var(--k-simpul);
+  stroke: var(--k-garis);
+  stroke-width: 3.1;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.5s,
+    stroke 0.5s;
+}
+
+.kaca {
+  stroke: var(--k-garis);
+  stroke-width: 2.2;
+  stroke-opacity: 0.5;
+}
+
+.kacaTengah {
+  stop-color: var(--k-kaca);
+  stop-opacity: var(--k-kaca-kuat);
+}
+
+.kacaTepi {
+  stop-color: var(--k-kaca);
+  stop-opacity: 0.05;
+}
+
+.nyala {
+  fill: var(--k-lampu);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.pendar {
+  opacity: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.8s ease,
+    transform 1s var(--halus);
+}
+
+.pendarTengah {
+  stop-color: var(--k-pendar-1);
+  stop-opacity: 0.55;
+}
+
+.pendarAntara {
+  stop-color: var(--k-pendar-2);
+  stop-opacity: 0.34;
+}
+
+.pendarTepi {
+  stop-color: var(--k-pendar-3);
+  stop-opacity: 0;
+}
+
+.keping {
+  fill: var(--k-keping);
+  stroke: var(--k-garis);
+  stroke-width: 3;
+}
+
+.isiKeping {
+  fill: none;
+  stroke: var(--k-keping-garis);
+  stroke-width: 1.7;
+  opacity: 0.75;
+}
+
+.inti {
+  fill: var(--color-cyan);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Berhasil masuk: lampunya menyala, dan jalurnya menjadi biru tua seperti logo aslinya. */
+.kartu[data-status='open'] {
+  & .nyala {
+    opacity: 1;
+  }
+
+  & .pendar {
+    opacity: 1;
+    transform: scale(1.28);
+  }
+
+  & .dalam .jalur {
+    stroke: #00007e;
+    opacity: 1;
+  }
+
+  & .dalam .simpul {
+    fill: #ffffff;
+    stroke: #00007e;
+  }
+}
+
+.log {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 29%;
+  padding: 0 2.25rem 1.9rem;
+  overflow: hidden;
+  font: 400 0.8125rem/1.95 var(--font-kode);
+  white-space: pre;
+  mask: linear-gradient(transparent, #000 62%);
+  pointer-events: none;
+  user-select: none;
+
+  & p {
+    flex: none;
+    overflow: hidden;
+  }
+
+  & b {
+    color: var(--k-tingkat);
+    font-weight: 400;
+  }
+
+  & b[data-tingkat='WARN'] {
+    color: var(--k-tingkat-kuat);
+    font-weight: 700;
+  }
+
+  & i {
+    color: var(--k-waktu);
+    font-style: normal;
+  }
+}
+
+/* HP dan tablet: kartunya menjadi pita pendek, supaya animasinya tetap terlihat (MSK-01). */
+@media (width < 60rem) {
+  .kartu {
+    min-height: 0;
+    height: clamp(11rem, 27svh, 17rem);
+    border-radius: 1.25rem;
+  }
+
+  .tabir {
+    background: var(--k-tabir-hp);
+  }
+
+  .lambang {
+    top: 9%;
+    left: 77%;
+    height: 122%;
+  }
+
+  .luar {
+    display: none;
+  }
+
+  .log {
+    inset: 0 auto 0 0;
+    width: 62%;
+    height: 100%;
+    padding: 0 0 0.9rem 1.1rem;
+    font-size: 0.6875rem;
+    mask: linear-gradient(transparent, #000 55%), linear-gradient(90deg, #000 72%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cahaya {
+    animation: hanyut 24s ease-in-out infinite alternate;
+  }
+
+  .arus {
+    animation: mengalir 70s linear infinite;
+  }
+
+  .inti {
+    animation: detak 2.8s ease-in-out infinite;
+  }
+
+  .kartu[data-status='refused'] .lambang {
+    animation: kedip 0.5s steps(2) 1;
+  }
+}
+
+@keyframes hanyut {
+  from {
+    transform: translate(-4%, -3%);
+  }
+
+  to {
+    transform: translate(6%, 5%) scale(1.14) rotate(8deg);
+  }
+}
+
+@keyframes mengalir {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes detak {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes kedip {
+  50% {
+    opacity: 0.25;
+  }
+}

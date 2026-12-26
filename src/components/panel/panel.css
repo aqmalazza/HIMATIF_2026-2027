@@ -1,0 +1,18 @@
+/*
+ * Token tambahan untuk login dan dashboard. Warna lainnya dipakai bersama landing page dari
+ * tokens.css. Berkas ini hanya dimuat di alamat login dan dashboard.
+ */
+:root {
+  /* Garis tepi isian. Kontrasnya paling sedikit 3:1 dengan latarnya (TMP-06). */
+  --color-batas: #5a6683;
+  --color-galat: #ff9aa8;
+  --color-titik: var(--color-cyan);
+
+  --halus: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-tema='cerah'] {
+  --color-batas: #77809a;
+  --color-galat: #b3213b;
+  --color-titik: #0a86b8;
+}

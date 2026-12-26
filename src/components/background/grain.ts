@@ -31,7 +31,7 @@ function createTile() {
 export function startGrain() {
   const tile = createTile()
   if (!tile) return
-  const surfaces = document.querySelectorAll<HTMLElement>('.cahaya, .bidang')
+  const surfaces = document.querySelectorAll<HTMLElement>('.cahaya, .bidang, [data-butiran]')
   // Satu titik tepat satu piksel layar supaya tajam. Di layar yang sangat rapat, dua piksel.
   const fit = () => {
     const density = devicePixelRatio < 2 ? devicePixelRatio : devicePixelRatio / 2

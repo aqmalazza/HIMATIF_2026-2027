@@ -1,0 +1,60 @@
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &[aria-busy] {
+    opacity: 0.75;
+    cursor: progress;
+  }
+}
+
+.utama {
+  background: var(--color-teks);
+  color: var(--color-latar);
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-teks) 84%, var(--color-aksen));
+  }
+}
+
+.garis {
+  border-color: color-mix(in srgb, var(--color-teks) 42%, transparent);
+
+  &:hover {
+    border-color: var(--color-teks);
+  }
+}
+
+.teks {
+  padding: 0;
+  border-radius: 0.25rem;
+  color: var(--color-teks-lembut);
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+
+  &:hover {
+    color: var(--color-teks);
+  }
+}

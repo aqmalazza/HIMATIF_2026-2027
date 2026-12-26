@@ -1,0 +1,64 @@
+/* Ukurannya mengikuti header landing page. */
+.merek {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.himpunan {
+  flex: none;
+  width: 2.25rem;
+}
+
+.kabinet {
+  flex: none;
+  width: auto;
+  height: 2rem;
+}
+
+.nama {
+  min-width: 0;
+  line-height: 1.25;
+
+  & > * {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & > b {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  & > small {
+    color: var(--color-teks-lembut);
+    font-size: clamp(0.625rem, 2.9vw, 0.6875rem);
+  }
+}
+
+@media (width >= 40rem) {
+  .merek {
+    gap: 0.85rem;
+  }
+
+  .himpunan {
+    width: 2.75rem;
+  }
+
+  .kabinet {
+    height: 2.25rem;
+  }
+
+  .nama > b {
+    font-size: 1rem;
+  }
+
+  .nama > small {
+    font-size: 0.8125rem;
+  }
+}
