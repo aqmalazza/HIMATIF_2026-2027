@@ -1,25 +1,28 @@
 'use client'
 
 import { useRef, type ReactNode } from 'react'
-import { Button } from '../button'
 import { classes } from '../classes'
+import { IconButton } from '../icon-button'
 import surface from '../surface.module.css'
-import { AccountLinks, type Account } from './account-menu'
+import { AccountLinks, AccountName, type Account } from './account-menu'
 import css from './drawer.module.css'
-import { MenuLinks, type MenuLink } from './menu-links'
+import { Menu, type MenuGroup } from './menu'
 
-type DrawerProps = { links: MenuLink[]; account: Account; signOut: ReactNode }
+type DrawerProps = { menu: MenuGroup[]; account: Account; signOut: ReactNode }
 
 /** Menu untuk layar kecil: panel dari sisi kanan (TMP-04). */
-export function Drawer({ links, account, signOut }: DrawerProps) {
+export function Drawer({ menu, account, signOut }: DrawerProps) {
   const drawer = useRef<HTMLDialogElement>(null)
   const close = () => drawer.current?.close()
 
   return (
     <div className={css.tempat}>
-      <Button aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>
-        Menu
-      </Button>
+      <IconButton
+        icon="menu"
+        label="Menu"
+        aria-haspopup="dialog"
+        onClick={() => drawer.current?.showModal()}
+      />
       <dialog
         ref={drawer}
         aria-label="Menu"
@@ -27,18 +30,16 @@ export function Drawer({ links, account, signOut }: DrawerProps) {
         onClick={({ target, currentTarget }) => {
           if (target === currentTarget || (target as Element).closest('a')) close()
         }}
-        className={classes(surface.terbalik, css.laci)}
+        className={classes(surface.melayang, css.laci)}
       >
         <div>
-          <Button onClick={close}>Tutup</Button>
+          <header>
+            <AccountName {...account} />
+            <IconButton icon="close" label="Tutup" onClick={close} />
+          </header>
           <nav aria-label="Menu utama">
-            <ul>
-              <MenuLinks links={links} />
-            </ul>
+            <Menu groups={menu} />
           </nav>
-          <p>
-            {account.name}, {account.role}
-          </p>
           <AccountLinks signOut={signOut} />
         </div>
       </dialog>

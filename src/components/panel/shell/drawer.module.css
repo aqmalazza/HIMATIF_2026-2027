@@ -1,49 +1,39 @@
-.tempat {
-  margin-left: 0.5rem;
-}
-
 .laci {
   inset: 0.5rem 0.5rem 0.5rem auto;
-  width: min(26rem, calc(100vw - 1rem));
+  width: min(20rem, calc(100vw - 1rem));
   max-width: none;
   height: auto;
   max-height: none;
   overscroll-behavior: contain;
 
   &::backdrop {
-    background: rgb(4 6 16 / 55%);
-    backdrop-filter: blur(6px);
+    background: rgb(4 6 16 / 60%);
   }
 
   /* Bidang dalamnya memenuhi panel, jadi klik di luar panel berarti klik di latarnya. */
   & > div {
     display: grid;
-    grid-template-rows: auto 1fr auto auto;
-    justify-items: start;
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
     min-height: 100%;
-    padding: 1.1rem 1.5rem;
+    padding: 0.75rem;
   }
 
-  & > div > button {
-    justify-self: end;
+  & header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-left: 0.5rem;
   }
 
-  & nav {
-    align-self: center;
-    padding-block: 1.5rem;
-  }
-
-  & p {
-    margin-bottom: 0.75rem;
-    color: var(--color-teks-lembut);
-  }
-
-  & p + ul {
-    width: 100%;
+  & nav + ul {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-garis);
   }
 }
 
-@media (width >= 76rem) {
+@media (width >= 64rem) {
   .tempat {
     display: none;
   }
@@ -51,7 +41,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .laci[open] {
-    animation: masuk 0.5s var(--halus);
+    animation: masuk 0.35s var(--halus);
   }
 }
 

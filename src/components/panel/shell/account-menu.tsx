@@ -10,48 +10,45 @@ export type Account = { name: string; role: string }
 
 type AccountMenuProps = { account: Account; signOut: ReactNode }
 
-/** Menu akun di ujung kanan header. Esc dan klik di luarnya ditangani popover bawaan peramban. */
+/** Menu akun di bawah sisi kiri. Esc dan klik di luarnya ditangani popover bawaan peramban. */
 export function AccountMenu({ account, signOut }: AccountMenuProps) {
   return (
     <>
-      <button
-        type="button"
-        popoverTarget="menu-akun"
-        aria-label={`Akun ${account.name}`}
-        className={css.tombol}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="8.2" r="3.7" />
-          <path d="M4.8 20c.6-3.7 3.5-5.8 7.2-5.8s6.6 2.1 7.2 5.8" />
-        </svg>
+      <button type="button" popoverTarget="menu-akun" className={css.tombol}>
+        <span className="sr-only">Akun </span>
+        <AccountName {...account} />
       </button>
       <div
         id="menu-akun"
         popover="auto"
-        // Berpindah halaman tidak memuat ulang header, jadi menunya ditutup sendiri.
+        // Berpindah halaman tidak memuat ulang kerangkanya, jadi menunya ditutup sendiri.
         onClick={({ target, currentTarget }) => {
           if ((target as Element).closest('a')) currentTarget.hidePopover()
         }}
-        className={classes(surface.terbalik, css.sembul)}
+        className={classes(surface.melayang, css.sembul)}
       >
-        <p>
-          <b>{account.name}</b>
-          {account.role}
-        </p>
         <AccountLinks signOut={signOut} />
       </div>
     </>
   )
 }
 
-/** Dipakai menu akun dan menu di layar kecil. */
+/** Huruf pertama nama depan dan nama belakang. */
+function initials(name: string) {
+  const words = name.replace('[CONTOH]', '').trim().split(/\s+/)
+  return [words[0], words.length > 1 && words.at(-1)].map((word) => word && word[0]).join('')
+}
+
+/** Dipakai tombol akun dan panel Menu di HP. */
+export const AccountName = ({ name, role }: Account) => (
+  <span className={css.akun}>
+    <span aria-hidden="true">{initials(name)}</span>
+    <span>
+      <b>{name}</b> <small>{role}</small>
+    </span>
+  </span>
+)
+
 export const AccountLinks = ({ signOut }: { signOut: ReactNode }) => (
   <ul className={css.pilihan}>
     <li>

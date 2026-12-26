@@ -1,0 +1,18 @@
+/* Ukuran untuk alat kerja: lebih kecil dan lebih rapat daripada halaman login (TMP-02). */
+.dashboard {
+  --kendali: 2.4rem;
+  --lengkung: 0.5rem;
+
+  font-size: 0.9375rem;
+  line-height: 1.5;
+
+  /* Di layar sentuh, tombol dan isiannya cukup besar untuk jari. */
+  @media (pointer: coarse) {
+    --kendali: 2.75rem;
+  }
+
+  /* Panelnya sudah putih di tema cerah, jadi isian abu-abu akan terlihat seperti dimatikan. */
+  [data-tema='cerah'] & {
+    --color-isian: #ffffff;
+  }
+}

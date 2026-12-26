@@ -1,0 +1,84 @@
+.bilah {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.75rem;
+  padding-inline: var(--spacing-tepi);
+  border-bottom: 1px solid var(--color-garis);
+  background: color-mix(in srgb, var(--color-latar) 86%, transparent);
+  backdrop-filter: blur(0.75rem);
+}
+
+.alat {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.isi {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-tepi);
+  padding-bottom: 4rem;
+}
+
+.sempit {
+  max-width: 64rem;
+}
+
+/* Hanya tampil saat dicapai dengan tombol Tab, supaya menunya bisa dilewati (TMP-10). */
+.lompat {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  border-radius: var(--lengkung);
+  background: var(--color-teks);
+  color: var(--color-latar);
+  font-weight: 600;
+
+  &:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+    translate: 0 -4rem;
+  }
+}
+
+@media (width < 64rem) {
+  .menu {
+    display: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .kerangka {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+
+  .sisi {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.4rem;
+    height: 100dvh;
+    padding: 1.1rem 0.75rem 0.75rem;
+    border-right: 1px solid var(--color-garis);
+    border-bottom: 0;
+    background: color-mix(in srgb, var(--color-panel) 55%, transparent);
+    backdrop-filter: none;
+
+    & > .menu {
+      flex: 1;
+      overflow-y: auto;
+    }
+  }
+
+  .isi {
+    padding-inline: clamp(1.5rem, 2.6vw, 2.75rem);
+  }
+}

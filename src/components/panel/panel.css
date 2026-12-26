@@ -4,9 +4,17 @@
  */
 :root {
   /* Garis tepi isian. Kontrasnya paling sedikit 3:1 dengan latarnya (TMP-06). */
-  --color-batas: #5a6683;
+  --color-batas: #5f6b89;
   --color-galat: #ff9aa8;
   --color-titik: var(--color-cyan);
+  /* Panel di halaman, dan yang melayang di atasnya. */
+  --color-bidang: rgb(16 19 31 / 60%);
+  --color-melayang: #141827;
+  --color-isian: color-mix(in srgb, var(--color-panel) 72%, transparent);
+
+  /* Tinggi tombol dan isian, beserta lengkung sudutnya. Dashboard memakai yang lebih kecil. */
+  --kendali: 3.25rem;
+  --lengkung: 0.75rem;
 
   --halus: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -15,4 +23,6 @@
   --color-batas: #77809a;
   --color-galat: #b3213b;
   --color-titik: #0a86b8;
+  --color-bidang: rgb(255 255 255 / 62%);
+  --color-melayang: #ffffff;
 }

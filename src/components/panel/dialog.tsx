@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useId, useRef, type ReactNode } from 'react'
-import { Button } from './button'
 import { classes } from './classes'
 import css from './dialog.module.css'
+import { IconButton } from './icon-button'
 import surface from './surface.module.css'
 
 type DialogProps = { title: string; onClose: () => void; children: ReactNode }
@@ -29,11 +29,11 @@ export function Dialog({ title, onClose, children }: DialogProps) {
       // baru tiba setelah dialognya terbuka lagi, jadi kabar itu diabaikan.
       onClose={({ currentTarget }) => !currentTarget.open && onClose()}
       aria-labelledby={titleId}
-      className={classes(surface.terbalik, css.dialog)}
+      className={classes(surface.melayang, css.dialog)}
     >
       <header>
         <h2 id={titleId}>{title}</h2>
-        <Button onClick={() => dialog.current!.close()}>Tutup</Button>
+        <IconButton icon="close" label="Tutup" onClick={() => dialog.current!.close()} />
       </header>
       {children}
     </dialog>

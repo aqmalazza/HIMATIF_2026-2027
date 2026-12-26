@@ -1,37 +1,8 @@
-/*
- * Bidang yang temanya kebalikan halaman: terang di tema malam, gelap di tema cerah (TMP-03).
- * Dipakai untuk hal terpenting di layar, menu, dan dialog.
- */
-.terbalik {
-  --color-latar: #edf0f6;
-  --color-panel: #dfe4ee;
-  --color-teks: #0d1129;
-  --color-teks-lembut: #4c546b;
-  --color-garis: #c3cce0;
-  --color-aksen: #2a3ad0;
-  --color-fokus: #2a3ad0;
-  --color-batas: #77809a;
-  --color-galat: #b3213b;
-  --color-titik: #0a86b8;
-
+/* Bidang di atas halaman: menu, dialog, dan panel Menu di HP. */
+.melayang {
+  border: 1px solid var(--color-garis);
   border-radius: 0.75rem;
-  background: linear-gradient(160deg, #ffffff, #e3eafb 62%, #cfdcff);
+  background: var(--color-melayang);
   color: var(--color-teks);
-  color-scheme: light;
-}
-
-[data-tema='cerah'] .terbalik {
-  --color-latar: #070910;
-  --color-panel: #10131f;
-  --color-teks: #e9edf6;
-  --color-teks-lembut: #a6aec2;
-  --color-garis: #2b3560;
-  --color-aksen: #85bdff;
-  --color-fokus: #85bdff;
-  --color-batas: #66728f;
-  --color-galat: #ff9aa8;
-  --color-titik: #00d8f0;
-
-  background: linear-gradient(160deg, #202c78, #0d1236 58%, #070910);
-  color-scheme: dark;
+  box-shadow: 0 1.5rem 4rem -1rem rgb(3 6 24 / 55%);
 }

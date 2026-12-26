@@ -1,42 +1,51 @@
-.tautan {
-  position: relative;
-  display: inline-block;
-  color: var(--color-teks-lembut);
-  white-space: nowrap;
-  transition: color 0.25s;
+.kelompok {
+  & + & {
+    margin-top: 1.25rem;
+  }
 
-  &:hover,
-  &[aria-current] {
+  & > p {
+    padding: 0 0.7rem 0.35rem;
+    color: var(--color-teks-lembut);
+    font-size: 0.8125rem;
+  }
+}
+
+.tautan {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.35rem;
+  padding-inline: 0.7rem;
+  border-radius: 0.5rem;
+  outline-offset: -2px;
+  color: var(--color-teks-lembut);
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-teks) 5%, transparent);
     color: var(--color-teks);
   }
 
-  nav & {
-    padding-block: 0.8rem;
-    font-size: 0.90625rem;
+  &[aria-current] {
+    background: color-mix(in srgb, var(--color-teks) 9%, transparent);
+    color: var(--color-teks);
   }
 
   dialog & {
-    padding-block: 0.35rem;
-    color: var(--color-teks);
-    font-size: 1.75rem;
-    letter-spacing: -0.035em;
-
-    &[aria-current] {
-      color: var(--color-aksen);
-    }
+    min-height: 2.9rem;
   }
 }
 
 /* Halaman yang sedang dibuka ditandai satu titik, seperti bantalan jalur sirkuit (TMP-04). */
 .titik {
-  position: absolute;
-  bottom: 0.35rem;
-  left: 50%;
-  width: 0.28rem;
-  height: 0.28rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin-left: auto;
   border-radius: 50%;
-  background: var(--color-aksen);
-  translate: -50%;
+  background: var(--color-titik);
   scale: 0;
   transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 
@@ -53,7 +62,7 @@
 @keyframes berdenyut {
   to {
     opacity: 0.35;
-    scale: 2.2;
+    scale: 2;
   }
 }
 
