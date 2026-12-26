@@ -14,7 +14,7 @@ export function createSheet(layer: HTMLElement, image: Element, count: number, f
     inside.append(image.cloneNode(true))
     element.append(inside)
     layer.append(element)
-    return { element, inside, part: -1 }
+    return { element, inside, front: undefined as boolean | undefined }
   })
   let [width, height, shown] = [1, 1, true]
 
@@ -29,7 +29,10 @@ export function createSheet(layer: HTMLElement, image: Element, count: number, f
     hide,
     resize(fullWidth: number, fullHeight: number) {
       ;[width, height] = [fullWidth / count, fullHeight]
-      for (const { element, inside } of slices) {
+      for (const slice of slices) {
+        const { element, inside } = slice
+        // Bagian gambarnya dihitung ulang dengan lebar yang baru.
+        slice.front = undefined
         // Lebih lebar sedikit, supaya tidak ada celah di antara dua irisan.
         element.style.width = `${width + 1}px`
         element.style.height = `${height}px`
@@ -47,10 +50,10 @@ export function createSheet(layer: HTMLElement, image: Element, count: number, f
           eye,
           up,
         })
+        if (front === slice.front) return
+        slice.front = front
         // Dilihat dari belakang pun gambarnya tidak terbalik.
         const part = front ? count - 1 - index : index
-        if (part === slice.part) return
-        slice.part = part
         inside.style.left = `${-part * width}px`
         element.toggleAttribute('data-depan', front)
       })
