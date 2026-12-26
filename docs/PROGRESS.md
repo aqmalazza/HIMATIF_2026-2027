@@ -122,21 +122,25 @@ Tahap aktif: 3
 - Log di latar hero kini berbentuk log debug: detik, tingkat, modul, dan pesan bahasa Inggris. Isinya hiasan dan diatur di `src/features/landing/hero/log-entries.ts`.
 - Panggung logo ditulis ulang atas keputusan pemilik produk. Logo terbongkar menjadi 1.565 keping kecil dan ribuan butir debu, bahannya doff, dan kecepatannya mengikuti trionn.com. Menahan klik selama 1,3 detik meledakkannya, dan melepasnya memasangnya lagi. Rekaman AVIF dihapus: jika kartu grafis belum bisa dipakai, hero tertahan di status memuat dan dicoba lagi tiap 4 detik, sementara isi lain tetap bisa dibaca. Putaran bongkar pasang otomatis diganti: logo terpasang saat dibuka, terbongkar saat digulir, dan terpasang lagi di teks berjalan. Logo dipecah lebih dulu oleh `scripts/pecah-logo.mts`, jadi perangkat pengunjung hanya menyusunnya.
 - Panduan struktur proyek dan daftar "ingin mengubah apa, buka berkas mana" ada di `docs/STRUKTUR.md`.
+- Logo kini terurai menjadi elemennya sendiri, atas keputusan pemilik produk: huruf, jalur sirkuit, chip dan kakinya, bohlam, cincin, dan ruas bilah logo kabinet. Jumlahnya 158 bagian, sebelumnya 1.565 keping. Debunya dihapus. Logonya sedikit lebih tebal dan lebih miring supaya terasa 3D.
+- Status memuat di hero diganti tirai satu layar penuh: kedua logo terisi dari bawah, bingkainya tergambar, lalu bingkai itu melebar menjadi halaman. Tirai terbuka setelah animasinya siap, paling cepat 2 detik. Tombol "Lanjut tanpa animasi" muncul setelah 2 detik jika kartu grafis tidak bisa dipakai, atau 10 detik jika persiapannya lama. Tirai tidak tampil tanpa JavaScript dan pada gerakan minimal.
+- Menahan klik kini mengguncang dan meredupkan seluruh layar, lalu melempar logo, huruf judul, log, dan isi header. Semuanya kembali saat klik dilepas.
+- Section galeri foto ditambahkan setelah teks berjalan, atas keputusan pemilik produk di luar PRD. Satu foto selebar layar mengecil dan membuka enam foto lain, lalu memudar ke Program kerja. Isinya di `content/gallery.json`: tepat tujuh foto, atau kosong supaya section-nya tidak tampil. Header ringkas sampai Program kerja.
 
 ## Hasil pemeriksaan akhir
 
-Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Empat baris pertama diukur ulang 26 Desember 2026 setelah animasi diperbarui, pada hasil build produksi tanpa Nginx.
+Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah tirai pembuka dan galeri ditambahkan, pada hasil build produksi tanpa Nginx.
 
 | Pemeriksaan | Syarat | Hasil |
 | --- | --- | --- |
-| Lighthouse HP, Performance | Minimal 85 | 96 sampai 97 tanpa kartu grafis, setelah satu kali 81 dan dua kali 91. Dengan kartu grafis 62 sampai 76, lihat catatan |
+| Lighthouse HP, Performance | Minimal 85 | 89, 89, dan 93 tanpa kartu grafis. Dengan kartu grafis 58, di bawah syarat, lihat catatan |
 | Lighthouse HP, Accessibility dan SEO | Minimal 95 | 100 dan 100 |
-| LCP di HP | Maksimal 2,5 detik | 2,1 dan 2,3 detik dengan jaringan yang benar-benar dilambatkan, 2,6 sampai 2,9 detik menurut perkiraan Lighthouse |
+| LCP di HP | Maksimal 2,5 detik | 2,0 detik dengan jaringan yang benar-benar dilambatkan, 2,7 detik menurut perkiraan Lighthouse. Yang dihitung adalah logo di balik tirai, lihat catatan |
 | CLS | Maksimal 0,1 | 0 |
-| Berat halaman di HP | Maksimal 1,5 MB | 359 KiB |
+| Berat halaman di HP | Maksimal 1,5 MB | 437 KiB |
 | Pengujian otomatis di Chromium dan WebKit | Lulus | Lulus, termasuk lewat kontainer dan Nginx |
 | Keyboard | Semua bisa dipakai, fokus terlihat | Lulus di 360 dan 1366 px |
-| axe | Tanpa pelanggaran | 0 di 360, 768, 1366 px, dan halaman 404 |
+| axe | Tanpa pelanggaran | 0 di 360, 768, dan 1366 px, termasuk saat tirai tampil. Halaman 404 diperiksa 25 Desember 2026 |
 | Mozilla HTTP Observatory | A | A+ di komputer pengembang |
 | OWASP ZAP baseline | Tanpa High atau Medium | Tidak ada. Satu temuan Medium tentang worker sudah ditutup |
 | Trivy dan `npm audit` | Tanpa High atau Critical | Tidak ada. Tiga celah High di paket bawaan Alpine sudah ditutup |
@@ -158,6 +162,7 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 
 - `site.json`: jam sekretariat dan lima media sosial (`https://example.com/`). Media sosial yang tidak dimiliki himpunan diganti `null`.
 - `profile.json`: foto bersama masih gambar contoh.
+- `gallery.json`: ketujuh foto dan keterangannya. Gambarnya siluet buatan, `contoh-galeri-1.webp` sampai `contoh-galeri-7.webp`. Dua kalimat di atasnya diambil dari dokumen filosofi logo kabinet.
 - `programs.json`: seluruh isinya, termasuk status dan tanggal mulai.
 - `events.json`: seluruh isinya. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section menampilkan teks "Belum ada kegiatan terjadwal".
 - `projects.json`: seluruh isinya, termasuk tahun, teknologi, dan tautan.
@@ -187,7 +192,8 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 
 ## Catatan untuk tahap berikutnya
 
-- Lighthouse di Chrome berkartu grafis bernilai 62, 63, dan 76 di laptop pengembang, di bawah syarat 85. Dengan animasi diblokir pun nilainya hanya 73 dan 84, jadi animasi memakan sekitar 10 poin dan sisanya dari Chrome yang baru dinyalakan. Di laptop yang sama halaman digulir 60 frame per detik tanpa tersendat. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
+- Lighthouse di Chrome berkartu grafis bernilai 58 dalam satu kali ukur di laptop pengembang, di bawah syarat 85. Sebelum ada tirai dan galeri nilainya 62, 63, dan 76, dan dengan animasi diblokir pun hanya 73 dan 84. Di laptop yang sama galeri digulir 60 frame per detik di layar 1366 px dan 59 di 1920 px. Saat klik ditahan 59 frame per detik di 1366 px dan 51 di 1920 px, sebelum lapisan cahayanya diringankan. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
+- LCP dari Lighthouse tidak menghitung tirai. Isi halaman baru terlihat setelah tirai terbuka, sekitar 2,0 sampai 2,6 detik di laptop pengembang ditambah 1,2 detik gerak membukanya. Lama minimalnya diatur di `src/features/landing/opening/curtain.ts`.
 - ESLint 9 sudah tidak didukung pembuatnya. Naikkan versinya setelah plugin `eslint-config-next` mendukung ESLint 10.
 - Node.js di komputer pengembang masih versi 24. GitHub Actions sudah memakai versi 26 sesuai PRD.
 - CSP produksi mengalihkan permintaan ke HTTPS, jadi hasil build perlu HTTPS jika dibuka dari HP.
