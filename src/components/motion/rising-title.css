@@ -1,0 +1,17 @@
+/* Tiap kata disembunyikan di balik garis dasarnya. Ruang di bawahnya untuk ekor huruf. */
+.judul-naik {
+  font-size: clamp(2.75rem, 8.6 * var(--lebar), 9.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+
+  & > span {
+    display: inline-block;
+    overflow: hidden;
+    margin: 0 0.2em -0.18em 0;
+    padding-bottom: 0.18em;
+
+    & > span {
+      display: inline-block;
+    }
+  }
+}

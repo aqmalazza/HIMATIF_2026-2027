@@ -1,5 +1,6 @@
 import type { Department, Officer, Profile, Site } from '@/server/content'
-import { DepartmentCard } from './department-card'
+import { Branch, Leaf } from './branch'
+import { DepartmentTree } from './department-tree'
 import { OfficerCard } from './officer-card'
 
 type OfficersProps = {
@@ -10,8 +11,8 @@ type OfficersProps = {
 }
 
 /**
- * Seluruh pengurus kabinet: pengurus harian, lalu tiap departement. Judul dan kartunya digerakkan
- * officers-animation.ts, tampilannya di officers.css.
+ * Seluruh pengurus kabinet sebagai pohon: pengurus harian terpusat ke ketua umum, dan staf tiap
+ * departement terpusat ke kepalanya. Geraknya di officers-animation.ts, garisnya di tree.css.
  */
 export function Officers({ site, profile, officers, departments }: OfficersProps) {
   const title = `Pengurus ${profile.cabinetName ?? site.shortName}`
@@ -20,14 +21,10 @@ export function Officers({ site, profile, officers, departments }: OfficersProps
     site.campus,
     profile.periodLabel && `Periode ${profile.periodLabel}`,
   ]
+  const [chair, ...core] = officers
 
   return (
-    <section
-      id="pengurus"
-      data-header-ringkas
-      aria-labelledby="judul-pengurus"
-      className="bidang pengurus"
-    >
+    <section id="pengurus" aria-labelledby="judul-pengurus" className="bidang pengurus">
       <div className="pengurus-isi">
         <h2 id="judul-pengurus" aria-label={title} className="pengurus-judul">
           {title.split(' ').map((word, index) => (
@@ -44,31 +41,29 @@ export function Officers({ site, profile, officers, departments }: OfficersProps
           {details.map((line) => line && <p key={line}>{line}</p>)}
         </div>
 
-        {officers.length > 0 && (
-          <>
-            <h3 className="pengurus-kelompok">Badan Pengurus Harian</h3>
-            <ul className="pengurus-baris pengurus-harian">
-              {officers.map((officer) => (
-                <li key={`${officer.order} ${officer.name}`} data-kartu>
-                  <OfficerCard officer={officer} />
-                </li>
-              ))}
-            </ul>
-          </>
+        {chair && (
+          <article className="harian">
+            <h3 className="simpul-divisi">Badan Pengurus Harian</h3>
+            <div data-kartu className="tempat-kartu">
+              <OfficerCard officer={chair} />
+            </div>
+            {core.length > 0 && (
+              <Branch count={core.length} className="cabang-harian">
+                {core.map((officer) => (
+                  <Leaf key={`${officer.order} ${officer.name}`}>
+                    <div data-kartu className="tempat-kartu">
+                      <OfficerCard officer={officer} />
+                    </div>
+                  </Leaf>
+                ))}
+              </Branch>
+            )}
+          </article>
         )}
 
-        {departments.length > 0 && (
-          <>
-            <h3 className="pengurus-kelompok">Departement</h3>
-            <ul className="pengurus-baris pengurus-departement">
-              {departments.map((department) => (
-                <li key={department.shortName} data-kartu>
-                  <DepartmentCard department={department} />
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+        {departments.map((department) => (
+          <DepartmentTree key={department.shortName} department={department} />
+        ))}
       </div>
     </section>
   )

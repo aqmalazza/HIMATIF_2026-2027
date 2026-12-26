@@ -1,0 +1,13 @@
+/*
+ * Selama tirai menutup halaman, section di bawah layar belum disusun, supaya halaman tampil lebih
+ * cepat. Pengurus dibagi per departement karena isinya paling banyak. arrange.ts menyusunnya satu
+ * per satu. Tanpa itu pun, browser menyusunnya sendiri begitu
+ * section-nya dekat dengan layar.
+ */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :is(.bidang:not(.pengurus), .departement):not([data-tersusun]) {
+    content-visibility: auto;
+    /* Perkiraan tingginya, sampai yang sebenarnya diketahui. */
+    contain-intrinsic-block-size: 200svh;
+  }
+}

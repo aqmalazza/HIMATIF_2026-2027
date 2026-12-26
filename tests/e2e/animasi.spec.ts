@@ -240,6 +240,36 @@ test.describe('LP-02 panggung kedua logo', () => {
   })
 })
 
+test('teks berjalan melaju saat digulir dan selalu berhenti utuh di tengah layar', async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [320, 568],
+    [768, 1024],
+    [1366, 768],
+    [1920, 1080],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const word = page.locator('[data-tinta]')
+    /** Jarak tengah teks ke tengah layar. */
+    const offset = () =>
+      word.evaluate((el) => {
+        const { left, right } = el.getBoundingClientRect()
+        return Math.abs((left + right - document.documentElement.clientWidth) / 2)
+      })
+    await word.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+    // Digulir lagi sedikit, supaya teksnya sedang bergeser saat mulai diukur.
+    await page.evaluate(() => scrollBy({ top: innerHeight / 3, behavior: 'instant' }))
+    await expect.poll(offset, { message: `lebar ${width}` }).toBeGreaterThan(8)
+    await expect.poll(offset, { message: `lebar ${width}` }).toBeLessThan(1)
+    await expect(word).toBeInViewport({ ratio: 1 })
+    // Salinan di sebelahnya tidak ikut mengintip di tepi layar.
+    for (const copy of await page.locator('.ulangan[aria-hidden="true"] > span').all())
+      await expect(copy).not.toBeInViewport()
+  }
+})
+
 test('galeri: satu foto memenuhi layar, lalu ketujuh fotonya tampil bersama', async ({ page }) => {
   await openPage(page, { waitUntil: 'networkidle' })
   const photos = page.locator('#galeri li')
@@ -283,6 +313,154 @@ test('LP-08 kartu pengurus rebah lalu tegak saat digulir', async ({ page }) => {
   await expect(page.locator('[data-huruf-judul]').last()).toHaveCSS('opacity', '1')
 })
 
+test('Visi Misi: gambar di sampingnya berganti sesuai langkah yang dibaca', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [1366, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const steps = await page.locator('[data-langkah]').all()
+    expect(steps.length).toBeGreaterThan(1)
+    for (const [index, step] of steps.entries()) {
+      await step.evaluate((el) => {
+        const { top, height } = el.getBoundingClientRect()
+        scrollBy({ top: top + (height - innerHeight) / 2, behavior: 'instant' })
+      })
+      await expect(page.locator('.visi-lambang').nth(index)).toHaveCSS('opacity', '1')
+      await expect(page.locator('.visi-label > span > span').nth(index)).toBeInViewport()
+      await expect(step.locator('h3')).toBeInViewport({ ratio: 1 })
+      await expect(step.locator('[data-baca]')).toHaveCSS('--baca', '1')
+    }
+  }
+})
+
+test('LP-05 semua program lewat di layar, sebanyak apa pun jumlahnya', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [1366, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const section = page.locator('#program-kerja')
+    const cards = await section.locator('li').all()
+    test.skip(cards.length === 0, 'Program kerja belum diisi.')
+    // Selama digulir, layarnya tertahan dan setiap kartu lewat dalam keadaan terbuka penuh.
+    for (const [index, card] of cards.entries()) {
+      await section.evaluate((el, index) => {
+        const cards = [...el.querySelectorAll('li')]
+        const track = el.querySelector('[data-jalur]')!
+        const { offsetLeft, offsetWidth } = cards[index]!
+        const share =
+          (offsetLeft + offsetWidth / 2 - innerWidth * 0.4) / (track.scrollWidth - innerWidth)
+        const length = (el as HTMLElement).offsetHeight - innerHeight
+        const top = el.getBoundingClientRect().top + scrollY + length * Math.min(1, share)
+        scrollTo({ top, behavior: 'instant' })
+      }, index)
+      await expect(card.locator('h3')).toBeInViewport({ ratio: 0.95 })
+      await expect(card.locator('[data-teks]')).toHaveCSS('opacity', '1')
+      await expect(card.locator('.program-gambar')).toHaveCSS('--buka', '1')
+    }
+    // Tautan di ujungnya bisa dicapai dengan keyboard tanpa menggeser jalurnya.
+    await openPage(page, { waitUntil: 'networkidle' })
+    await page.keyboard.press('Tab')
+    await section.getByRole('link').focus()
+    await expect(section.getByRole('link')).toBeInViewport({ ratio: 1 })
+    expect(await section.locator('[data-layar]').evaluate((el) => el.scrollLeft)).toBe(0)
+  }
+})
+
+/** Menggulir sampai bagian `share` (0 sampai 1) dari panjang gulir sebuah panggung. */
+const scrollInside = (page: Page, selector: string, share: number) =>
+  page.locator(selector).evaluate((el, share) => {
+    const { top, height } = el.getBoundingClientRect()
+    scrollTo({ top: scrollY + top + (height - innerHeight) * share, behavior: 'instant' })
+  }, share)
+
+test('LP-07 setiap karya terlihat utuh sebelum ditutupi karya berikutnya', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [1366, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const sheets = await page.locator('[data-karya]').all()
+    test.skip(sheets.length === 0, 'Karya belum diisi.')
+    for (const [index, sheet] of sheets.entries()) {
+      // Tepat saat lembarnya berhenti di bawah header, sebelum yang berikutnya naik.
+      await page.locator('.karya').evaluate((list, index) => {
+        const place = list.children[0] as HTMLElement
+        const rest = parseFloat(getComputedStyle(place).top)
+        const top = scrollY + list.getBoundingClientRect().top + index * place.offsetHeight - rest
+        scrollTo({ top, behavior: 'instant' })
+      }, index)
+      const article = sheet.locator('.karya-lembar')
+      await expect(article).toHaveCSS('--buka', '1')
+      await expect(article).toBeInViewport({ ratio: 0.97 })
+      // Letaknya dibulatkan ke piksel, jadi boleh kurang sedikit.
+      await expect(sheet.locator('h3')).toBeInViewport({ ratio: 0.99 })
+      const { cut } = await article.evaluate((el) => ({ cut: el.scrollHeight - el.clientHeight }))
+      expect(cut, `karya ${index + 1} di lebar ${width}`).toBeLessThanOrEqual(1)
+    }
+  }
+})
+
+test('LP-10 berita berputar sebagai cincin, lalu tersusun utuh di satu layar', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [1366, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const cards = page.locator('[data-cincin] > li')
+    test.skip((await cards.count()) === 0, 'Berita belum diisi.')
+
+    await scrollInside(page, '[data-berita]', 0)
+    await expect(cards.first()).toHaveCSS('transform', /matrix3d/)
+    await expect(page.locator('#berita h2')).toBeInViewport()
+
+    await scrollInside(page, '[data-berita]', 1)
+    for (const card of await cards.all()) {
+      await expect(card).toHaveCSS('transform', 'none')
+      await expect(card).toBeInViewport({ ratio: 1 })
+      await expect(card.locator('.berita-teks')).toHaveCSS('opacity', '1')
+      await expect(card.locator('h3')).toBeInViewport({ ratio: 1 })
+    }
+  }
+  // Tautan berita yang dipilih dengan keyboard selalu tampil di susunan akhirnya.
+  const link = page.locator('[data-cincin] a').first()
+  test.skip((await link.count()) === 0, 'Belum ada berita yang punya tautan.')
+  const title = page.locator('[data-cincin] h3', { has: page.locator('a') }).first()
+  await scrollInside(page, '[data-berita]', 0)
+  await page.keyboard.press('Tab')
+  await link.focus()
+  await expect(link).toBeFocused()
+  await expect(title).toBeInViewport({ ratio: 1 })
+  await expect(page.locator('[data-cincin] > li').first()).toHaveCSS('transform', 'none')
+})
+
+test('LP-12 kata raksasa di footer tersibak oleh kursor lalu merapat lagi', async ({ page }) => {
+  await openPage(page, { waitUntil: 'networkidle' })
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  const word = page.locator('[data-kata-garis]')
+  /** Geseran terjauh dari semua garisnya, dalam piksel. */
+  const spread = () =>
+    word.evaluate((el) =>
+      Math.max(
+        ...[...el.children].map((line) =>
+          Math.abs(Number(getComputedStyle(line).getPropertyValue('--geser'))),
+        ),
+      ),
+    )
+  await expect.poll(spread).toBeLessThan(1)
+  const box = (await word.boundingBox())!
+  const y = Math.min(box.y + box.height / 2, page.viewportSize()!.height - 20)
+  await page.mouse.move(200, y)
+  await page.mouse.move(900, y, { steps: 12 })
+  await expect.poll(spread, { intervals: [50] }).toBeGreaterThan(10)
+  await expect.poll(spread).toBeLessThan(1)
+})
+
 test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', async ({ page }) => {
   const position = () => page.evaluate(() => scrollY)
   await openPage(page, { waitUntil: 'networkidle' })
@@ -295,6 +473,12 @@ test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', as
   await page.goto('/#kegiatan', { waitUntil: 'networkidle' })
   await skipOpening(page)
   expect(await position()).toBeGreaterThan(1000)
+  // Section di atasnya baru disusun setelah halaman tampil, tetapi tujuannya tidak boleh bergeser.
+  await expect(page.locator('#layanan[data-tersusun]')).toBeAttached()
+  await expect
+    .poll(() => page.locator('#kegiatan').evaluate((el) => el.getBoundingClientRect().top))
+    .toBeLessThan(120)
+  await expect(page.locator('#kegiatan h2')).toBeInViewport()
   await page.reload({ waitUntil: 'networkidle' })
   await skipOpening(page)
   expect(await position()).toBe(0)

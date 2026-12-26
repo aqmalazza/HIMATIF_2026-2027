@@ -1,7 +1,5 @@
+import { approach } from '@/components/motion/math'
 import { HOLD, PACE } from './config'
-
-/** Bagian jarak ke tujuan yang ditempuh dalam `seconds`, sama halusnya di laju frame berapa pun. */
-export const approach = (seconds: number, pace: number) => 1 - Math.exp(-seconds * pace)
 
 /**
  * Selangkah mendekati tujuan. Sisa jarak yang sudah tidak terlihat dihabiskan, supaya yang hanya

@@ -16,10 +16,10 @@ export async function openPage(page: Page, options?: Parameters<Page['goto']>[1]
   await skipOpening(page)
 }
 
-/** Menu di header baru muncul mulai section Program kerja, jadi halaman digulir dulu ke sana. */
+/** Menu di header baru muncul mulai section Pengurus, jadi halaman digulir dulu ke sana. */
 export async function showMenu(page: Page) {
   await page
-    .locator('#program-kerja')
+    .locator('#pengurus')
     .evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
   const header = page.getByRole('banner')
   await expect(header).not.toHaveAttribute('data-ringkas')

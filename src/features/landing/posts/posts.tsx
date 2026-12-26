@@ -1,0 +1,90 @@
+import { RisingTitle } from '@/components/motion/rising-title'
+import { ExternalLink } from '@/components/ui/external-link'
+import { ImageBox } from '@/components/ui/image-box'
+import type { Post } from '@/server/content'
+import { formatDate } from '../format'
+
+/** Banyaknya berita di panggung. Sisanya masuk daftar di bawahnya. */
+const ON_STAGE = 6
+/** Banyaknya baris daftar yang langsung terlihat. */
+const IN_LIST = 4
+
+function Title({ post }: { post: Post }) {
+  return (
+    <h3>{post.url ? <ExternalLink href={post.url}>{post.title}</ExternalLink> : post.title}</h3>
+  )
+}
+
+function Row({ post }: { post: Post }) {
+  return (
+    <li className="berita-baris sapuan">
+      <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+      <Title post={post} />
+      <p>{post.category}</p>
+    </li>
+  )
+}
+
+/**
+ * Berita terbaru. Enam yang terbaru berputar sebagai cincin 3D di depan judul besar, lalu tersusun
+ * menjadi kisi saat halaman digulir. Berita yang lebih lama pindah sendiri ke daftar di bawahnya,
+ * jadi sebanyak apa pun beritanya halamannya tetap rapi. Geraknya di posts-animation.ts.
+ */
+export function Posts({ posts }: { posts: Post[] }) {
+  const stage = posts.slice(0, ON_STAGE)
+  const list = posts.slice(ON_STAGE, ON_STAGE + IN_LIST)
+  const older = posts.slice(ON_STAGE + IN_LIST)
+  const keyOf = (post: Post) => `${post.publishedAt} ${post.title}`
+
+  return (
+    <section id="berita" aria-labelledby="judul-berita" className="bidang berita">
+      <div data-berita className="berita-lintasan">
+        <div className="berita-panggung">
+          <RisingTitle id="judul-berita" text="Berita terbaru" />
+          <ul data-cincin data-banyak={stage.length} className="berita-kisi">
+            {stage.map((post, index) => (
+              <li key={keyOf(post)} className="berita-kartu">
+                <ImageBox
+                  src={post.image}
+                  alt={post.imageAlt}
+                  title={post.title}
+                  order={index + 3}
+                  sizes="(min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"
+                  className="berita-gambar"
+                />
+                <div className="berita-teks">
+                  <p>
+                    {post.category} ·{' '}
+                    <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                  </p>
+                  <Title post={post} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {list.length > 0 && (
+        <div className="berita-arsip wadah">
+          <p>Berita sebelumnya</p>
+          <ul>
+            {list.map((post) => (
+              <Row key={keyOf(post)} post={post} />
+            ))}
+          </ul>
+          {older.length > 0 && (
+            <details>
+              <summary>Tampilkan {older.length} berita lagi</summary>
+              <ul>
+                {older.map((post) => (
+                  <Row key={keyOf(post)} post={post} />
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}

@@ -66,7 +66,7 @@ test('LP-01 menu tetap muncul saat halaman digulir begitu dibuka', async ({ page
   await expect(page.getByRole('banner')).not.toHaveAttribute('data-ringkas')
 })
 
-test('LP-01 menu tersembunyi di hero dan muncul mulai Program kerja', async ({ page }) => {
+test('LP-01 menu tersembunyi di hero dan muncul mulai Pengurus', async ({ page }) => {
   await openPage(page)
   const header = page.getByRole('banner')
   const menu = header.getByRole('navigation', { name: 'Menu utama' })

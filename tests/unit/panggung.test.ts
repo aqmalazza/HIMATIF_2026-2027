@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { HOLD, OPENING } from '@/features/landing/logo-stage/config'
 import { createHold } from '@/features/landing/logo-stage/hold'
 import { buildMesh } from '@/features/landing/logo-stage/mesh/build-mesh'
-import { createQuality } from '@/features/landing/logo-stage/quality'
+import { createQuality } from '@/components/webgl/quality'
 import { spreadTarget } from '@/features/landing/logo-stage/timeline'
 
 const opened = OPENING.float + OPENING.assemble
@@ -21,7 +21,9 @@ describe('LP-02 waktu bongkar pasang logo', () => {
     expect(at(opened, 0.5)).toBeLessThan(0.5)
     expect(at(opened, 1.2)).toBe(1)
     expect(at(opened, 1.8)).toBe(1)
-    expect(at(opened, 2.7)).toBe(0)
+    // Pecahannya masih beterbangan saat teksnya masuk layar, dan utuh saat teksnya di tengah.
+    expect(at(opened, 2.5)).toBeGreaterThan(0.5)
+    expect(at(opened, 3.1)).toBe(0)
   })
 })
 

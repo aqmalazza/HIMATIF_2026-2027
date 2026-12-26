@@ -2,16 +2,52 @@
   {
     "name": "[CONTOH] Pendidikan dan Riset",
     "shortName": "RISET",
-    "head": "[CONTOH] Kepala Satu",
+    "head": {
+      "name": "[CONTOH] Kepala Satu",
+      "photo": null
+    },
     "divisions": [
-      { "name": "[CONTOH] Divisi A", "members": ["[CONTOH] Staf Satu", "[CONTOH] Staf Dua"] },
-      { "name": "[CONTOH] Divisi B", "members": ["[CONTOH] Staf Tiga"] }
+      {
+        "name": "[CONTOH] Divisi A",
+        "members": [
+          {
+            "name": "[CONTOH] Staf Satu",
+            "photo": null
+          },
+          {
+            "name": "[CONTOH] Staf Dua",
+            "photo": null
+          }
+        ]
+      },
+      {
+        "name": "[CONTOH] Divisi B",
+        "members": [
+          {
+            "name": "[CONTOH] Staf Tiga",
+            "photo": null
+          }
+        ]
+      }
     ]
   },
   {
     "name": "[CONTOH] Media dan Informasi",
     "shortName": "MEDIA",
-    "head": "[CONTOH] Kepala Dua",
-    "divisions": [{ "name": "[CONTOH] Divisi C", "members": ["[CONTOH] Staf Empat"] }]
+    "head": {
+      "name": "[CONTOH] Kepala Dua",
+      "photo": null
+    },
+    "divisions": [
+      {
+        "name": "[CONTOH] Divisi C",
+        "members": [
+          {
+            "name": "[CONTOH] Staf Empat",
+            "photo": null
+          }
+        ]
+      }
+    ]
   }
 ]

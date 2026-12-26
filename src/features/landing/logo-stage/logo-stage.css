@@ -26,7 +26,7 @@
 /* HP dan tablet tegak: logo himpunan di kiri atas, logo kabinet di kanan bawah. */
 .panggung > img {
   position: absolute;
-  width: min(60cqw, 46cqh);
+  width: calc(min(60cqw, 46cqh) * var(--skala));
   height: auto;
   pointer-events: none;
 }
@@ -44,7 +44,7 @@
 /* Layar mendatar: bersebelahan. */
 @container (aspect-ratio > 1.15) {
   .panggung > img {
-    width: min(32cqw, 78cqh);
+    width: calc(min(32cqw, 78cqh) * var(--skala));
     translate: -50% -50%;
   }
 

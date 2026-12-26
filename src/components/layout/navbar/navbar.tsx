@@ -55,7 +55,7 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
         </a>
 
         <nav aria-label="Menu utama" className="menu-utama hidden flex-1 xl:block">
-          <ul className="flex items-center gap-1 text-[0.9375rem]">
+          <ul>
             <NavLinks links={links} active={active} />
           </ul>
         </nav>
@@ -66,10 +66,10 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
           type="button"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className="tombol-menu flex min-h-11 min-w-9 shrink-0 items-center justify-center rounded-kartu border-teks/40 font-medium sm:border sm:px-5 xl:hidden"
+          className="tombol-menu flex min-h-11 min-w-9 shrink-0 items-center justify-center gap-3 text-[0.9375rem] font-medium sm:pl-2 xl:hidden"
         >
-          {/* Di HP tombolnya berupa ikon, supaya dua baris nama di sebelahnya muat. */}
-          <svg viewBox="0 0 20 14" aria-hidden="true" className="w-5 sm:hidden">
+          {/* Di HP hanya ikonnya, supaya dua baris nama di sebelahnya muat. */}
+          <svg viewBox="0 0 20 14" aria-hidden="true" className="w-5 sm:order-1">
             <path
               d="M1 2h18M1 12h18"
               stroke="currentColor"

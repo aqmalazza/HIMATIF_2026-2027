@@ -65,6 +65,19 @@ export const profileSchema = z.strictObject({
   programCount: z.int().min(0).nullable(),
 })
 
+export const visionSchema = z.strictObject({
+  vision: text(20, 400),
+  missions: z
+    .array(
+      z.strictObject({
+        keyword: text(3, 20), // satu kata dari kalimat misinya, tampil sebagai judul
+        text: text(10, 240),
+      }),
+    )
+    .min(1)
+    .max(6),
+})
+
 export const programSchema = z.strictObject({
   title: text(5, 120),
   summary: text(20, 200),
@@ -115,12 +128,14 @@ export const officerSchema = z.strictObject({
   published,
 })
 
+const personSchema = z.strictObject({ name: text(2, 80), photo: image })
+
 export const departmentSchema = z.strictObject({
   name: text(5, 80), // tanpa kata "Departement"
   shortName: text(2, 16),
-  head: text(2, 80),
+  head: personSchema,
   divisions: z
-    .array(z.strictObject({ name: text(3, 80), members: z.array(text(2, 80)).min(1).max(12) }))
+    .array(z.strictObject({ name: text(3, 80), members: z.array(personSchema).min(1).max(12) }))
     .min(1)
     .max(4),
 })
@@ -142,6 +157,7 @@ export const contentSchemas = {
   'landing.json': landingSchema,
   'gallery.json': gallerySchema,
   'profile.json': profileSchema,
+  'vision.json': visionSchema,
   'programs.json': z.array(programSchema),
   'events.json': z.array(eventSchema),
   'projects.json': z.array(projectSchema),
@@ -154,9 +170,11 @@ export type Site = z.infer<typeof siteSchema>
 export type Landing = z.infer<typeof landingSchema>
 export type Gallery = z.infer<typeof gallerySchema>
 export type Profile = z.infer<typeof profileSchema>
+export type Vision = z.infer<typeof visionSchema>
 export type Program = z.infer<typeof programSchema>
 export type LandingEvent = z.infer<typeof eventSchema>
 export type Project = z.infer<typeof projectSchema>
 export type Officer = z.infer<typeof officerSchema>
+export type Person = z.infer<typeof personSchema>
 export type Department = z.infer<typeof departmentSchema>
 export type Post = z.infer<typeof postSchema>

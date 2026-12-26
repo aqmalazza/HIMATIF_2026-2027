@@ -1,5 +1,5 @@
 import { OPENING, SCROLL } from './config'
-import { clamp, smooth } from './math'
+import { clamp, smooth } from '@/components/motion/math'
 
 type Moment = {
   /** Detik sejak panggung mulai tampil. */

@@ -1,0 +1,42 @@
+/* Satu layanan per baris. Judulnya bergeser dan barisnya disapu cahaya saat disentuh kursor. */
+.layanan-baris {
+  display: grid;
+  gap: 0.75rem 2rem;
+  justify-items: start;
+  padding-block: clamp(1.5rem, 4.5svh, 2.75rem);
+  border-top: 1px solid var(--color-garis);
+
+  &:last-child {
+    border-bottom: 1px solid var(--color-garis);
+  }
+
+  & > h3 {
+    font-size: clamp(2rem, 5.6 * var(--lebar), 6.25rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    transition: translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  & > p {
+    color: var(--color-teks-lembut);
+  }
+
+  @media (width >= 48rem) {
+    grid-template-columns: 3.5rem 1fr 15rem 8.5rem;
+    align-items: center;
+
+    & > :last-child {
+      justify-self: end;
+    }
+
+    &:hover > h3 {
+      translate: 1.5rem;
+    }
+  }
+}
+
+.layanan-nomor {
+  color: var(--color-teks-lembut);
+  font-family: var(--font-kode);
+  font-size: 0.8125rem;
+}

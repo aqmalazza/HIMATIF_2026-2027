@@ -1,0 +1,130 @@
+/*
+ * Karya sebagai lembaran yang bertumpuk. --susut (0 sampai 1) diisi projects-animation.ts saat
+ * lembar berikutnya menutupi, dan --buka saat gambarnya masuk layar.
+ */
+.karya {
+  display: grid;
+  gap: 2rem;
+}
+
+.karya-lembar {
+  --susut: 0;
+  --buka: 1;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-garis);
+  border-radius: 1rem;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--color-navy) 72%, var(--color-latar)),
+    var(--color-latar) 75%
+  );
+
+  @media (width >= 64rem) {
+    flex-direction: row;
+  }
+
+  /* Lembar yang sudah tertutup makin gelap. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-latar);
+    opacity: calc(var(--susut) * 0.72);
+    pointer-events: none;
+  }
+}
+
+.karya-gambar {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+
+  @media (width >= 64rem) {
+    width: 58%;
+  }
+
+  & > * {
+    scale: calc(1.3 - var(--buka) * 0.3);
+  }
+}
+
+.karya-teks {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 3rem);
+
+  & h3 {
+    font-size: clamp(1.75rem, 3.6 * var(--lebar), 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+}
+
+/* Nomornya bergaris tepi, sama dengan singkatan departement. */
+.karya-nomor {
+  font-size: clamp(3rem, 7 * var(--lebar), 7.5rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-aksen) 80%, transparent);
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 32rem) {
+  .karya {
+    gap: 0;
+  }
+
+  /* Tiap lembar berhenti sedikit lebih bawah, jadi tepi lembar sebelumnya tetap mengintip. */
+  .karya-tempat {
+    position: sticky;
+    top: calc(var(--spacing-navbar) + 0.5rem + var(--ke) * 0.75rem);
+    padding-bottom: 2rem;
+  }
+
+  .karya-lembar {
+    height: calc(100svh - var(--spacing-navbar) - 4.5rem);
+    max-height: 52rem;
+    transform: scale(calc(1 - var(--susut) * 0.07));
+    transform-origin: 50% 0;
+  }
+
+  .karya-gambar {
+    flex: 1 1 0;
+    min-height: 8rem;
+    aspect-ratio: auto;
+    clip-path: inset(0 calc((1 - var(--buka)) * 100%) 0 0);
+
+    @media (width >= 64rem) {
+      flex: 0 0 58%;
+    }
+  }
+
+  .karya-teks {
+    flex: 0 0 auto;
+
+    @media (width >= 64rem) {
+      flex: 1;
+    }
+
+    & h3 {
+      display: -webkit-box;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+    }
+  }
+}
+
+@media print {
+  .karya-lembar {
+    break-inside: avoid;
+  }
+}

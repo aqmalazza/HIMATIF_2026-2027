@@ -7,6 +7,13 @@
     "url": "https://example.com/"
   },
   {
+    "title": "[CONTOH] Tim mahasiswa membawa pulang piala lomba aplikasi",
+    "category": "Prestasi",
+    "publishedAt": "2026-12-12",
+    "image": null,
+    "url": "https://example.com/"
+  },
+  {
     "title": "[CONTOH] Pengurus baru resmi dilantik",
     "category": "Organisasi",
     "publishedAt": "2026-12-05",
@@ -14,9 +21,44 @@
     "url": null
   },
   {
+    "title": "[CONTOH] Lima cara memulai belajar kecerdasan buatan",
+    "category": "Artikel",
+    "publishedAt": "2026-11-28",
+    "image": null,
+    "url": "https://example.com/"
+  },
+  {
     "title": "[CONTOH] Rangkuman malam keakraban",
     "category": "Kegiatan",
     "publishedAt": "2026-11-18",
+    "image": null,
+    "url": "https://example.com/"
+  },
+  {
+    "title": "[CONTOH] Kunjungan ke perusahaan teknologi",
+    "category": "Kegiatan",
+    "publishedAt": "2026-11-03",
+    "image": null,
+    "url": null
+  },
+  {
+    "title": "[CONTOH] Beasiswa semester genap mulai dibuka",
+    "category": "Pengumuman",
+    "publishedAt": "2026-10-22",
+    "image": null,
+    "url": "https://example.com/"
+  },
+  {
+    "title": "[CONTOH] Hasil musyawarah besar himpunan",
+    "category": "Organisasi",
+    "publishedAt": "2026-08-24",
+    "image": null,
+    "url": null
+  },
+  {
+    "title": "[CONTOH] Liga futsal angkatan berakhir seru",
+    "category": "Kegiatan",
+    "publishedAt": "2026-07-20",
     "image": null,
     "url": "https://example.com/"
   }

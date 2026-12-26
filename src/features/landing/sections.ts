@@ -10,11 +10,12 @@ export function visibleSections(data: LandingData): SectionLink[] {
       label: 'Pengurus',
       visible: data.officers.length + data.departments.length > 0,
     },
+    { id: 'visi-misi', label: 'Visi Misi', visible: true },
     { id: 'program-kerja', label: 'Program Kerja', visible: data.programs.length > 0 },
     { id: 'kegiatan', label: 'Kegiatan', visible: true },
     { id: 'karya', label: 'Karya', visible: data.projects.length > 0 },
     { id: 'berita', label: 'Berita', visible: data.posts.length > 0 },
-    { id: 'layanan', label: 'Layanan', visible: data.landing.services.length > 0, isButton: true },
+    { id: 'layanan', label: 'Layanan', visible: data.landing.services.length > 0 },
   ]
   return sections.filter((section) => section.visible)
 }

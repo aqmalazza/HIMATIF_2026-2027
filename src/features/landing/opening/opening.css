@@ -41,8 +41,10 @@
   .pembuka {
     --isi: max(var(--awal), var(--muat));
     --persen: calc(var(--isi) * 100);
-    --lebar: calc(min(13rem, 38vw) * (1 - var(--buka)) + 51vw * var(--buka));
-    --tinggi: calc(7.5rem * (1 - var(--buka)) + 51lvh * var(--buka));
+    --lebar-awal: min(13rem, 38vw);
+    --tinggi-awal: 7.5rem;
+    --lebar: calc(var(--lebar-awal) * (1 - var(--buka)) + 51vw * var(--buka));
+    --tinggi: calc(var(--tinggi-awal) * (1 - var(--buka)) + 51lvh * var(--buka));
 
     position: fixed;
     inset: 0 0 auto;
@@ -72,10 +74,10 @@
   /* Garis bingkai terisi searah jarum jam. */
   .pembuka-bingkai {
     position: absolute;
-    left: calc(50% - var(--lebar));
-    top: calc(50% - var(--tinggi));
-    width: calc(var(--lebar) * 2);
-    height: calc(var(--tinggi) * 2);
+    left: calc(50% - var(--lebar-awal));
+    top: calc(50% - var(--tinggi-awal));
+    width: calc(var(--lebar-awal) * 2);
+    height: calc(var(--tinggi-awal) * 2);
 
     &::before {
       content: '';
@@ -94,6 +96,9 @@
   }
 
   .pembuka-sudut {
+    --x: -1;
+    --y: -1;
+
     position: absolute;
     left: -0.8rem;
     top: -0.8rem;
@@ -107,11 +112,15 @@
     animation: pembuka-sudut 2.4s cubic-bezier(0.7, 0, 0.3, 1) infinite;
 
     &:nth-child(even) {
+      --x: 1;
+
       left: auto;
       right: -0.8rem;
     }
 
     &:nth-child(n + 3) {
+      --y: 1;
+
       top: auto;
       bottom: -0.8rem;
     }
@@ -204,7 +213,10 @@
     }
   }
 
-  /* Terbuka: bingkainya menjadi jendela yang melebar sampai seluas layar. */
+  /*
+   * Terbuka: bingkainya menjadi jendela yang melebar sampai seluas layar. Garisnya digambar dengan
+   * clip-path dan sudutnya digeser dengan translate, supaya tata letak tidak dihitung ulang.
+   */
   [data-dibuka] {
     & .pembuka {
       pointer-events: none;
@@ -228,6 +240,39 @@
         calc(50% + var(--lebar)) calc(50% - var(--tinggi)),
         calc(50% - var(--lebar)) calc(50% - var(--tinggi))
       );
+    }
+
+    & .pembuka::after {
+      --lebar-dalam: calc(var(--lebar) - 1px);
+      --tinggi-dalam: calc(var(--tinggi) - 1px);
+
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--color-aksen);
+      clip-path: polygon(
+        evenodd,
+        calc(50% - var(--lebar)) calc(50% - var(--tinggi)),
+        calc(50% + var(--lebar)) calc(50% - var(--tinggi)),
+        calc(50% + var(--lebar)) calc(50% + var(--tinggi)),
+        calc(50% - var(--lebar)) calc(50% + var(--tinggi)),
+        calc(50% - var(--lebar)) calc(50% - var(--tinggi)),
+        calc(50% - var(--lebar-dalam)) calc(50% - var(--tinggi-dalam)),
+        calc(50% - var(--lebar-dalam)) calc(50% + var(--tinggi-dalam)),
+        calc(50% + var(--lebar-dalam)) calc(50% + var(--tinggi-dalam)),
+        calc(50% + var(--lebar-dalam)) calc(50% - var(--tinggi-dalam)),
+        calc(50% - var(--lebar-dalam)) calc(50% - var(--tinggi-dalam))
+      );
+    }
+
+    & .pembuka-bingkai::before {
+      display: none;
+    }
+
+    & .pembuka-sudut {
+      translate: calc(var(--x) * (var(--lebar) - var(--lebar-awal)))
+        calc(var(--y) * (var(--tinggi) - var(--tinggi-awal)));
+      animation-play-state: paused;
     }
 
     & .pembuka-isi {

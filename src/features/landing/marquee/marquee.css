@@ -1,4 +1,44 @@
 /* Teks raksasa yang berjalan, dan bilah yang menutupnya dari bawah. */
+.teks-berjalan {
+  --tepi: calc(var(--spacing-tepi) * 2);
+
+  /* Di belakang kanvas logo, supaya kepingannya lewat di depan huruf (logo-stage/gl/shaders). */
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  /* Satu huruf kapital rata-rata 0,58 kali ukurannya, jadi teksnya selalu muat utuh. */
+  font-size: min(calc((100vw - var(--tepi)) / (var(--huruf) * 0.58)), 46svh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+
+  /* Salinan di kiri dan kanannya selebar layar juga, jadi tidak ikut terlihat saat teksnya diam. */
+  & > .ulangan {
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    &:first-child,
+    &:last-child {
+      position: absolute;
+      inset: 0 calc(100% + 1.4em) 0 calc(-100% - 1.4em);
+    }
+
+    &:last-child {
+      inset: 0 calc(-100% - 1.4em) 0 calc(100% + 1.4em);
+    }
+
+    & > svg {
+      position: absolute;
+      left: calc(100% + 0.7em);
+      width: 0.32em;
+      translate: -50%;
+      opacity: 0.6;
+    }
+  }
+}
+
 .bilah {
   position: absolute;
   inset: 0;
@@ -11,19 +51,5 @@
     background: var(--color-latar);
     transform: scaleY(0);
     transform-origin: bottom;
-  }
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .teks-berjalan {
-    /* Sekitar 40 piksel per detik di laptop, sama dengan referensi trionn.com. Lajunya ikut lebar
-       layar karena ukuran hurufnya juga begitu. Sesuaikan jika teksnya berganti. */
-    animation: berjalan 96s linear infinite;
-  }
-}
-
-@keyframes berjalan {
-  to {
-    transform: translateX(-50%);
   }
 }

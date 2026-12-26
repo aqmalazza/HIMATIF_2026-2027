@@ -26,7 +26,7 @@ describe('T-04 semua daftar kosong', () => {
   const html = render(emptyLists)
 
   it('kegiatan dan layanan tetap tampil, section kosong disembunyikan', () => {
-    expect(ids(html)).toEqual(['beranda', 'tentang', 'kegiatan', 'layanan'])
+    expect(ids(html)).toEqual(['beranda', 'tentang', 'visi-misi', 'kegiatan', 'layanan'])
     expect(html).toContain('Belum ada kegiatan terjadwal.')
   })
 
@@ -46,7 +46,7 @@ describe('data kosong lainnya', () => {
 
   it('angka kosong atau 0 tidak tampil (LP-04)', () => {
     const profile = { ...base.profile, officerCount: 0, programCount: null, foundedYear: null }
-    const html = render({ profile, departments: [] })
+    const html = render({ profile, programs: [] })
     expect(html).not.toContain('<dl')
   })
 
@@ -75,8 +75,11 @@ it('seluruh pengurus tampil dengan nama kabinet, kampus, dan periodenya (LP-08)'
   const names = base.departments.flatMap(({ name, shortName, head, divisions }) => [
     name,
     shortName,
-    head,
-    ...divisions.flatMap((division) => [division.name, ...division.members]),
+    head.name,
+    ...divisions.flatMap((division) => [
+      division.name,
+      ...division.members.map((member) => member.name),
+    ]),
   ])
   expect(names.length).toBeGreaterThan(10)
   for (const text of [...names, ...base.officers.map((officer) => officer.name)])

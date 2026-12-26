@@ -17,11 +17,51 @@
     "startDate": "2027-03-01"
   },
   {
+    "title": "[CONTOH] Pekan Informatika",
+    "summary": "[CONTOH] Rangkaian lomba, seminar, dan pameran karya mahasiswa selama satu pekan.",
+    "status": "PLANNED",
+    "division": "[CONTOH] Divisi Acara",
+    "image": null,
+    "startDate": "2027-01-11"
+  },
+  {
+    "title": "[CONTOH] Kunjungan Industri",
+    "summary": "[CONTOH] Melihat langsung cara kerja tim teknologi di sebuah perusahaan.",
+    "status": "PLANNED",
+    "division": "[CONTOH] Divisi Kemitraan",
+    "image": null,
+    "startDate": "2027-02-15"
+  },
+  {
+    "title": "[CONTOH] Kelas Desain Antarmuka",
+    "summary": "[CONTOH] Belajar merancang tampilan aplikasi dari sketsa sampai siap dibuat.",
+    "status": "ONGOING",
+    "division": "[CONTOH] Divisi Pendidikan",
+    "image": null,
+    "startDate": "2026-11-05"
+  },
+  {
     "title": "[CONTOH] Malam Keakraban",
     "summary": "[CONTOH] Acara perkenalan antara mahasiswa baru, pengurus, dan alumni himpunan.",
     "status": "DONE",
     "division": "[CONTOH] Divisi Internal",
     "image": null,
     "startDate": "2026-09-12"
+  },
+  {
+    "title": "[CONTOH] Musyawarah Besar",
+    "summary": "[CONTOH] Sidang tahunan untuk mengevaluasi kerja pengurus dan menyusun aturan himpunan.",
+    "status": "DONE",
+    "division": "[CONTOH] Divisi Internal",
+    "image": null,
+    "startDate": "2026-08-20"
+  },
+  {
+    "title": "[CONTOH] Liga Futsal Angkatan",
+    "summary": "[CONTOH] Pertandingan persahabatan antarangkatan untuk menjaga kebersamaan.",
+    "status": "DONE",
+    "division": "[CONTOH] Divisi Minat Bakat",
+    "image": null,
+    "startDate": "2026-07-18"
   }
 ]

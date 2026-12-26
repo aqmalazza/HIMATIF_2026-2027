@@ -2,6 +2,21 @@
  * Latar gradasi berbutir. Cahayanya tetap di tempat di belakang hero sampai teks berjalan.
  * Ubin butirannya (--butiran dan --ubin) dibuat grain.ts dan selalu berada di belakang isi.
  */
+
+/*
+ * Tidak diwariskan: grain.ts mengisinya langsung di setiap latar, supaya gaya seluruh isi halaman
+ * tidak dihitung ulang.
+ */
+@property --butiran {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --ubin {
+  syntax: '*';
+  inherits: false;
+}
+
 .cahaya,
 .bidang::before {
   image-rendering: pixelated;
@@ -18,6 +33,7 @@
     var(--color-latar);
 
   position: fixed;
+  z-index: -2;
   inset: 0 0 auto;
   height: 100lvh;
   pointer-events: none;
@@ -37,6 +53,9 @@
       color-mix(in srgb, var(--color-cahaya-1) 75%, transparent),
       transparent
     );
+
+    --butiran: inherit;
+    --ubin: inherit;
 
     content: '';
     position: absolute;

@@ -63,6 +63,8 @@ void main() {
 }`
 
 export const shardFragment = `${surface}
+uniform sampler2D uLetters;
+uniform vec4 uInk;
 centroid in vec3 vPosition;
 centroid in vec3 vNormal;
 centroid in vec3 vColor;
@@ -70,6 +72,26 @@ centroid in float vMaterial;
 centroid in float vLoose;
 centroid in float vRise;
 out vec4 color;
+
+/**
+ * Huruf teks berjalan di permukaan kepingan yang lewat di depannya. Permukaan yang miring dan
+ * tepinya membelokkan huruf seperti kaca. Hurufnya terang di kepingan gelap, dan gelap di yang
+ * terang, jadi teksnya tetap terbaca.
+ */
+vec3 engrave(vec3 shade, vec3 n, float facing) {
+  if (uInk.w == 0.) return shade;
+  vec2 screen = vec2(gl_FragCoord.x, uView.y * uRatio - gl_FragCoord.y) / uRatio;
+  vec2 bend = -n.xy * mix(.1, .42, vLoose) * (1.4 - facing) * uInk.w * .55;
+  vec2 at = (screen + bend - uInk.xy) / uInk.zw;
+  if (at.y < 0. || at.y > 1.) return shade;
+  vec2 split = vec2(.012 * uInk.w / uInk.z * (.5 + 2. * vLoose), 0.);
+  float ink = texture(uLetters, at).a;
+  float edge = max(texture(uLetters, at + split).a, texture(uLetters, at - split).a) - ink;
+  float bright = smoothstep(.42, .62, dot(shade, vec3(.3, .55, .15)));
+  vec3 letter = mix(vec3(.93, .96, 1.), vec3(.03, .05, .16), bright);
+  shade = mix(shade, letter, ink * .94);
+  return shade + vec3(.1, .5, 1.) * edge * .55;
+}
 
 void main() {
   vec3 n = normalize(vNormal);
@@ -112,6 +134,7 @@ void main() {
   if (core) shade = mix(shade, inside, max(vLoose, min(uCharge * 3., 1.)));
 
   shade = pow(1. - exp(-shade * 1.7), vec3(1. / 2.2));
+  shade = engrave(shade, n, facing);
   // Kepingan yang jauh memudar ke latar.
   float far = smoothstep(.05, -.3, vPosition.z / uFocal) * vLoose;
   float alpha = clearing(vLoose) * (1. - .6 * far);

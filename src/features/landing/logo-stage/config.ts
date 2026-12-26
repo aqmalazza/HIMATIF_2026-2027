@@ -12,9 +12,10 @@ export const HOLD = { charge: 1.3 }
 
 /**
  * Bagian layar yang sudah digulir (1 = satu layar penuh) saat logo mulai terbongkar dan saat
- * terbongkar penuh, lalu jaraknya ke teks berjalan saat mulai dan selesai terpasang lagi.
+ * terbongkar penuh, lalu jaraknya ke teks berjalan saat mulai dan selesai terpasang lagi. Saat teks
+ * itu masuk layar, pecahannya masih beterbangan di depan hurufnya.
  */
-export const SCROLL = { start: 0.08, end: 1.1, rebuildStart: 0.95, rebuildEnd: 0.4 }
+export const SCROLL = { start: 0.08, end: 1.1, rebuildStart: 0.68, rebuildEnd: -0.06 }
 
 /**
  * Sejauh apa elemen logo pergi, dalam lebar logonya: paling dekat, dan tambahan acaknya. Saat klik

@@ -2,24 +2,51 @@
   {
     "name": "Pendidikan, Penelitian, dan Pengembangan",
     "shortName": "PELITBANG",
-    "head": "Muhamad Rizky Kholil",
+    "head": {
+      "name": "Muhamad Rizky Kholil",
+      "photo": null
+    },
     "divisions": [
       {
         "name": "Riset, Inovasi dan Pengembangan",
         "members": [
-          "Syahdan Ardiansyah",
-          "Muhammad Sigit Nurjaman",
-          "Deviana Raya Amalia",
-          "Lucky Kandariyana Nugraha"
+          {
+            "name": "Syahdan Ardiansyah",
+            "photo": null
+          },
+          {
+            "name": "Muhammad Sigit Nurjaman",
+            "photo": null
+          },
+          {
+            "name": "Deviana Raya Amalia",
+            "photo": null
+          },
+          {
+            "name": "Lucky Kandariyana Nugraha",
+            "photo": null
+          }
         ]
       },
       {
         "name": "Keilmuan dan Kompetensi",
         "members": [
-          "Lukman Hakim",
-          "Pinkhan Kholifatur Ristiantoro",
-          "Muhammad Irwansyah Putra",
-          "Deviani Raya Amalia"
+          {
+            "name": "Lukman Hakim",
+            "photo": null
+          },
+          {
+            "name": "Pinkhan Kholifatur Ristiantoro",
+            "photo": null
+          },
+          {
+            "name": "Muhammad Irwansyah Putra",
+            "photo": null
+          },
+          {
+            "name": "Deviani Raya Amalia",
+            "photo": null
+          }
         ]
       }
     ]
@@ -27,30 +54,80 @@
   {
     "name": "Pengembangan Sumber Daya Mahasiswa",
     "shortName": "PSDM",
-    "head": "Nabil Muhammad Apsan",
+    "head": {
+      "name": "Nabil Muhammad Apsan",
+      "photo": null
+    },
     "divisions": [
       {
         "name": "Aspirasi dan Minat Bakat",
-        "members": ["Nabila Keisya Azahrra", "Cep Rifky Maulana Haelani", "Revan Maulana"]
+        "members": [
+          {
+            "name": "Nabila Keisya Azahrra",
+            "photo": null
+          },
+          {
+            "name": "Cep Rifky Maulana Haelani",
+            "photo": null
+          },
+          {
+            "name": "Revan Maulana",
+            "photo": null
+          }
+        ]
       },
       {
         "name": "Kaderisasi",
-        "members": ["M. Zavad Adzdzikri", "Arya Sidik Permana"]
+        "members": [
+          {
+            "name": "M. Zavad Adzdzikri",
+            "photo": null
+          },
+          {
+            "name": "Arya Sidik Permana",
+            "photo": null
+          }
+        ]
       }
     ]
   },
   {
     "name": "Media, Komunikasi, dan Informasi",
     "shortName": "MEDKOMINFO",
-    "head": "Rafi Fauzan",
+    "head": {
+      "name": "Rafi Fauzan",
+      "photo": null
+    },
     "divisions": [
       {
         "name": "Media Kreatif dan Media Sosial",
-        "members": ["Afrizal Andriansyah", "Salma Muhsinah Malihah", "Jujun Abdul Latif"]
+        "members": [
+          {
+            "name": "Afrizal Andriansyah",
+            "photo": null
+          },
+          {
+            "name": "Salma Muhsinah Malihah",
+            "photo": null
+          },
+          {
+            "name": "Jujun Abdul Latif",
+            "photo": null
+          }
+        ]
       },
       {
         "name": "Publikasi Informasi dan Dokumentasi",
-        "members": ["Salwa Auliyya Nisya", "Suci Nurhayati"]
+        "members": [
+          {
+            "name": "Salwa Auliyya Nisya",
+            "photo": null
+          },
+          {
+            "name": "Suci Nurhayati",
+            "photo": null
+          }
+        ]
       }
     ]
   }

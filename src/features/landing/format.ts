@@ -9,6 +9,11 @@ const plainDate = new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', dateStyle:
 /** Tanggal tanpa jam, contoh: 2027-01-15 menjadi "15 Januari 2027". */
 export const formatDate = (isoDate: string) => plainDate.format(new Date(isoDate))
 
+const month = new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', month: 'long', year: 'numeric' })
+
+/** Bulan dan tahunnya saja, contoh: 2027-01-15 menjadi "Januari 2027". */
+export const formatMonth = (isoDate: string) => month.format(new Date(isoDate))
+
 export const formatYear = (value: Date) => year.format(value)
 
 export function formatSchedule(startAt: string, endAt: string) {
@@ -29,6 +34,14 @@ export function countdownText(now: number, startAt: string, endAt: string) {
   const hours = Math.floor((minutes % 1440) / 60)
   return `${days} hari ${hours} jam ${minutes % 60} menit`
 }
+
+const numberWords = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan']
+
+/** Bilangan kecil sebagai kata, contoh: 4 menjadi "empat". */
+export const numberWord = (value: number) => numberWords[value] ?? String(value)
+
+/** Nomor urut dua angka, contoh: 1 menjadi "01". */
+export const twoDigits = (value: number) => String(value).padStart(2, '0')
 
 /** Inisial nama untuk pengurus tanpa foto, contoh: "Budi Santoso" menjadi "BS". */
 export const initials = (name: string) =>

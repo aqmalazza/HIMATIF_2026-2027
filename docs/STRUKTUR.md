@@ -27,13 +27,23 @@ Komponen, gaya, dan animasi satu bagian disimpan berdekatan. Contohnya `hero/her
 | Warna kedua tema | `src/styles/tokens.css` |
 | Urutan bagian halaman | `src/features/landing/landing-page.tsx` |
 | Nama dan urutan menu | `src/features/landing/sections.ts` |
+| Skala seluruh halaman | `--skala` di `src/styles/tokens.css`. Sekarang 0,925 di laptop dan 0,95 di HP |
 | Foto dan kalimat galeri | `content/gallery.json`. Fotonya disimpan di `public/images/` |
 | Letak foto galeri dan panjang gulirnya | `src/features/landing/gallery/gallery.css` |
 | Urutan gerak galeri | `src/features/landing/gallery/gallery-animation.ts` |
 | Pengurus harian: foto, kutipan, media sosial | `content/officers.json` |
-| Departement, kepala, divisi, dan stafnya | `content/departments.json`. Jumlah orangnya dihitung sendiri |
-| Tampilan dan gerak kartu pengurus | `src/features/landing/officers/officers.css` dan `officers-animation.ts` |
-| Sampai section mana header tampil ringkas | Atribut `data-header-ringkas` di komponen section |
+| Departement, kepala, divisi, staf, dan fotonya | `content/departments.json`. Jumlah orangnya dihitung sendiri |
+| Kartu pengurus dan garis pohonnya | `officers.css`, `tree.css`, dan `officers-animation.ts` di `src/features/landing/officers/` |
+| Visi, misi, dan judul satu katanya | `content/vision.json` |
+| Benda 3D di Visi Misi dan pergantian petaknya | `src/features/landing/vision/shaders/`: `objects.ts` untuk bentuk, `scene.ts` untuk cahaya dan petak |
+| Program kerja | `content/programs.json`. Panjang gulirnya mengikuti jumlah program |
+| Lebar kartu program dan batas panjang gulirnya | `src/features/landing/programs/programs.css` |
+| Kegiatan dan kalender | `content/events.json`. Semua tanggal ditulis dengan `+07:00` |
+| Berita | `content/posts.json`. Enam yang terbaru tampil sebagai cincin, sisanya pindah sendiri ke daftar |
+| Kemiringan dan putaran cincin berita | `src/features/landing/posts/ring.ts` dan `posts-animation.ts` |
+| Sampul abstrak saat foto belum ada | `src/components/ui/cover.css` |
+| Kata raksasa di footer | `src/components/layout/footer.css` dan `footer-animation.ts` |
+| Sampai section mana header tampil ringkas | Atribut `data-header-ringkas` di komponen section. Sekarang menunya muncul mulai Pengurus |
 | Tiga kata di tirai pembuka | `content/landing.json`, kolom `opening` |
 | Lama dan tampilan tirai pembuka | `src/features/landing/opening/curtain.ts` dan `opening.css` |
 | Kecepatan dan jarak elemen logo saat terbongkar, lama tahan klik, cahaya | `src/features/landing/logo-stage/config.ts` |
@@ -41,20 +51,23 @@ Komponen, gaya, dan animasi satu bagian disimpan berdekatan. Contohnya `hero/her
 | Seberapa jauh isi layar terlempar saat klik ditahan | `src/features/landing/logo-stage/debris.ts` |
 | Tebal logo dan cara membelahnya | `scripts/logo/himatif.ts` dan `scripts/logo/kabinet.ts`, lalu jalankan `node scripts/pecah-logo.mts` |
 | Isi log di latar hero | `src/features/landing/hero/log-entries.ts` |
-| Laju teks "HIMATIF GLORY" | `src/features/landing/marquee/marquee.css` |
+| Laju teks "HIMATIF GLORY" | `src/features/landing/marquee/marquee-motion.ts` |
+| Efek huruf pada pecahan yang melewatinya | `engrave` di `src/features/landing/logo-stage/gl/shaders/shard.ts` |
 | Kehalusan gulir | `src/components/motion/smooth-scroll.ts` |
 | Kepekatan butiran latar | `src/components/background/grain.ts` |
 | Urutan persiapan semua animasi | `src/features/landing/animations.ts` |
+| Section yang baru disusun di balik tirai | `arrange.css` dan `arrange.ts` di `src/features/landing/` |
+| Tanda masuk layar untuk gerak yang diatur CSS | `src/components/motion/enter.ts` |
 
 ## Cara kerja panggung logo
 
 `src/features/landing/logo-stage/` memakai WebGL tanpa pustaka 3D.
 
 1. `scripts/pecah-logo.mts` mengurai kedua SVG menjadi elemen-elemennya di `mesh/pieces.json`: huruf, jalur sirkuit, pin cip, dan ruas bilah. Ini dijalankan manual hanya saat logo berganti.
-2. `stage.ts` menyiapkan kartu grafis (`gl/context.ts`) dan menyusun kepingan menjadi benda 3D (`mesh/`). Selama itu tirai di `opening/` menutup halaman.
+2. `stage.ts` menyiapkan kartu grafis (`src/components/webgl/context.ts`) dan menyusun kepingan menjadi benda 3D (`mesh/`). Selama itu tirai di `opening/` menutup halaman.
 3. Setiap frame, `timeline.ts` menghitung seberapa jauh logo terbongkar dari waktu dan posisi gulir, dan `hold.ts` menghitung tahan klik. `debris.ts` melempar tulisan dan logo kecil di layar bersama logonya. Elemen yang lepas menipis menjadi lembaran, dan rangka garis seluruh logo tertinggal di tempatnya.
 4. `scene.ts` mengubahnya menjadi angka untuk kartu grafis, lalu `gl/renderer.ts` menggambarnya dengan program di `gl/shaders/`.
-5. `quality.ts` menurunkan ketajaman jika perangkat lambat.
+5. `src/components/webgl/quality.ts` menurunkan ketajaman jika perangkat lambat.
 
 Penanda di `<html>` yang dibaca CSS:
 
@@ -67,6 +80,16 @@ Penanda di `<html>` yang dibaca CSS:
 Di komponen, `data-hempas` menandai benda yang ikut terlempar dan `data-getar` bagian yang ikut bergetar. Benda baru di hero cukup diberi `data-hempas`.
 
 Saat halaman dimuat ulang, `src/components/motion/restart.ts` dan tirai pembuka mengembalikannya ke atas supaya animasinya mulai dari awal.
+
+## Section yang tertahan di layar
+
+Galeri, Visi Misi, Program kerja, Karya, dan Berita memakai cara yang sama:
+
+1. Tinggi section dan `position: sticky` diatur di CSS-nya, hanya untuk layar yang cukup tinggi dan pengunjung yang tidak mematikan gerakan. Di luar itu isinya tampil sebagai kisi atau daftar biasa, juga tanpa JavaScript.
+2. Berkas `*-animation.ts` hanya mengisi angka seperti `--maju` atau `--buka` mengikuti gulir. Tampilannya tetap ditentukan CSS.
+3. Untuk Program kerja dan Berita, syarat tinggi layar ditulis di kedua berkas. Jika salah satunya diubah, ubah juga yang lain.
+
+Benda di Visi Misi digambar `vision-stage.ts` dengan WebGL, tanpa berkas gambar. Kartu grafisnya baru dipakai saat section itu sudah dekat. Tanpa kartu grafis, yang tampil adalah lambang garisnya.
 
 ## Mengganti pengurus
 

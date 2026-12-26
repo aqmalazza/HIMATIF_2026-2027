@@ -1,6 +1,6 @@
 import type { Scene } from './gl/renderer'
 import type { Layout } from './layout'
-import { smooth } from './math'
+import { smooth } from '@/components/motion/math'
 
 export type Motion = {
   /** Detik sejak panggung tampil. */
@@ -22,8 +22,12 @@ function turn(ry: number, rx: number) {
   return [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]
 }
 
-/** Seluruh panggung meredup di belakang teks Tentang supaya teksnya terbaca. */
-export const brightness = (page: number) => 1 - 0.5 * smooth(0.4, 0.95, page)
+/**
+ * Seluruh panggung meredup di belakang teks Tentang supaya teksnya terbaca, lalu terang lagi saat
+ * lewat di depan teks berjalan.
+ */
+export const brightness = ({ page, end }: { page: number; end: number }) =>
+  1 - 0.5 * smooth(0.4, 0.95, page) * (1 - smooth(end - 0.8, end - 0.45, page))
 
 /** Menerjemahkan keadaan gerak menjadi angka untuk kartu grafis. */
 export function composeScene(layout: Layout, motion: Motion, ratio: number): Scene {
@@ -51,5 +55,6 @@ export function composeScene(layout: Layout, motion: Motion, ratio: number): Sce
     uCharge: motion.charge,
     uDrift: motion.drift,
     uTime: time,
+    uInk: [0, 0, 0, 0],
   }
 }

@@ -2,16 +2,18 @@ import { describe, expect, it } from 'vitest'
 import type { LandingEvent, Officer, Post, Program, Project } from '@/server/content/schema'
 import {
   coreOfficers,
-  featuredPrograms,
   featuredProjects,
   latestPosts,
-  upcomingEvents,
+  publishedEvents,
+  publishedPrograms,
 } from '@/server/content/select'
+import { upcomingEvents } from '@/features/landing/events/calendar'
 
 const titles = (items: { title: string }[]) => items.map((item) => item.title)
 
 describe('T-02 upcomingEvents', () => {
-  const now = new Date('2027-01-15T10:00:00+07:00')
+  const now = Date.parse('2027-01-15T10:00:00+07:00')
+  const upcoming = (events: LandingEvent[], at = now) => upcomingEvents(publishedEvents(events), at)
   const event = (
     title: string,
     startAt: string,
@@ -32,7 +34,7 @@ describe('T-02 upcomingEvents', () => {
   it('hanya yang berjalan dan akan datang, urut dari terdekat', () => {
     const past = event('lewat', '2027-01-14T09:00:00+07:00', '2027-01-14T10:00:00+07:00')
     const hidden = event('draf', '2027-01-15T12:00:00+07:00', '2027-01-15T13:00:00+07:00', false)
-    expect(titles(upcomingEvents([later, past, hidden, soon, ongoing], now))).toEqual([
+    expect(titles(upcoming([later, past, hidden, soon, ongoing]))).toEqual([
       'berjalan',
       'segera',
       'nanti',
@@ -40,15 +42,15 @@ describe('T-02 upcomingEvents', () => {
   })
 
   it('kegiatan hilang tepat saat waktunya selesai', () => {
-    expect(upcomingEvents([ongoing], new Date(ongoing.endAt))).toEqual([])
+    expect(upcoming([ongoing], Date.parse(ongoing.endAt))).toEqual([])
   })
 
   it('maksimal 3 kegiatan', () => {
-    expect(upcomingEvents([later, soon, ongoing, later], now)).toHaveLength(3)
+    expect(upcoming([later, soon, ongoing, later])).toHaveLength(3)
   })
 })
 
-describe('T-03 featuredPrograms', () => {
+describe('T-03 publishedPrograms', () => {
   const program = (
     title: string,
     startDate: string | null,
@@ -66,7 +68,7 @@ describe('T-03 featuredPrograms', () => {
     ...rest,
   })
 
-  it('unggulan yang kurang dari 3 dilengkapi yang terbaru', () => {
+  it('semua yang terbit tampil: unggulan dulu, lalu yang terbaru', () => {
     const programs = [
       program('tanpa tanggal', null),
       program('lama', '2025-01-01'),
@@ -74,12 +76,17 @@ describe('T-03 featuredPrograms', () => {
       program('baru', '2026-01-01'),
       program('draf', '2027-01-01', { published: false }),
     ]
-    expect(titles(featuredPrograms(programs))).toEqual(['unggulan', 'baru', 'lama'])
+    expect(titles(publishedPrograms(programs))).toEqual([
+      'unggulan',
+      'baru',
+      'lama',
+      'tanpa tanggal',
+    ])
   })
 
   it('tanggal kosong ditaruh paling akhir', () => {
     const programs = [program('tanpa tanggal', null), program('lama', '2025-01-01')]
-    expect(titles(featuredPrograms(programs))).toEqual(['lama', 'tanpa tanggal'])
+    expect(titles(publishedPrograms(programs))).toEqual(['lama', 'tanpa tanggal'])
   })
 })
 
@@ -121,7 +128,7 @@ describe('pemilih lain', () => {
     expect(coreOfficers(officers).map((o) => o.order)).toEqual([1, 2, 3, 4])
   })
 
-  it('berita: tanggal terbaru dulu, maksimal 3', () => {
+  it('berita: tanggal terbaru dulu, semuanya tampil', () => {
     const post = (title: string, publishedAt: string): Post => ({
       title,
       publishedAt,
@@ -137,6 +144,6 @@ describe('pemilih lain', () => {
       post('a', '2026-03-01'),
       post('c', '2026-01-01'),
     ]
-    expect(titles(latestPosts(posts))).toEqual(['a', 'b', 'c'])
+    expect(titles(latestPosts(posts))).toEqual(['a', 'b', 'c', 'd'])
   })
 })

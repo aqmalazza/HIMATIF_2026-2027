@@ -1,4 +1,4 @@
-import { clamp, random } from './math'
+import { clamp, random } from '@/components/motion/math'
 
 /** Seberapa cepat benda terlempar dan kembali, dan seberapa cepat ayunannya berhenti. */
 const SPRING = { pull: 80, damping: 12 }

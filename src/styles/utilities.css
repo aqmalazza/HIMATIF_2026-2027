@@ -18,3 +18,27 @@
     text-decoration-color: currentColor;
   }
 }
+
+/* Cahaya biru yang menyapu satu baris daftar dari kiri saat disentuh kursor. */
+@utility sapuan {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(-1 * var(--spacing-tepi));
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-royal) 38%, transparent),
+      transparent
+    );
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+}

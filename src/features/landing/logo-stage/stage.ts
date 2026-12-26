@@ -1,22 +1,24 @@
 import { waitUntilIdle } from '@/components/motion/idle-queue'
+import { approach, clamp, smooth } from '@/components/motion/math'
+import type { Ink } from '../marquee/ink'
 import type { createOpening } from '../opening/curtain'
 import { OPENING, PACE, PIXELS, themes } from './config'
 import { createDebris } from './debris'
-import { waitForContext } from './gl/context'
+import { waitForContext } from '@/components/webgl/context'
 import { createRenderer, type Renderer } from './gl/renderer'
-import { approach, createHold, follow } from './hold'
+import { createHold, follow } from './hold'
 import { findElements, measure, type Layout } from './layout'
-import { clamp, smooth } from './math'
 import { buildMesh, type Mesh } from './mesh/build-mesh'
-import { createQuality } from './quality'
+import { createQuality } from '@/components/webgl/quality'
 import { brightness, composeScene, type Motion } from './scene'
 import { spreadTarget } from './timeline'
 
 /**
  * Panggung kedua logo: menyiapkan kepingannya, lalu menggambarnya selama terlihat. Selama belum
- * siap, tirai pembuka tetap menutup halaman. Mengembalikan fungsi untuk menghentikannya.
+ * siap, tirai pembuka tetap menutup halaman. `ink` adalah huruf teks berjalan, yang ikut tampil di
+ * permukaan kepingan di depannya. Mengembalikan fungsi untuk menghentikannya.
  */
-export function startLogoStage(opening: ReturnType<typeof createOpening>) {
+export function startLogoStage(opening: ReturnType<typeof createOpening>, ink: Ink) {
   const elements = findElements()
   if (!elements) return opening.open()
   const { canvas, hero } = elements
@@ -78,8 +80,12 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
   function draw() {
     const spread = clamp(Math.max(motion.spread, motion.blast))
     const scene = composeScene(layout, { ...motion, spread }, ratio)
+    // Posisi hurufnya dibaca tepat sebelum digambar, supaya tidak tertinggal dari halamannya.
+    renderer!.setInk(ink)
+    scene.uInk = [ink.left, ink.top - scrollY, ink.width, ink.height]
     renderer!.draw(scene, smooth(0.04, 0.4, spread) * 0.95)
-    canvas.style.setProperty('--terang', brightness(motion.scroll / layout.height).toFixed(2))
+    const moment = { page: motion.scroll / layout.height, end: layout.end / layout.height }
+    canvas.style.setProperty('--terang', brightness(moment).toFixed(2))
   }
 
   const isVisible = () => !document.hidden && scrollY < layout.bottom

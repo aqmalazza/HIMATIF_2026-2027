@@ -7,10 +7,14 @@
 
 /* Komponen bersama. */
 @import '../components/background/background.css';
+@import '../components/motion/rising-title.css';
 @import '../components/layout/navbar/navbar.css';
+@import '../components/layout/footer.css';
 @import '../components/theme/theme-toggle.css';
+@import '../components/ui/cover.css';
 
 /* Bagian landing page. */
+@import '../features/landing/arrange.css';
 @import '../features/landing/opening/opening.css';
 @import '../features/landing/logo-stage/logo-stage.css';
 @import '../features/landing/hero/hero.css';
@@ -19,3 +23,10 @@
 @import '../features/landing/marquee/marquee.css';
 @import '../features/landing/gallery/gallery.css';
 @import '../features/landing/officers/officers.css';
+@import '../features/landing/officers/tree.css';
+@import '../features/landing/vision/vision.css';
+@import '../features/landing/programs/programs.css';
+@import '../features/landing/events/events.css';
+@import '../features/landing/projects/projects.css';
+@import '../features/landing/posts/posts.css';
+@import '../features/landing/services/services.css';

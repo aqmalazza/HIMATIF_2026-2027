@@ -1,14 +1,17 @@
 import type { ReactNode } from 'react'
+import { RisingTitle } from '@/components/motion/rising-title'
 
-type SectionProps = { id: string; title: string; children: ReactNode }
+type SectionProps = { id: string; title: string; children: ReactNode; className?: string }
 
-export function Section({ id, title, children }: SectionProps) {
+export function Section({ id, title, children, className = '' }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`judul-${id}`} className="bidang py-16 md:py-28">
+    <section
+      id={id}
+      aria-labelledby={`judul-${id}`}
+      className={`bidang py-20 md:py-36 ${className}`}
+    >
       <div className="wadah">
-        <h2 id={`judul-${id}`} className="mb-10 text-3xl md:mb-14 md:text-5xl 2xl:text-6xl">
-          {title}
-        </h2>
+        <RisingTitle id={`judul-${id}`} text={title} className="mb-12 md:mb-20" />
         {children}
       </div>
     </section>

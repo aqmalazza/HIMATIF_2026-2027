@@ -1,5 +1,5 @@
 import { REACH } from '../config'
-import { random } from '../math'
+import { random } from '@/components/motion/math'
 import { extrude } from './extrude'
 import { colorAt, logos, unpack } from './pieces'
 

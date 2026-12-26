@@ -3,10 +3,10 @@ import type { LandingData } from '@/server/content'
 import { contentSchemas } from '@/server/content/schema'
 import {
   coreOfficers,
-  featuredPrograms,
   featuredProjects,
   latestPosts,
-  upcomingEvents,
+  publishedEvents,
+  publishedPrograms,
 } from '@/server/content/select'
 
 const read = (file: keyof typeof contentSchemas) =>
@@ -20,8 +20,9 @@ export function sampleData(now = new Date('2027-01-01T00:00:00+07:00')): Landing
     landing: contentSchemas['landing.json'].parse(read('landing.json')),
     gallery: contentSchemas['gallery.json'].parse(read('gallery.json')),
     profile: contentSchemas['profile.json'].parse(read('profile.json')),
-    programs: featuredPrograms(contentSchemas['programs.json'].parse(read('programs.json'))),
-    events: upcomingEvents(contentSchemas['events.json'].parse(read('events.json')), now),
+    vision: contentSchemas['vision.json'].parse(read('vision.json')),
+    programs: publishedPrograms(contentSchemas['programs.json'].parse(read('programs.json'))),
+    events: publishedEvents(contentSchemas['events.json'].parse(read('events.json'))),
     projects: featuredProjects(contentSchemas['projects.json'].parse(read('projects.json'))),
     officers: coreOfficers(contentSchemas['officers.json'].parse(read('officers.json'))),
     departments: contentSchemas['departments.json'].parse(read('departments.json')),

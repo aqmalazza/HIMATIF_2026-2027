@@ -1,6 +1,7 @@
+import type { Ink } from '../../marquee/ink'
 import type { StageTheme } from '../config'
 import { TABLE_WIDTH, type Mesh } from '../mesh/build-mesh'
-import { createProgram, type Uniform } from './program'
+import { createProgram, type Uniform } from '@/components/webgl/program'
 import { frameFragment, frameVertex } from './shaders/frame'
 import { shardFragment, shardVertex } from './shaders/shard'
 
@@ -17,7 +18,8 @@ export type Scene = Record<
   | 'uBlast'
   | 'uCharge'
   | 'uDrift'
-  | 'uTime',
+  | 'uTime'
+  | 'uInk',
   Uniform
 >
 
@@ -28,7 +30,9 @@ export function createRenderer(gl: WebGL2RenderingContext) {
   const shards = createProgram(gl, shardVertex, shardFragment)
   const frame = createProgram(gl, frameVertex, frameFragment)
   const all = [shards, frame]
+  const letters = gl.createTexture()
   let count = { shards: 0, frame: 0 }
+  let inkVersion = 0
 
   return {
     /** Benar setelah program selesai disusun di latar belakang, supaya halaman tidak tersendat. */
@@ -78,6 +82,20 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       gl.enable(gl.CULL_FACE)
       gl.frontFace(gl.CW)
       return true
+    },
+
+    /** Mengirim huruf teks berjalan, hanya setelah gambarnya dibuat ulang. */
+    setInk({ image, version }: Ink) {
+      if (version === inkVersion) return
+      inkVersion = version
+      gl.activeTexture(gl.TEXTURE1)
+      gl.bindTexture(gl.TEXTURE_2D, letters)
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
+      gl.generateMipmap(gl.TEXTURE_2D)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+      gl.activeTexture(gl.TEXTURE0)
+      shards.useSampler('uLetters', 1)
     },
 
     setTheme(theme: StageTheme) {

@@ -134,19 +134,31 @@ Tahap aktif: 3
 - Di HP, logo kabinet tetap tampil di header bersama tombol menu. Nama himpunan dilipat dua baris supaya tidak terpotong. Kotak di sekeliling tombol tema dihapus.
 - Section Pengurus pindah ke setelah galeri dan memuat ke-25 pengurus, atas keputusan pemilik produk di luar PRD (LP-08 membatasi 4 orang). Nama, jabatan, dan divisinya dari PDF susunan pengurus, tanpa NIM. Datanya di `content/departments.json`, dan pengujian menolak NIM atau nomor telepon di `content/`.
 - Di Safari, halaman tidak lagi melompat mundur sendiri setelah digulir. Browser mengoreksi posisi gulir saat isinya bergerak, dan koreksi itu kini dimatikan. Pengujian roda mouse memeriksa posisinya sekali lagi setelah gulir berhenti.
+- Seluruh halaman dikecilkan atas keputusan pemilik produk: 92,5% di laptop dan 95% di HP. Diatur satu angka di `src/styles/tokens.css`.
+- Menu header muncul lagi mulai section Pengurus, tanpa garis, dengan jarak antarmenu yang lebih longgar.
+- Teks "HIMATIF GLORY" selalu tampil utuh satu layar, melaju saat digulir, dan berhenti utuh. Pecahan logo yang lewat di depannya membiaskan hurufnya seperti kaca.
+- Section Pengurus menjadi pohon: tiga pengurus harian terpusat ke Ketua Umum, dan staf tiap divisi terpusat ke kepala departementnya. Setiap orang punya tempat foto. Kolom baru `photo` di `content/departments.json`.
+- Section Visi Misi ditambahkan setelah Pengurus, atas keputusan pemilik produk di luar PRD. Benda 3D di sampingnya pecah menjadi petak lalu berganti di setiap langkah. Teksnya dari Pasal 14 dan 15 draf Mubes yang sudah disahkan. Judul satu kata tiap misi diambil dari kalimatnya sendiri.
+- Program kerja menjadi jalur mendatar dan menampilkan semua program, sebelumnya paling banyak tiga (LP-05).
+- Kegiatan terdekat punya kalender yang hari, minggu, dan bulannya berganti sendiri mengikuti WIB. Semua kegiatan terlihat di tanggalnya, dan memilih tanggal menampilkan rinciannya (LP-06).
+- Karya menjadi lembaran besar yang saling menumpuk (LP-07).
+- Berita menampilkan enam yang terbaru sebagai cincin 3D yang menjadi kisi. Berita yang lebih lama pindah ke daftar di bawahnya, sebelumnya paling banyak tiga berita (LP-10).
+- Layanan menjadi baris-baris besar, dan footer ditutup nama HIMATIF dari garis mendatar yang tersibak oleh kursor (LP-11, LP-12).
+- Isi tanpa foto kini memakai sampul abstrak biru yang dibuat CSS, dengan ukuran kotak yang sama (LP-R6).
+- Pembukaan halaman diringankan setelah section baru membuatnya lebih berat. Bingkai tirai tidak lagi menggeser tata letak, section di bawah layar disusun satu per satu di balik tirai, dan gerak Pengurus, Program kerja, serta kalender memakai jauh lebih sedikit pemicu gulir. Tampilannya tidak berubah.
 - Pemeriksaan rilis di GitHub menjalankan pengujian satu per satu, karena mesinnya tidak punya kartu grafis dan dua browser sekaligus saling memperlambat.
 
 ## Hasil pemeriksaan akhir
 
-Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah logo dan section Pengurus diperbarui, pada hasil build produksi tanpa Nginx.
+Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah semua section baru selesai, pada hasil build produksi tanpa Nginx.
 
 | Pemeriksaan | Syarat | Hasil |
 | --- | --- | --- |
-| Lighthouse HP, Performance | Minimal 85 | 88, 93, dan 95 tanpa kartu grafis. Dengan kartu grafis 75, di bawah syarat, lihat catatan |
+| Lighthouse HP, Performance | Minimal 85 | 90 dan 93 tanpa kartu grafis. Dengan kartu grafis 72, 82, dan 85, sebagian di bawah syarat, lihat catatan |
 | Lighthouse HP, Accessibility dan SEO | Minimal 95 | 100 dan 100 |
-| LCP di HP | Maksimal 2,5 detik | 2,3 detik dengan jaringan yang benar-benar dilambatkan, 2,6 detik menurut perkiraan Lighthouse. Yang dihitung adalah logo di balik tirai, lihat catatan |
+| LCP di HP | Maksimal 2,5 detik | 2,2 detik dengan jaringan yang benar-benar dilambatkan, 2,9 detik menurut perkiraan Lighthouse. Yang dihitung adalah logo di balik tirai, lihat catatan |
 | CLS | Maksimal 0,1 | 0 |
-| Berat halaman di HP | Maksimal 1,5 MB | 440 KiB |
+| Berat halaman di HP | Maksimal 1,5 MB | 415 KB saat dibuka, 563 KB setelah digulir sampai bawah |
 | Pengujian otomatis di Chromium dan WebKit | Lulus | Lulus, termasuk lewat kontainer dan Nginx |
 | Keyboard | Semua bisa dipakai, fokus terlihat | Lulus di 360 dan 1366 px |
 | axe | Tanpa pelanggaran | 0 di 360, 768, dan 1366 px, termasuk saat tirai tampil. Halaman 404 diperiksa 25 Desember 2026 |
@@ -172,17 +184,17 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 - `site.json`: jam sekretariat dan lima media sosial (`https://example.com/`). Media sosial yang tidak dimiliki himpunan diganti `null`.
 - `profile.json`: foto bersama masih gambar contoh.
 - `gallery.json`: ketujuh foto dan keterangannya. Gambarnya siluet buatan, `contoh-galeri-1.webp` sampai `contoh-galeri-7.webp`. Dua kalimat di atasnya diambil dari dokumen filosofi logo kabinet.
-- `programs.json`: seluruh isinya, termasuk status dan tanggal mulai.
-- `events.json`: seluruh isinya. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section menampilkan teks "Belum ada kegiatan terjadwal".
+- `programs.json`: kedelapan programnya, termasuk status, divisi, dan tanggal mulai.
+- `events.json`: keenam kegiatannya. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section menampilkan teks "Belum ada kegiatan terjadwal".
 - `projects.json`: seluruh isinya, termasuk tahun, teknologi, dan tautan.
 - `officers.json`: kutipan, Instagram, dan LinkedIn. Nama dan jabatannya asli.
-- `posts.json`: seluruh isinya, termasuk kategori, tanggal, dan tautan.
+- `posts.json`: kesembilan beritanya, termasuk kategori, tanggal, dan tautan.
 
 ## Data yang belum lengkap
 
 - Jumlah program kerja (`profile.json`). Angka tidak bisa diberi tanda contoh, jadi dibiarkan kosong dan tidak tampil.
-- Foto pengurus inti. Tanpa foto, yang tampil adalah inisial.
-- Gambar program kerja, karya, dan berita. Tanpa gambar, yang tampil adalah kotak bermotif.
+- Foto ke-25 pengurus. Tanpa foto, yang tampil adalah inisial. Alamatnya ditulis di kolom `photo` pada `officers.json` dan `departments.json`.
+- Gambar program kerja, karya, dan berita. Tanpa gambar, yang tampil adalah sampul abstrak.
 - Alamat situs (K-05) dan jenis akses server (K-04). Kop surat menyebut `himatif.uninus.ac.id`, perlu dipastikan.
 - Titik peta. Tautannya mencari alamat kampus di Google Maps, jadi titik gedungnya perlu diperiksa.
 
@@ -201,7 +213,9 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 
 ## Catatan untuk tahap berikutnya
 
-- Lighthouse di Chrome berkartu grafis bernilai 75 dalam satu kali ukur di laptop pengembang, di bawah syarat 85. Pengukuran sebelumnya 58, 62, 63, dan 76, dan dengan animasi diblokir pun hanya 73 dan 84. Di laptop yang sama logo utuh, bongkar pasang, tahan klik, dan section Pengurus berjalan 60 frame per detik di layar 1366 px dan 1920 px, tanpa frame yang tersendat. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
+- Lighthouse di Chrome berkartu grafis bernilai 72, 82, dan 85 di laptop pengembang, sedangkan syaratnya 85. Ronde sebelumnya 58 sampai 76. Yang menahan nilainya adalah pembukaan 3D selama tirai terbuka. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
+- Semua section baru berjalan 59 sampai 60 frame per detik di layar 1366 px. Di 1920 px umumnya 58 sampai 60, dan kadang satu section turun ke 40 sampai 48 saat laptopnya mengerjakan program lain.
+- WebKit tanpa kartu grafis hanya mencapai 7 sampai 18 frame per detik, karena melukis dengan prosesor. Safari di perangkat sungguhan memakai kartu grafis, tetapi tetap perlu dicoba langsung.
 - LCP dari Lighthouse tidak menghitung tirai. Isi halaman baru terlihat setelah tirai terbuka, sekitar 2,0 sampai 2,6 detik di laptop pengembang ditambah 1,2 detik gerak membukanya. Lama minimalnya diatur di `src/features/landing/opening/curtain.ts`.
 - ESLint 9 sudah tidak didukung pembuatnya. Naikkan versinya setelah plugin `eslint-config-next` mendukung ESLint 10.
 - Node.js di komputer pengembang masih versi 24. GitHub Actions sudah memakai versi 26 sesuai PRD.

@@ -1,0 +1,225 @@
+/*
+ * Garis pohon pengurus, seperti jalur sirkuit di logo HIMATIF. --tumbuh (0 sampai 1) diisi
+ * officers-animation.ts. Denyut cahayanya hanya berjalan selama section Pengurus terlihat.
+ */
+.cabang {
+  --sela: clamp(0.75rem, 1.6vw, 1.75rem);
+  --ranting: clamp(1.75rem, 4svh, 2.5rem);
+
+  position: relative;
+  padding-top: var(--ranting);
+}
+
+.cabang-anak {
+  display: grid;
+  grid-template-columns: repeat(var(--anak), minmax(0, 1fr));
+  gap: var(--sela);
+}
+
+.ranting {
+  position: relative;
+  padding-top: var(--ranting);
+
+  & > .jalur {
+    top: 0;
+    height: var(--ranting);
+  }
+}
+
+.jalur {
+  --tumbuh: 1;
+
+  position: absolute;
+  left: calc(50% - 1px);
+  width: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-aksen) 42%, var(--color-latar));
+  transform: scaleY(var(--tumbuh));
+  transform-origin: top;
+
+  /* Titik cahaya yang merambat ke atas, dari staf ke kepalanya. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, var(--color-kilau), transparent);
+    opacity: 0;
+  }
+}
+
+.batang {
+  top: 0;
+  height: var(--ranting);
+}
+
+/* Palang membentang dari tengah anak pertama sampai tengah anak terakhir. */
+.palang {
+  --tengah: calc((100% - (var(--anak) - 1) * var(--sela)) / var(--anak) / 2);
+
+  left: var(--tengah);
+  right: var(--tengah);
+  top: calc(var(--ranting) - 1px);
+  width: auto;
+  height: 2px;
+  transform: scaleX(var(--tumbuh));
+  transform-origin: center;
+
+  &::after {
+    background:
+      linear-gradient(90deg, transparent, var(--color-kilau), transparent) left / 30% 100% no-repeat,
+      linear-gradient(90deg, transparent, var(--color-kilau), transparent) right / 30% 100%
+        no-repeat;
+  }
+}
+
+/* Simpul: nama divisi di persimpangan jalur. */
+.simpul-divisi {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.45rem 1rem;
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--color-aksen) 13%, var(--color-latar));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-aksen) 42%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Layar sempit: anak-anaknya berjajar dua di kiri dan kanan satu batang tegak. */
+@media (width < 48rem) {
+  .cabang-harian,
+  .cabang-staf {
+    --sela: 2.25rem;
+
+    & > .cabang-anak {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.25rem;
+      padding-top: 0.5rem;
+    }
+
+    /* Batangnya memanjang sampai anak terakhir, dan palangnya tidak dipakai. */
+    & > .batang {
+      height: calc(100% - 4rem);
+    }
+
+    & > .palang {
+      display: none;
+    }
+
+    & > .cabang-anak > .ranting {
+      padding-top: 0;
+
+      & > .jalur {
+        left: 100%;
+        top: 4rem;
+        width: calc(var(--sela) / 2);
+        height: 2px;
+        transform: scaleX(var(--tumbuh));
+        transform-origin: right;
+
+        &::after {
+          background: linear-gradient(90deg, transparent, var(--color-kilau), transparent);
+        }
+      }
+
+      &:nth-child(even) > .jalur {
+        left: auto;
+        right: 100%;
+        transform-origin: left;
+      }
+    }
+  }
+}
+
+/* Divisi ditumpuk selama layarnya belum cukup lebar untuk dua divisi bersebelahan. */
+@media (width < 64rem) {
+  .cabang-divisi {
+    & > .cabang-anak {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    & > .palang {
+      display: none;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pengurus[data-hidup] .jalur::after {
+    animation: denyut 3.6s linear infinite;
+  }
+
+  /* Bergiliran: ranting staf, palang, batang, lalu naik ke tingkat di atasnya. */
+  .pengurus[data-hidup] {
+    & .palang::after {
+      animation-name: denyut-palang;
+      animation-delay: 0.35s;
+    }
+
+    & .batang::after {
+      animation-delay: 0.7s;
+    }
+
+    & .cabang-divisi > .cabang-anak > .ranting > .jalur::after {
+      animation-delay: 1.05s;
+    }
+
+    & .cabang-divisi > .palang::after {
+      animation-delay: 1.4s;
+    }
+
+    & .cabang-divisi > .batang::after {
+      animation-delay: 1.75s;
+    }
+  }
+}
+
+@media print {
+  .jalur::after {
+    display: none;
+  }
+}
+
+@keyframes denyut {
+  0% {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+
+  14% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+
+  14.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Dari kedua ujung palang menuju tengahnya. */
+@keyframes denyut-palang {
+  0% {
+    opacity: 1;
+    background-position:
+      0 0,
+      100% 0;
+  }
+
+  14% {
+    opacity: 1;
+    background-position:
+      50% 0,
+      50% 0;
+  }
+
+  14.01%,
+  100% {
+    opacity: 0;
+  }
+}
