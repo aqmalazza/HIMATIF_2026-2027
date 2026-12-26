@@ -1,7 +1,16 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { addAccount } from '../../isi-database'
-import { expect, field, newEmail, PASSWORD, signIn, test } from './bantuan'
+import {
+  ADMIN_SESSION,
+  expect,
+  field,
+  NEW_PASSWORD,
+  newEmail,
+  PASSWORD,
+  signIn,
+  test,
+} from './bantuan'
 
 /** Pelanggaran WCAG 2.2 tingkat AA yang bisa ditemukan otomatis, termasuk kontras. */
 async function problemsOn(page: Page) {
@@ -38,7 +47,7 @@ for (const theme of ['malam', 'cerah']) {
     await expectUsable(page)
 
     await field(page, 'Kata sandi sementara').fill(PASSWORD)
-    await field(page, 'Kata sandi baru').fill('payung hijau mengejar kereta')
+    await field(page, 'Kata sandi baru').fill(NEW_PASSWORD)
     await page.getByRole('button', { name: 'Ganti kata sandi' }).click()
     await expect(page).toHaveURL('/dashboard')
     await expectUsable(page)
@@ -54,9 +63,23 @@ for (const theme of ['malam', 'cerah']) {
     await page.setViewportSize({ width: 1310, height: 718 })
     await page.getByRole('button', { name: 'Pasang kode dua langkah' }).click()
     const dialog = page.getByRole('dialog')
-    await field(dialog, 'Kata sandi Anda').fill('payung hijau mengejar kereta')
+    await field(dialog, 'Kata sandi Anda').fill(NEW_PASSWORD)
     await dialog.getByRole('button', { name: 'Lanjut' }).click()
     await expect(dialog.getByRole('img', { name: 'Kode QR' })).toBeVisible()
     await expectUsable(page)
+  })
+
+  test.describe(() => {
+    test.use({ storageState: ADMIN_SESSION })
+
+    test(`TMP-06 halaman Ketua terbaca di tema ${theme}`, async ({ page, account }) => {
+      test.slow()
+      await page.addInitScript((value) => localStorage.setItem('tema-situs', value), theme)
+      for (const path of ['peran', 'peran/baru', `peran/${account.roleId}`]) {
+        await page.goto(`/dashboard/${path}`)
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(/peran/i)
+        await expectUsable(page)
+      }
+    })
   })
 }

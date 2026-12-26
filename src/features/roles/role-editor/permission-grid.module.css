@@ -1,0 +1,89 @@
+.hak {
+  position: relative;
+  min-width: 0;
+
+  & > legend {
+    font-weight: 500;
+  }
+}
+
+.semua {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 0;
+  font-size: 0.875rem;
+  translate: 0 -100%;
+}
+
+.kisi {
+  display: grid;
+  margin-top: 0.4rem;
+
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.1rem;
+    padding-block: 0.6rem;
+    border-top: 1px solid var(--color-garis);
+  }
+
+  & b {
+    flex: 1 0 100%;
+    font-weight: 500;
+  }
+
+  /* Hak khusus sebaris dengan hak lainnya di HP. */
+  & > div > div {
+    display: contents;
+  }
+
+  /* Judul kolomnya hanya untuk layar lebar. Di HP, setiap kotak punya tulisannya sendiri. */
+  & > div:first-child {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .kisi {
+    grid-template-columns: minmax(8.5rem, 1.1fr) repeat(3, 4.5rem) minmax(0, 1.9fr);
+
+    & > div,
+    & > div:first-child {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      gap: 0;
+      min-height: 2.6rem;
+      padding-block: 0.4rem;
+    }
+
+    & > div:first-child {
+      min-height: 0;
+      color: var(--color-teks-lembut);
+      font-size: 0.8125rem;
+    }
+
+    & > div > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+    }
+
+    /* Tulisannya sudah ada di judul kolom, jadi cukup untuk pembaca layar. */
+    & > div > label > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    & > div > label {
+      position: relative;
+      justify-self: start;
+      padding: 0.4rem 1.5rem 0.4rem 0;
+    }
+  }
+}

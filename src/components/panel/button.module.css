@@ -37,12 +37,23 @@
 }
 
 .garis {
+  color: var(--color-teks);
   border-color: color-mix(in srgb, var(--color-teks) 24%, transparent);
   background: color-mix(in srgb, var(--color-teks) 4%, transparent);
 
   &:hover {
     border-color: color-mix(in srgb, var(--color-teks) 48%, transparent);
     background: color-mix(in srgb, var(--color-teks) 8%, transparent);
+  }
+}
+
+.bahaya {
+  border-color: color-mix(in srgb, var(--color-galat) 55%, transparent);
+  color: var(--color-galat);
+
+  &:hover {
+    border-color: var(--color-galat);
+    background: color-mix(in srgb, var(--color-galat) 10%, transparent);
   }
 }
 

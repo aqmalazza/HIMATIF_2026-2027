@@ -12,6 +12,9 @@ export const auditActions = {
   'account.recovery-codes-renew': 'Membuat ulang kode pemulihan',
   'account.recovery-code-use': 'Masuk dengan kode pemulihan',
   'account.session-end': 'Mengeluarkan perangkat',
+  'role.create': 'Menambah peran',
+  'role.update': 'Mengubah peran',
+  'role.delete': 'Menghapus peran',
 } as const
 
 export type AuditAction = keyof typeof auditActions

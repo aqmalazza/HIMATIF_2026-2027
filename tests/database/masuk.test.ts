@@ -6,7 +6,7 @@ import { SESSION_COOKIE } from '@/server/auth/cookie-name'
 import { currentSession } from '@/server/auth/session'
 import { db } from '@/server/db'
 import { auditLog, loginAttempts, rolePermissions, sessions, users } from '@/server/db/schema'
-import { addAccount, asOwner, describeDatabase, PASSWORD, resetDatabase } from './bantuan'
+import { addAccount, asOwner, describeDatabase, openedBy, PASSWORD, resetDatabase } from './bantuan'
 import { Browser, form, open } from './peramban'
 
 const WRONG = 'sepatu biru di atas genteng'
@@ -153,9 +153,7 @@ describeDatabase('MSK-03 masuk dan keluar', () => {
     const stolen = new Browser()
     stolen.jar.set(SESSION_COOKIE, browser.jar.get(SESSION_COOKIE)!)
     // Setelah tersimpan, pengguna langsung diarahkan ke halaman login.
-    await expect(signOut(idle, form())).rejects.toMatchObject({
-      digest: expect.stringContaining('/asup;'),
-    })
+    expect(await openedBy(signOut(idle, form()))).toBe('/asup')
     expect(browser.jar.has(SESSION_COOKIE)).toBe(false)
     expect((await lastAudit()).action).toBe('account.sign-out')
     open(stolen)

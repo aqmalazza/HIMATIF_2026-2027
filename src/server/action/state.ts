@@ -7,6 +7,8 @@ export type ActionState<Data = undefined> =
       data: Data
       /** Halaman yang dibuka setelah semuanya tersimpan. */
       to?: string
+      /** Isinya sama dengan yang sudah tersimpan, jadi tidak ada perubahan maupun jejaknya. */
+      unchanged?: true
     }
   | {
       status: 'error'
@@ -24,6 +26,10 @@ export const done = <Data>(data: Data, message?: string) =>
 
 /** Berhasil, lalu pindah ke halaman lain. */
 export const doneAt = (to: string) => ({ status: 'ok', data: undefined, to }) as const
+
+/** Disimpan tanpa mengubah apa pun. Pintunya membatalkan transaksinya dan tidak meminta jejak. */
+export const unchanged = () =>
+  ({ status: 'ok', data: undefined, message: 'Tidak ada yang berubah.', unchanged: true }) as const
 
 export const fail = (message: string, fields?: Record<string, string>) =>
   ({ status: 'error', message, fields }) as const

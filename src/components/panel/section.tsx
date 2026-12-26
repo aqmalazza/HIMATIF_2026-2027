@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import css from './section.module.css'
+import surface from './surface.module.css'
 
 type SectionProps = { id: string; title: string; note?: ReactNode; children: ReactNode }
 
@@ -10,6 +11,6 @@ export const Section = ({ id, title, note, children }: SectionProps) => (
       <h2 id={`${id}-judul`}>{title}</h2>
       {note && <p>{note}</p>}
     </div>
-    <div>{children}</div>
+    <div className={surface.bidang}>{children}</div>
   </section>
 )

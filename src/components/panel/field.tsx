@@ -4,42 +4,27 @@ import { useId, useState, type ComponentProps, type ReactNode } from 'react'
 import { classes } from './classes'
 import css from './field.module.css'
 
-type FieldProps = Omit<ComponentProps<'input'>, 'id' | 'name'> & {
-  name: string
-  label: string
-  error?: string
-  hint?: string
-  /** Tombol di ujung kanan isian. */
-  children?: ReactNode
-}
+type FrameProps = { label: string; error?: string; hint?: string }
+type Link = { id: string; 'aria-invalid'?: true; 'aria-describedby'?: string }
 
-/** Satu isian dengan label, petunjuk, dan keterangan salahnya. */
-export function Field({
-  name,
+/** Label, petunjuk, dan keterangan salah di sekitar satu isian, beserta penghubungnya. */
+function Frame({
   label,
   error,
   hint,
   children,
-  className,
-  type = 'text',
-  ...input
-}: FieldProps) {
+}: FrameProps & { children: (link: Link) => ReactNode }) {
   const id = useId()
   const notes = [hint && `${id}-petunjuk`, error && `${id}-salah`].filter(Boolean).join(' ')
   return (
     <div className={css.kolom}>
       <label htmlFor={id}>{label}</label>
       <div className={css.bingkai}>
-        <input
-          id={id}
-          name={name}
-          type={type}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={notes || undefined}
-          className={classes(css.isi, className)}
-          {...input}
-        />
-        {children}
+        {children({
+          id,
+          'aria-invalid': error ? true : undefined,
+          'aria-describedby': notes || undefined,
+        })}
       </div>
       {hint && (
         <p id={`${id}-petunjuk`} className={css.petunjuk}>
@@ -54,6 +39,37 @@ export function Field({
     </div>
   )
 }
+
+type FieldProps = Omit<ComponentProps<'input'>, 'id' | 'name'> &
+  FrameProps & {
+    name: string
+    /** Tombol di ujung kanan isian. */
+    children?: ReactNode
+  }
+
+/** Satu baris isian: teks, email, tanggal, dan sejenisnya. */
+export const Field = ({ label, error, hint, children, className, ...input }: FieldProps) => (
+  <Frame label={label} error={error} hint={hint}>
+    {(link) => (
+      <>
+        <input type="text" {...link} {...input} className={classes(css.isi, className)} />
+        {children}
+      </>
+    )}
+  </Frame>
+)
+
+type SelectFieldProps = Omit<ComponentProps<'select'>, 'id' | 'name'> &
+  FrameProps & { name: string; children: ReactNode }
+
+/** Satu pilihan dari daftar. `children` berisi <option>. */
+export const SelectField = ({ label, error, hint, className, ...select }: SelectFieldProps) => (
+  <Frame label={label} error={error} hint={hint}>
+    {(link) => (
+      <select {...link} {...select} className={classes(css.isi, css.pilihan, className)} />
+    )}
+  </Frame>
+)
 
 /** Isian kata sandi yang bisa ditampilkan, supaya salah ketik mudah terlihat (MSK-04). */
 export function PasswordField(props: Omit<FieldProps, 'type' | 'children'>) {

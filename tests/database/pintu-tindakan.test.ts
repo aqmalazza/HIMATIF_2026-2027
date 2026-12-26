@@ -2,12 +2,11 @@ import { readdirSync } from 'node:fs'
 import { eq } from 'drizzle-orm'
 import { beforeAll, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { signIn } from '@/features/auth/actions'
 import { accessOf, defineAction } from '@/server/action'
-import { done, fail, idle, type ActionState } from '@/server/action/state'
+import { done, fail, idle, unchanged, type ActionState } from '@/server/action/state'
 import { db } from '@/server/db'
 import { auditLog, users } from '@/server/db/schema'
-import { addAccount, describeDatabase, PASSWORD, resetDatabase } from './bantuan'
+import { addAccount, describeDatabase, enter, resetDatabase } from './bantuan'
 import { form, open } from './peramban'
 
 type Action = (state: ActionState<never>, form: FormData) => Promise<ActionState<unknown>>
@@ -49,8 +48,7 @@ describeDatabase('AMN-11 satu pintu untuk setiap perubahan', () => {
   it.each(actions.filter(({ action }) => !['public', 'signed-in'].includes(accessOf(action)!)))(
     '$name menolak peran tanpa hak',
     async ({ action }) => {
-      open()
-      await signIn(idle, form({ email: 'pembaca@contoh.test', password: PASSWORD }))
+      await enter('pembaca@contoh.test')
       expect(await action(idle, form())).toMatchObject({
         message: 'Peran Anda tidak punya hak untuk tindakan ini.',
       })
@@ -60,7 +58,7 @@ describeDatabase('AMN-11 satu pintu untuk setiap perubahan', () => {
   const rename = (options: {
     access: 'admin' | 'signed-in'
     record: boolean
-    result: 'ok' | 'gagal'
+    result: 'ok' | 'gagal' | 'sama'
   }) =>
     defineAction({
       access: options.access,
@@ -69,12 +67,12 @@ describeDatabase('AMN-11 satu pintu untuk setiap perubahan', () => {
         await db.update(users).set({ name }).where(eq(users.id, session.user.id))
         const entry = { entity: 'account', entityName: name }
         if (options.record) await audit({ action: 'account.password-change', ...entry })
+        if (options.result === 'sama') return unchanged()
         return options.result === 'ok' ? done(undefined) : fail('Dibatalkan.')
       },
     })
   const run = async (options: Parameters<typeof rename>[0], name = 'Nama baru') => {
-    open()
-    await signIn(idle, form({ email: 'pembaca@contoh.test', password: PASSWORD }))
+    await enter('pembaca@contoh.test')
     const before = await db.$count(auditLog)
     const result = await rename(options)(idle, form({ name }))
     return {
@@ -112,5 +110,14 @@ describeDatabase('AMN-11 satu pintu untuk setiap perubahan', () => {
       recorded: 0,
     })
     expect(await run({ ...options, result: 'ok' })).toMatchObject({ saved: 1, recorded: 1 })
+  })
+
+  it('menyimpan tanpa perubahan tidak dianggap lupa mencatat', async () => {
+    const options = { access: 'signed-in', record: false, result: 'sama' } as const
+    expect(await run(options, 'Nama lain')).toMatchObject({
+      result: { status: 'ok', message: 'Tidak ada yang berubah.' },
+      saved: 0,
+      recorded: 0,
+    })
   })
 })

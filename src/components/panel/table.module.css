@@ -1,0 +1,146 @@
+.tabel {
+  display: block;
+  width: 100%;
+  text-align: left;
+
+  & :is(thead, tbody) {
+    display: contents;
+  }
+
+  & tr {
+    position: relative;
+    display: block;
+    padding: 0.75rem 1.1rem;
+  }
+
+  & tbody > tr {
+    border-top: 1px solid var(--color-garis);
+    transition: background 0.2s;
+
+    /* Hanya baris yang membuka halaman lain yang menanggapi kursor. */
+    &:has(> th > a):hover {
+      background: color-mix(in srgb, var(--color-teks) 4%, transparent);
+    }
+
+    &:last-child {
+      border-radius: 0 0 0.7rem 0.7rem;
+    }
+  }
+
+  & tbody th {
+    display: block;
+    font-weight: 600;
+
+    & > a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 0.5rem;
+    }
+
+    & > a:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid var(--color-fokus);
+        outline-offset: -2px;
+      }
+    }
+
+    & > small {
+      display: block;
+      overflow: hidden;
+      color: var(--color-teks-lembut);
+      font-size: 0.875rem;
+      font-weight: 400;
+      text-overflow: ellipsis;
+    }
+  }
+
+  & td {
+    color: var(--color-teks-lembut);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+@media (width < 48rem) {
+  .tabel {
+    /* Judul kolomnya tetap dibacakan pembaca layar. */
+    & > thead > tr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    & tbody > tr:first-child {
+      border-top: 0;
+    }
+
+    /* Hanya namanya yang menghindari pojok. Keterangan di bawahnya tetap selebar layar. */
+    & tbody > tr:has(> [data-pojok]) > th {
+      padding-right: 7.5rem;
+
+      & > small {
+        margin-right: -7.5rem;
+      }
+    }
+
+    & td {
+      display: inline;
+      font-size: 0.875rem;
+
+      /* Keterangannya mengalir dalam satu kalimat, dipisah titik. */
+      &:not(:empty, [data-pojok]) ~ td:not(:empty, [data-pojok])::before {
+        content: ' · ';
+      }
+    }
+
+    & td[data-pojok] {
+      position: absolute;
+      top: 0.8rem;
+      right: 1.1rem;
+    }
+  }
+}
+
+@media (width >= 48rem) {
+  .tabel {
+    display: grid;
+    grid-template-columns: var(--kolom);
+
+    & tr {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-items: center;
+      column-gap: 1.75rem;
+      min-height: 3.1rem;
+      padding-block: 0.6rem;
+    }
+
+    & > thead > tr {
+      min-height: 0;
+      padding-block: 0.55rem;
+      color: var(--color-teks-lembut);
+      font-size: 0.8125rem;
+
+      & > th {
+        font-weight: 400;
+      }
+    }
+
+    & tbody th > small {
+      white-space: nowrap;
+    }
+
+    & td:empty {
+      display: block;
+    }
+  }
+}

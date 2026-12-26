@@ -1,4 +1,11 @@
-/* Bidang di atas halaman: menu, dialog, dan panel Menu di HP. */
+/* Panel di halaman. */
+.bidang {
+  border: 1px solid var(--color-garis);
+  border-radius: 0.75rem;
+  background: var(--color-bidang);
+}
+
+/* Yang berada di atas halaman: menu, dialog, dan panel Menu di HP. */
 .melayang {
   border: 1px solid var(--color-garis);
   border-radius: 0.75rem;

@@ -12,7 +12,6 @@ import type { Origin } from '../request/origin'
 import { fail, type ActionState } from './state'
 
 type Action<Data> = (state: ActionState<Data>, form: FormData) => Promise<ActionState<Data>>
-type Failure = Extract<ActionState, { status: 'error' }>
 
 export type ActionContext = {
   session: CurrentSession
@@ -25,10 +24,10 @@ const doors = new Map<unknown, Access | 'public'>()
 /** Syarat sebuah tindakan, atau undefined jika dibuat tanpa pintu. Dipakai uji otomatis (AMN-11). */
 export const accessOf = (action: unknown) => doors.get(action)
 
-/** Membatalkan transaksi sambil membawa pesan untuk pengguna. */
-class Rejected extends Error {
-  constructor(readonly state: Failure) {
-    super(state.message)
+/** Membatalkan transaksi sambil membawa jawaban untuk pengguna. */
+class Rejected<Data> extends Error {
+  constructor(readonly state: ActionState<Data>) {
+    super('Transaksi dibatalkan.')
   }
 }
 
@@ -74,7 +73,8 @@ export function defineAction<Schema extends z.ZodType, Data = undefined>(options
     }
     const result = await inTransaction(async () => {
       const result = await options.run(input.data, { session, origin, audit })
-      if (result.status === 'error') throw new Rejected(result)
+      const kept = result.status === 'ok' && !result.unchanged
+      if (!kept) throw new Rejected(result)
       if (!recorded) throw new Error('Tindakan ini tidak mencatat jejak audit.')
       return result
     })
@@ -104,7 +104,7 @@ function open<Data>(
     try {
       return await run(form)
     } catch (error) {
-      if (error instanceof Rejected) return error.state
+      if (error instanceof Rejected) return error.state as ActionState<Data>
       // redirect() dan notFound() bekerja dengan melempar, jadi harus diteruskan.
       unstable_rethrow(error)
       console.error('Tindakan gagal.', describeError(error))

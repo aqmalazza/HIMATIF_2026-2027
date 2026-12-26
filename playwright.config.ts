@@ -8,11 +8,17 @@ const port = 3100
 // Akun pemilik tabel sengaja tidak diberikan, karena situs tidak boleh membutuhkannya (AMN-12).
 const { DATABASE_URL, AUTH_SECRET } = testDatabase('himatif_e2e')
 const baseURL = target ?? `http://127.0.0.1:${port}`
+const chrome = { ...devices['Desktop Chrome'] }
+
+/** Ketua menyiapkan akunnya dulu, lalu uji lain memakai sesinya. */
+const dashboard = [
+  { name: 'ketua', testMatch: 'ketua.setup.ts' },
+  { name: 'dashboard', dependencies: ['ketua'] },
+].map((project) => ({ ...project, testDir: 'tests/e2e/dashboard', testIgnore: [], use: chrome }))
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  // Uji dashboard mengisi dan mengosongkan databasenya, jadi tidak pernah ke situs yang dirilis.
-  testIgnore: target ? 'dashboard/**' : undefined,
+  testIgnore: 'dashboard/**',
   globalSetup: target ? undefined : './tests/e2e/dashboard/siapkan.ts',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
@@ -22,9 +28,12 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: { baseURL, ignoreHTTPSErrors: Boolean(target) },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    // CSP produksi memaksa HTTPS di Safari, jadi WebKit hanya diuji lewat Nginx.
-    ...(target ? [{ name: 'webkit', use: { ...devices['Desktop Safari'] } }] : []),
+    { name: 'chromium', use: chrome },
+    ...(target
+      ? // CSP produksi memaksa HTTPS di Safari, jadi WebKit hanya diuji lewat Nginx.
+        [{ name: 'webkit', use: { ...devices['Desktop Safari'] } }]
+      : // Uji dashboard mengisi dan mengosongkan databasenya, jadi tidak pernah ke situs yang dirilis.
+        dashboard),
   ],
   webServer: target
     ? undefined

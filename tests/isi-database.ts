@@ -1,7 +1,9 @@
 import { Client } from 'pg'
 import { createAccount } from '@/server/auth/account'
 import { ADMIN_ROLE_ID } from '@/server/auth/permissions'
+import { db } from '@/server/db'
 import { migrate } from '@/server/db/migrate'
+import { rolePermissions, roles } from '@/server/db/schema'
 
 // Dipakai uji database (Vitest) dan uji dashboard di peramban (Playwright).
 
@@ -36,24 +38,18 @@ type Options = { mustChangePassword?: boolean }
 /** Akun contoh. Tanpa `permissions`, akunnya memegang peran Admin. */
 export async function addAccount(email: string, permissions?: string[], options?: Options) {
   const name = `[CONTOH] ${email.split('@')[0]}`
-  const roleId = permissions ? await addRole(email, permissions) : ADMIN_ROLE_ID
+  const roleId = permissions ? await addRole(`Peran ${email}`, permissions) : ADMIN_ROLE_ID
   const id = await createAccount({ name, email, password: PASSWORD, roleId, ...options })
-  return { id, name, email }
+  return { id, name, email, roleId }
 }
 
-/** Situs belum bisa menambah peran sampai Tahap 2, jadi peran contoh dibuat pemilik tabel. */
-const addRole = (name: string, permissions: string[]) =>
-  asOwner(async (client) => {
-    const { rows } = await client.query<{ id: string }>(
-      'INSERT INTO roles (name) VALUES ($1) RETURNING id',
-      [`Peran ${name}`],
-    )
-    const { id } = rows[0]!
-    for (const permission of permissions) {
-      await client.query('INSERT INTO role_permissions VALUES ($1, $2, $3)', [
-        id,
-        ...permission.split('.'),
-      ])
-    }
-    return id
-  })
+/** Peran contoh dengan hak tertentu. */
+export async function addRole(name: string, permissions: string[]) {
+  const [role] = await db.insert(roles).values({ name }).returning({ id: roles.id })
+  const roleId = role!.id
+  for (const name of permissions) {
+    const [feature, permission] = name.split('.') as [string, string]
+    await db.insert(rolePermissions).values({ roleId, feature, permission })
+  }
+  return roleId
+}

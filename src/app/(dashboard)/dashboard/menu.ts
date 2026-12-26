@@ -5,9 +5,15 @@ import type { CurrentSession } from '@/server/auth/session'
 type Page = MenuLink & { access: Access }
 
 /** Semua halaman di menu. Fitur yang selesai ditambahkan satu baris di sini (STR-03). */
-export const menu: { label?: string; pages: Page[] }[] = [
+const menu: { label?: string; pages: Page[] }[] = [
   { pages: [{ href: '/dashboard', label: 'Ringkasan', icon: 'overview', access: 'signed-in' }] },
+  {
+    label: 'Kelola',
+    pages: [{ href: '/dashboard/peran', label: 'Peran', icon: 'roles', access: 'admin' }],
+  },
 ]
+
+export const menuPages = menu.flatMap(({ pages }) => pages)
 
 /** Hanya halaman yang boleh dibuka pemegang perannya (DSB-01). */
 export const menuFor = (session: Pick<CurrentSession, 'role' | 'permissions'>): MenuGroup[] =>

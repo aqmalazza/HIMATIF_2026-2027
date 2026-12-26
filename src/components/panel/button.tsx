@@ -3,7 +3,8 @@ import type { ComponentProps } from 'react'
 import css from './button.module.css'
 import { classes } from './classes'
 
-type Look = { look?: 'utama' | 'garis' | 'teks' }
+/** Satu tombol `utama` per form. `bahaya` untuk yang mengurangi atau menghapus sesuatu. */
+type Look = { look?: 'utama' | 'garis' | 'bahaya' | 'teks' }
 
 export function Button({
   look = 'garis',

@@ -1,4 +1,13 @@
-import { collectErrors, expect, field, leaveIdle, PASSWORD, signIn, test } from './bantuan'
+import {
+  collectErrors,
+  expect,
+  field,
+  leaveIdle,
+  NEW_PASSWORD,
+  PASSWORD,
+  signIn,
+  test,
+} from './bantuan'
 
 test('AMN-10 tanpa masuk, semua alamat dashboard diarahkan ke halaman login', async ({ page }) => {
   for (const path of ['/dashboard', '/dashboard/akun', '/dashboard/mulai', '/dashboard/apa-saja']) {
@@ -76,13 +85,13 @@ test('MSK-08 sesi habis saat form terisi: tulisannya tetap ada', async ({ page, 
   await page.goto('/asup?ke=/dashboard/akun')
   await signIn(page, account.email)
   const next = field(page, 'Kata sandi baru')
-  await next.fill('payung hijau mengejar kereta')
+  await next.fill(NEW_PASSWORD)
   await field(page, 'Kata sandi sekarang').fill(PASSWORD)
   await leaveIdle(account.id)
   await page.getByRole('button', { name: 'Ganti kata sandi' }).click()
   await expect(page.getByText('Sesi Anda sudah berakhir.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Masuk di tab baru' })).toBeVisible()
-  await expect(next).toHaveValue('payung hijau mengejar kereta')
+  await expect(next).toHaveValue(NEW_PASSWORD)
   await expect(page).toHaveURL('/dashboard/akun')
 })
 

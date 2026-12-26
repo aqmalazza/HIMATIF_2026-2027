@@ -1,0 +1,32 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-teks-lembut);
+  font-weight: 400;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border: 1px solid var(--color-titik);
+    border-radius: 50%;
+    background: var(--color-titik);
+  }
+
+  &[data-nada='diam']::before {
+    border-color: var(--color-teks-lembut);
+    background: none;
+  }
+
+  &[data-nada='perhatian'] {
+    color: var(--color-galat);
+
+    &::before {
+      border-color: currentColor;
+      background: currentColor;
+    }
+  }
+}

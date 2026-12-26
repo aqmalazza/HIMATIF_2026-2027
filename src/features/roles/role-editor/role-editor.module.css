@@ -1,0 +1,101 @@
+.susunan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.lembar {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.contoh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  & > span {
+    margin-right: 0.35rem;
+    color: var(--color-teks-lembut);
+    font-size: 0.875rem;
+  }
+
+  & > button {
+    min-height: 2rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-teks);
+    }
+  }
+}
+
+.nama {
+  display: grid;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+/* Kabarnya di samping tombol, supaya terlihat tanpa menggulir. */
+.simpan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+
+  & > p {
+    min-height: 0;
+    margin: 0;
+  }
+}
+
+.sisi {
+  display: grid;
+  gap: 1rem;
+}
+
+.menu {
+  display: grid;
+  gap: 0.65rem;
+
+  & > li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  & > li[data-nanti] {
+    justify-content: space-between;
+    color: var(--color-teks-lembut);
+  }
+
+  & small {
+    font-size: 0.8125rem;
+  }
+}
+
+.pemakai {
+  display: grid;
+  gap: 0.4rem;
+
+  & > li[data-diam] {
+    color: var(--color-teks-lembut);
+  }
+}
+
+@media (width >= 48rem) {
+  .nama {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+}
+
+@media (width >= 75rem) {
+  .susunan {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+  }
+}

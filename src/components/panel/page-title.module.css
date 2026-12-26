@@ -1,16 +1,29 @@
 .judul {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   padding-block: 1.5rem 1.25rem;
 
-  & > h1 {
+  & h1 {
     font-size: 1.5rem;
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.3;
+  }
+}
+
+.kembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0 0.35rem -0.25rem;
+  color: var(--color-teks-lembut);
+  font-size: 0.875rem;
+
+  &:hover {
+    color: var(--color-teks);
   }
 }
 

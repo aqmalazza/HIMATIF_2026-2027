@@ -24,9 +24,6 @@
 
   & > div:last-child {
     padding: 1.1rem 1.25rem 1.25rem;
-    border: 1px solid var(--color-garis);
-    border-radius: 0.75rem;
-    background: var(--color-bidang);
   }
 }
 

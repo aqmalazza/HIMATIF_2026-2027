@@ -9,6 +9,7 @@ Posisi sekarang: Tahap 2 (ringkasan, peran, dan jejak audit) sedang dikerjakan. 
 | Bagian | Hasilnya |
 | --- | --- |
 | Tampilan baru | Menu di sisi kiri, ukuran untuk alat kerja, dan teks yang tidak penting dihapus (`ADM-12`). Butiran di login dan dashboard lebih tipis (`ADM-13`) |
+| Peran | Tambah, ubah, salin, dan hapus peran di `/dashboard/peran`, dengan satu baris centang per fitur, lima contoh siap pakai, dan pratinjau menu |
 
 ## Wajib sebelum dirilis ke server
 

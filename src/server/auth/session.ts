@@ -3,11 +3,12 @@ import { cookies, headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { cache } from 'react'
 import { db } from '../db'
-import { rolePermissions, roles, sessions, users } from '../db/schema'
+import { roles, sessions, users } from '../db/schema'
 import { SESSION_COOKIE } from './cookie-name'
 import { auth, isUsable } from './library'
 import { can, type Access } from './permissions'
 import { returnPath } from './return-path'
+import { permissionNames } from './role-permissions'
 
 export type CurrentSession = {
   id: string
@@ -43,9 +44,7 @@ export const currentSession = cache(async (): Promise<CurrentSession | null> => 
       },
       role: { id: roles.id, name: roles.name, isAdmin: roles.isAdmin },
       mustChangePassword: users.mustChangePassword,
-      permissions: sql<string[]>`ARRAY(
-        SELECT ${rolePermissions.feature} || '.' || ${rolePermissions.permission}
-        FROM ${rolePermissions} WHERE ${rolePermissions.roleId} = ${roles.id})`,
+      permissions: permissionNames,
       usable: sql<boolean>`${isUsable} AND ${sessions.lastSeenAt} > now() - interval '1 hour'`,
       seenLately: sql<boolean>`${sessions.lastSeenAt} > now() - interval '1 minute'`,
     })

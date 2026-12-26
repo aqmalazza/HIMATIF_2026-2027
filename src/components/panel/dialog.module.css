@@ -1,5 +1,9 @@
 .dialog {
-  width: min(38rem, calc(100vw - 1.5rem));
+  --penuh: calc(100vw - 1.5rem);
+
+  width: fit-content;
+  min-width: min(29.5rem, var(--penuh));
+  max-width: min(38rem, var(--penuh));
   max-height: calc(100dvh - 1.5rem);
   margin: auto;
   padding: 1.25rem;
