@@ -7,14 +7,14 @@ const month = (page: Page) => page.locator('.kalender-kepala > p')
 test('LP-06 hari, minggu, dan bulan di kalender berganti sendiri tepat tengah malam WIB', async ({
   page,
 }) => {
-  await page.clock.install({ time: new Date('2027-01-31T23:59:50+07:00') })
+  await page.clock.install({ time: new Date('2027-01-31T23:50:00+07:00') })
   await openPage(page)
-  await page.clock.runFor(1500)
+  await page.clock.pauseAt(new Date('2027-01-31T23:59:59+07:00'))
   await expect(today(page)).toHaveAttribute('datetime', '2027-01-31')
   await expect(month(page)).toHaveText('Januari 2027')
   await expect(page.locator('.hari-ini')).toContainText('Minggu ke-4')
 
-  await page.clock.runFor(12_000)
+  await page.clock.runFor(1500)
   await expect(today(page)).toHaveAttribute('datetime', '2027-02-01')
   await expect(month(page)).toHaveText('Februari 2027')
   await expect(page.locator('.hari-ini')).toContainText('Senin')
