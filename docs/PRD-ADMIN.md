@@ -2,9 +2,9 @@
 
 Syarat untuk halaman login sampai fitur admin. Untuk pekerjaan ini, dokumen ini didahulukan jika berbeda dengan `docs/PRD.md`.
 
-**Status: rencana lengkap, menunggu persetujuan pemilik produk.** Belum ada kode yang ditulis. Kode dimulai setelah pemilik produk menulis "Setuju".
+**Status: disetujui pemilik produk pada 26 Desember 2026.** Tahap 1 sedang dikerjakan. Kemajuannya ada di `docs/PROGRESS-ADMIN.md`.
 
-Untuk memberi persetujuan, cukup baca bagian 1 dan 2. Bagian 3 dan seterusnya adalah rincian untuk yang mengerjakan.
+Bagian 1 dan 2 berisi ringkasan dan keputusan. Bagian 3 dan seterusnya adalah rincian untuk yang mengerjakan.
 
 ## 1. Ringkasan
 
@@ -12,7 +12,7 @@ Untuk memberi persetujuan, cukup baca bagian 1 dan 2. Bagian 3 dan seterusnya ad
 | --- | --- | --- |
 | Halaman login | `MSK` | 1 |
 | Peran Admin untuk Ketua, dan peran lain yang dibuat Admin | `PRN` | 1 dan 2 |
-| Dashboard Neumorphism | `DSB`, `TMP` | 1 dan 2 |
+| Dashboard yang gayanya mengikuti landing page | `DSB`, `TMP` | 1 dan 2 |
 | Jejak audit | `AUD` | Mencatat sejak 1, halamannya di 2 |
 | Berita | `BRT` | 3 |
 | Program kerja | `PRK` | 3 |
@@ -39,19 +39,17 @@ Contoh tampilannya bisa dibuka langsung di peramban: `docs/contoh/login.html` da
 | ADM-02 | Saklar section Karya | Bisa dinyalakan dan dimatikan oleh admin atau ketua himpunan | 26 Des 2026 |
 | ADM-03 | Landing page | Tidak diubah dalam pekerjaan ini | 26 Des 2026 |
 | ADM-04 | Cara kerja | Di folder lokal utama, branch `dashboard`. Commit bertahap, langsung push, lalu gabung ke `main` jika sudah aman | 26 Des 2026 |
-| ADM-05 | Halaman login | Susunannya seperti handhold.io/login, gayanya mengikuti landing page. Kartu kanan berisi siluet jalur bus dan log debugging yang bergerak | 26 Des 2026 |
+| ADM-05 | Halaman login | Susunannya seperti handhold.io/login, gayanya mengikuti landing page. Kartu kanan berisi siluet jalur bus dan log debugging yang bergerak, dan temanya selalu kebalikan halaman: terang di tema gelap, gelap di tema cerah | 26 Des 2026 |
 | ADM-06 | Peran bawaan | Hanya Admin, dipakai oleh Ketua HIMATIF, dan memiliki semua fitur | 26 Des 2026 |
 | ADM-07 | Peran lain | Hanya Admin yang bisa menambah peran dan memilih fiturnya | 26 Des 2026 |
-| ADM-08 | Tema dashboard | Neumorphism yang selaras dengan landing page | 26 Des 2026 |
+| ADM-08 | Gaya dashboard | Mengikuti landing page dan rujukannya, trionn.com. Contoh Neumorphism sudah dilihat dan ditolak | 26 Des 2026 |
 | ADM-09 | Fitur | Berita, program kerja, notulensi, database, inventaris, anggota, kalender kegiatan, dan jejak audit | 26 Des 2026 |
 | ADM-10 | Mutu | Fitur lengkap sesuai praktik terbaik, struktur modular, dokumentasi lengkap | 26 Des 2026 |
 | ADM-11 | Google | HIMATIF muncul paling atas saat dicari. Batasnya ada di bagian 10 | 26 Des 2026 |
 
-### Ikut disetujui jika pemilik produk menulis "Setuju"
+### Usulan yang disetujui pada 26 Desember 2026
 
-Ini hal yang tidak boleh diputuskan sendiri oleh yang mengerjakan. Setiap baris bisa ditolak satu per satu, misalnya "Setuju, kecuali S-05".
-
-| Kode | Hal | Usulan | Alasan |
+| Kode | Hal | Keputusan | Alasan |
 | --- | --- | --- | --- |
 | S-01 | Alat penghubung database | Drizzle, bukan Prisma seperti di `docs/PRD.md` | Prisma 8 baru terbit 22 Desember 2026 dan belum didukung pustaka login. Prisma 7 mengunduh program tambahan saat dipasang, padahal itu sengaja dimatikan di server kita |
 | S-02 | Pustaka baru | Sembilan untuk situs dan dua untuk pengembang, daftarnya di bagian 8 | Login, database, dan editor berita terlalu berisiko jika dibuat dari nol |
@@ -102,7 +100,7 @@ Peran dan database sengaja tidak bisa dibagikan. Orang yang bisa membuat akun at
 ### Login (`MSK`)
 
 - `MSK-01` Form di kiri, kartu di kanan. Di HP, kartu menjadi pita pendek di atas form.
-- `MSK-02` Kartu kanan menggambar jalur chip dari logo HIMATIF. Denyut data berjalan di jalurnya, log debugging berjalan di bawahnya, dan lampunya menyala menjadi logo asli saat berhasil masuk. Lognya tidak pernah memuat isi yang diketik.
+- `MSK-02` Kartu kanan selalu memakai tema kebalikan halaman. Kartu itu menggambar jalur chip dari logo HIMATIF. Denyut data berjalan di jalurnya, log debugging berjalan di bawahnya, dan lampunya menyala menjadi logo asli saat berhasil masuk. Lognya tidak pernah memuat isi yang diketik.
 - `MSK-03` Masuk dengan email dan kata sandi. Tidak ada pendaftaran umum.
 - `MSK-04` Kata sandi paling sedikit 15 karakter dan boleh berupa kalimat. Tidak ada syarat huruf besar atau simbol, dan tidak ada kewajiban ganti berkala. Kata sandi yang umum ditolak. Menempel dari pengelola kata sandi diizinkan.
 - `MSK-05` Pesan gagal selalu sama, jadi orang luar tidak bisa menebak email yang terdaftar.
@@ -120,7 +118,7 @@ Selesai jika: orang tanpa akun tidak bisa membuka satu pun halaman dashboard, ka
 - `DSB-01` Menu hanya menampilkan fitur yang boleh dibuka. Alamat yang diketik langsung tetap diperiksa di server.
 - `DSB-02` **Menunggu Anda**: berita yang perlu ditinjau, tugas rapat dan langkah program yang lewat tenggat, barang yang belum kembali, dan notulensi yang belum final. Setiap baris punya satu tombol tindakan.
 - `DSB-03` Empat angka utama: program berjalan, kegiatan 30 hari ke depan, anggota aktif, dan barang dipinjam.
-- `DSB-04` Kalender bulan ini dan dua kegiatan terdekat.
+- `DSB-04` Kegiatan terdekat, dan agenda dua minggu ke depan dalam satu baris.
 - `DSB-05` Kemajuan setiap program kerja, dihitung dari langkah yang selesai.
 - `DSB-06` Jejak terakhir dan keadaan cadangan terakhir.
 - `DSB-07` Pencarian semua fitur dengan `Ctrl K`. Hasilnya mengikuti hak peran.
@@ -280,22 +278,27 @@ Data asli tidak pernah masuk ke repositori, uji, tangkapan layar, atau laporan. 
 
 ## 6. Tampilan
 
+Acuannya landing page dan [trionn.com](https://trionn.com/), rujukan pemilik produk saat landing page dibuat.
+
 - `TMP-01` Warna, huruf Plus Jakarta Sans, butiran, dan cahaya mengikuti landing page. Tema bawaannya gelap, dan pilihannya sama dengan landing page.
-- `TMP-02` Neumorphism: permukaan sewarna dengan latarnya dan dibentuk dua bayangan, dengan cahaya dari kiri atas. Yang menonjol adalah panel dan tombol. Yang cekung adalah isian dan pilihan aktif.
-- `TMP-03` Bayangan lembut saja sulit dilihat sebagian orang. Karena itu setiap isian punya garis tepi dengan kontras paling sedikit 3:1, teks paling sedikit 4,5:1, dan status selalu memakai kata atau ikon, tidak hanya warna.
-- `TMP-04` Menu kiri memakai garis bercabang seperti jalur di logo. Cabang halaman yang aktif menyala.
-- `TMP-05` Di layar kecil, menu pindah ke bawah dan tabel menjadi daftar kartu. Lebar terkecil yang didukung 360 piksel.
-- `TMP-06` Setiap halaman punya keadaan kosong, memuat, dan gagal, masing-masing dengan langkah berikutnya.
-- `TMP-07` Gerak paling lama setengah detik dan mati jika pengguna meminta sedikit gerak.
-- `TMP-08` Semua fungsi bisa dipakai dengan keyboard, dan fokusnya terlihat.
+- `TMP-02` Susunannya terbuka: judul dan angka besar, garis setipis rambut dengan tanda "+" di pertemuannya, dan ruang kosong. Tidak ada bayangan lembut, dan tidak setiap hal dibungkus kotak.
+- `TMP-03` Hal terpenting di satu layar boleh memakai bidang yang temanya kebalikan halaman, seperti kartu login. Contohnya Menunggu Anda di Ringkasan. Paling banyak satu bidang per layar.
+- `TMP-04` Menu berada di atas dengan susunan header landing page, dan halaman yang sedang dibuka ditandai satu titik. Di layar kecil menunya menjadi panel.
+- `TMP-05` Data yang punya sampul memakai sampul landing page. Kemajuan digambar di garis pemisahnya, jadi tidak ada batang tambahan.
+- `TMP-06` Setiap isian punya garis tepi dengan kontras paling sedikit 3:1, teks paling sedikit 4,5:1, dan status selalu memakai kata, tidak hanya warna.
+- `TMP-07` Lebar terkecil yang didukung 360 piksel. Tabel menjadi daftar di layar kecil.
+- `TMP-08` Setiap halaman punya keadaan kosong, memuat, dan gagal, masing-masing dengan langkah berikutnya.
+- `TMP-09` Gerak tidak pernah menunda pekerjaan: isinya bisa dipakai sejak tampil. Semua gerak mati jika pengguna meminta sedikit gerak.
+- `TMP-10` Semua fungsi bisa dipakai dengan keyboard, dan fokusnya terlihat.
 
 | Teks | Ukuran | Tebal |
 | --- | --- | --- |
-| Judul halaman | 1,75 sampai 2,35 rem | 500 |
-| Angka utama | 2,75 rem | 500 |
-| Judul panel | 1,19 rem | 500 |
+| Judul halaman | 2,75 sampai 7 rem, mengikuti lebar layar | 500 |
+| Angka utama | 3,75 sampai 8 rem, mengikuti lebar layar | 400 |
+| Judul bagian | 1,5 sampai 2,25 rem | 500 |
+| Judul baris | 1,19 sampai 2 rem | 500 |
 | Isi | 1 rem | 400 |
-| Keterangan | 0,875 rem | 400 |
+| Keterangan | 0,94 sampai 0,97 rem | 400 |
 | Paling kecil | 0,8125 rem | 400 |
 
 ## 7. Pengaman
@@ -361,7 +364,7 @@ src/features/
     actions.ts         mengubah data lewat satu pintu
     components/        tampilan dan CSS fitur itu
 src/components/
-  panel/               tombol, isian, tabel, dialog, dan panel Neumorphism
+  panel/               tombol, isian, tabel, dialog, dan judul halaman
 src/server/
   db/                  sambungan, tabel, dan berkas SQL bernomor
   auth/                sesi dan pemeriksaan hak
@@ -418,7 +421,7 @@ Setiap tahap berakhir dengan laporan. Tahap berikutnya dimulai setelah pemilik p
 | `feat(akun): tambah kode dua langkah (MSK-07)` | Aplikasi autentikator dan kode pemulihan |
 | `feat(akun): tambah perintah akun pertama dan pemulihan (MSK-11)` | Dijalankan manusia |
 | `feat(akun): tambah tampilan login (MSK-01)` | Form dan kartu jalur bus |
-| `feat(dashboard): tambah komponen Neumorphism (TMP-02)` | Tombol, isian, panel, dialog, dan tabel |
+| `feat(dashboard): tambah komponen dasar dashboard (TMP-02)` | Tombol, isian, judul, daftar, dan dialog |
 | `feat(dashboard): tambah kerangka dan halaman akun (DSB-01)` | Menu, header, tema, dan Akun saya |
 | `test(akun): uji login, hak akses, dan sesi habis (AMN-11)` | Termasuk percobaan yang harus gagal |
 | `docs(admin): tulis panduan login dan struktur dashboard (STR-04)` | Tiga dokumen mulai diisi |
@@ -505,7 +508,6 @@ Selesai jika: cadangan yang dibuat di satu tempat berhasil dipulihkan di tempat 
 
 | Kapan | Yang dibutuhkan |
 | --- | --- |
-| Sebelum Tahap 1 | Jawaban "Setuju", atau baris di bagian 2 yang ingin diubah |
 | Akhir Tahap 1 | Membuat akun Admin sendiri lewat perintah yang disiapkan. Email dan kata sandinya tidak perlu dikirim di chat |
 | Tahap 4 | Daftar anggota dan barang diimpor sendiri dari dashboard, tidak lewat chat atau repositori |
 | Sebelum rilis | RAM dan ruang disk server dari pengelola kampus, serta tempat menyimpan salinan cadangan di luar server |
@@ -518,7 +520,7 @@ Dibaca pada 26 Desember 2026.
 - Susunan halaman login: [handhold.io](https://handhold.io/login)
 - Kata sandi dan sesi: [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b/authenticators), OWASP [Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) dan [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 - Unggahan dan pencatatan: OWASP [File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) dan [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
-- Neumorphism yang tetap terbaca: [Axess Lab](https://axesslab.com/neumorphism/), [LogRocket](https://blog.logrocket.com/ux-design/neumorphism-ui-design), dan [WCAG 2.2 tentang kontras selain teks](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- Gaya dashboard: [trionn.com](https://trionn.com/) dan [WCAG 2.2 tentang kontras selain teks](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 - Database: [status rilis Prisma](https://www.prisma.io/docs/orm/release-status), [migrasi Drizzle](https://orm.drizzle.team/docs/migrations), dan [hak akses PostgreSQL 18](https://www.postgresql.org/docs/18/ddl-priv.html)
 - Login: [Better Auth](https://better-auth.com/docs/reference/options)
 - Google: [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [nama situs](https://developers.google.com/search/docs/appearance/site-names), dan [tidak ada jaminan peringkat](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)

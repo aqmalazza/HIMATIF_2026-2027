@@ -7,10 +7,10 @@ Ditulis 26 Desember 2026 pada `main` commit `2a6a9b8`. Cara kerja kodenya ada di
 ## 1. Baca ini dulu
 
 1. Landing page selesai secara kode dan sudah ada di `main`. Data asli dan rilis masih menunggu.
-2. Belum ada satu baris pun kode login, admin, atau database.
+2. Kode login, admin, dan database mulai ditulis di branch `dashboard` pada 26 Desember 2026. Kemajuannya ada di `docs/PROGRESS-ADMIN.md`.
 3. Pada 26 Desember 2026, pemilik produk memutuskan ada sesi kerja terpisah yang fokus dari halaman login sampai fitur-fitur admin. Pekerjaan landing page tetap di sesi lama.
 4. `AGENTS.md` mengizinkan login, admin, dan database hanya di branch `dashboard`. Larangan di `docs/PRD.md` tetap berlaku untuk pekerjaan landing page.
-5. Syarat admin ditulis di `docs/PRD-ADMIN.md`. Rencana lengkapnya sudah ada dan menunggu persetujuan pemilik produk. Rencana lama di "tab Arsip" (PRD bagian 1) tidak boleh dibaca atau dikerjakan AI, kecuali pemilik produk sendiri yang membagikannya.
+5. Syarat admin ditulis di `docs/PRD-ADMIN.md`. Rencana lengkapnya disetujui pemilik produk pada 26 Desember 2026. Rencana lama di "tab Arsip" (PRD bagian 1) tidak boleh dibaca atau dikerjakan AI, kecuali pemilik produk sendiri yang membagikannya.
 
 Urutan membaca: `AGENTS.md`, dokumen ini, `docs/DOKUMENTASI.md`, `docs/PROGRESS.md`, lalu PRD bagian 5 dan 6.
 
@@ -153,12 +153,12 @@ Tanda selesai untuk setiap langkah: format, lint, tipe, uji unit, build, dan uji
 | --- | --- | --- |
 | A-01 | Bolehkah isi tab Arsip dipakai? | Tidak dibutuhkan lagi. Pemilik produk menulis daftar fitur baru (`ADM-05` sampai `ADM-11`) |
 | A-02 | Siapa saja yang bisa masuk, dan apa beda haknya? | Admin untuk Ketua, peran lain dibuat Admin (`ADM-06`, `ADM-07`) |
-| A-03 | Masuk dengan apa? | Diusulkan email dan kata sandi, ditambah kode dua langkah (`MSK-03`, `S-04`) |
-| A-04 | Siapa yang membuat akun, dan bagaimana jika lupa kata sandi? | Diusulkan lewat Admin (`PRN-06`, `S-08`) |
-| A-05 | Fitur mana yang paling dulu? | Login lebih dulu. Urutan lainnya diusulkan di PRD bagian 11 |
+| A-03 | Masuk dengan apa? | Email dan kata sandi, ditambah kode dua langkah (`MSK-03`, `S-04`) |
+| A-04 | Siapa yang membuat akun, dan bagaimana jika lupa kata sandi? | Admin, atau lewat perintah di server untuk akun Admin sendiri (`PRN-06`, `S-08`) |
+| A-05 | Fitur mana yang paling dulu? | Login lebih dulu. Urutan lainnya di PRD bagian 11 |
 | A-06 | Apakah aspirasi, bank materi, surat, dan peluang ikut? | Tidak ada di daftar pemilik produk, jadi tidak dikerjakan |
-| A-07 | Data mahasiswa apa yang boleh disimpan? | Diusulkan di `S-05` dan PRD bagian 5 |
-| A-08 | Alamat halaman login dan dashboard | `/asup`. Dashboard diusulkan di `/dashboard` |
+| A-07 | Data mahasiswa apa yang boleh disimpan? | Daftarnya di `S-05` dan PRD bagian 5 |
+| A-08 | Alamat halaman login dan dashboard | `/asup`, dan dashboard di `/dashboard` |
 | A-09 | Server kampus | SSH dan Docker tersedia |
 | A-10 | Apakah landing page dinyatakan selesai? | Belum dinyatakan. Pekerjaannya berjalan di sesi lain, berdampingan |
 
@@ -169,4 +169,4 @@ Tanda selesai untuk setiap langkah: format, lint, tipe, uji unit, build, dan uji
 - [x] Branch `dashboard` sudah siap
 - [x] `git config core.hooksPath` menjawab `.githooks`
 - [x] `npm test` dan `npm run build` lulus di branch `dashboard`
-- [ ] Pemilik produk menulis "Setuju" untuk `docs/PRD-ADMIN.md` bagian 2, termasuk perubahan pengaman
+- [x] Pemilik produk menulis "Setuju" untuk `docs/PRD-ADMIN.md` bagian 2, termasuk perubahan pengaman

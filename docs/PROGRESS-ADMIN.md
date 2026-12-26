@@ -2,14 +2,14 @@
 
 Syaratnya ada di `docs/PRD-ADMIN.md`. Kemajuan landing page tetap di `docs/PROGRESS.md`.
 
-Posisi sekarang: rencana lengkap sudah ditulis dan menunggu persetujuan. Belum ada kode login, dashboard, atau database.
+Posisi sekarang: rencana disetujui pada 26 Desember 2026, dan Tahap 1 (fondasi dan login) sedang dikerjakan.
 
 ## Selesai
 
 - Branch `dashboard` dibuat dari `main` pada 26 Desember 2026, dan GitHub memeriksa setiap push ke sana.
 - `AGENTS.md` mengizinkan pekerjaan dashboard hanya di branch `dashboard`.
 - Daftar fitur dari pemilik produk ditulis menjadi rencana: hak akses, data, tampilan, pengaman, pustaka, lima tahap, dan daftar commit.
-- Contoh tampilan login dan dashboard dibuat di `docs/contoh/`. Halaman yang dicontohkan: login, Ringkasan, Berita, dan Notulensi. Dilihat di layar 390 sampai 1920 piksel dan di kedua tema, tetapi belum setiap halaman di setiap ukuran.
+- Contoh tampilan dibuat di `docs/contoh/`: login, Ringkasan, Berita, Kalender, dan Notulensi. Versi pertama dashboard memakai Neumorphism dan ditolak. Versi kedua mengikuti landing page dan trionn.com. Dilihat di layar 390, 1310, dan 1920 piksel, tetapi belum setiap halaman di setiap ukuran dan tema.
 - Pustaka yang diusulkan diperiksa di luar proyek. Belum ada yang dipasang.
 
 ## Diperiksa lagi di awal Tahap 1
@@ -22,5 +22,5 @@ Ketiganya belum terbukti di proyek ini. Jika hasilnya berbeda, rencananya disesu
 
 ## Menunggu pemilik produk
 
-- Jawaban "Setuju" untuk `docs/PRD-ADMIN.md` bagian 2, atau baris yang ingin diubah.
+- Tanggapan untuk contoh dashboard versi kedua.
 - Pendaftaran alamat `himatif.uninus.ac.id` ke pihak kampus.
