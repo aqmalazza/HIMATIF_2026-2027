@@ -1,0 +1,23 @@
+.baris {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--color-garis);
+
+  .daftar > &:last-child {
+    border-bottom: 1px solid var(--color-garis);
+  }
+
+  & h3 {
+    font-size: 1.1875rem;
+    letter-spacing: -0.02em;
+  }
+
+  & p {
+    margin-top: 0.2rem;
+    color: var(--color-teks-lembut);
+    font-size: 0.96875rem;
+  }
+}

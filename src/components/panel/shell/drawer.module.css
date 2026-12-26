@@ -1,0 +1,63 @@
+.tempat {
+  margin-left: 0.5rem;
+}
+
+.laci {
+  inset: 0.5rem 0.5rem 0.5rem auto;
+  width: min(26rem, calc(100vw - 1rem));
+  max-width: none;
+  height: auto;
+  max-height: none;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgb(4 6 16 / 55%);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Bidang dalamnya memenuhi panel, jadi klik di luar panel berarti klik di latarnya. */
+  & > div {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    justify-items: start;
+    min-height: 100%;
+    padding: 1.1rem 1.5rem;
+  }
+
+  & > div > button {
+    justify-self: end;
+  }
+
+  & nav {
+    align-self: center;
+    padding-block: 1.5rem;
+  }
+
+  & p {
+    margin-bottom: 0.75rem;
+    color: var(--color-teks-lembut);
+  }
+
+  & p + ul {
+    width: 100%;
+  }
+}
+
+@media (width >= 76rem) {
+  .tempat {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .laci[open] {
+    animation: masuk 0.5s var(--halus);
+  }
+}
+
+@keyframes masuk {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}

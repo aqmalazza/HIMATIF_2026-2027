@@ -1,0 +1,9 @@
+.form {
+  max-width: 27rem;
+}
+
+.isian {
+  display: grid;
+  gap: 1.4rem;
+  margin-bottom: 1.5rem;
+}

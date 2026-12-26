@@ -1,0 +1,49 @@
+.judul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem 3rem;
+  padding-block: clamp(1.5rem, 5svh, 3.75rem) clamp(1.75rem, 5svh, 3.25rem);
+
+  & > h1 {
+    /* Judulnya naik dari balik garis dasar, dan ekor huruf g atau y tidak ikut terpotong. */
+    margin-bottom: -0.12em;
+    padding-bottom: 0.12em;
+    overflow: hidden;
+    font-size: clamp(2.75rem, 6.2 * var(--lebar), 7rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  & > h1 > span {
+    display: inline-block;
+  }
+}
+
+.sisi {
+  color: var(--color-teks-lembut);
+  line-height: 1.55;
+  text-align: right;
+}
+
+@media (width < 56rem) {
+  .judul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sisi {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .judul > h1 > span {
+    animation: naik 0.9s var(--halus) backwards;
+  }
+}
+
+@keyframes naik {
+  from {
+    transform: translateY(105%);
+  }
+}

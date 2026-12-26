@@ -1,0 +1,25 @@
+.bagian {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5.5rem);
+  padding-block: clamp(2rem, 6svh, 3.5rem);
+  border-top: 1px solid var(--color-garis);
+
+  & h2 {
+    font-size: clamp(1.5rem, 2.1 * var(--lebar), 2.25rem);
+    letter-spacing: -0.035em;
+  }
+
+  & h2 + p {
+    max-width: 24rem;
+    margin-top: 0.75rem;
+    color: var(--color-teks-lembut);
+    text-wrap: pretty;
+  }
+}
+
+@media (width < 56rem) {
+  .bagian {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
