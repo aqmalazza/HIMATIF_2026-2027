@@ -311,10 +311,14 @@ test('gulir roda mouse dihaluskan dan berhenti di tempat yang benar', async ({ p
   await page.mouse.move(400, 300)
   await page.mouse.wheel(0, 400)
   // Satu putaran roda menempuh 0,85 kali jaraknya, sama dengan referensi.
-  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(340)
+  const position = () => page.evaluate(() => Math.round(scrollY))
+  await expect.poll(position).toBe(340)
   const places = await page.evaluate(() => (window as unknown as { places: number[] }).places)
   expect(places.length).toBeGreaterThan(3)
   expect(places.toSorted((a, b) => a - b)).toEqual(places)
+  // Browser tidak boleh menggeser halaman lagi setelah gulirnya berhenti.
+  await page.waitForTimeout(1000)
+  expect(await position()).toBe(340)
 })
 
 test('butiran latar dibuat kode, bukan berkas gambar', async ({ page }) => {
