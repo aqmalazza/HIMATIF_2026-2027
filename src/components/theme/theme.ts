@@ -1,10 +1,11 @@
 /**
  * Dijalankan sebelum halaman digambar supaya tema cerah tidak berkedip gelap dulu. Pilihannya
  * disimpan di browser pengunjung, bukan di cookie (SEC-08). Isinya sengaja tanpa tanda kutip dan
- * tanda kurung sudut, karena React mengubah tanda itu menjadi kode HTML.
+ * tanda kurung sudut, karena React mengubah tanda itu menjadi kode HTML. Bawaannya selalu gelap, apa
+ * pun setelan perangkatnya. Tema cerah hanya dipakai jika pengunjung memilihnya sendiri.
  */
 export const restoreTheme =
-  'try{if(localStorage.getItem(`tema`)===`cerah`)document.documentElement.dataset.tema=`cerah`}catch{}'
+  'try{if(localStorage.getItem(`tema-situs`)===`cerah`)document.documentElement.dataset.tema=`cerah`}catch{}'
 
 /** Menyamakan bilah alamat browser HP dengan warna latar halaman. */
 export function matchBrowserBar() {
@@ -23,7 +24,7 @@ function apply(light: boolean) {
 export function toggleTheme() {
   const light = document.documentElement.dataset.tema !== 'cerah'
   try {
-    localStorage.setItem('tema', light ? 'cerah' : 'malam')
+    localStorage.setItem('tema-situs', light ? 'cerah' : 'malam')
   } catch {
     // Penyimpanan browser dimatikan: tema tetap berganti, hanya tidak diingat.
   }
