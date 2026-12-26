@@ -27,7 +27,7 @@ export function animatePrograms() {
   gsap.matchMedia().add(TALL, () => {
     const bar = section.querySelector<HTMLElement>('.program-maju')!
     const number = section.querySelector('[data-nomor]')!
-    let [distance, width] = [0, 0]
+    let [distance, width, ready] = [0, 0, false]
     let places: number[] = []
 
     function measure() {
@@ -52,6 +52,11 @@ export function animatePrograms() {
       number.textContent = twoDigits(clamp(passed, 1, cards.length))
     }
 
+    /** Tautan di ujung jalur dibawa ke layar selama dipilih dengan tombol Tab. */
+    function showEnd(end: number) {
+      if (track!.querySelector(':focus-visible')) window.scrollTo({ top: end, behavior: 'instant' })
+    }
+
     measure()
     show(0)
     const slide = gsap.to(track, {
@@ -64,19 +69,20 @@ export function animatePrograms() {
         scrub: true,
         invalidateOnRefresh: true,
         onRefreshInit: measure,
-        onRefresh: ({ progress }) => show(progress),
+        onRefresh({ progress, end }) {
+          show(progress)
+          // Tautannya bisa saja sudah dipilih sebelum jalurnya siap digeser.
+          if (!ready) showEnd(end)
+          ready = true
+        },
         onUpdate: ({ progress }) => show(progress),
       },
     })
 
-    // Tautan di ujung jalur dibawa ke layar saat dipilih dengan tombol Tab.
-    const showEnd = ({ target }: FocusEvent) => {
-      if ((target as Element).matches(':focus-visible'))
-        window.scrollTo({ top: slide.scrollTrigger!.end, behavior: 'instant' })
-    }
-    track.addEventListener('focusin', showEnd)
+    const follow = () => showEnd(slide.scrollTrigger!.end)
+    track.addEventListener('focusin', follow)
     return () => {
-      track.removeEventListener('focusin', showEnd)
+      track.removeEventListener('focusin', follow)
       for (const { image, text } of cards) {
         image.style.removeProperty('--buka')
         text.style.removeProperty('opacity')
