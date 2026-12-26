@@ -27,7 +27,7 @@
     100% 0 / 320% 100% text;
 
   /* Kilau menyapu teks sekali, begitu kedua logo selesai dipasang. */
-  [data-panggung='hidup'] & {
+  [data-dibuka] & {
     animation: kilau 2.4s 2.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
   }
 }
@@ -61,10 +61,13 @@
   }
 }
 
-/* Teks diuraikan huruf demi huruf: lambang kode tampil sekejap, lalu huruf aslinya. */
+/*
+ * Begitu tirai pembuka terbuka, teks diuraikan huruf demi huruf: lambang kode tampil sekejap, lalu
+ * huruf aslinya. Sebelum itu teksnya sudah ada di balik tirai.
+ */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .huruf-hero {
-    --mulai: calc(var(--urutan) * 26ms + 0.35s);
+  [data-dibuka] .huruf-hero {
+    --mulai: calc(var(--urutan) * 26ms + 0.7s);
 
     animation: terurai 1ms var(--mulai) backwards;
 

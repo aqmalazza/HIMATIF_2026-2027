@@ -9,6 +9,7 @@ import { LogStream } from './hero/log-stream'
 import { LogoCanvas } from './logo-stage/logo-stage'
 import { Marquee } from './marquee/marquee'
 import { Motion } from './motion'
+import { Opening } from './opening/opening'
 import { Officers } from './officers'
 import { Posts } from './posts'
 import { Programs } from './programs'
@@ -22,6 +23,11 @@ export function LandingPage({ data }: { data: LandingData }) {
 
   return (
     <>
+      <Opening
+        logo={data.site.logo}
+        cabinetLogo={data.profile.cabinetLogo}
+        words={data.landing.opening}
+      />
       <Navbar
         title={data.profile.cabinetName ?? data.site.shortName}
         subtitle={data.site.headerName}

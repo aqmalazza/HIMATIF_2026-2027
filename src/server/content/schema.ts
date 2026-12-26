@@ -33,6 +33,7 @@ export const siteSchema = z.strictObject({
 })
 
 export const landingSchema = z.strictObject({
+  opening: z.array(text(2, 14)).length(3), // tiga kata di tirai pembuka
   heroSentence: text(10, 140),
   marquee: text(3, 30), // teks besar yang berjalan setelah section Tentang
   services: z

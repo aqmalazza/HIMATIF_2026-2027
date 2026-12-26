@@ -1,19 +1,7 @@
 /*
- * Panggung kedua logo. Atribut data-panggung di <html> diisi loading.ts: "muat" saat animasi
- * disiapkan, "tunggu" saat kartu grafis belum bisa dipakai, dan "hidup" saat animasinya tampil.
+ * Panggung kedua logo. Atribut data-panggung di <html> dipasang stage.ts begitu kanvasnya tampil,
+ * dan dilepas saat kartu grafisnya diambil sistem.
  */
-@property --muat {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
-@property --persen {
-  syntax: '<integer>';
-  inherits: true;
-  initial-value: 0;
-}
-
 .panggung-kanvas {
   position: fixed;
   inset: 0 0 auto;
@@ -21,9 +9,8 @@
   height: 100lvh;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.5s;
 
-  [data-panggung='hidup'] & {
+  [data-panggung] & {
     opacity: var(--terang, 1);
   }
 }
@@ -74,71 +61,9 @@
   }
 }
 
-.pemuat {
-  display: none;
-}
-
-/* Status memuat: kedua logo terisi garis demi garis, dan angkanya naik sampai 100. */
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .panggung {
-    --persen: calc(var(--muat) * 100);
-
-    transition: --muat 0.4s steps(12);
-  }
-
-  .panggung > img {
-    mask-image: repeating-linear-gradient(
-      0deg,
-      #000 0 calc(var(--muat) * 0.5rem),
-      rgb(0 0 0 / 0.14) 0 0.5rem
-    );
-    transition: opacity 0.4s;
-  }
-
-  .pemuat {
-    position: absolute;
-    left: 50%;
-    bottom: 1.25rem;
-    translate: -50%;
-    display: grid;
-    gap: 0.6rem;
-    justify-items: center;
-    font: 0.6875rem/1 var(--font-kode);
-    letter-spacing: 0.12em;
-    white-space: nowrap;
-    color: var(--color-teks-lembut);
-    transition: opacity 0.3s;
-
-    &::before {
-      counter-reset: persen var(--persen);
-      content: 'MEMUAT ' counter(persen, decimal-leading-zero) '%';
-    }
-  }
-
-  .pemuat-garis {
-    width: 9rem;
-    height: 1px;
-    background: linear-gradient(var(--color-aksen), var(--color-aksen)) 0 / calc(var(--muat) * 100%)
-      100% no-repeat var(--color-garis);
-  }
-
-  /* Kartu grafis belum bisa dipakai: tetap menunggu, dan dicoba lagi berkala. */
-  [data-panggung='tunggu'] {
-    & .pemuat::before {
-      content: 'MENUNGGU KARTU GRAFIS';
-    }
-
-    & .pemuat-garis {
-      animation: menunggu 1.4s ease-in-out infinite alternate;
-    }
-  }
-
-  [data-panggung='hidup'] {
-    & .panggung > img,
-    & .pemuat {
-      opacity: 0;
-    }
-  }
+/* Kepingan di kanvas menggantikan gambar diamnya. */
+[data-panggung] .panggung > img {
+  opacity: 0;
 }
 
 /* Saat logo meledak, semua yang ada di sekitarnya ikut terhempas, lalu kembali setelah dilepas. */
@@ -172,11 +97,5 @@
 @media print {
   .panggung-kanvas {
     display: none;
-  }
-}
-
-@keyframes menunggu {
-  from {
-    opacity: 0.25;
   }
 }

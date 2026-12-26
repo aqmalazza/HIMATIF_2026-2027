@@ -11,6 +11,7 @@
 @import '../components/theme/theme-toggle.css';
 
 /* Bagian landing page. */
+@import '../features/landing/opening/opening.css';
 @import '../features/landing/logo-stage/logo-stage.css';
 @import '../features/landing/hero/hero.css';
 @import '../features/landing/hero/log-stream.css';
