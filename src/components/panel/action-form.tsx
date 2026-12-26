@@ -2,7 +2,9 @@
 
 import type { ReactNode } from 'react'
 import css from './action-form.module.css'
+import { Actions } from './actions'
 import { Button } from './button'
+import { classes } from './classes'
 import { Form } from './form'
 import { ActionStatus } from './status-line'
 import type { useAction } from './use-action'
@@ -15,6 +17,10 @@ type ActionFormProps<Data> = ReturnType<typeof useAction<Data>> & {
   editing?: boolean
   /** Tindakannya mengurangi atau menghapus sesuatu. */
   danger?: boolean
+  /** Selebar tempatnya, untuk isian yang bersebelahan. */
+  wide?: boolean
+  /** Menampilkan tombol Batal, untuk form di dalam dialog. */
+  onCancel?: () => void
   children: ReactNode
 }
 
@@ -27,6 +33,8 @@ export const ActionForm = <Data,>({
   waiting,
   editing,
   danger,
+  wide,
+  onCancel,
   children,
 }: ActionFormProps<Data>) => (
   <Form
@@ -34,13 +42,16 @@ export const ActionForm = <Data,>({
     pending={pending}
     answer={state}
     done={state.status === 'ok' && !editing}
-    className={css.form}
+    className={classes(!wide && css.form)}
   >
     <div className={css.isian}>{children}</div>
-    <Button type="submit" look={danger ? 'bahaya' : 'utama'} busy={pending}>
-      {label}
-    </Button>
-    <ActionStatus state={state} pending={pending} waiting={waiting} />
+    <Actions>
+      <Button type="submit" look={danger ? 'bahaya' : 'utama'} busy={pending}>
+        {label}
+      </Button>
+      {onCancel && <Button onClick={onCancel}>Batal</Button>}
+      <ActionStatus state={state} pending={pending} waiting={waiting} />
+    </Actions>
   </Form>
 )
 

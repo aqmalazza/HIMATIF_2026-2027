@@ -1,9 +1,10 @@
 import { z } from 'zod'
+import { optionalText, requiredText } from '@/server/action/fields'
 import { allPermissions, withView } from '@/server/auth/permissions'
 
 const role = z.object({
-  name: z.string().trim().min(1, 'Isi nama peran.').max(60, 'Paling banyak 60 huruf.'),
-  description: z.string().trim().max(160, 'Paling banyak 160 huruf.').default(''),
+  name: requiredText('Isi nama peran.', 60),
+  description: optionalText(160),
   permissions: z.array(z.string()).transform(withView),
 })
 

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { formatDay, formatMoment, greeting } from '@/components/panel/time'
+import {
+  formatDate,
+  formatDay,
+  formatMoment,
+  formatMomentAlone,
+  greeting,
+  isoDate,
+} from '@/components/panel/time'
 
 const wib = (time: string) => new Date(`${time}+07:00`)
 
@@ -8,6 +15,17 @@ describe('waktu di dashboard', () => {
 
   it('memakai tanggal WIB, bukan tanggal di server', () => {
     expect(formatDay(now)).toBe('Jumat, 1 Januari 2027')
+    expect(isoDate(now)).toBe('2027-01-01')
+  })
+
+  it('tanggal tanpa jam tidak bergeser harinya', () => {
+    expect(formatDate('2027-06-30')).toBe('30 Juni 2027')
+    expect(formatDate(wib('2027-06-30T00:10:00'))).toBe('30 Juni 2027')
+  })
+
+  it('diawali huruf besar jika berdiri sendiri', () => {
+    expect(formatMomentAlone(now, now)).toBe('Hari ini 00.30')
+    expect(formatMomentAlone(wib('2026-12-05T08:00:00'), now)).toBe('5 Desember 2026 08.00')
   })
 
   it.each([

@@ -30,6 +30,15 @@ async function expectUsable(page: Page) {
   }
 }
 
+/** Halaman Ketua, judulnya, dan tombol yang membuka dialognya jika ada. */
+const adminPages = [
+  ['akun-pengurus', 'Akun pengurus', 'Tambah akun'],
+  ['akun-pengurus/[akun]', '[CONTOH]', 'Atur ulang kata sandi'],
+  ['peran', 'Peran'],
+  ['peran/baru', 'Tambah peran'],
+  ['peran/[peran]', 'Peran'],
+] as const
+
 for (const theme of ['malam', 'cerah']) {
   test(`TMP-06 login dan dashboard terbaca di tema ${theme}`, async ({ page }) => {
     test.slow()
@@ -72,14 +81,17 @@ for (const theme of ['malam', 'cerah']) {
   test.describe(() => {
     test.use({ storageState: ADMIN_SESSION })
 
-    test(`TMP-06 halaman Ketua terbaca di tema ${theme}`, async ({ page, account }) => {
-      test.slow()
-      await page.addInitScript((value) => localStorage.setItem('tema-situs', value), theme)
-      for (const path of ['peran', 'peran/baru', `peran/${account.roleId}`]) {
-        await page.goto(`/dashboard/${path}`)
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(/peran/i)
+    for (const [path, heading, button] of adminPages)
+      test(`TMP-06 /${path} terbaca di tema ${theme}`, async ({ page, account }) => {
+        await page.addInitScript((value) => localStorage.setItem('tema-situs', value), theme)
+        const { id, roleId } = account
+        await page.goto(`/dashboard/${path.replace('[akun]', id).replace('[peran]', roleId)}`)
+        await expect(page.getByRole('heading', { level: 1 })).toContainText(heading)
         await expectUsable(page)
-      }
-    })
+        if (!button) return
+        await page.getByRole('button', { name: button }).click()
+        await expect(page.getByRole('dialog')).toBeVisible()
+        await expectUsable(page)
+      })
   })
 }

@@ -2,7 +2,7 @@ import { drizzleAdapter } from '@better-auth/drizzle-adapter'
 import { betterAuth } from 'better-auth'
 import { APIError } from 'better-auth/api'
 import { twoFactor } from 'better-auth/plugins/two-factor'
-import { and, eq, gte, isNull, or, sql } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import { appUrl } from '../app-url'
 import { db } from '../db'
 import { accounts, sessions, twoFactors, users, verifications } from '../db/schema'
@@ -11,16 +11,11 @@ import { SESSION_COOKIE_PREFIX } from './cookie-name'
 import { hashPassword, PASSWORD_MAX, PASSWORD_MIN, verifyPassword } from './password'
 import { createRecoveryCodes } from './recovery-code'
 import { authSecret } from './secret'
+import { isUsable } from './usable'
 
 const HOUR = 60 * 60
 /** Batas paling lama satu sesi (MSK-08). Batas tanpa kegiatan diperiksa di session.ts. */
 const SESSION_LIFETIME = 12 * HOUR
-
-/** Akun aktif yang masa tugasnya belum lewat, dihitung dengan tanggal di Indonesia barat. */
-export const isUsable = and(
-  eq(users.active, true),
-  or(isNull(users.endsOn), gte(users.endsOn, sql`(now() AT TIME ZONE 'Asia/Jakarta')::date`)),
-)
 
 function create() {
   return betterAuth({

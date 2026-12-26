@@ -11,9 +11,7 @@ import { menuPages } from '../../../menu'
 
 export const metadata: Metadata = { title: 'Ubah peran' }
 
-type RolePageProps = { params: Promise<{ id: string }> }
-
-export default async function RolePage({ params }: RolePageProps) {
+export default async function RolePage({ params }: PageProps<'/dashboard/peran/[id]'>) {
   await requireSession('admin')
   const role = await getRole((await params).id)
   if (!role) notFound()

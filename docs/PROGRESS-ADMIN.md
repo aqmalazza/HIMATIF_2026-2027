@@ -10,6 +10,7 @@ Posisi sekarang: Tahap 2 (ringkasan, peran, dan jejak audit) sedang dikerjakan. 
 | --- | --- |
 | Tampilan baru | Menu di sisi kiri, ukuran untuk alat kerja, dan teks yang tidak penting dihapus (`ADM-12`). Butiran di login dan dashboard lebih tipis (`ADM-13`) |
 | Peran | Tambah, ubah, salin, dan hapus peran di `/dashboard/peran`, dengan satu baris centang per fitur, lima contoh siap pakai, dan pratinjau menu |
+| Akun pengurus | Tambah, ubah, cari, dan nonaktifkan akun di `/dashboard/akun-pengurus`. Kata sandi sementaranya tampil satu kali di pesan yang siap dikirim, dan berhenti berlaku setelah tujuh hari jika tidak dipakai |
 
 ## Wajib sebelum dirilis ke server
 

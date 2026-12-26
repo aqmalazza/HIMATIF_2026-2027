@@ -1,0 +1,65 @@
+.saringan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+
+  /* Muncul dan hilangnya tombol "Hapus saringan" tidak menggeser daftarnya. */
+  & > button {
+    min-height: 0;
+    font-size: 0.875rem;
+  }
+
+  & > p {
+    margin-left: auto;
+    color: var(--color-teks-lembut);
+    font-size: 0.875rem;
+  }
+
+  /* Hasil yang lama meredup selama yang baru diambil, dan tidak berkedip jika cepat (TMP-08). */
+  & ~ * {
+    transition: opacity 0.2s;
+  }
+
+  &[aria-busy='true'] ~ * {
+    opacity: 0.5;
+    transition-delay: 0.15s;
+  }
+}
+
+.cari {
+  position: relative;
+  flex: 1 1 14rem;
+  max-width: 20rem;
+
+  & > svg {
+    position: absolute;
+    top: 50%;
+    left: 0.8rem;
+    color: var(--color-teks-lembut);
+    pointer-events: none;
+    translate: 0 -50%;
+  }
+
+  & > input {
+    padding-left: 2.5rem;
+  }
+}
+
+.pilih {
+  width: auto;
+  max-width: 13rem;
+}
+
+@media (width < 40rem) {
+  .cari {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .pilih {
+    flex: 1;
+    max-width: none;
+  }
+}

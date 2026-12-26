@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { classes } from './classes'
+import { LinkDot } from './link-dot'
 import surface from './surface.module.css'
 import css from './table.module.css'
 
@@ -10,6 +11,8 @@ type Column<Item> = {
   width?: string
   /** Di HP, isinya pindah ke kanan atas barisnya. Untuk status. */
   corner?: true
+  /** Di HP, judul kolomnya ikut ditulis. Untuk isi yang tidak jelas tanpa judulnya. */
+  named?: true
   cell: (item: Item) => ReactNode
 }
 
@@ -64,14 +67,15 @@ export function Table<Item extends { id: string }>({
                 {href ? (
                   <Link href={href} prefetch={false}>
                     {main.title(item)}
+                    <LinkDot className={css.titik} />
                   </Link>
                 ) : (
                   main.title(item)
                 )}
                 {note && <small>{note}</small>}
               </th>
-              {columns.map(({ label, corner, cell }) => (
-                <td key={label} role="cell" data-pojok={corner}>
+              {columns.map(({ label, corner, named, cell }) => (
+                <td key={label} role="cell" data-pojok={corner} data-judul={named && label}>
                   {cell(item)}
                 </td>
               ))}

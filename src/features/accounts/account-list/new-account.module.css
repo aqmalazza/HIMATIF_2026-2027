@@ -1,0 +1,5 @@
+.kosong {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}

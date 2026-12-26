@@ -1,4 +1,5 @@
 .tombol {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -25,6 +26,13 @@
     opacity: 0.75;
     cursor: progress;
   }
+}
+
+/* Tanda memuat di sudut tombol, supaya lebarnya tidak berubah. */
+.titik {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
 }
 
 .utama {

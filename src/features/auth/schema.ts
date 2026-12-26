@@ -1,22 +1,12 @@
 import { z } from 'zod'
+import { currentPassword, emailAddress } from '@/server/action/fields'
 
-// Batas panjangnya hanya menahan isian yang tidak masuk akal. Syarat kata sandi baru ada di
-// @/server/auth/password.
-const password = z.string('Isi kata sandi.').min(1, 'Isi kata sandi.').max(300, 'Terlalu panjang.')
 const appCode = z
   .string()
   .transform((text) => text.replaceAll(/\s/g, ''))
   .pipe(z.string().regex(/^\d{6}$/, 'Isi enam angka dari aplikasi.'))
 
-export const signInInput = z.object({
-  email: z
-    .string('Isi email.')
-    .trim()
-    .toLowerCase()
-    .max(254, 'Terlalu panjang.')
-    .pipe(z.email('Isi alamat email yang lengkap.')),
-  password,
-})
+export const signInInput = z.object({ email: emailAddress, password: currentPassword })
 
 export const signInCodeInput = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('app'), code: appCode }),
@@ -31,7 +21,8 @@ export const signInCodeInput = z.discriminatedUnion('kind', [
 ])
 
 export const nothing = z.object({})
-export const passwordInput = z.object({ password })
-export const changePasswordInput = z.object({ current: password, next: password })
+export const passwordInput = z.object({ password: currentPassword })
+// Syarat kata sandi baru ada di @/server/auth/password.
+export const changePasswordInput = z.object({ current: currentPassword, next: currentPassword })
 export const appCodeInput = z.object({ code: appCode })
 export const sessionInput = z.object({ id: z.uuid() })

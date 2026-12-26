@@ -9,7 +9,15 @@ const menu: { label?: string; pages: Page[] }[] = [
   { pages: [{ href: '/dashboard', label: 'Ringkasan', icon: 'overview', access: 'signed-in' }] },
   {
     label: 'Kelola',
-    pages: [{ href: '/dashboard/peran', label: 'Peran', icon: 'roles', access: 'admin' }],
+    pages: [
+      {
+        href: '/dashboard/akun-pengurus',
+        label: 'Akun pengurus',
+        icon: 'accounts',
+        access: 'admin',
+      },
+      { href: '/dashboard/peran', label: 'Peran', icon: 'roles', access: 'admin' },
+    ],
   },
 ]
 

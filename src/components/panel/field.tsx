@@ -40,6 +40,11 @@ function Frame({
   )
 }
 
+/** Dua isian bersebelahan di layar lebar. */
+export const FieldPair = ({ children }: { children: ReactNode }) => (
+  <div className={css.sebelahan}>{children}</div>
+)
+
 type FieldProps = Omit<ComponentProps<'input'>, 'id' | 'name'> &
   FrameProps & {
     name: string

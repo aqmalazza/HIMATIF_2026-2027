@@ -1,8 +1,8 @@
 import { and, eq } from 'drizzle-orm'
 import { writeAudit } from '../audit/index.ts'
 import { db, inTransaction } from '../db/index.ts'
-import { sessions, twoFactors, users } from '../db/schema/index.ts'
-import { createAccount, setPassword } from './account.ts'
+import { users } from '../db/schema/index.ts'
+import { createAccount, resetAccess } from './account.ts'
 import { ADMIN_ROLE_ID } from './permissions.ts'
 
 // Dipakai scripts/akun.mts, yang dijalankan manusia di server (MSK-11).
@@ -36,12 +36,13 @@ export const createAdmin = (values: NewAdmin) =>
   })
 
 /** Mengganti kata sandi, mencabut kode dua langkah, dan mengeluarkan semua perangkat. */
-export const recoverAdmin = ({ id, name }: AdminAccount, password: string, mustChange: boolean) =>
+export const recoverAdmin = (
+  { id, name }: AdminAccount,
+  password: string,
+  mustChangePassword: boolean,
+) =>
   inTransaction(async () => {
-    await setPassword(id, password, mustChange)
-    await db.delete(twoFactors).where(eq(twoFactors.userId, id))
-    await db.update(users).set({ twoFactorEnabled: false }).where(eq(users.id, id))
-    await db.delete(sessions).where(eq(sessions.userId, id))
+    await resetAccess(id, { password, mustChangePassword, removeTwoFactor: true })
     await writeAudit(operator, origin, {
       action: 'account.recover',
       entity: 'account',

@@ -47,6 +47,11 @@
       }
     }
 
+    & .titik {
+      margin-left: 0.6rem;
+      vertical-align: middle;
+    }
+
     & > small {
       display: block;
       overflow: hidden;
@@ -95,9 +100,17 @@
       display: inline;
       font-size: 0.875rem;
 
+      &[data-judul]::before {
+        content: attr(data-judul) ': ';
+      }
+
       /* Keterangannya mengalir dalam satu kalimat, dipisah titik. */
       &:not(:empty, [data-pojok]) ~ td:not(:empty, [data-pojok])::before {
         content: ' · ';
+      }
+
+      &:not(:empty, [data-pojok]) ~ td[data-judul]:not(:empty, [data-pojok])::before {
+        content: ' · ' attr(data-judul) ': ';
       }
     }
 

@@ -1,0 +1,8 @@
+.kosong {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2.75rem 1.25rem;
+  color: var(--color-teks-lembut);
+  text-align: center;
+}

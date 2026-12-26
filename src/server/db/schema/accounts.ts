@@ -35,6 +35,7 @@ export const users = pgTable('users', {
     .references(() => roles.id, { onDelete: 'restrict' }),
   active: boolean('active').notNull().default(true),
   mustChangePassword: boolean('must_change_password').notNull().default(false),
+  temporaryUntil: moment('temporary_until'),
   endsOn: date('ends_on'),
   ...created(),
 })

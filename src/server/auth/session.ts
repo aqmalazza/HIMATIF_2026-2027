@@ -5,10 +5,11 @@ import { cache } from 'react'
 import { db } from '../db'
 import { roles, sessions, users } from '../db/schema'
 import { SESSION_COOKIE } from './cookie-name'
-import { auth, isUsable } from './library'
+import { auth } from './library'
 import { can, type Access } from './permissions'
 import { returnPath } from './return-path'
 import { permissionNames } from './role-permissions'
+import { isUsable } from './usable'
 
 export type CurrentSession = {
   id: string

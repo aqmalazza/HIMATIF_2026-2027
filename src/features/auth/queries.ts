@@ -1,4 +1,5 @@
 import { and, desc, eq, gt, inArray, sql } from 'drizzle-orm'
+import { signInActions } from '@/server/audit/actions'
 import { auth } from '@/server/auth/library'
 import { requireSession } from '@/server/auth/session'
 import { db } from '@/server/db'
@@ -61,12 +62,7 @@ export async function getPreviousSignIn() {
   const [previous] = await db
     .select({ at: auditLog.at, device: auditLog.device })
     .from(auditLog)
-    .where(
-      and(
-        eq(auditLog.actorId, user.id),
-        inArray(auditLog.action, ['account.sign-in', 'account.recovery-code-use']),
-      ),
-    )
+    .where(and(eq(auditLog.actorId, user.id), inArray(auditLog.action, signInActions)))
     .orderBy(desc(auditLog.at))
     .limit(1)
     .offset(1)

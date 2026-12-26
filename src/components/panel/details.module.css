@@ -1,0 +1,16 @@
+.rincian {
+  display: grid;
+  gap: 0.65rem;
+
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.1rem 1rem;
+  }
+
+  & dt {
+    color: var(--color-teks-lembut);
+  }
+}

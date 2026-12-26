@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Panel } from '@/components/panel/panel'
 import type { getRole } from '../queries'
 import css from './role-editor.module.css'
@@ -10,7 +11,9 @@ export const RoleAccounts = ({ accounts }: { accounts: Accounts }) => (
     <ul className={css.pemakai}>
       {accounts.map(({ id, name, active }) => (
         <li key={id} data-diam={!active || undefined}>
-          {name}
+          <Link href={`/dashboard/akun-pengurus/${id}`} prefetch={false} className="tautan">
+            {name}
+          </Link>
           {!active && ' (nonaktif)'}
         </li>
       ))}

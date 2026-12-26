@@ -1,0 +1,17 @@
+.belah {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+
+  & > div {
+    display: grid;
+    gap: 1rem;
+  }
+}
+
+@media (width >= 75rem) {
+  .belah {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+}

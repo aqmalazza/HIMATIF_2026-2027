@@ -39,35 +39,6 @@
   }
 }
 
-/* Halaman yang sedang dibuka ditandai satu titik, seperti bantalan jalur sirkuit (TMP-04). */
 .titik {
-  width: 0.35rem;
-  height: 0.35rem;
   margin-left: auto;
-  border-radius: 50%;
-  background: var(--color-titik);
-  scale: 0;
-  transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
-
-  [aria-current] > &,
-  &[data-memuat] {
-    scale: 1;
-  }
-
-  &[data-memuat] {
-    animation: berdenyut 0.8s ease-in-out 0.12s infinite alternate;
-  }
-}
-
-@keyframes berdenyut {
-  to {
-    opacity: 0.35;
-    scale: 2;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .titik[data-memuat] {
-    animation: none;
-  }
 }

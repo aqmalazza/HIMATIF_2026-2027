@@ -36,7 +36,7 @@ export function ConfirmButton({ label, title, danger, ...form }: ConfirmButtonPr
             confirmLabel={label}
             {...form}
             danger={danger}
-            onDone={() => setOpen(false)}
+            onClose={() => setOpen(false)}
           />
         </Dialog>
       )}
@@ -46,7 +46,7 @@ export function ConfirmButton({ label, title, danger, ...form }: ConfirmButtonPr
 
 type ConfirmationProps = Omit<ConfirmButtonProps, 'label' | 'title' | 'confirmLabel'> & {
   confirmLabel: string
-  onDone: () => void
+  onClose: () => void
 }
 
 function Confirmation({
@@ -56,17 +56,17 @@ function Confirmation({
   waiting,
   danger,
   children,
-  onDone,
+  onClose,
 }: ConfirmationProps) {
   const form = useAction(action)
   const finished = form.state.status === 'ok'
 
   useEffect(() => {
-    if (finished) onDone()
-  }, [finished, onDone])
+    if (finished) onClose()
+  }, [finished, onClose])
 
   return (
-    <ActionForm {...form} label={confirmLabel} waiting={waiting} danger={danger}>
+    <ActionForm {...form} label={confirmLabel} waiting={waiting} danger={danger} onCancel={onClose}>
       {Object.entries(values).map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} readOnly />
       ))}

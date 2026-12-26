@@ -2,10 +2,12 @@
 
 import { useState, type ReactNode } from 'react'
 import { errorOf } from '@/components/panel/action-form'
+import { Actions } from '@/components/panel/actions'
 import { Button } from '@/components/panel/button'
 import { classes } from '@/components/panel/classes'
 import { Field } from '@/components/panel/field'
 import { Form } from '@/components/panel/form'
+import { Split } from '@/components/panel/split'
 import { ActionStatus } from '@/components/panel/status-line'
 import surface from '@/components/panel/surface.module.css'
 import { useAction } from '@/components/panel/use-action'
@@ -33,7 +35,14 @@ export function RoleEditor({ role = blank, pages, children }: RoleEditorProps) {
   const [ticked, setTicked] = useState<ReadonlySet<string>>(() => new Set(role.permissions))
 
   return (
-    <div className={css.susunan}>
+    <Split
+      aside={
+        <>
+          <MenuPreview ticked={ticked} pages={pages} />
+          {children}
+        </>
+      }
+    >
       <Form
         submit={submit}
         pending={pending}
@@ -81,17 +90,13 @@ export function RoleEditor({ role = blank, pages, children }: RoleEditorProps) {
           />
         </div>
         <PermissionGrid ticked={ticked} onChange={setTicked} />
-        <div className={css.simpan}>
+        <Actions>
           <Button type="submit" look="utama" busy={pending}>
             {role.id ? 'Simpan' : 'Tambah peran'}
           </Button>
           <ActionStatus state={state} pending={pending} />
-        </div>
+        </Actions>
       </Form>
-      <div className={css.sisi}>
-        <MenuPreview ticked={ticked} pages={pages} />
-        {children}
-      </div>
-    </div>
+    </Split>
   )
 }

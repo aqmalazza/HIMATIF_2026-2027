@@ -1,10 +1,3 @@
-.susunan {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  align-items: start;
-}
-
 .lembar {
   display: grid;
   gap: 1.25rem;
@@ -41,24 +34,6 @@
   align-items: start;
 }
 
-/* Kabarnya di samping tombol, supaya terlihat tanpa menggulir. */
-.simpan {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-
-  & > p {
-    min-height: 0;
-    margin: 0;
-  }
-}
-
-.sisi {
-  display: grid;
-  gap: 1rem;
-}
-
 .menu {
   display: grid;
   gap: 0.65rem;
@@ -91,11 +66,5 @@
 @media (width >= 48rem) {
   .nama {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  }
-}
-
-@media (width >= 75rem) {
-  .susunan {
-    grid-template-columns: minmax(0, 1fr) 16rem;
   }
 }

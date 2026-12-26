@@ -48,7 +48,10 @@ export const changePassword = defineAction({
         returnHeaders: true,
       }),
     )
-    await db.update(users).set({ mustChangePassword: false }).where(eq(users.id, session.user.id))
+    await db
+      .update(users)
+      .set({ mustChangePassword: false, temporaryUntil: null })
+      .where(eq(users.id, session.user.id))
     await audit(ownEntry(session, 'account.password-change'))
     return done(undefined, 'Kata sandi sudah diganti. Perangkat lain sudah dikeluarkan.')
   },

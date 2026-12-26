@@ -3,7 +3,7 @@ import { beforeAll, beforeEach, expect, it } from 'vitest'
 import { changePassword, endOtherSessions, endSession, signIn } from '@/features/auth/actions'
 import { getDevices, getPreviousSignIn } from '@/features/auth/queries'
 import { idle } from '@/server/action/state'
-import { setPassword } from '@/server/auth/account'
+import { resetAccess } from '@/server/auth/account'
 import { currentSession } from '@/server/auth/session'
 import { db } from '@/server/db'
 import { auditLog, sessions, users } from '@/server/db/schema'
@@ -29,7 +29,7 @@ describeDatabase('MSK-10 Akun saya', () => {
   beforeEach(async () => {
     open()
     await db.delete(sessions)
-    await setPassword(account.id, PASSWORD)
+    await resetAccess(account.id, { password: PASSWORD })
   })
 
   it('mengganti kata sandi mengeluarkan semua perangkat lain', async () => {
@@ -61,7 +61,7 @@ describeDatabase('MSK-10 Akun saya', () => {
   })
 
   it('PRN-06 kata sandi sementara wajib diganti sebelum memakai dashboard', async () => {
-    await setPassword(account.id, PASSWORD, true)
+    await resetAccess(account.id, { password: PASSWORD, mustChangePassword: true })
     await enter()
     expect((await currentSession())?.setup).toEqual(['password'])
     expect(await endOtherSessions(idle, form())).toMatchObject({

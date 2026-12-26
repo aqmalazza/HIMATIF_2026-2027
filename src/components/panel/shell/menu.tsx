@@ -1,8 +1,9 @@
 'use client'
 
-import Link, { useLinkStatus } from 'next/link'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Icon, type IconName } from '../icon'
+import { LinkDot } from '../link-dot'
 import css from './menu.module.css'
 
 export type MenuLink = { href: string; label: string; icon: IconName }
@@ -31,17 +32,11 @@ export function Menu({ groups }: { groups: MenuGroup[] }) {
             >
               <Icon name={icon} />
               {label}
-              <Dot />
+              <LinkDot className={css.titik} />
             </Link>
           </li>
         ))}
       </ul>
     </div>
   ))
-}
-
-/** Titik di ujung menu. Berdenyut selama halamannya diambil dari server (TMP-08). */
-function Dot() {
-  const { pending } = useLinkStatus()
-  return <i aria-hidden="true" data-memuat={pending || undefined} className={css.titik} />
 }

@@ -7,11 +7,9 @@ import { menuPages } from '../../../menu'
 
 export const metadata: Metadata = { title: 'Tambah peran' }
 
-/** `salin` berisi nomor peran yang isinya disalin. */
-type NewRolePageProps = { searchParams: Promise<{ salin?: string | string[] }> }
-
-export default async function NewRolePage({ searchParams }: NewRolePageProps) {
+export default async function NewRolePage({ searchParams }: PageProps<'/dashboard/peran/baru'>) {
   await requireSession('admin')
+  // `salin` berisi nomor peran yang isinya disalin.
   const source = await getRole((await searchParams).salin)
   return (
     <>

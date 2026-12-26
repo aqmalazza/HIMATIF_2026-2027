@@ -7,6 +7,16 @@
   }
 }
 
+.sebelahan {
+  display: grid;
+  gap: 1.1rem 1.25rem;
+  align-items: start;
+
+  @media (width >= 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .bingkai {
   position: relative;
 }
