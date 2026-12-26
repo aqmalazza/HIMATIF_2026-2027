@@ -16,7 +16,7 @@ import { Posts } from './posts'
 import { Programs } from './programs/programs'
 import { Projects } from './projects/projects'
 import { visibleSections } from './sections'
-import { Services } from './services'
+import { Services } from './services/services'
 import { Vision } from './vision/vision'
 
 export function LandingPage({ data }: { data: LandingData }) {

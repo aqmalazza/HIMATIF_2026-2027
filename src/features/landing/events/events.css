@@ -285,9 +285,7 @@
   }
 }
 
-/* Satu baris kegiatan. Cahaya biru menyapu barisnya dari kiri saat disentuh kursor. */
 .agenda-baris {
-  position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.5rem 1.5rem;
@@ -297,25 +295,6 @@
 
   &:last-child {
     border-bottom: 1px solid var(--color-garis);
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 calc(-1 * var(--spacing-tepi));
-    z-index: -1;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-royal) 38%, transparent),
-      transparent
-    );
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  &:hover::before {
-    transform: scaleX(1);
   }
 
   & > time {

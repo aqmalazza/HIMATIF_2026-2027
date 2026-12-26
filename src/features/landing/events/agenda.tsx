@@ -126,7 +126,7 @@ export function Agenda({ events, initialNow, instagram }: AgendaProps) {
             {listed.map((event) => {
               const day = dayOf(Date.parse(event.startAt))
               return (
-                <li key={`${event.startAt} ${event.title}`} className="agenda-baris">
+                <li key={`${event.startAt} ${event.title}`} className="agenda-baris sapuan">
                   <time dateTime={isoOf(day)}>
                     <b>{dateOf(day)}</b> {months[monthOf(day) % 12]!.slice(0, 3)}
                   </time>
