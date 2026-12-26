@@ -35,6 +35,16 @@ describe('T-04 semua daftar kosong', () => {
   })
 })
 
+it('section yang dimatikan hilang dari halaman, menu, dan footer, walau datanya ada (LP-R2)', () => {
+  expect(ids(render())).toContain('karya')
+  const html = render({ landing: { ...base.landing, hiddenSections: ['karya', 'berita'] } })
+  for (const id of ['karya', 'berita']) {
+    expect(ids(html)).not.toContain(id)
+    expect(anchors(html)).not.toContain(id)
+  }
+  expect(ids(html)).toContain('layanan')
+})
+
 describe('data kosong lainnya', () => {
   it('kalimat Instagram hilang jika Instagram belum diisi', () => {
     const social = { ...base.site.social, instagram: null }

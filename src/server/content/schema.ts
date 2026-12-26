@@ -32,7 +32,12 @@ export const siteSchema = z.strictObject({
   }),
 })
 
+/** Section landing page yang bisa disembunyikan sementara tanpa menghapus isinya. */
+const sectionIds = ['pengurus', 'program-kerja', 'karya', 'berita', 'layanan'] as const
+
 export const landingSchema = z.strictObject({
+  // Saklar section. Yang ditulis di sini tidak tampil di halaman maupun di menu.
+  hiddenSections: z.array(z.enum(sectionIds)).default([]),
   opening: z.array(text(2, 14)).length(3), // tiga kata di tirai pembuka
   heroSentence: text(10, 140),
   marquee: text(3, 30), // teks besar yang berjalan setelah section Tentang

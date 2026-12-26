@@ -1,7 +1,10 @@
 import type { SectionLink } from '@/components/layout/section-link'
 import type { LandingData } from '@/server/content'
 
-// Section tanpa data disembunyikan, dan tautannya ikut hilang (LP-R2).
+/**
+ * Section tanpa data disembunyikan, dan tautannya ikut hilang (LP-R2). Begitu juga yang dimatikan
+ * lewat `hiddenSections` di content/landing.json. Nanti saklarnya diatur dari halaman admin.
+ */
 export function visibleSections(data: LandingData): SectionLink[] {
   const sections: (SectionLink & { visible: boolean })[] = [
     { id: 'tentang', label: 'Tentang', visible: true },
@@ -17,5 +20,6 @@ export function visibleSections(data: LandingData): SectionLink[] {
     { id: 'berita', label: 'Berita', visible: data.posts.length > 0 },
     { id: 'layanan', label: 'Layanan', visible: data.landing.services.length > 0 },
   ]
-  return sections.filter((section) => section.visible)
+  const hidden: string[] = data.landing.hiddenSections
+  return sections.filter(({ id, visible }) => visible && !hidden.includes(id))
 }
