@@ -21,6 +21,8 @@
   inset: 0 0 auto;
   height: 100lvh;
   pointer-events: none;
+  /* Meredup saat klik ditahan tanpa melukis ulang gradasinya. */
+  will-change: opacity;
 }
 
 /* Section setelah teks berjalan punya cahaya sendiri, bergantian kiri dan kanan. */

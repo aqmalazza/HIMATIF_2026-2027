@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { showMenu } from './bantuan'
+import { openPage, showMenu } from './bantuan'
 
 /** Mencatat nama semua animasi CSS yang berjalan sejak halaman mulai dibuka. */
 async function recordAnimations(page: Page) {
@@ -15,7 +15,7 @@ const cards = '#layanan li'
 const html = (page: Page) => page.locator('html')
 
 test('isi yang dianimasikan tampil penuh setelah di-scroll', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' })
+  await openPage(page, { waitUntil: 'networkidle' })
   await expect(page.locator(cards).first()).toHaveCSS('opacity', '0')
 
   await page.locator('#layanan').scrollIntoViewIfNeeded()
@@ -23,7 +23,7 @@ test('isi yang dianimasikan tampil penuh setelah di-scroll', async ({ page }) =>
 })
 
 test('lompat lewat menu tidak meninggalkan isi yang tersembunyi', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' })
+  await openPage(page, { waitUntil: 'networkidle' })
   await showMenu(page)
   await page.getByRole('banner').getByRole('link', { name: 'Layanan' }).click()
   await expect(page.locator(cards).last()).toHaveCSS('opacity', '1')
@@ -32,7 +32,7 @@ test('lompat lewat menu tidak meninggalkan isi yang tersembunyi', async ({ page 
 })
 
 test('semua isi terlihat saat halaman dicetak', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' })
+  await openPage(page, { waitUntil: 'networkidle' })
   await page.emulateMedia({ media: 'print' })
   for (const card of await page.locator('main li').all())
     await expect(card).toHaveCSS('opacity', '1')
@@ -44,14 +44,15 @@ test.describe('LP-02 panggung kedua logo', () => {
   test.slow()
 
   const alive = (page: Page) =>
-    expect(html(page)).toHaveAttribute('data-panggung', 'hidup', { timeout: 20000 })
+    expect(html(page)).toHaveAttribute('data-panggung', '', { timeout: 20000 })
+  const curtain = (page: Page) => page.locator('.pembuka')
   const logo = (page: Page) => page.locator('[data-logo]').first()
   const scrollToTop = (page: Page) => page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
 
-  /** Menghitung gambar kepingan, dan gambar debu yang hanya ada selama logonya terbongkar. */
+  /** Menghitung gambar kepingan, dan gambar rangka garis yang hanya ada selama logonya terbongkar. */
   async function countDraws(page: Page) {
     await page.addInitScript(() => {
-      const draws = { shards: 0, dust: 0 }
+      const draws = { shards: 0, frame: 0 }
       Object.assign(window, { draws })
       const { drawElements, drawArrays } = WebGL2RenderingContext.prototype
       WebGL2RenderingContext.prototype.drawElements = function (...all) {
@@ -59,18 +60,18 @@ test.describe('LP-02 panggung kedua logo', () => {
         drawElements.apply(this, all)
       }
       WebGL2RenderingContext.prototype.drawArrays = function (...all) {
-        if (all[0] === this.POINTS) draws.dust++
+        draws.frame++
         drawArrays.apply(this, all)
       }
     })
-    type Draws = { shards: number; dust: number }
+    type Draws = { shards: number; frame: number }
     const read = () => page.evaluate(() => (window as unknown as { draws: Draws }).draws)
     /** Gambar baru selama sepertiga detik. */
     return async () => {
       const before = await read()
       await page.waitForTimeout(350)
       const after = await read()
-      return { shards: after.shards - before.shards, dust: after.dust - before.dust }
+      return { shards: after.shards - before.shards, frame: after.frame - before.frame }
     }
   }
   type Counter = Awaited<ReturnType<typeof countDraws>>
@@ -79,16 +80,26 @@ test.describe('LP-02 panggung kedua logo', () => {
     expect
       .poll(
         async () => {
-          const { shards, dust } = await draws()
-          return shards > 0 && dust === 0
+          const { shards, frame } = await draws()
+          return shards > 0 && frame === 0
         },
         { message: 'logo terpasang utuh', timeout: 20000 },
       )
       .toBe(true)
   const broken = (draws: Counter) =>
     expect
-      .poll(async () => (await draws()).dust, { message: 'logo terbongkar', timeout: 20000 })
+      .poll(async () => (await draws()).frame, { message: 'logo terbongkar', timeout: 20000 })
       .toBeGreaterThan(0)
+
+  /** Meniru kartu grafis yang mati sampai window.gpu diisi. Kanvas biasa tetap bisa dipakai. */
+  const withoutGpu = (page: Page) =>
+    page.addInitScript(() => {
+      const { getContext } = HTMLCanvasElement.prototype
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string) {
+        return type === '2d' || 'gpu' in window ? getContext.call(this, type) : null
+      } as typeof getContext
+    })
+  const turnOnGpu = (page: Page) => page.evaluate(() => Object.assign(window, { gpu: true }))
 
   test.beforeEach(async ({ page, browserName }) => {
     // Mesin uji tidak punya kartu grafis, jadi syarat itu dilepas khusus untuk pengujian ini.
@@ -112,12 +123,14 @@ test.describe('LP-02 panggung kedua logo', () => {
     test.skip(!supported && browserName === 'webkit', 'WebKit di mesin ini tidak punya WebGL.')
   })
 
-  test('terpasang saat dibuka, terbongkar saat digulir, dan berhenti setelah dilewati', async ({
+  test('tirai terbuka saat animasi siap, logo terbongkar saat digulir, dan berhenti setelah dilewati', async ({
     page,
   }) => {
     const draws = await countDraws(page)
     await page.goto('/')
+    await expect(curtain(page)).toBeVisible()
     await alive(page)
+    await expect(curtain(page)).toBeHidden()
     // Gambar logo diam diganti kepingan di kanvas.
     await expect(logo(page)).toHaveCSS('opacity', '0')
     await whole(draws)
@@ -134,52 +147,78 @@ test.describe('LP-02 panggung kedua logo', () => {
     await whole(draws)
   })
 
-  test('menahan klik meledakkan logo, dan melepasnya memasangnya lagi', async ({ page }) => {
+  test('menahan klik melempar seluruh isi layar, dan melepasnya mengembalikan semuanya', async ({
+    page,
+  }) => {
     const draws = await countDraws(page)
     await page.goto('/')
     await alive(page)
     await whole(draws)
+    /** Banyaknya benda yang sedang terlempar di dalam `place`. */
+    const thrown = (place: string) =>
+      page.locator(`${place} [data-hempas][style*="transform"]`).count()
 
     await page.mouse.move(180, 250)
     await page.mouse.down()
     await expect(html(page)).toHaveAttribute('data-ledakan', '', { timeout: 20000 })
     await broken(draws)
+    // Bukan hanya logonya: header, setiap huruf judul, dan log di latar ikut terlempar.
+    await expect.poll(() => thrown('header'), { timeout: 20000 }).toBeGreaterThan(3)
+    expect(await thrown('h1')).toBe(await page.locator('h1 [data-hempas]').count())
+    expect(await thrown('.log')).toBeGreaterThan(3)
 
     await page.mouse.up()
-    await expect(html(page)).not.toHaveAttribute('data-ledakan')
+    await expect(html(page)).not.toHaveAttribute('data-ledakan', { timeout: 20000 })
+    expect(await thrown('body')).toBe(0)
     await whole(draws)
   })
 
-  test('tanpa kartu grafis, tertahan di status memuat sampai kartunya siap', async ({ page }) => {
+  test('tanpa kartu grafis, tirai bertahan sampai kartunya siap', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
-    // Meniru kartu grafis yang mati: WebGL ditolak, kanvas biasa tetap bisa dipakai.
-    await page.addInitScript(() => {
-      const { getContext } = HTMLCanvasElement.prototype
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string) {
-        return type === '2d' || 'gpu' in window ? getContext.call(this, type) : null
-      } as typeof getContext
-    })
+    await withoutGpu(page)
     await page.goto('/')
-    await expect(html(page)).toHaveAttribute('data-panggung', 'tunggu')
-    await expect(page.locator('.pemuat')).toBeVisible()
-    await expect(logo(page)).toHaveCSS('opacity', '1')
+    await expect(page.getByRole('button', { name: 'Lanjut tanpa animasi' })).toBeVisible()
+    await expect(curtain(page)).toBeVisible()
 
-    // Halamannya tetap bisa dibaca dan digulir selama menunggu.
-    await page.locator('#layanan').scrollIntoViewIfNeeded()
-    await expect(page.locator(cards).first()).toHaveCSS('opacity', '1')
-    await scrollToTop(page)
-    await expect(html(page)).toHaveAttribute('data-panggung', 'tunggu')
+    // Halaman di balik tirai tidak ikut bergulir.
+    await page.mouse.move(180, 300)
+    await page.mouse.wheel(0, 600)
+    await page.waitForTimeout(400)
+    expect(await page.evaluate(() => scrollY)).toBe(0)
 
-    // Begitu kartunya siap, animasinya tampil tanpa memuat ulang halaman.
-    await page.evaluate(() => Object.assign(window, { gpu: true }))
+    // Begitu kartunya siap, tirainya terbuka tanpa memuat ulang halaman.
+    await turnOnGpu(page)
     await alive(page)
-    await expect(logo(page)).toHaveCSS('opacity', '0')
-    await expect(page.locator('.pemuat')).toHaveCSS('opacity', '0')
+    await expect(curtain(page)).toBeHidden()
     expect(errors).toEqual([])
   })
 
-  test('kembali ke status memuat saat kartu grafis diambil sistem, lalu pulih', async ({
+  test('pengunjung bisa melanjutkan tanpa animasi', async ({ page }) => {
+    await withoutGpu(page)
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Lanjut tanpa animasi' }).click()
+    await expect(curtain(page)).toBeHidden()
+    await expect(logo(page)).toHaveCSS('opacity', '1')
+    await page.locator('#layanan').scrollIntoViewIfNeeded()
+    await expect(page.locator(cards).first()).toHaveCSS('opacity', '1')
+
+    // Animasinya menyusul diam-diam jika kartu grafisnya siap kemudian.
+    await scrollToTop(page)
+    await turnOnGpu(page)
+    await alive(page)
+    await expect(curtain(page)).toBeHidden()
+  })
+
+  test('tombol Tab membuka tirai supaya fokusnya terlihat', async ({ page }) => {
+    await withoutGpu(page)
+    await page.goto('/')
+    await page.locator('[data-pembuka][data-siap]').waitFor({ state: 'attached' })
+    await page.getByRole('banner').getByRole('link').first().focus()
+    await expect(curtain(page)).toBeHidden()
+  })
+
+  test('logo diam tampil saat kartu grafis diambil sistem, lalu animasinya pulih', async ({
     page,
   }) => {
     await page.goto('/')
@@ -191,16 +230,43 @@ test.describe('LP-02 panggung kedua logo', () => {
       Object.assign(window, { restore: () => extension.restoreContext() })
       extension.loseContext()
     })
-    await expect(html(page)).toHaveAttribute('data-panggung', 'muat')
+    await expect(html(page)).not.toHaveAttribute('data-panggung')
     await expect(logo(page)).toHaveCSS('opacity', '1')
+    // Tirainya hanya tampil sekali, tidak menutup halaman yang sedang dibaca.
+    await expect(curtain(page)).toBeHidden()
     await page.evaluate(() => (window as unknown as { restore: () => void }).restore())
     await alive(page)
     await expect(logo(page)).toHaveCSS('opacity', '0')
   })
 })
 
+test('galeri: satu foto memenuhi layar, lalu ketujuh fotonya tampil bersama', async ({ page }) => {
+  await openPage(page, { waitUntil: 'networkidle' })
+  const photos = page.locator('#galeri li')
+  test.skip((await photos.count()) === 0, 'Galeri belum diisi.')
+  /** Menggulir ke titik tertentu di sepanjang galeri: 0 = baru memenuhi layar, 1 = selesai. */
+  const scrollTo = (share: number) =>
+    page.locator('#galeri').evaluate((section, share) => {
+      const { offsetTop, offsetHeight } = section as HTMLElement
+      window.scrollTo({
+        top: offsetTop + (offsetHeight - innerHeight) * share,
+        behavior: 'instant',
+      })
+    }, share)
+
+  await scrollTo(0)
+  // Posisi gulir dibulatkan ke piksel, jadi boleh kurang sedikit.
+  await expect(photos.first()).toBeInViewport({ ratio: 0.99 })
+  for (const photo of (await photos.all()).slice(1)) await expect(photo).not.toBeInViewport()
+
+  await scrollTo(1)
+  for (const photo of await photos.all()) await expect(photo).toBeInViewport()
+  for (const sentence of await page.locator('[data-kalimat]').all())
+    await expect(sentence).toBeAttached()
+})
+
 test('gulir roda mouse dihaluskan dan berhenti di tempat yang benar', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' })
+  await openPage(page, { waitUntil: 'networkidle' })
   await expect(html(page)).toHaveClass(/lenis/)
   await page.evaluate(() => {
     const places: number[] = []
@@ -240,6 +306,7 @@ test.describe('prefers-reduced-motion', () => {
     expect(items.length).toBeGreaterThan(0)
     expect(items.filter((style) => style !== '1none')).toEqual([])
     expect(await names()).toEqual([])
+    await expect(page.locator('.pembuka')).toBeHidden()
     // Logo tampil utuh sebagai gambar biasa.
     for (const logo of await page.locator('[data-logo]').all())
       await expect(logo).toHaveCSS('opacity', '1')

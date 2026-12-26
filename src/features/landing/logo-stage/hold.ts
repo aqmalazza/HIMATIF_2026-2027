@@ -13,32 +13,36 @@ export function follow(value: number, goal: number, share: number) {
 }
 
 /** Tahan klik: tenaga terkumpul, meledak saat penuh, lalu pulih setelah dilepas. */
-export function createHold(onBlast: (blasting: boolean) => void) {
-  let [pressed, blasting] = [false, false]
-  const state = { charge: 0, blast: 0 }
+export function createHold() {
+  let pressed = false
+  const state = {
+    blasting: false,
+    charge: 0,
+    blast: 0,
+    /** Detik sejak meledak, untuk gerak melayang yang terus berjalan selama ditahan. */
+    drift: 0,
+  }
   /** Tenaga yang terkumpul. `state.charge` meredup setelah meledak, yang ini tidak. */
   let energy = 0
-
-  function setBlasting(value: boolean) {
-    if (value === blasting) return
-    blasting = value
-    onBlast(value)
-  }
 
   return {
     press: () => (pressed = true),
     release() {
       pressed = false
       energy = 0
-      setBlasting(false)
+      state.blasting = false
     },
     step(seconds: number) {
       if (pressed) energy = Math.min(1, energy + seconds / HOLD.charge)
-      if (energy === 1) setBlasting(true)
-      if (pressed && !blasting) state.charge = energy
+      if (energy === 1) state.blasting = true
+      if (pressed && !state.blasting) state.charge = energy
       else state.charge = follow(state.charge, 0, approach(seconds, PACE.release))
-      const [goal, pace] = blasting ? ([1, PACE.blast] as const) : ([0, PACE.release] as const)
+      const [goal, pace] = state.blasting
+        ? ([1, PACE.blast] as const)
+        : ([0, PACE.release] as const)
       state.blast = follow(state.blast, goal, approach(seconds, pace))
+      if (state.blasting) state.drift += seconds
+      else state.drift = follow(state.drift, 0, approach(seconds, PACE.release))
       return state
     },
   }

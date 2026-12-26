@@ -1,7 +1,7 @@
 /*
- * Semua angka yang mengatur panggung logo: waktu, banyaknya debu, dan cahaya. Cukup ubah di sini
+ * Semua angka yang mengatur panggung logo: waktu, kedalaman, dan cahaya. Cukup ubah di sini
  * untuk menyetel animasinya. Kecepatannya mengikuti referensi trionn.com, dalam detik.
- * Ukuran kepingan diatur di scripts/logo, karena logonya dipecah sebelum situs dibangun.
+ * Tebal logo dan cara membelahnya diatur di scripts/logo, karena dikerjakan sebelum situs dibangun.
  */
 
 /** Pembukaan: kepingan melayang dulu, lalu terpasang menjadi logo. */
@@ -19,9 +19,6 @@ export const SCROLL = { start: 0.1, end: 0.55, rebuildStart: 0.95, rebuildEnd: 0
 /** Kecepatan mengejar tujuan. Makin besar makin cepat: 4,5 berarti selesai sekitar 0,7 detik. */
 export const PACE = { spread: 4.5, blast: 6.5, release: 4, pointer: 2 }
 
-/** Banyaknya butir debu yang lepas dari permukaan logo. */
-export const DUST = { desktop: 5200, phone: 2200 }
-
 export type Color = readonly [number, number, number]
 export type StageTheme = Record<
   /** Cahaya dari atas dan dari bawah. */
@@ -30,7 +27,7 @@ export type StageTheme = Record<
   /** Lampu utama, dan lampu aksen yang berjalan pelan. */
   | 'uKey'
   | 'uGlow'
-  /** Warna isi kepingan, rangka garis logo, dan latar yang tembus di balik akrilik. */
+  /** Warna belahan, rangka garis logo, dan latar yang tembus di balik akrilik. */
   | 'uCore'
   | 'uLine'
   | 'uPaper',

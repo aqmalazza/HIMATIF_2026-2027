@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { showMenu } from './bantuan'
+import { openPage, showMenu } from './bantuan'
 
 test('T-06 semua tautan di halaman punya tujuan', async ({ page, request }) => {
-  await page.goto('/')
+  await openPage(page)
   const hrefs = await page
     .locator('a[href]')
     .evaluateAll((all) => [...new Set(all.map((link) => link.getAttribute('href')!))])
@@ -24,7 +24,7 @@ test('alamat yang tidak ada menampilkan halaman 404 dengan tautan pulang', async
 test('LP-01 tautan menu menuju section, judul tidak tertutup, dan menu ditandai', async ({
   page,
 }) => {
-  await page.goto('/')
+  await openPage(page)
   await showMenu(page)
   const link = page.getByRole('banner').getByRole('link', { name: 'Pengurus' })
   await link.click()
@@ -42,7 +42,7 @@ test('LP-01 memilih tautan di menu HP menutup menu, dan halaman belakang tidak b
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 640 })
-  await page.goto('/')
+  await openPage(page)
   await showMenu(page)
   const position = await page.evaluate(() => window.scrollY)
   await page.getByRole('button', { name: 'Menu' }).click()
@@ -60,7 +60,7 @@ test('LP-01 memilih tautan di menu HP menutup menu, dan halaman belakang tidak b
 })
 
 test('LP-08 kartu pengurus bisa dibuka dengan Enter', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   const cards = page.locator('#pengurus details')
   // Aktif lagi otomatis setelah kutipan pengurus diisi. Susunan kartunya selalu diuji di tests/unit.
   test.skip((await cards.count()) === 0, 'Belum ada kutipan atau media sosial pengurus.')
@@ -75,6 +75,8 @@ test.describe('tanpa JavaScript', () => {
 
   test('isi semua section tetap terbaca', async ({ page }) => {
     await page.goto('/')
+    await expect(page.locator('.pembuka')).toBeHidden()
+    for (const photo of await page.locator('#galeri li').all()) await expect(photo).toBeAttached()
     await expect(page.getByRole('navigation', { name: 'Menu utama' })).toHaveCSS('opacity', '1')
     for (const heading of await page.locator('h1, h2').all()) await expect(heading).toBeVisible()
     await expect(page.locator('#kegiatan')).toContainText(

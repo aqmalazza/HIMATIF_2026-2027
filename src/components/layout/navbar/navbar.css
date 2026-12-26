@@ -1,6 +1,6 @@
 /*
- * Header. Di hero, Tentang, dan teks berjalan hanya tampil logo, nama, dan tombol tema. Menu dan
- * garisnya muncul mulai section Program kerja. Tanpa JavaScript, menu selalu tampil.
+ * Header. Dari hero sampai galeri foto hanya tampil logo, nama, dan tombol tema. Menu dan garisnya
+ * muncul mulai section Program kerja. Tanpa JavaScript, menu selalu tampil.
  */
 .kepala {
   &::before,

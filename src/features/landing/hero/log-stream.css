@@ -79,7 +79,7 @@
   }
 
   /* Tanpa kartu grafis, log naik baris demi baris seperti terminal. Jauh lebih ringan. */
-  [data-panggung='tunggu'] .log-isi {
+  html:not([data-panggung]) .log-isi {
     animation-timing-function: steps(var(--baris)), ease;
   }
 

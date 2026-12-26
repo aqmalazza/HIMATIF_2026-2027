@@ -9,7 +9,7 @@ function timestamp(index: number) {
 
 function Line({ entry: [level, module, message], index }: { entry: LogEntry; index: number }) {
   return (
-    <p>
+    <p data-hempas>
       {timestamp(index)} <b data-tingkat={level}>{level.padEnd(5)}</b> {`${module}: ${message}`}
     </p>
   )
@@ -17,7 +17,7 @@ function Line({ entry: [level, module, message], index }: { entry: LogEntry; ind
 
 function Stream({ side, entries }: { side: 'kiri' | 'kanan'; entries: LogEntry[] }) {
   return (
-    <div aria-hidden="true" data-hempas={side} className={`log log-${side}`}>
+    <div aria-hidden="true" data-getar className={`log log-${side}`}>
       <div className="log-isi" style={{ '--baris': entries.length } as CSSProperties}>
         {/* Tiga salinan yang sama, supaya putarannya tidak terlihat bersambung. */}
         {[0, 1, 2].map((copy) => (

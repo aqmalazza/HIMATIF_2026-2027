@@ -25,22 +25,30 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
   return (
     <header
       data-ringkas={compact ? (top ? 'atas' : 'lewat') : undefined}
+      data-getar
       className="kepala sticky top-0 z-10"
     >
-      <div
-        data-hempas="kepala"
-        className="wadah flex h-navbar items-center gap-0.5 sm:gap-3 xl:gap-8"
-      >
+      <div className="wadah flex h-navbar items-center gap-0.5 sm:gap-3 xl:gap-8">
         <a href="#beranda" className="mr-auto flex min-w-0 items-center gap-2 sm:gap-4 xl:mr-0">
-          <Logo src={logo} size={44} className="size-9 shrink-0 sm:size-11" />
+          <span data-hempas className="shrink-0">
+            <Logo src={logo} size={44} className="size-9 sm:size-11" />
+          </span>
           {cabinetLogo && (
-            <Logo src={cabinetLogo} size={44} className="logo-kabinet h-8 w-auto shrink-0 sm:h-9" />
+            <span data-hempas className="logo-kabinet shrink-0">
+              <Logo src={cabinetLogo} size={44} className="h-8 w-auto sm:h-9" />
+            </span>
           )}
           <span className="min-w-0 leading-tight">
-            <span className="block truncate text-sm font-semibold tracking-tight sm:text-base">
+            <span
+              data-hempas
+              className="block truncate text-sm font-semibold tracking-tight sm:text-base"
+            >
               {title}
             </span>{' '}
-            <span className="block truncate text-[clamp(0.625rem,2.9vw,0.6875rem)] text-teks-lembut sm:text-[0.8125rem]">
+            <span
+              data-hempas
+              className="block truncate text-[clamp(0.625rem,2.9vw,0.6875rem)] text-teks-lembut sm:text-[0.8125rem]"
+            >
               {subtitle}
             </span>
           </span>

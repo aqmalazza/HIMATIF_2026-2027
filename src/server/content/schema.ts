@@ -33,6 +33,7 @@ export const siteSchema = z.strictObject({
 })
 
 export const landingSchema = z.strictObject({
+  opening: z.array(text(2, 14)).length(3), // tiga kata di tirai pembuka
   heroSentence: text(10, 140),
   marquee: text(3, 30), // teks besar yang berjalan setelah section Tentang
   services: z
@@ -44,6 +45,14 @@ export const landingSchema = z.strictObject({
       }),
     )
     .max(4),
+})
+
+export const gallerySchema = z.strictObject({
+  sentences: z.array(text(3, 60)).length(2), // tampil bergantian di atas foto utama
+  // Foto pertama menjadi foto utama. Susunannya untuk tepat tujuh foto. Kosong = galeri tidak tampil.
+  photos: z
+    .array(z.strictObject({ src: image.unwrap(), alt: text(5, 160) }))
+    .refine(({ length }) => length === 0 || length === 7, 'Isi tepat 7 foto, atau kosongkan.'),
 })
 
 export const profileSchema = z.strictObject({
@@ -121,6 +130,7 @@ export const postSchema = z.strictObject({
 export const contentSchemas = {
   'site.json': siteSchema,
   'landing.json': landingSchema,
+  'gallery.json': gallerySchema,
   'profile.json': profileSchema,
   'programs.json': z.array(programSchema),
   'events.json': z.array(eventSchema),
@@ -131,6 +141,7 @@ export const contentSchemas = {
 
 export type Site = z.infer<typeof siteSchema>
 export type Landing = z.infer<typeof landingSchema>
+export type Gallery = z.infer<typeof gallerySchema>
 export type Profile = z.infer<typeof profileSchema>
 export type Program = z.infer<typeof programSchema>
 export type LandingEvent = z.infer<typeof eventSchema>

@@ -1,0 +1,172 @@
+/*
+ * Galeri foto. Semua letak dihitung dari luas layar: foto pertama tepat satu layar, dan enam foto
+ * lain di luar tepinya. Bidangnya lalu diperkecil, sehingga gambarnya tetap tajam.
+ * Angka --tutup, --mundur, --redup, dan --larut diisi gallery-animation.ts (0 sampai 1). Nilai di
+ * sini adalah keadaan akhirnya, yang dipakai saat gerakan dimatikan.
+ */
+.galeri {
+  position: relative;
+  background: var(--color-latar);
+}
+
+.galeri-layar {
+  --tutup: 0;
+  --mundur: 1;
+  --redup: 0.5;
+  --larut: 1;
+
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  /* Selama naik ke layar, fotonya berupa kartu yang membesar. */
+  clip-path: inset(
+    calc(5% * var(--tutup)) calc(22% * var(--tutup)) round calc(1.25rem * var(--tutup))
+  );
+
+  /* Lapisan gelap supaya kalimatnya terbaca di atas foto apa pun. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #03050c;
+    opacity: var(--redup);
+  }
+
+  /* Tepi bawahnya melebur ke latar section berikutnya. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    z-index: 1;
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--color-latar) 70%, transparent) 62%,
+      var(--color-latar) 96%
+    );
+    opacity: var(--larut);
+  }
+}
+
+.galeri-bidang {
+  --sela: max(1.2vw, 0.75rem);
+
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--mundur) * -2%)) scale(calc(1 - var(--mundur) * 0.45));
+}
+
+.galeri-foto {
+  position: absolute;
+  overflow: hidden;
+  background: var(--color-panel);
+
+  &:nth-child(1) {
+    inset: 0;
+  }
+
+  /* Baris tengah, di kiri dan kanan foto utama. */
+  &:nth-child(2) {
+    inset: 0 calc(100% + var(--sela)) 0 -68%;
+  }
+
+  &:nth-child(3) {
+    inset: 0 -68% 0 calc(100% + var(--sela));
+  }
+
+  /* Baris atas. */
+  &:nth-child(4) {
+    inset: -62% calc(56% + var(--sela)) calc(100% + var(--sela)) -68%;
+  }
+
+  &:nth-child(5) {
+    inset: -62% -68% calc(100% + var(--sela)) 44%;
+  }
+
+  /* Baris bawah. */
+  &:nth-child(6) {
+    inset: calc(100% + var(--sela)) calc(42% + var(--sela)) -78% -68%;
+  }
+
+  &:nth-child(7) {
+    inset: calc(100% + var(--sela)) -68% -78% 58%;
+  }
+}
+
+.galeri-teks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  padding-inline: var(--spacing-tepi);
+  color: #fff;
+  font-size: clamp(1.75rem, 4.4vw, 5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+
+  /* Tetap di dalam foto utama setelah fotonya mundur. */
+  & > p {
+    max-width: 60vw;
+    margin-inline: auto;
+  }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Panjang gulirnya: satu layar penuh ditambah jarak untuk memundurkan fotonya. */
+  .galeri {
+    height: 380svh;
+  }
+
+  .galeri-layar {
+    --mundur: 0;
+    --larut: 0;
+
+    position: sticky;
+    top: 0;
+  }
+
+  .galeri-bidang {
+    will-change: transform;
+  }
+
+  /* Kedua kalimat bergantian di tempat yang sama. */
+  .galeri-teks > p {
+    --tulis: 1;
+    --hapus: 0;
+
+    grid-area: 1 / 1;
+    padding-block: 0.2em;
+    /* Disapu dari kiri ke kanan, saat ditulis maupun saat dihapus. */
+    mask:
+      linear-gradient(
+        100deg,
+        #000 calc(var(--tulis) * 140% - 40%),
+        transparent calc(var(--tulis) * 140%)
+      ),
+      linear-gradient(
+        100deg,
+        transparent calc(var(--hapus) * 140% - 40%),
+        #000 calc(var(--hapus) * 140%)
+      );
+    mask-composite: intersect;
+
+    & + p {
+      --tulis: 0;
+    }
+  }
+}
+
+/* Butiran section berikutnya muncul perlahan, supaya sambungannya tidak terlihat. */
+.galeri + .bidang::before {
+  mask: linear-gradient(transparent, #000 45%);
+}
+
+@media print {
+  .galeri {
+    display: none;
+  }
+}

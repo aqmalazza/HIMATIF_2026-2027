@@ -12,6 +12,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
+      data-hempas
       onClick={toggleTheme}
       aria-label="Ganti tema cerah atau malam"
       className="tombol-tema flex h-11 w-9 shrink-0 items-center justify-center rounded-kartu border-teks/40 transition-colors hover:border-teks sm:w-11 sm:border"

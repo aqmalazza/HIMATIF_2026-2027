@@ -1,4 +1,5 @@
 import eventsJson from '../../../content/events.json'
+import galleryJson from '../../../content/gallery.json'
 import landingJson from '../../../content/landing.json'
 import officersJson from '../../../content/officers.json'
 import postsJson from '../../../content/posts.json'
@@ -24,6 +25,10 @@ export async function getSite() {
 
 export async function getLanding() {
   return contentSchemas['landing.json'].parse(landingJson)
+}
+
+export async function getGallery() {
+  return contentSchemas['gallery.json'].parse(galleryJson)
 }
 
 export async function getProfile() {
@@ -53,17 +58,19 @@ export async function getLatestPosts() {
 // Seluruh isi landing page untuk satu permintaan. `now` ikut dikirim supaya hitung mundur
 // di server dan di browser mulai dari waktu yang sama.
 export async function getLandingData(now = new Date()) {
-  const [site, landing, profile, programs, events, projects, officers, posts] = await Promise.all([
-    getSite(),
-    getLanding(),
-    getProfile(),
-    getFeaturedPrograms(),
-    getUpcomingEvents(now),
-    getFeaturedProjects(),
-    getCoreOfficers(),
-    getLatestPosts(),
-  ])
-  return { now, site, landing, profile, programs, events, projects, officers, posts }
+  const [site, landing, gallery, profile, programs, events, projects, officers, posts] =
+    await Promise.all([
+      getSite(),
+      getLanding(),
+      getGallery(),
+      getProfile(),
+      getFeaturedPrograms(),
+      getUpcomingEvents(now),
+      getFeaturedProjects(),
+      getCoreOfficers(),
+      getLatestPosts(),
+    ])
+  return { now, site, landing, gallery, profile, programs, events, projects, officers, posts }
 }
 
 export type LandingData = Awaited<ReturnType<typeof getLandingData>>

@@ -11,14 +11,15 @@ export type Style = {
   m: 0 | 1 | 2
   /** Warna, atau gradasi dari satu titik ke titik lain. */
   c: string | { from: Point; to: Point; colors: [string, string] }
-  /** Lebar kepingan setelah dipecah. */
-  size: number
   /** Badan logo, yang rangka garisnya tetap terlihat saat logonya terbongkar. */
   body?: boolean
 }
 
-/** Satu bidang logo sebelum dipecah: garis luarnya, lalu lubangnya. */
-export type Part = { style: Style; rings: Fragment[] }
+/**
+ * Satu elemen logo: garis luarnya, lalu lubangnya. Elemen besar dibelah di antara titik-titik
+ * `seeds`. Tanpa itu, elemennya tetap utuh saat logonya terbongkar.
+ */
+export type Part = { style: Style; rings: Fragment[]; seeds?: Ring }
 
 /** Garis yang sama, digeser ke dalam selebar tepi miring. Sisi yang bukan tepi logo tetap di tempat. */
 function inset(corners: Corner[], bevel: number): Corner[] {
@@ -75,15 +76,15 @@ const divide = (line: Ring, size: number) =>
     ])
   })
 
-/** Garis bertebal `width`. Garis terbuka dipotong-potong di sepanjang jalurnya. */
+/** Garis bertebal `width`. Garis terbuka dipotong tiap `size` di sepanjang jalurnya, jika diisi. */
 export function stroke(
   { ring, closed }: { ring: Ring; closed: boolean },
   width: number,
   style: Style,
-  tolerance = 0.5,
+  { tolerance = 0.5, size = Infinity } = {},
 ): Part[] {
   if (closed) return [part(ribbon(ring, width, true), style, tolerance)]
-  const line = divide(simplify(ring, tolerance), style.size)
+  const line = divide(simplify(ring, tolerance), size)
   const [band] = ribbon(line, width, false) as [Ring]
   const across = (k: number) => [band[k]!, band.at(-1 - k)!] as const
   const pieces: Part[] = []
@@ -92,7 +93,7 @@ export function stroke(
     const last = end === line.length - 1
     const length = Math.hypot(line[end]![0] - line[start]![0], line[end]![1] - line[start]![1])
     // Ruas pendek di lengkungan digabung.
-    if (!last && length < style.size * 0.6) continue
+    if (!last && length < size * 0.6) continue
     const steps = Array.from({ length: end - start + 1 }, (_, k) => across(start + k))
     const [one, two] = [steps.map(([left]) => left), steps.map(([, right]) => right)]
     const outline = [...one, ...two.toReversed()]

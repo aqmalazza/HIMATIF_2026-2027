@@ -88,5 +88,30 @@ export const arc = (
     return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
   })
 
-export const centre = (ring: Ring) =>
-  [0, 1].map((k) => ring.reduce((sum, p) => sum + p[k]!, 0) / ring.length) as Point
+/** Titik di `share` bagian (0 sampai 1) dari panjang garis. */
+function along(line: Ring, share: number): Point {
+  const lengths = line.slice(1).map(([x, y], i) => Math.hypot(x - line[i]![0], y - line[i]![1]))
+  let rest = share * lengths.reduce((sum, length) => sum + length, 0)
+  const i = lengths.findIndex((length) => (rest -= length) <= 0)
+  const [[ax, ay], [bx, by]] = [line.at(i)!, line.at(i + 1)!]
+  const back = -rest / lengths[i]!
+  return [bx + (ax - bx) * back, by + (ay - by) * back]
+}
+
+/** `count` titik berjarak sama di garis tengah bidang yang memanjang, dari ujung ke ujung. */
+export function spine(ring: Ring, count: number): Ring {
+  let [from, to, longest] = [0, 0, 0]
+  ring.forEach(([ax, ay], i) =>
+    ring.forEach(([bx, by], k) => {
+      const length = Math.hypot(ax - bx, ay - by)
+      if (k > i && length > longest) [from, to, longest] = [i, k, length]
+    }),
+  )
+  const one = ring.slice(from, to + 1)
+  const two = [...ring.slice(to), ...ring.slice(0, from + 1)].toReversed()
+  return Array.from({ length: count }, (_, i): Point => {
+    const share = (i + 0.5) / count
+    const [[ax, ay], [bx, by]] = [along(one, share), along(two, share)]
+    return [(ax + bx) / 2, (ay + by) / 2]
+  })
+}

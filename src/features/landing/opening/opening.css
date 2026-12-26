@@ -1,0 +1,277 @@
+/*
+ * Tirai pembuka. curtain.ts mengisi --muat (0 sampai 1), lalu memasang data-dibuka di <html>
+ * begitu animasinya siap. Setelah itu tirainya terbuka sekali dan tidak pernah tampil lagi.
+ */
+@property --muat {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Kemajuan awal dari CSS, supaya tirainya sudah bergerak sebelum JavaScript berjalan. */
+@property --awal {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --persen {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* 0 = bingkai kecil di tengah, 1 = bingkai seluas layar. */
+@property --buka {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.pembuka {
+  display: none;
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .pembuka {
+    --isi: max(var(--awal), var(--muat));
+    --persen: calc(var(--isi) * 100);
+    --lebar: calc(min(13rem, 38vw) * (1 - var(--buka)) + 51vw * var(--buka));
+    --tinggi: calc(7.5rem * (1 - var(--buka)) + 51lvh * var(--buka));
+
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: block;
+    height: 100lvh;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    transition: --muat 0.5s ease-out;
+    animation: pembuka-awal 5s cubic-bezier(0.1, 0.6, 0.3, 1) both;
+
+    /* Jika JavaScript gagal dimuat, tirainya menyerah supaya halaman tetap bisa dibaca. */
+    &:not([data-siap]) {
+      animation:
+        pembuka-awal 5s cubic-bezier(0.1, 0.6, 0.3, 1) both,
+        pembuka-hilang 1ms 20s forwards;
+    }
+  }
+
+  .pembuka-latar {
+    position: absolute;
+    inset: 0;
+    background: var(--color-panel);
+  }
+
+  /* Garis bingkai terisi searah jarum jam. */
+  .pembuka-bingkai {
+    position: absolute;
+    left: calc(50% - var(--lebar));
+    top: calc(50% - var(--tinggi));
+    width: calc(var(--lebar) * 2);
+    height: calc(var(--tinggi) * 2);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      background: conic-gradient(
+        from -59deg,
+        var(--color-aksen) calc(var(--isi) * 360deg),
+        var(--color-garis) 0
+      );
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    }
+  }
+
+  .pembuka-sudut {
+    position: absolute;
+    left: -0.8rem;
+    top: -0.8rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    background:
+      linear-gradient(var(--color-teks-lembut), var(--color-teks-lembut)) center / 100% 1px
+        no-repeat,
+      linear-gradient(var(--color-teks-lembut), var(--color-teks-lembut)) center / 1px 100%
+        no-repeat;
+    animation: pembuka-sudut 2.4s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+
+    &:nth-child(even) {
+      left: auto;
+      right: -0.8rem;
+    }
+
+    &:nth-child(n + 3) {
+      top: auto;
+      bottom: -0.8rem;
+    }
+  }
+
+  .pembuka-isi {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    font: 0.75rem/1 var(--font-kode);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition:
+      opacity 0.35s,
+      scale 0.6s cubic-bezier(0.5, 0, 0.75, 0);
+  }
+
+  /* Kedua logo terisi dari bawah. Tepi isinya berupa garis-garis tipis. */
+  .pembuka-logo {
+    --naik: calc(var(--isi) * 116%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: min(2.5rem, 8vw);
+    height: 15rem;
+
+    & > img {
+      width: min(7.5rem, 23vw);
+      height: auto;
+      mask:
+        linear-gradient(#000 0 0) bottom / 100% calc(var(--naik) - 16%) no-repeat,
+        repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 5px) bottom / 100% var(--naik)
+          no-repeat,
+        linear-gradient(rgb(0 0 0 / 0.13) 0 0);
+    }
+  }
+
+  .pembuka-kata {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 7.5rem + 1.75rem);
+    translate: -50%;
+    display: flex;
+    gap: 1.75rem;
+
+    & > span {
+      --nyala: clamp(0%, (var(--isi) - var(--giliran)) * 900%, 100%);
+
+      color: color-mix(in oklab, var(--color-teks) var(--nyala), var(--color-teks-lembut));
+    }
+  }
+
+  .pembuka-angka {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(2rem, 9svh, 5rem);
+    translate: -50%;
+    color: var(--color-teks-lembut);
+
+    &::before {
+      counter-reset: persen var(--persen);
+      content: counter(persen, decimal-leading-zero) '%';
+    }
+  }
+
+  /* Baru muncul jika persiapannya lama, atau jika kartu grafisnya belum bisa dipakai. */
+  .pembuka-lewati {
+    position: absolute;
+    left: 50%;
+    bottom: calc(clamp(2rem, 9svh, 5rem) + 1.75rem);
+    translate: -50%;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    white-space: nowrap;
+    color: var(--color-teks-lembut);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+    animation: pembuka-muncul 0.5s 10s both;
+
+    &:hover {
+      color: var(--color-teks);
+    }
+
+    [data-tunggu] > & {
+      animation: pembuka-muncul 0.5s 2s both;
+    }
+  }
+
+  /* Terbuka: bingkainya menjadi jendela yang melebar sampai seluas layar. */
+  [data-dibuka] {
+    & .pembuka {
+      pointer-events: none;
+      visibility: hidden;
+      animation:
+        pembuka-buka 1.15s cubic-bezier(0.76, 0, 0.2, 1),
+        pembuka-tetap 1.15s;
+    }
+
+    & .pembuka-latar {
+      clip-path: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+        calc(50% - var(--lebar)) calc(50% - var(--tinggi)),
+        calc(50% - var(--lebar)) calc(50% + var(--tinggi)),
+        calc(50% + var(--lebar)) calc(50% + var(--tinggi)),
+        calc(50% + var(--lebar)) calc(50% - var(--tinggi)),
+        calc(50% - var(--lebar)) calc(50% - var(--tinggi))
+      );
+    }
+
+    & .pembuka-isi {
+      opacity: 0;
+      scale: 1.5;
+    }
+
+    & .pembuka-lewati {
+      display: none;
+    }
+  }
+}
+
+@keyframes pembuka-awal {
+  to {
+    --awal: 0.32;
+  }
+}
+
+@keyframes pembuka-hilang {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes pembuka-sudut {
+  60%,
+  100% {
+    rotate: 180deg;
+  }
+}
+
+@keyframes pembuka-muncul {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes pembuka-buka {
+  to {
+    --buka: 1;
+  }
+}
+
+@keyframes pembuka-tetap {
+  from,
+  to {
+    visibility: visible;
+    --muat: 1;
+  }
+}

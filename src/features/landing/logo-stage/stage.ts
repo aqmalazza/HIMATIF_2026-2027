@@ -1,10 +1,11 @@
 import { waitUntilIdle } from '@/components/motion/idle-queue'
-import { DUST, PACE, themes } from './config'
+import type { createOpening } from '../opening/curtain'
+import { OPENING, PACE, themes } from './config'
+import { createDebris } from './debris'
 import { waitForContext } from './gl/context'
 import { createRenderer, type Renderer } from './gl/renderer'
 import { approach, createHold, follow } from './hold'
 import { findElements, measure, type Layout } from './layout'
-import { createLoading } from './loading'
 import { clamp, smooth } from './math'
 import { buildMesh, type Mesh } from './mesh/build-mesh'
 import { createQuality } from './quality'
@@ -13,17 +14,17 @@ import { spreadTarget } from './timeline'
 
 /**
  * Panggung kedua logo: menyiapkan kepingannya, lalu menggambarnya selama terlihat. Selama belum
- * siap, halaman tetap di status memuat. Mengembalikan fungsi untuk menghentikannya.
+ * siap, tirai pembuka tetap menutup halaman. Mengembalikan fungsi untuk menghentikannya.
  */
-export function startLogoStage() {
+export function startLogoStage(opening: ReturnType<typeof createOpening>) {
   const elements = findElements()
-  if (!elements) return
-  const { canvas, hero, stage } = elements
+  if (!elements) return opening.open()
+  const { canvas, hero } = elements
   const root = document.documentElement
   const stop = new AbortController()
   const { signal } = stop
-  const loading = createLoading(stage)
-  const hold = createHold((blasting) => root.toggleAttribute('data-ledakan', blasting))
+  const hold = createHold()
+  const debris = createDebris()
   const quality = createQuality(() => resize())
 
   let mesh: Mesh | undefined
@@ -36,6 +37,7 @@ export function startLogoStage() {
     spread: 1,
     blast: 0,
     charge: 0,
+    drift: 0,
     tiltX: 0,
     tiltY: 0,
   }
@@ -57,7 +59,9 @@ export function startLogoStage() {
     motion.scroll += (scrollY - motion.scroll) * approach(seconds, 14)
     motion.tiltX += (pointerX - motion.tiltX) * approach(seconds, PACE.pointer)
     motion.tiltY += (pointerY - motion.tiltY) * approach(seconds, PACE.pointer)
-    Object.assign(motion, hold.step(seconds))
+    const held = hold.step(seconds)
+    Object.assign(motion, held)
+    debris.step(seconds, held)
 
     const { height, end } = layout
     const goal = spreadTarget({
@@ -89,8 +93,11 @@ export function startLogoStage() {
     last = now
     advance(milliseconds / 1000)
     draw()
-    // Status memuat baru berakhir setelah gambar pertamanya jadi.
-    if (root.dataset.panggung !== 'hidup') loading.done()
+    // Tirainya baru dibuka setelah gambar pertamanya jadi.
+    if (!root.hasAttribute('data-panggung')) {
+      root.toggleAttribute('data-panggung', true)
+      opening.open()
+    }
     quality.record(milliseconds)
   }
 
@@ -107,17 +114,20 @@ export function startLogoStage() {
     cancelAnimationFrame(frame)
     frame = 0
     canvas.style.visibility = 'hidden'
+    // Selama kanvasnya tidak bisa dipakai, gambar logo diam yang tampil.
+    root.removeAttribute('data-panggung')
+    hold.release()
+    debris.clear()
   }
 
   async function prepareMesh() {
-    const phone = innerWidth < 768
-    const steps = buildMesh(phone ? DUST.phone : DUST.desktop)
+    const steps = buildMesh()
     for (;;) {
       await waitUntilIdle()
       if (signal.aborted) return
       const step = steps.next()
       if (step.done) return step.value
-      loading.progress(0.2 + 0.6 * step.value)
+      opening.progress(0.2 + 0.6 * step.value)
     }
   }
 
@@ -125,16 +135,22 @@ export function startLogoStage() {
     // Program disusun kartu grafis di latar belakang, sementara prosesor menyusun kepingannya.
     const next = createRenderer(gl)
     mesh ??= await prepareMesh()
-    loading.progress(0.9)
+    opening.progress(0.9)
     while (!signal.aborted && !gl.isContextLost() && !next.isCompiled())
       await new Promise((done) => requestAnimationFrame(done))
     // Jika kartu grafisnya hilang lagi, persiapan diulang setelah dikembalikan.
     if (signal.aborted || gl.isContextLost() || !mesh || !next.load(mesh)) return
+    await opening.finish()
+    if (signal.aborted || gl.isContextLost()) return
     renderer = next
     applyTheme()
     resize()
-    loading.progress(1)
+    // Jika tirainya sudah dilewati, logo langsung tampil terpasang tanpa pembukaan.
+    if (opening.isOpen() && !motion.time)
+      Object.assign(motion, { time: OPENING.float + OPENING.assemble, spread: 0 })
     wake()
+    // Halaman bisa saja dibuka langsung di bagian bawah, jauh dari panggung.
+    if (!frame) opening.open()
   }
 
   const observer = new ResizeObserver(() => {
@@ -164,12 +180,10 @@ export function startLogoStage() {
   function handleLoss(event: Event) {
     event.preventDefault()
     pause()
-    hold.release()
-    loading.progress(0.8)
   }
 
-  loading.progress(0.1)
-  void waitForContext(canvas, signal, loading.hold).then((gl) => {
+  opening.progress(0.1)
+  void waitForContext(canvas, signal, opening.wait).then((gl) => {
     if (!gl) return
     canvas.addEventListener('webglcontextlost', handleLoss, { signal })
     listen(canvas, 'webglcontextrestored', () => void begin(gl))
@@ -180,7 +194,6 @@ export function startLogoStage() {
     stop.abort()
     observer.disconnect()
     pause()
-    hold.release()
-    loading.clear()
+    opening.stop()
   }
 }
