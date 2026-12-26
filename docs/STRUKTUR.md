@@ -10,11 +10,12 @@ Panduan singkat untuk pengurus yang merawat situs ini. Aturan lengkapnya ada di 
 | `public/images/` | Logo dan foto |
 | `src/app/` | Halaman, metadata, dan pintu masuk gaya (`globals.css`) |
 | `src/features/landing/` | Bagian-bagian landing page, satu folder atau berkas per bagian |
+| Folder lain di `src/features/` dan `src/server/`, serta `src/components/panel/` | Login dan dashboard. Lihat `docs/DOKUMENTASI-DASHBOARD.md` |
 | `src/components/` | Komponen yang tidak bergantung pada satu halaman: header, footer, tema, latar, gerak |
 | `src/server/content/` | Pintu data: membaca, memeriksa, dan memilih isi dari `content/` |
 | `src/styles/` | Warna, huruf, dan ukuran (`tokens.css`), gaya dasar, dan kelas bantu |
-| `scripts/` | Pemeriksa isi dan pemecah logo. Tidak ikut ke situs |
-| `tests/` | `unit/` untuk fungsi, `e2e/` untuk perilaku di peramban |
+| `scripts/` | Pemeriksa isi, pemecah logo, serta perintah database dan akun. Tidak ikut ke situs |
+| `tests/` | `unit/` untuk fungsi, `database/` untuk tindakan dashboard, `e2e/` untuk perilaku di peramban |
 | `deploy/` | Konfigurasi dan panduan server |
 
 Komponen, gaya, dan animasi satu bagian disimpan berdekatan. Contohnya `hero/hero.tsx`, `hero/hero.css`, dan `hero/log-stream.tsx`.
@@ -118,6 +119,7 @@ Tulis nama section di `hiddenSections` pada `content/landing.json`, misalnya `["
 ## Aturan arah impor
 
 - `src/components/` tidak boleh mengimpor dari `src/features/` atau `src/app/`. ESLint menolaknya.
+- Satu fitur tidak boleh mengimpor fitur lain. Halaman yang membutuhkan keduanya menggabungkannya di `src/app/`.
 - Komponen membaca data hanya lewat `@/server/content`, tidak langsung dari JSON.
 
 ## Menambah bagian baru di landing page

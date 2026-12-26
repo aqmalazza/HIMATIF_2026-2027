@@ -2,25 +2,49 @@
 
 Syaratnya ada di `docs/PRD-ADMIN.md`. Kemajuan landing page tetap di `docs/PROGRESS.md`.
 
-Posisi sekarang: rencana disetujui pada 26 Desember 2026, dan Tahap 1 (fondasi dan login) sedang dikerjakan.
+Posisi sekarang: Tahap 1 (fondasi dan login) selesai dikerjakan pada 27 Desember 2026. Tahap 2 dimulai setelah pemilik produk menulis "Tahap 1 selesai, lanjut".
 
-## Selesai
+## Tahap 1
+
+| Bagian | Hasilnya |
+| --- | --- |
+| Database | PostgreSQL 18 di komputer sendiri dan di GitHub, tabel akun, peran, dan jejak audit, serta dua akun database dengan hak berbeda |
+| Login | `/asup` dengan kartu jalur bus yang temanya selalu kebalikan halaman, jeda setelah salah berkali-kali, dan sesi yang berakhir sendiri |
+| Kode dua langkah | Wajib untuk Admin. Kode QR, kode dari aplikasi, dan sepuluh kode pemulihan |
+| Akun pertama | Perintah `npm run account:create` dan `npm run account:recover`, dijalankan manusia |
+| Kerangka dashboard | Header, menu, tema, Ringkasan sementara, Akun saya, penyiapan akun, serta halaman 404 dan gagal |
+| Satu pintu | Setiap perubahan memeriksa sesi, hak, dan isi, lalu mencatat jejaknya dalam satu transaksi |
+| Dokumentasi | `docs/PANDUAN-ADMIN.md` untuk pemakai, `docs/DOKUMENTASI-DASHBOARD.md` untuk pengembang |
+
+### Yang berbeda dari rencana
+
+- Ada satu cookie tambahan, yaitu penanda perangkat yang pernah berhasil masuk (`MSK-06`). Tanpa itu, orang yang sengaja salah terus dari Wi-Fi yang sama bisa membuat Ketua ikut tertahan.
+- Ada aturan baru `AMN-18`. Saat database sengaja dimatikan, catatan server ternyata ikut menulis token sesi. Sekarang nilainya disembunyikan, dan diuji.
+- Ringkasan berisi keadaan akun dan daftar fitur berikutnya. Isi sebenarnya (`DSB-02` sampai `DSB-08`) menyusul bersama fiturnya.
+
+### Yang diperiksa di awal tahap
+
+- Pustaka login bisa dipakai hanya dari server, tanpa membuka alamat sendiri (`AMN-17`). Terbukti.
+- Isi database yang bocor tidak cukup untuk masuk, karena cookie sesi ditandatangani dengan kunci yang tidak ada di database. Terbukti.
+- Pengolah gambar Next.js bisa membaca foto dari `/media/` (`AMN-06`). Belum diperiksa, dan dipindahkan ke awal Tahap 3.
+
+### Yang belum terbukti
+
+- Pemindaian kode QR dengan HP dan aplikasi autentikator asli.
+- Masuk lewat Safari, dan lewat Nginx di server. Nginx masih menolak pengiriman form sampai Tahap 5 (`AMN-03`), jadi untuk sementara dashboard hanya bisa dipakai di komputer sendiri.
+
+## Data contoh
+
+Tidak ada data contoh di dashboard. Nama kabinet dan logonya diambil dari `content/`, sama seperti landing page.
+
+## Sebelum Tahap 1
 
 - Branch `dashboard` dibuat dari `main` pada 26 Desember 2026, dan GitHub memeriksa setiap push ke sana.
 - `AGENTS.md` mengizinkan pekerjaan dashboard hanya di branch `dashboard`.
-- Daftar fitur dari pemilik produk ditulis menjadi rencana: hak akses, data, tampilan, pengaman, pustaka, lima tahap, dan daftar commit.
-- Contoh tampilan dibuat di `docs/contoh/`: login, Ringkasan, Berita, Kalender, dan Notulensi. Versi pertama dashboard memakai Neumorphism dan ditolak. Versi kedua mengikuti landing page dan trionn.com. Dilihat di layar 390, 1310, dan 1920 piksel, tetapi belum setiap halaman di setiap ukuran dan tema.
-- Pustaka yang diusulkan diperiksa di luar proyek. Belum ada yang dipasang.
-
-## Diperiksa lagi di awal Tahap 1
-
-Ketiganya belum terbukti di proyek ini. Jika hasilnya berbeda, rencananya disesuaikan dan dilaporkan.
-
-- Pustaka login bisa dipakai hanya dari server, tanpa membuka alamat sendiri (`AMN-17`).
-- Kode sesi tidak tersimpan dalam bentuk yang bisa langsung dipakai jika isi database bocor.
-- Pengolah gambar Next.js bisa membaca foto dari `/media/` (`AMN-06`).
+- Contoh tampilan dibuat di `docs/contoh/`. Versi pertama memakai Neumorphism dan ditolak. Versi kedua mengikuti landing page dan trionn.com, dan itulah yang dipakai. Berkas `dashboard.html` disimpan sampai Berita, Kalender, dan Notulensi jadi.
 
 ## Menunggu pemilik produk
 
-- Tanggapan untuk contoh dashboard versi kedua.
+- Membuat akun Ketua dengan `npm run account:create`, lalu mencoba masuk dengan HP sendiri.
+- Konfirmasi "Tahap 1 selesai, lanjut".
 - Pendaftaran alamat `himatif.uninus.ac.id` ke pihak kampus.

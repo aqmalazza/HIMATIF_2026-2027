@@ -168,3 +168,9 @@ Setelah itu:
 2. Ganti semua kata sandi, kunci SSH, dan token.
 3. Bangun ulang dari tag Git yang dipercaya, di server yang bersih.
 4. Cari dan tutup penyebabnya, lalu buka kembali situsnya.
+
+## 10. Dashboard
+
+Halaman `/asup` dan `/dashboard` sudah ada di dalam kode, tetapi belum bisa dipakai di server: Nginx masih menolak pengiriman form, dan layanan databasenya belum ada. Keduanya ditambahkan di Tahap 5, beserta panduan cadangan dan pemulihannya (`docs/PRD-ADMIN.md` bagian 11).
+
+Sampai saat itu, jangan melonggarkan `nginx.conf` sendiri. Halaman loginnya bisa dibuka, tetapi tidak ada yang bisa masuk.

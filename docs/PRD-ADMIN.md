@@ -2,7 +2,7 @@
 
 Syarat untuk halaman login sampai fitur admin. Untuk pekerjaan ini, dokumen ini didahulukan jika berbeda dengan `docs/PRD.md`.
 
-**Status: disetujui pemilik produk pada 26 Desember 2026.** Tahap 1 sedang dikerjakan. Kemajuannya ada di `docs/PROGRESS-ADMIN.md`.
+**Status: disetujui pemilik produk pada 26 Desember 2026.** Kemajuannya ada di `docs/PROGRESS-ADMIN.md`.
 
 Bagian 1 dan 2 berisi ringkasan dan keputusan. Bagian 3 dan seterusnya adalah rincian untuk yang mengerjakan.
 
@@ -24,7 +24,7 @@ Bagian 1 dan 2 berisi ringkasan dan keputusan. Bagian 3 dan seterusnya adalah ri
 | Muncul di Google | `GGL` | 3 dan 5 |
 | Struktur modular dan dokumentasi | `STR` | Setiap tahap |
 
-Contoh tampilannya bisa dibuka langsung di peramban: `docs/contoh/login.html` dan `docs/contoh/dashboard.html`. Nama, angka, dan tanggal di dalamnya bukan data nyata. Kedua berkas itu dihapus setelah halaman aslinya jadi.
+Contoh tampilan untuk halaman yang belum jadi bisa dibuka langsung di peramban: `docs/contoh/dashboard.html`. Nama, angka, dan tanggal di dalamnya bukan data nyata. Berkas itu dihapus setelah semua halaman aslinya jadi. Contoh login sudah dihapus, karena halamannya sudah ada.
 
 ## 2. Keputusan
 
@@ -104,7 +104,7 @@ Peran dan database sengaja tidak bisa dibagikan. Orang yang bisa membuat akun at
 - `MSK-03` Masuk dengan email dan kata sandi. Tidak ada pendaftaran umum.
 - `MSK-04` Kata sandi paling sedikit 15 karakter dan boleh berupa kalimat. Tidak ada syarat huruf besar atau simbol, dan tidak ada kewajiban ganti berkala. Kata sandi yang umum ditolak. Menempel dari pengelola kata sandi diizinkan.
 - `MSK-05` Pesan gagal selalu sama, jadi orang luar tidak bisa menebak email yang terdaftar.
-- `MSK-06` Percobaan masuk dihitung per akun dan per jaringan. Setelah lima kali salah ada jeda satu menit, lalu dua kali lipat sampai paling lama 15 menit. Akun tidak pernah terkunci selamanya, supaya orang lain tidak bisa mengunci akun Ketua.
+- `MSK-06` Percobaan masuk dihitung per akun dan per jaringan. Setelah lima kali salah ada jeda satu menit, lalu dua kali lipat sampai paling lama 15 menit. Akun tidak pernah terkunci selamanya, supaya orang lain tidak bisa mengunci akun Ketua. Perangkat yang pernah berhasil masuk punya hitungan sendiri, jadi orang yang sengaja salah terus dari Wi-Fi yang sama juga tidak bisa menahan Ketua.
 - `MSK-07` Kode dua langkah dengan sepuluh kode pemulihan sekali pakai.
 - `MSK-08` Sesi berakhir setelah satu jam tanpa kegiatan, dan paling lama 12 jam. Tulisan yang belum tersimpan tetap ada setelah masuk lagi.
 - `MSK-09` Tindakan berisiko, seperti memulihkan database, meminta kata sandi sekali lagi.
@@ -308,7 +308,7 @@ Landing page tetap seketat sekarang. Yang berubah hanya alamat login dan dashboa
 | Kode | Sekarang | Menjadi | Batasnya |
 | --- | --- | --- | --- |
 | `AMN-01` | Form dilarang di semua halaman | Form boleh dikirim ke situs sendiri | Hanya `/asup` dan `/dashboard` |
-| `AMN-02` | Tidak ada cookie | Cookie sesi setelah masuk, tidak bisa dibaca skrip, dan hanya lewat HTTPS | Pengunjung landing page tetap tanpa cookie |
+| `AMN-02` | Tidak ada cookie | Cookie sesi, penanda tahap login, dan penanda perangkat yang pernah masuk (`MSK-06`). Tidak bisa dibaca skrip, dan hanya lewat HTTPS | Pengunjung landing page tetap tanpa cookie. Penanda perangkat hanya dikirim ke `/asup` |
 | `AMN-03` | Nginx hanya menerima GET dan HEAD | POST diterima | Hanya `/asup` dan `/dashboard` |
 | `AMN-04` | Isi permintaan paling besar 16 KB | 1 MB untuk form, 10 MB untuk foto, 50 MB untuk berkas cadangan | Hanya di alamat masing-masing |
 | `AMN-05` | 50 permintaan per detik per jaringan | Batas khusus yang jauh lebih kecil untuk login | Ditambah hitungan per akun (`MSK-06`) |
@@ -363,10 +363,11 @@ src/features/
     schema.ts          aturan isi
     queries.ts         membaca data, memeriksa hak
     actions.ts         mengubah data lewat satu pintu
-    components/        tampilan dan CSS fitur itu
+    <nama layar>/      tampilan dan CSS setiap layar, misalnya auth/sign-in/
 src/components/
-  panel/               tombol, isian, tabel, dialog, dan judul halaman
+  panel/               judul, angka, daftar, tombol, isian, dialog, dan header
 src/server/
+  action/              satu pintu untuk semua perubahan data
   db/                  sambungan, tabel, dan berkas SQL bernomor
   auth/                sesi dan pemeriksaan hak
   audit/               pencatat jejak
@@ -418,6 +419,7 @@ Setiap tahap berakhir dengan laporan. Tahap berikutnya dimulai setelah pemilik p
 | `test(data): jalankan database di pemeriksaan GitHub (DAT-02)` | PostgreSQL 18 di GitHub |
 | `feat(keamanan): buka form dan cookie khusus dashboard (AMN-01)` | Aturan per alamat beserta ujinya |
 | `refactor(proyek): batasi skrip muat ulang ke landing page (AMN-09)` | Landing page tetap sama |
+| `fix(data): tolak uji di luar database uji (UJI-02)` | Uji tidak bisa menyentuh database lain di komputer yang sama |
 | `feat(akun): tambah login, sesi, dan batas percobaan (MSK-03)` | Masuk, keluar, dan jeda |
 | `feat(akun): tambah kode dua langkah (MSK-07)` | Aplikasi autentikator dan kode pemulihan |
 | `feat(akun): tambah perintah akun pertama dan pemulihan (MSK-11)` | Dijalankan manusia |
@@ -425,6 +427,7 @@ Setiap tahap berakhir dengan laporan. Tahap berikutnya dimulai setelah pemilik p
 | `feat(dashboard): tambah komponen dasar dashboard (TMP-02)` | Tombol, isian, judul, daftar, dan dialog |
 | `feat(dashboard): tambah kerangka dan halaman akun (DSB-01)` | Menu, header, tema, dan Akun saya |
 | `test(akun): uji login, hak akses, dan sesi habis (AMN-11)` | Termasuk percobaan yang harus gagal |
+| `fix(keamanan): sembunyikan nilai database dari catatan (AMN-18)` | Ditemukan saat mencoba keadaan database mati |
 | `docs(admin): tulis panduan login dan struktur dashboard (STR-04)` | Tiga dokumen mulai diisi |
 
 Selesai jika: Ketua bisa masuk di komputer lokal dengan kode dua langkah dan melihat kerangka dashboard. Semua uji landing page tetap hijau.

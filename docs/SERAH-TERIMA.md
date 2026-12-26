@@ -7,12 +7,12 @@ Ditulis 26 Desember 2026 pada `main` commit `2a6a9b8`. Cara kerja kodenya ada di
 ## 1. Baca ini dulu
 
 1. Landing page selesai secara kode dan sudah ada di `main`. Data asli dan rilis masih menunggu.
-2. Kode login, admin, dan database mulai ditulis di branch `dashboard` pada 26 Desember 2026. Kemajuannya ada di `docs/PROGRESS-ADMIN.md`.
+2. Login, kerangka dashboard, dan database ditulis di branch `dashboard` sejak 26 Desember 2026. Kemajuannya ada di `docs/PROGRESS-ADMIN.md`, dan cara kerja kodenya di `docs/DOKUMENTASI-DASHBOARD.md`.
 3. Pada 26 Desember 2026, pemilik produk memutuskan ada sesi kerja terpisah yang fokus dari halaman login sampai fitur-fitur admin. Pekerjaan landing page tetap di sesi lama.
 4. `AGENTS.md` mengizinkan login, admin, dan database hanya di branch `dashboard`. Larangan di `docs/PRD.md` tetap berlaku untuk pekerjaan landing page.
 5. Syarat admin ditulis di `docs/PRD-ADMIN.md`. Rencana lengkapnya disetujui pemilik produk pada 26 Desember 2026. Rencana lama di "tab Arsip" (PRD bagian 1) tidak boleh dibaca atau dikerjakan AI, kecuali pemilik produk sendiri yang membagikannya.
 
-Urutan membaca: `AGENTS.md`, dokumen ini, `docs/DOKUMENTASI.md`, `docs/PROGRESS.md`, lalu PRD bagian 5 dan 6.
+Urutan membaca: `AGENTS.md`, `docs/PROGRESS-ADMIN.md`, `docs/PRD-ADMIN.md`, `docs/DOKUMENTASI-DASHBOARD.md`, dokumen ini, lalu `docs/DOKUMENTASI.md`.
 
 ## 2. Ringkasan percakapan landing page
 
@@ -133,7 +133,7 @@ Aturan tambahan yang sebaiknya dipakai sejak awal:
 
 ## 6. Jebakan di kerangka yang dipakai bersama
 
-- **`src/app/layout.tsx` dipakai semua halaman.** Skrip `restartOnReload` di dalamnya dibuat untuk landing page. Saat halaman dimuat ulang, skrip itu mematikan ingatan posisi gulir dan menghapus `#bagian` dari alamat. Batasi ke landing page sebelum membuat halaman admin.
+- **`src/app/layout.tsx` dipakai semua halaman.** Skrip `restartOnReload` untuk landing page sudah dibatasi ke `/` (`AMN-09`), supaya dashboard tetap mengingat posisi gulir dan `#bagian` di alamatnya.
 - **`globals.css` memuat CSS seluruh landing page.** Nama kelasnya global. Pakai Tailwind atau awalan sendiri di admin, dan hindari nama yang sudah ada seperti `wadah`, `bidang`, `kepala`, `kaki`, dan `gangguan`.
 - **Ukuran dasar huruf bukan 16 piksel.** Halaman diperkecil lewat `--skala`, dan admin ikut mengecil.
 - **`Navbar` dan `Footer` dibuat untuk tautan antarbagian landing page.** Buat header sendiri untuk admin. `ThemeToggle` dan `Logo` bisa dipakai langsung.

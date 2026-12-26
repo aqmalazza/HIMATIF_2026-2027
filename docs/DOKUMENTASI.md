@@ -11,8 +11,8 @@ Situs ini adalah landing page satu halaman untuk Himpunan Mahasiswa Teknik Infor
 | Pertanyaan | Jawaban |
 | --- | --- |
 | Apa yang sudah ada? | Landing page lengkap dengan animasi, dua tema, halaman 404, dan konfigurasi rilis |
-| Dari mana isinya? | Berkas JSON di `content/`. Belum ada database |
-| Apa yang belum ada? | Login, akun, halaman admin, database, form, dan unggahan |
+| Dari mana isinya? | Berkas JSON di `content/`. Database baru dipakai dashboard |
+| Bagaimana login dan dashboard? | Dikerjakan terpisah, lihat `docs/DOKUMENTASI-DASHBOARD.md` |
 | Sudah tayang? | Belum. Menunggu data asli, alamat situs, dan akses server |
 | Siapa yang memutuskan? | Pemilik produk. Keputusannya dicatat di `docs/PROGRESS.md` |
 
@@ -26,6 +26,9 @@ Situs ini adalah landing page satu halaman untuk Himpunan Mahasiswa Teknik Infor
 | `docs/DOKUMENTASI.md` | Dokumen ini: cara kerja kodenya | Saat baru bergabung |
 | `docs/STRUKTUR.md` | Tabel "ingin mengubah apa, buka berkas mana" | Setiap hari |
 | `docs/SERAH-TERIMA.md` | Bekal untuk pekerjaan login dan admin | Sebelum menyentuh login, admin, atau database |
+| `docs/PRD-ADMIN.md`, `docs/PROGRESS-ADMIN.md` | Syarat dan kemajuan dashboard | Saat mengerjakan dashboard |
+| `docs/DOKUMENTASI-DASHBOARD.md` | Cara kerja login, hak akses, dan database | Saat mengerjakan dashboard |
+| `docs/PANDUAN-ADMIN.md` | Cara memakai dashboard, tanpa istilah teknis | Oleh Ketua dan pengurus |
 | `deploy/README.md` | Cara memasang di server, langkah demi langkah | Saat rilis |
 
 Jika PRD berbeda dengan keputusan pemilik produk yang lebih baru di `docs/PROGRESS.md`, ikuti keputusan yang lebih baru. Tampilan landing page sudah banyak berbeda dari PRD karena alasan ini.
