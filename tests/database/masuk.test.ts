@@ -1,5 +1,5 @@
 import { desc, eq, sql } from 'drizzle-orm'
-import { beforeAll, beforeEach, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, expect, it } from 'vitest'
 import { signIn, signOut } from '@/features/auth/actions'
 import { idle } from '@/server/action/state'
 import { SESSION_COOKIE } from '@/server/auth/cookie-name'
@@ -8,8 +8,6 @@ import { db } from '@/server/db'
 import { auditLog, loginAttempts, rolePermissions, sessions, users } from '@/server/db/schema'
 import { addAccount, asOwner, describeDatabase, PASSWORD, resetDatabase } from './bantuan'
 import { Browser, form, open } from './peramban'
-
-vi.mock('next/headers', () => import('./peramban'))
 
 const WRONG = 'sepatu biru di atas genteng'
 const refused = { status: 'error', message: 'Email atau kata sandi salah.' }
@@ -49,7 +47,7 @@ describeDatabase('MSK-03 masuk dan keluar', () => {
       user: { name: writer.name, email: writer.email },
       role: { isAdmin: false },
       permissions: new Set(['posts.view', 'posts.write']),
-      setup: null,
+      setup: [],
     })
     expect(await lastAudit()).toMatchObject({
       action: 'account.sign-in',
@@ -154,7 +152,10 @@ describeDatabase('MSK-03 masuk dan keluar', () => {
     await enter(writer.email)
     const stolen = new Browser()
     stolen.jar.set(SESSION_COOKIE, browser.jar.get(SESSION_COOKIE)!)
-    expect(await signOut(idle, form())).toMatchObject({ status: 'ok' })
+    // Setelah tersimpan, pengguna langsung diarahkan ke halaman login.
+    await expect(signOut(idle, form())).rejects.toMatchObject({
+      digest: expect.stringContaining('/asup;'),
+    })
     expect(browser.jar.has(SESSION_COOKIE)).toBe(false)
     expect((await lastAudit()).action).toBe('account.sign-out')
     open(stolen)

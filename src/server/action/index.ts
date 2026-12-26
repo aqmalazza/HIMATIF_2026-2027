@@ -1,4 +1,5 @@
-import { unstable_rethrow } from 'next/navigation'
+import { refresh } from 'next/cache'
+import { redirect, RedirectType, unstable_rethrow } from 'next/navigation'
 import type { z } from 'zod'
 import { writeAudit, type AuditEntry } from '../audit'
 import { confirmPassword } from '../auth/confirm'
@@ -41,6 +42,8 @@ export function defineAction<Schema extends z.ZodType, Data = undefined>(options
   input: Schema
   /** Boleh dijalankan sebelum akunnya siap, misalnya mengganti kata sandi sementara. */
   duringSetup?: boolean
+  /** Halamannya tidak digambar ulang, untuk tindakan yang masih punya langkah berikutnya. */
+  keepPage?: boolean
   /** Isian berisi kata sandi pengguna, yang harus benar sebelum tindakannya dijalankan (MSK-09). */
   confirm?: keyof z.output<Schema> & string
   run: (input: z.output<Schema>, context: ActionContext) => Promise<ActionState<Data>>
@@ -51,7 +54,8 @@ export function defineAction<Schema extends z.ZodType, Data = undefined>(options
       const message = 'Sesi Anda sudah berakhir. Masuk lagi untuk melanjutkan.'
       return { ...fail(message), expired: true }
     }
-    if (session.setup && !options.duringSetup) return fail('Selesaikan dulu penyiapan akun Anda.')
+    if (session.setup.length && !options.duringSetup)
+      return fail('Selesaikan dulu penyiapan akun Anda.')
     if (!can(session, options.access)) return fail('Peran Anda tidak punya hak untuk tindakan ini.')
     const input = read(options.input, form)
     if ('status' in input) return input
@@ -68,12 +72,16 @@ export function defineAction<Schema extends z.ZodType, Data = undefined>(options
       await writeAudit(actor, origin, entry)
       recorded = true
     }
-    return inTransaction(async () => {
+    const result = await inTransaction(async () => {
       const result = await options.run(input.data, { session, origin, audit })
       if (result.status === 'error') throw new Rejected(result)
       if (!recorded) throw new Error('Tindakan ini tidak mencatat jejak audit.')
       return result
     })
+    if (result.status === 'ok' && result.to) redirect(result.to, RedirectType.replace)
+    // Halaman yang sedang terbuka langsung menampilkan data terbaru.
+    if (!options.keepPage) refresh()
+    return result
   })
 }
 

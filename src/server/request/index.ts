@@ -9,3 +9,9 @@ export async function requestOrigin(): Promise<Origin> {
     device: describeDevice(values.get('user-agent')),
   }
 }
+
+/**
+ * Halamannya sedang digambar ulang sebagai jawaban sebuah tindakan, bukan dibuka pengguna. Judul ini
+ * bisa dikarang pengirimnya, jadi jangan dipakai untuk memutuskan hak.
+ */
+export const isActionAnswer = async () => (await headers()).has('next-action')

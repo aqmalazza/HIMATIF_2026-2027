@@ -2,7 +2,7 @@
 
 import { and, eq, ne } from 'drizzle-orm'
 import { defineAction, definePublicAction } from '@/server/action'
-import { done, fail } from '@/server/action/state'
+import { done, doneAt, fail } from '@/server/action/state'
 import { callAuth } from '@/server/auth/call'
 import { passwordProblem } from '@/server/auth/password'
 import type { CurrentSession } from '@/server/auth/session'
@@ -26,7 +26,7 @@ export const signOut = defineAction({
   async run(_, { session, audit }) {
     await audit(ownEntry(session, 'account.sign-out'))
     await callAuth((api, headers) => api.signOut({ headers, returnHeaders: true }))
-    return done(undefined)
+    return doneAt('/asup')
   },
 })
 

@@ -14,17 +14,22 @@ export type CurrentSession = {
   user: { id: string; name: string; email: string; twoFactorEnabled: boolean }
   role: { id: string; name: string; isAdmin: boolean }
   permissions: ReadonlySet<string>
-  /** Langkah yang harus diselesaikan sebelum dashboard bisa dipakai. */
-  setup: 'password' | 'two-factor' | null
+  /** Langkah yang harus diselesaikan sebelum dashboard bisa dipakai. Kosong berarti sudah siap. */
+  setup: SetupStep[]
 }
+
+export type SetupStep = 'password' | 'two-factor'
 
 /**
  * Sesi yang sedang berjalan beserta haknya, dibaca dari database di setiap permintaan. Karena itu
  * perubahan hak dan akun yang dinonaktifkan langsung berlaku (PRN-07).
  */
 export const currentSession = cache(async (): Promise<CurrentSession | null> => {
-  if (!(await cookies()).has(SESSION_COOKIE)) return null
-  const found = await auth().api.getSession({ headers: await headers() })
+  const jar = await cookies()
+  if (!jar.has(SESSION_COOKIE)) return null
+  // Dari cookies(), bukan headers(), supaya cookie yang baru dipasang sebuah tindakan ikut terbaca
+  // saat halamannya digambar ulang.
+  const found = await auth().api.getSession({ headers: new Headers({ cookie: jar.toString() }) })
   if (!found) return null
 
   const [row] = await db
@@ -61,13 +66,16 @@ export const currentSession = cache(async (): Promise<CurrentSession | null> => 
       .set({ lastSeenAt: sql`now()` })
       .where(own)
 
-  const needsTwoFactor = row.role.isAdmin && !row.user.twoFactorEnabled
+  const setup: SetupStep[] = []
+  if (row.mustChangePassword) setup.push('password')
+  // Kode dua langkah wajib untuk Admin (S-04).
+  if (row.role.isAdmin && !row.user.twoFactorEnabled) setup.push('two-factor')
   return {
     id: row.id,
     user: row.user,
     role: row.role,
     permissions: new Set(row.permissions),
-    setup: row.mustChangePassword ? 'password' : needsTwoFactor ? 'two-factor' : null,
+    setup,
   }
 })
 
@@ -77,19 +85,13 @@ export const currentSession = cache(async (): Promise<CurrentSession | null> => 
  */
 export async function requireSession(access: Access = 'signed-in') {
   const session = await signedIn()
-  if (session.setup) redirect('/dashboard/mulai')
+  if (session.setup.length) redirect('/dashboard/mulai')
   if (!can(session, access)) notFound()
   return session
 }
 
-/** Untuk halaman penyiapan akun saja. */
-export async function requireSetup() {
-  const session = await signedIn()
-  if (!session.setup) redirect('/dashboard')
-  return { ...session, setup: session.setup }
-}
-
-async function signedIn() {
+/** Untuk halaman penyiapan akun saja. Halaman lain memakai requireSession. */
+export async function signedIn() {
   const session = await currentSession()
   if (session) return session
   const path = returnPath((await headers()).get('x-path'))

@@ -27,6 +27,8 @@ function qrPath(text: string) {
 export const startTwoFactor = defineAction({
   access: 'signed-in',
   duringSetup: true,
+  // Kode QR-nya harus tetap tampil sampai kodenya dimasukkan.
+  keepPage: true,
   confirm: 'password',
   input: passwordInput,
   async run({ password }, { session, audit }) {
@@ -44,6 +46,7 @@ export const startTwoFactor = defineAction({
     )
     return done({
       qr: qrPath(answer.totpURI),
+      uri: answer.totpURI,
       key: new URL(answer.totpURI).searchParams.get('secret') ?? '',
       recoveryCodes: answer.backupCodes,
     })

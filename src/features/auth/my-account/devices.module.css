@@ -1,0 +1,19 @@
+.ini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-teks-lembut);
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-titik);
+  }
+}
+
+.semua {
+  margin-top: 1.5rem;
+}

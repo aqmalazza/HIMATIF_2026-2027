@@ -10,8 +10,6 @@ import { auditLog, users } from '@/server/db/schema'
 import { addAccount, describeDatabase, PASSWORD, resetDatabase } from './bantuan'
 import { form, open } from './peramban'
 
-vi.mock('next/headers', () => import('./peramban'))
-
 type Action = (state: ActionState<never>, form: FormData) => Promise<ActionState<unknown>>
 
 const files = readdirSync('src/features', { recursive: true, encoding: 'utf8' }).filter((file) =>

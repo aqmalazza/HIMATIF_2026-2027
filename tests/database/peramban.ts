@@ -1,7 +1,4 @@
-/**
- * Pengganti next/headers, supaya tindakan bisa diuji tanpa menyalakan situs. Dipasang di berkas uji
- * dengan: vi.mock('next/headers', () => import('./peramban'))
- */
+/** Pengganti next/headers, supaya tindakan bisa diuji tanpa menyalakan situs. Dipasang di tiruan.ts. */
 type Cookie = { value: string; options: { maxAge?: number; path?: string } }
 
 export class Browser {
@@ -21,10 +18,12 @@ export function open(browser = new Browser()) {
   return browser
 }
 
+const cookieText = () =>
+  [...active.jar].map(([name, { value }]) => `${name}=${encodeURIComponent(value)}`).join('; ')
+
 export async function headers() {
-  const pairs = [...active.jar].map(([name, { value }]) => `${name}=${encodeURIComponent(value)}`)
   return new Headers({
-    cookie: pairs.join('; '),
+    cookie: cookieText(),
     'user-agent': active.agent,
     'x-forwarded-for': active.address,
   })
@@ -35,6 +34,7 @@ export async function cookies() {
   return {
     has: (name: string) => jar.has(name),
     get: (name: string) => jar.get(name),
+    toString: cookieText,
     set(name: string, value: string, options: Cookie['options'] = {}) {
       if (options.maxAge === 0) jar.delete(name)
       else jar.set(name, { value, options })

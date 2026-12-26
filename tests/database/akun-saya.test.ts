@@ -1,5 +1,5 @@
 import { desc, eq } from 'drizzle-orm'
-import { beforeAll, beforeEach, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, expect, it } from 'vitest'
 import { changePassword, endOtherSessions, endSession, signIn } from '@/features/auth/actions'
 import { getDevices, getPreviousSignIn } from '@/features/auth/queries'
 import { idle } from '@/server/action/state'
@@ -9,8 +9,6 @@ import { db } from '@/server/db'
 import { auditLog, sessions, users } from '@/server/db/schema'
 import { addAccount, describeDatabase, PASSWORD, resetDatabase } from './bantuan'
 import { Browser, form, open } from './peramban'
-
-vi.mock('next/headers', () => import('./peramban'))
 
 const NEW_PASSWORD = 'sepatu biru di atas genteng'
 const phone = () =>
@@ -65,12 +63,12 @@ describeDatabase('MSK-10 Akun saya', () => {
   it('PRN-06 kata sandi sementara wajib diganti sebelum memakai dashboard', async () => {
     await setPassword(account.id, PASSWORD, true)
     await enter()
-    expect((await currentSession())?.setup).toBe('password')
+    expect((await currentSession())?.setup).toEqual(['password'])
     expect(await endOtherSessions(idle, form())).toMatchObject({
       message: 'Selesaikan dulu penyiapan akun Anda.',
     })
     await changePassword(idle, form({ current: PASSWORD, next: NEW_PASSWORD }))
-    expect((await currentSession())?.setup).toBeNull()
+    expect((await currentSession())?.setup).toEqual([])
   })
 
   it('memperlihatkan perangkat dan bisa mengeluarkannya satu per satu', async () => {

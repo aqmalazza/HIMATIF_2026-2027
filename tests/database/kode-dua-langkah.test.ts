@@ -1,5 +1,5 @@
 import { eq, sql } from 'drizzle-orm'
-import { beforeAll, beforeEach, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, expect, it } from 'vitest'
 import { signIn } from '@/features/auth/actions'
 import {
   finishTwoFactor,
@@ -15,8 +15,6 @@ import { auditLog, loginAttempts, sessions, twoFactors, verifications } from '@/
 import { authenticatorCode } from '../kode-autentikator'
 import { addAccount, describeDatabase, PASSWORD, resetDatabase } from './bantuan'
 import { form, open } from './peramban'
-
-vi.mock('next/headers', () => import('./peramban'))
 
 const enter = () => signIn(idle, form({ email: 'ketua@contoh.test', password: PASSWORD }))
 const submit = (code: string, kind = 'app') => submitCode(idle, form({ kind, code }))
@@ -46,7 +44,7 @@ describeDatabase('MSK-07 kode dua langkah', { timeout: 20_000 }, () => {
 
   it('wajib untuk Admin sebelum fitur lain bisa dipakai', async () => {
     expect(await enter()).toMatchObject({ data: { step: 'done' } })
-    expect((await currentSession())?.setup).toBe('two-factor')
+    expect((await currentSession())?.setup).toEqual(['two-factor'])
     expect(await renewRecoveryCodes(idle, form({ password: PASSWORD }))).toMatchObject({
       message: 'Selesaikan dulu penyiapan akun Anda.',
     })
@@ -66,12 +64,12 @@ describeDatabase('MSK-07 kode dua langkah', { timeout: 20_000 }, () => {
     expect(await finishTwoFactor(idle, form({ code: wrongCode(key) }))).toMatchObject({
       status: 'error',
     })
-    expect((await currentSession())?.setup).toBe('two-factor')
+    expect((await currentSession())?.setup).toEqual(['two-factor'])
     const code = authenticatorCode(key)
     const spaced = `${code.slice(0, 3)} ${code.slice(3)}`
     expect(await finishTwoFactor(idle, form({ code: spaced }))).toMatchObject({ status: 'ok' })
     expect(await currentSession()).toMatchObject({
-      setup: null,
+      setup: [],
       user: { twoFactorEnabled: true },
     })
   })
@@ -178,7 +176,7 @@ describeDatabase('MSK-07 kode dua langkah', { timeout: 20_000 }, () => {
     const started = await startTwoFactor(idle, form({ password: PASSWORD }))
     if (started.status !== 'ok') throw new Error('Belum mulai')
     expect(started.data.key).not.toBe(key)
-    expect((await currentSession())?.setup).toBe('two-factor')
+    expect((await currentSession())?.setup).toEqual(['two-factor'])
     expect(await finishTwoFactor(idle, form({ code: wrongCode(started.data.key) }))).toMatchObject({
       status: 'error',
     })

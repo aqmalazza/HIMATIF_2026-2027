@@ -1,9 +1,9 @@
 // Semua waktu ditampilkan sebagai WIB (DAT-05), di mana pun server berada.
 const zone = { timeZone: 'Asia/Jakarta' } as const
-
-const day = new Intl.DateTimeFormat('id-ID', { ...zone, dateStyle: 'full' })
-const shortDay = new Intl.DateTimeFormat('id-ID', { ...zone, day: 'numeric', month: 'long' })
-const longDay = new Intl.DateTimeFormat('id-ID', { ...zone, dateStyle: 'long' })
+const date = { ...zone, day: 'numeric', month: 'long' } as const
+const shortDay = new Intl.DateTimeFormat('id-ID', date)
+const longDay = new Intl.DateTimeFormat('id-ID', { ...date, year: 'numeric' })
+const day = new Intl.DateTimeFormat('id-ID', { ...date, year: 'numeric', weekday: 'long' })
 const clock = new Intl.DateTimeFormat('id-ID', { ...zone, hour: '2-digit', minute: '2-digit' })
 const hour = new Intl.DateTimeFormat('en-GB', { ...zone, hour: '2-digit', hourCycle: 'h23' })
 const isoDay = new Intl.DateTimeFormat('en-CA', zone)
