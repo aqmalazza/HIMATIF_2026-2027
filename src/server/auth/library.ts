@@ -6,6 +6,7 @@ import { and, eq, gte, isNull, or, sql } from 'drizzle-orm'
 import { appUrl } from '../app-url'
 import { db } from '../db'
 import { accounts, sessions, twoFactors, users, verifications } from '../db/schema'
+import { describeError } from '../log'
 import { SESSION_COOKIE_PREFIX } from './cookie-name'
 import { hashPassword, PASSWORD_MAX, PASSWORD_MIN, verifyPassword } from './password'
 import { createRecoveryCodes } from './recovery-code'
@@ -73,7 +74,14 @@ function create() {
       defaultCookieAttributes: { secure: true, httpOnly: true, sameSite: 'lax', path: '/' },
       database: { generateId: false },
     },
-    logger: { level: 'error' },
+    logger: {
+      level: 'error',
+      log: (_level, ...parts: unknown[]) =>
+        console.error(
+          'Pustaka login:',
+          ...parts.map((part) => (typeof part === 'string' ? part : describeError(part))),
+        ),
+    },
     telemetry: { enabled: false },
     plugins: [
       twoFactor({

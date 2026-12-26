@@ -327,6 +327,7 @@ Aturan yang ditambahkan:
 - `AMN-15` Ekspor CSV dibuat aman dari rumus yang berjalan sendiri di Excel.
 - `AMN-16` Rahasia hanya ada di berkas `.env` di server.
 - `AMN-17` Pustaka login tidak membuka alamat sendiri. Fungsinya hanya dipanggil dari server, jadi tidak ada pintu tambahan yang bisa dicoba orang luar.
+- `AMN-18` Catatan server hanya memuat perintah database dan penyebab galatnya. Nilai yang dikirim, seperti email, token sesi, dan sidik kata sandi, tidak pernah ikut tercatat.
 
 ## 8. Pustaka
 

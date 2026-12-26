@@ -1,7 +1,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
+import { inspect } from 'node:util'
+import { DrizzleQueryError } from 'drizzle-orm'
 import { drizzle, type NodePgQueryResultHKT } from 'drizzle-orm/node-postgres'
 import type { PgDatabase } from 'drizzle-orm/pg-core'
 import { Pool } from 'pg'
+import { describeError } from '../log.ts'
 import * as schema from './schema/index.ts'
 
 type Database = PgDatabase<NodePgQueryResultHKT, typeof schema>
@@ -24,6 +27,12 @@ function connect(): Database {
   })
   // Tanpa ini, sambungan yang putus saat menganggur mematikan seluruh situs.
   pool.on('error', (error) => console.error('Sambungan database terputus:', error.message))
+  // Next.js mencetak galat halaman apa adanya, jadi galatnya sendiri yang menyembunyikan nilainya.
+  Object.assign(DrizzleQueryError.prototype, {
+    [inspect.custom]() {
+      return describeError(this)
+    },
+  })
   return drizzle(pool, { schema })
 }
 
