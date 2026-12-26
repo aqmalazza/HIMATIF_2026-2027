@@ -32,15 +32,21 @@ Komponen, gaya, dan animasi satu bagian disimpan berdekatan. Contohnya `hero/her
 | Letak foto galeri dan panjang gulirnya | `src/features/landing/gallery/gallery.css` |
 | Urutan gerak galeri | `src/features/landing/gallery/gallery-animation.ts` |
 | Pengurus harian: foto, kutipan, media sosial | `content/officers.json` |
-| Departement, kepala, divisi, staf, dan fotonya | `content/departments.json`. Jumlah orangnya dihitung sendiri |
+| Departement, kepala, divisi, staf, dan fotonya | `content/departments.json`. Letak judulnya selang-seling sendiri |
 | Kartu pengurus dan garis pohonnya | `officers.css`, `tree.css`, dan `officers-animation.ts` di `src/features/landing/officers/` |
 | Visi, misi, dan judul satu katanya | `content/vision.json` |
-| Benda 3D di Visi Misi dan pergantian petaknya | `src/features/landing/vision/shaders/`: `objects.ts` untuk bentuk, `scene.ts` untuk cahaya dan petak |
+| Benda 3D di Visi Misi dan pergantian petaknya | `src/features/landing/vision/shaders/`: `objects.ts` untuk bentuk, `scene.ts` untuk cahaya dan petak. Urutan bendanya mengikuti urutan misi |
+| Kapan benda di Visi Misi berganti | `SWAP` di `src/features/landing/vision/vision-stage.ts` |
+| Menyembunyikan atau menampilkan section | `hiddenSections` di `content/landing.json`, lihat di bawah |
 | Program kerja | `content/programs.json`. Panjang gulirnya mengikuti jumlah program |
 | Lebar kartu program dan batas panjang gulirnya | `src/features/landing/programs/programs.css` |
+| Cara Kegiatan masuk dari kanan di ujung Program kerja | `programs.css` dan `programs-animation.ts`, angka `--sisa` |
 | Kegiatan dan kalender | `content/events.json`. Semua tanggal ditulis dengan `+07:00` |
-| Berita | `content/posts.json`. Enam yang terbaru tampil sebagai cincin, sisanya pindah sendiri ke daftar |
-| Kemiringan dan putaran cincin berita | `src/features/landing/posts/ring.ts` dan `posts-animation.ts` |
+| Berita | `content/posts.json`. Enam yang terbaru tampil di pita, sisanya pindah sendiri ke daftar |
+| Lengkung, putaran, dan cara pita berita terurai | `src/features/landing/posts/ribbon.ts` untuk hitungannya, `sheet.ts` untuk lembarannya, `posts-animation.ts` untuk urutannya |
+| Layanan dan peragaan di kartunya | Teks dan `preview` di `content/landing.json`, gambarnya di `src/features/landing/services/service-preview.tsx` |
+| Alamat, email, WhatsApp, jam, dan media sosial | `content/site.json`. Nomor WhatsApp ditulis dengan `+62`. Jika diganti, ganti juga pengecualiannya di `tests/unit/content.test.ts` |
+| Susunan footer | `src/components/layout/footer.tsx` dan `footer.css` |
 | Sampul abstrak saat foto belum ada | `src/components/ui/cover.css` |
 | Kata raksasa di footer | `src/components/layout/footer.css` dan `footer-animation.ts` |
 | Sampai section mana header tampil ringkas | Atribut `data-header-ringkas` di komponen section. Sekarang menunya muncul mulai Pengurus |
@@ -90,6 +96,10 @@ Galeri, Visi Misi, Program kerja, Karya, dan Berita memakai cara yang sama:
 3. Untuk Program kerja dan Berita, syarat tinggi layar ditulis di kedua berkas. Jika salah satunya diubah, ubah juga yang lain.
 
 Benda di Visi Misi digambar `vision-stage.ts` dengan WebGL, tanpa berkas gambar. Kartu grafisnya baru dipakai saat section itu sudah dekat. Tanpa kartu grafis, yang tampil adalah lambang garisnya.
+
+## Menyembunyikan section
+
+Tulis nama section di `hiddenSections` pada `content/landing.json`, misalnya `["karya"]`. Section dan menunya hilang, tetapi kode dan isinya tetap ada. Hapus namanya untuk menampilkannya lagi. Yang bisa disembunyikan: `pengurus`, `program-kerja`, `karya`, `berita`, dan `layanan`. Setelah itu jalankan `npm run check:content`.
 
 ## Mengganti pengurus
 

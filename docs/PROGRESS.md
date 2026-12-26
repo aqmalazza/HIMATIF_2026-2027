@@ -147,21 +147,33 @@ Tahap aktif: 3
 - Isi tanpa foto kini memakai sampul abstrak biru yang dibuat CSS, dengan ukuran kotak yang sama (LP-R6).
 - Pembukaan halaman diringankan setelah section baru membuatnya lebih berat. Bingkai tirai tidak lagi menggeser tata letak, section di bawah layar disusun satu per satu di balik tirai, log di latar hero baru berjalan saat tirai terbuka, dan gerak Pengurus, Program kerja, serta kalender memakai jauh lebih sedikit pemicu gulir. Tampilannya tidak berubah.
 - Pemeriksaan rilis di GitHub menjalankan pengujian satu per satu, karena mesinnya tidak punya kartu grafis dan dua browser sekaligus saling memperlambat.
+- Tema bawaan selalu gelap, apa pun setelan perangkatnya. Pilihan tema yang tersimpan sebelum perubahan ini tidak dipakai lagi, jadi semua pengunjung mulai dari gelap.
+- Judul Badan Pengurus Harian memakai gaya yang sama dengan departement, dan letaknya selang-seling: BPH kanan, PELITBANG kiri, PSDM kanan, MEDKOMINFO kiri. Jumlah orang di tiap judul dihapus.
+- Isi Visi Misi diganti dengan visi dan misi pengurus sekarang dari `bahan/02-profil/VisiMisi.md`. Sebelumnya memakai visi dan misi AD/ART, yang ternyata bukan yang dimaksud pemilik produk.
+- Di Visi Misi, benda 3D pindah ke kiri dan teksnya ke kanan. Bendanya mengikuti isi tiap kalimat, dan pergantiannya selesai sebelum teks berikutnya terbaca.
+- Di ujung Program kerja, kartu penutup berhenti di kiri lalu Kegiatan terdekat masuk dari kanan menutupinya sambil berganti dari terang ke gelap, mengikuti trionn.com (LP-05).
+- Kegiatan terdekat dikecilkan sehingga judul, hitung mundur, kalender, dan rinciannya muat di satu layar laptop (LP-06).
+- Karya mahasiswa disembunyikan sampai ada karya asli. Kodenya tetap ada. Saklarnya kolom `hiddenSections` di `content/landing.json`, dan nanti bisa diatur dari halaman admin (LP-07).
+- Berita menjadi pita melengkung yang berputar terus, lalu terurai menjadi kisi, mengikuti trionn.com. Berkas cincinnya dihapus (LP-10).
+- Layanan menjadi empat kartu dengan peragaan kecil: aspirasi yang dibalas, rak materi, surat yang disetujui, dan daftar peluang. Peragaannya dibuat CSS dan hanya berjalan saat terlihat (LP-11).
+- Bagian atas footer disusun ulang menjadi ajakan, tombol, dan lima kelompok informasi yang sejajar. Tombol WhatsApp membuka percakapan dengan admin HIMATIF (LP-12).
+- Kolom baru `contact.whatsapp` di `site.json` berisi nomor resmi admin dari pemilik produk. Pengujian BHN-05 tetap menolak nomor telepon di `content/`, dengan satu pengecualian: nomor itu, di kolom itu.
+- Tombol di Kegiatan terdekat yang dipilih dengan keyboard kini selalu terlihat. Sebelumnya bisa tertinggal di luar layar saat section-nya masih bergeser masuk.
 
 ## Hasil pemeriksaan akhir
 
-Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah semua section baru selesai, pada hasil build produksi tanpa Nginx.
+Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah dua belas perbaikan terakhir, pada hasil build produksi tanpa Nginx.
 
 | Pemeriksaan | Syarat | Hasil |
 | --- | --- | --- |
-| Lighthouse HP, Performance | Minimal 85 | 90 dan 93 tanpa kartu grafis. Dengan kartu grafis 72, 82, dan 85, sebagian di bawah syarat, lihat catatan |
+| Lighthouse HP, Performance | Minimal 85 | 89 tanpa kartu grafis. 79 dengan kartu grafis, di bawah syarat, lihat catatan |
 | Lighthouse HP, Accessibility dan SEO | Minimal 95 | 100 dan 100 |
-| LCP di HP | Maksimal 2,5 detik | 2,2 detik dengan jaringan yang benar-benar dilambatkan, 2,9 detik menurut perkiraan Lighthouse. Yang dihitung adalah logo di balik tirai, lihat catatan |
+| LCP di HP | Maksimal 2,5 detik | 2,8 detik tanpa kartu grafis dan 3,6 detik dengan kartu grafis menurut perkiraan Lighthouse, di atas syarat. Ronde sebelumnya 2,2 detik dengan jaringan yang benar-benar dilambatkan. Yang dihitung adalah logo di balik tirai, lihat catatan |
 | CLS | Maksimal 0,1 | 0 |
-| Berat halaman di HP | Maksimal 1,5 MB | 415 KB saat dibuka, 563 KB setelah digulir sampai bawah |
+| Berat halaman di HP | Maksimal 1,5 MB | 563 KB, sudah termasuk digulir sampai bawah |
 | Pengujian otomatis di Chromium dan WebKit | Lulus | Lulus, termasuk lewat kontainer dan Nginx |
 | Keyboard | Semua bisa dipakai, fokus terlihat | Lulus di 360 dan 1366 px |
-| axe | Tanpa pelanggaran | 0 di 360, 768, dan 1366 px, termasuk saat tirai tampil. Halaman 404 diperiksa 25 Desember 2026 |
+| axe | Tanpa pelanggaran | 0 di 390 dan 1366 px, tema gelap dan cerah. Lebar 360 dan 768 px, tirai, dan halaman 404 diperiksa di ronde sebelumnya |
 | Mozilla HTTP Observatory | A | A+ di komputer pengembang |
 | OWASP ZAP baseline | Tanpa High atau Medium | Tidak ada. Satu temuan Medium tentang worker sudah ditutup |
 | Trivy dan `npm audit` | Tanpa High atau Critical | Tidak ada. Tiga celah High di paket bawaan Alpine sudah ditutup |
@@ -186,7 +198,7 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 - `gallery.json`: ketujuh foto dan keterangannya. Gambarnya siluet buatan, `contoh-galeri-1.webp` sampai `contoh-galeri-7.webp`. Dua kalimat di atasnya diambil dari dokumen filosofi logo kabinet.
 - `programs.json`: kedelapan programnya, termasuk status, divisi, dan tanggal mulai.
 - `events.json`: keenam kegiatannya. Kegiatan contoh terakhir selesai 21 Maret 2027, setelah itu section menampilkan teks "Belum ada kegiatan terjadwal".
-- `projects.json`: seluruh isinya, termasuk tahun, teknologi, dan tautan.
+- `projects.json`: seluruh isinya, termasuk tahun, teknologi, dan tautan. Section-nya sedang disembunyikan.
 - `officers.json`: kutipan, Instagram, dan LinkedIn. Nama dan jabatannya asli.
 - `posts.json`: kesembilan beritanya, termasuk kategori, tanggal, dan tautan.
 
@@ -201,6 +213,9 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 ## Jawaban dan keputusan pemilik produk
 
 - Email himpunan: `off.himatifuninus@gmail.com`.
+- WhatsApp resmi admin HIMATIF ditampilkan di footer dan langsung membuka percakapan.
+- Visi dan misi yang dipakai adalah milik pengurus sekarang, bukan dari AD/ART.
+- Karya mahasiswa disembunyikan dulu. Nanti admin atau ketua himpunan bisa menyalakannya dari halaman admin.
 - Sekretariat: Gedung Fakultas Teknik dan Pertanian.
 - Draf sidang Mubes 2026 sudah disahkan, jadi isinya dipakai sebagai sumber fakta.
 - Desain disusun dari dokumen filosofi logo kabinet dan disetujui (K-03).
@@ -213,7 +228,7 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 
 ## Catatan untuk tahap berikutnya
 
-- Lighthouse di Chrome berkartu grafis bernilai 72, 82, dan 85 di laptop pengembang, sedangkan syaratnya 85. Ronde sebelumnya 58 sampai 76. Yang menahan nilainya adalah pembukaan 3D selama tirai terbuka. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
+- Lighthouse di Chrome berkartu grafis bernilai 79 di laptop pengembang, sedangkan syaratnya 85. Ronde sebelumnya 72 sampai 85. Yang menahan nilainya adalah pembukaan 3D selama tirai terbuka. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
 - Semua section baru berjalan 59 sampai 60 frame per detik di layar 1366 px. Di 1920 px umumnya 58 sampai 60, dan kadang satu section turun ke 40 sampai 48 saat laptopnya mengerjakan program lain.
 - WebKit tanpa kartu grafis hanya mencapai 7 sampai 18 frame per detik, karena melukis dengan prosesor. Safari di perangkat sungguhan memakai kartu grafis, tetapi tetap perlu dicoba langsung.
 - LCP dari Lighthouse tidak menghitung tirai. Isi halaman baru terlihat setelah tirai terbuka, sekitar 2,0 sampai 2,6 detik di laptop pengembang ditambah 1,2 detik gerak membukanya. Lama minimalnya diatur di `src/features/landing/opening/curtain.ts`.
