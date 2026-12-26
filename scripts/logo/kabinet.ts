@@ -1,15 +1,15 @@
 import { part, stroke, type Part, type Style } from './part.ts'
-import type { Point } from './polygon.ts'
+import { spine, type Point, type Ring } from './polygon.ts'
 import { flatten, pathsOf } from './svg.ts'
 
 const [CYAN, LANGIT, ROYAL] = ['#00d8f0', '#2ba4ff', '#3f4cff'] as const
 /** Titik awal gradasi ketiga lengan, disalin dari <linearGradient> di berkas logo. */
 const START: Point = [675.366, 461.699]
 
-const arm = (end: Point, color: string): Style => ({
-  z: 62,
-  d: 124,
-  b: 13,
+const paint = (end: Point, color: string): Style => ({
+  z: 70,
+  d: 140,
+  b: 16,
   m: 0,
   // Seperempat pertama gradasinya masih sewarna.
   c: {
@@ -17,10 +17,18 @@ const arm = (end: Point, color: string): Style => ({
     to: end,
     colors: [CYAN, color],
   },
-  size: 34,
   body: true,
 })
-const layer = (z: number, c: string): Style => ({ z, d: 34, b: 5, m: 2, c, size: 30, body: true })
+const layer = (z: number, c: string): Style => ({ z, d: 40, b: 6, m: 2, c, body: true })
+
+/** Satu bilah, dibelah menjadi `count` ruas dari pangkal ke ujungnya. */
+const arm = (ring: Ring, count: number, style: Style): Part => ({
+  ...part([ring], style, 0.3),
+  seeds: spine(ring, count),
+})
+/** Satu lapisan inti: garis bersudut, dibelah tepat di sudutnya. */
+const chevron = (line: Parameters<typeof stroke>[0], style: Style) =>
+  stroke(line, 16, style, { tolerance: 0.1, size: 100 })
 
 export const size = { width: 1080, height: 922 }
 
@@ -35,11 +43,11 @@ export function kabinet(): Part[] {
     (typeof paths)[0],
   ]
   return [
-    part([first.ring], arm([812.452, 38.9051], CYAN), 0.3),
-    part([second.ring], arm([1029.19, 854.425], LANGIT), 0.3),
-    part([third.ring], arm([64.3083, 591.912], ROYAL), 0.3),
-    ...stroke(bottom, 16, layer(-10, ROYAL), 0.1),
-    ...stroke(middle, 16, layer(34, LANGIT), 0.1),
-    part([rhombus.ring.slice(0, 4)], layer(82, CYAN), 0.1),
+    arm(first.ring, 5, paint([812.452, 38.9051], CYAN)),
+    arm(second.ring, 6, paint([1029.19, 854.425], LANGIT)),
+    arm(third.ring, 7, paint([64.3083, 591.912], ROYAL)),
+    ...chevron(bottom, layer(-14, ROYAL)),
+    ...chevron(middle, layer(42, LANGIT)),
+    part([rhombus.ring.slice(0, 4)], layer(98, CYAN), 0.1),
   ]
 }

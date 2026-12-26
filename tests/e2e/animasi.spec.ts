@@ -48,10 +48,10 @@ test.describe('LP-02 panggung kedua logo', () => {
   const logo = (page: Page) => page.locator('[data-logo]').first()
   const scrollToTop = (page: Page) => page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
 
-  /** Menghitung gambar kepingan, dan gambar debu yang hanya ada selama logonya terbongkar. */
+  /** Menghitung gambar kepingan, dan gambar rangka garis yang hanya ada selama logonya terbongkar. */
   async function countDraws(page: Page) {
     await page.addInitScript(() => {
-      const draws = { shards: 0, dust: 0 }
+      const draws = { shards: 0, frame: 0 }
       Object.assign(window, { draws })
       const { drawElements, drawArrays } = WebGL2RenderingContext.prototype
       WebGL2RenderingContext.prototype.drawElements = function (...all) {
@@ -59,18 +59,18 @@ test.describe('LP-02 panggung kedua logo', () => {
         drawElements.apply(this, all)
       }
       WebGL2RenderingContext.prototype.drawArrays = function (...all) {
-        if (all[0] === this.POINTS) draws.dust++
+        draws.frame++
         drawArrays.apply(this, all)
       }
     })
-    type Draws = { shards: number; dust: number }
+    type Draws = { shards: number; frame: number }
     const read = () => page.evaluate(() => (window as unknown as { draws: Draws }).draws)
     /** Gambar baru selama sepertiga detik. */
     return async () => {
       const before = await read()
       await page.waitForTimeout(350)
       const after = await read()
-      return { shards: after.shards - before.shards, dust: after.dust - before.dust }
+      return { shards: after.shards - before.shards, frame: after.frame - before.frame }
     }
   }
   type Counter = Awaited<ReturnType<typeof countDraws>>
@@ -79,15 +79,15 @@ test.describe('LP-02 panggung kedua logo', () => {
     expect
       .poll(
         async () => {
-          const { shards, dust } = await draws()
-          return shards > 0 && dust === 0
+          const { shards, frame } = await draws()
+          return shards > 0 && frame === 0
         },
         { message: 'logo terpasang utuh', timeout: 20000 },
       )
       .toBe(true)
   const broken = (draws: Counter) =>
     expect
-      .poll(async () => (await draws()).dust, { message: 'logo terbongkar', timeout: 20000 })
+      .poll(async () => (await draws()).frame, { message: 'logo terbongkar', timeout: 20000 })
       .toBeGreaterThan(0)
 
   test.beforeEach(async ({ page, browserName }) => {

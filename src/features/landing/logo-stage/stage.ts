@@ -1,5 +1,5 @@
 import { waitUntilIdle } from '@/components/motion/idle-queue'
-import { DUST, PACE, themes } from './config'
+import { PACE, themes } from './config'
 import { waitForContext } from './gl/context'
 import { createRenderer, type Renderer } from './gl/renderer'
 import { approach, createHold, follow } from './hold'
@@ -110,8 +110,7 @@ export function startLogoStage() {
   }
 
   async function prepareMesh() {
-    const phone = innerWidth < 768
-    const steps = buildMesh(phone ? DUST.phone : DUST.desktop)
+    const steps = buildMesh()
     for (;;) {
       await waitUntilIdle()
       if (signal.aborted) return

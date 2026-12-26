@@ -1,16 +1,23 @@
 import type { Corner } from './fracture.ts'
 import { part, ringOf, stroke, type Part, type Style } from './part.ts'
-import { arc, contains, type Ring } from './polygon.ts'
+import { arc, contains, type Point, type Ring } from './polygon.ts'
 import { flatten, pathsOf } from './svg.ts'
 
 const NAVY = '#00007e'
 const WHITE = '#ffffff'
-const ENAMEL: Style = { z: 0, d: 120, b: 5, m: 0, c: NAVY, size: 52, body: true }
-const RIM: Style = { z: 18, d: 156, b: 8, m: 1, c: WHITE, size: 50, body: true }
-const LETTER: Style = { z: 13, d: 14, b: 1.2, m: 1, c: WHITE, size: 60 }
-const CIRCUIT: Style = { z: 14, d: 15, b: 1.5, m: 1, c: WHITE, size: 34 }
-const BULB: Style = { z: 38, d: 42, b: 5, m: 1, c: WHITE, size: 38, body: true }
-const TRACE: Style = { z: 43, d: 6, b: 1, m: 0, c: NAVY, size: 34 }
+const ENAMEL: Style = { z: 0, d: 128, b: 6, m: 0, c: NAVY, body: true }
+const RIM: Style = { z: 24, d: 176, b: 10, m: 1, c: WHITE, body: true }
+const LETTER: Style = { z: 20, d: 21, b: 1.6, m: 1, c: WHITE }
+const CIRCUIT: Style = { z: 20, d: 21, b: 1.8, m: 1, c: WHITE }
+const BULB: Style = { z: 56, d: 60, b: 9, m: 1, c: WHITE, body: true }
+const TRACE: Style = { z: 64, d: 10, b: 1.2, m: 0, c: NAVY }
+/** Titik potong piringan di belakang bohlam: satu di tengah, enam di sekelilingnya. */
+const PLATES: Ring = [
+  [570, 560],
+  ...[0.3, 1.35, 2.3, 3.4, 4.45, 5.4].map((angle): Point => {
+    return [570 + 235 * Math.cos(angle), 570 + 235 * Math.sin(angle)]
+  }),
+]
 
 /** Cincin logo, dibagi rata menjadi beberapa juring supaya tidak berlubang. */
 function sectors(inner: number, outer: number, count: number, style: Style): Part[] {
@@ -76,8 +83,8 @@ export function himatif(): Part[] {
     'M477.771',
     'M662.227',
   ).flatMap(({ ring }) => [
-    part([ring], { ...TRACE, z: 44, b: 1 }),
-    ...stroke({ ring, closed: true }, 7, { ...TRACE, z: 46, d: 8 }),
+    part([ring], { ...TRACE, z: 65, b: 1 }),
+    ...stroke({ ring, closed: true }, 7, { ...TRACE, z: 69, d: 14 }),
   ])
 
   // Cip di tengah bohlam, bertumpuk sesuai urutannya di berkas.
@@ -86,30 +93,32 @@ export function himatif(): Part[] {
       const path = at(start)
       const width = Number(path.get('stroke-width') ?? 0)
       const fill = path.get('fill')
-      const z = 62 + i * 2.5
+      const z = 88 + i * 4
       return flatten(path.d).flatMap((line) => {
         const white = fill === 'white'
         const base: Style = {
           z,
-          d: i ? 3 : 28,
-          b: i ? 0.6 : 4,
+          d: i ? 5 : 34,
+          b: i ? 0.8 : 5,
           m: white ? 1 : 0,
           c: WHITE,
-          size: 34,
         }
-        const edge: Style = { ...TRACE, z: z + 1, d: 3, b: 0.4 }
+        const edge: Style = { ...TRACE, z: z + 1.5, d: 5, b: 0.5 }
         return [
           ...(fill ? [part([line.ring], { ...base, c: white ? WHITE : fill }, 0.3)] : []),
-          ...(width ? stroke(line, width + 1, edge, 0.3) : []),
+          ...(width ? stroke(line, width + 1, edge, { tolerance: 0.3 }) : []),
         ]
       })
     },
   )
 
   return [
-    ...sectors(537, 570, 6, RIM),
-    ...sectors(331, 537, 4, ENAMEL),
-    part([arc(570, 570, 331, 0, 2 * Math.PI, 96).slice(1)], ENAMEL, 0.05),
+    ...sectors(537, 570, 8, RIM),
+    ...sectors(331, 537, 8, ENAMEL),
+    {
+      ...part([arc(570, 570, 331, 0, 2 * Math.PI, 96).slice(1)], ENAMEL, 0.05),
+      seeds: PLATES,
+    },
     ...letters,
     ...circuits,
     part([shapes('M570 255.891')[0]!.ring], BULB),

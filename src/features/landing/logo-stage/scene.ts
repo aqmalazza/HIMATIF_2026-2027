@@ -34,12 +34,12 @@ export function composeScene(layout: Layout, motion: Motion, ratio: number): Sce
   return {
     uView: [width, height],
     uRatio: ratio,
-    uFocal: Math.max(width, height) * 1.35,
+    uFocal: Math.max(width, height) * 1.2,
     uHome: homes.flatMap(([x, y, scale]) => [x, y + shift, scale]),
     uTurn: [1, -1].flatMap((side) =>
       turn(
-        side * 0.24 + 0.4 * Math.sin(time * 0.32 + side) + tiltX * 0.3,
-        0.16 + 0.1 * Math.sin(time * 0.26 + side) - tiltY * 0.2,
+        side * 0.32 + 0.4 * Math.sin(time * 0.32 + side) + tiltX * 0.3,
+        0.2 + 0.1 * Math.sin(time * 0.26 + side) - tiltY * 0.2,
       ),
     ),
     uQuiet: [quiet[0]!, quiet[1]! - scroll, quiet[2]!, quiet[3]!],

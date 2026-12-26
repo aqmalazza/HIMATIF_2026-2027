@@ -9,7 +9,7 @@ uniform mat3 uTurn[2];
 uniform vec2 uView;
 uniform float uFocal, uSpread, uBlast, uCharge, uTime, uRatio;
 
-/** Tiap butir berangkat bergiliran, lalu melambat dengan halus di kedua ujungnya. */
+/** Tiap kepingan berangkat bergiliran, lalu melambat dengan halus di kedua ujungnya. */
 float journey(float delay) {
   float e = clamp(uSpread * 1.6 - delay * .6, 0., 1.);
   return e * e * e * (e * (e * 6. - 15.) + 10.);

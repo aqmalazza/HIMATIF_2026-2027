@@ -1,6 +1,7 @@
 /*
- * Memecah kedua logo SVG menjadi ribuan kepingan kecil untuk animasi bongkar pasang di hero.
- * Jalankan ulang hanya jika logonya berganti atau ukuran pecahannya diubah:
+ * Mengurai kedua logo SVG menjadi elemen-elemennya untuk animasi bongkar pasang di hero: huruf,
+ * jalur sirkuit, pin cip, dan ruas bilah. Jalankan ulang hanya jika logonya atau cara membelahnya
+ * diubah:
  * node scripts/pecah-logo.mts
  */
 import { writeFileSync } from 'node:fs'
@@ -10,10 +11,6 @@ import { himatif, size as himatifSize } from './logo/himatif.ts'
 import { kabinet, size as kabinetSize } from './logo/kabinet.ts'
 import type { Part, Style } from './logo/part.ts'
 import { area, distance, type Ring } from './logo/polygon.ts'
-
-/** Bilangan acak yang urutannya selalu sama, supaya hasilnya bisa diulang. */
-let seed = 26
-const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647
 
 const colors: string[] = []
 const color = (hex: string) => {
@@ -122,10 +119,10 @@ function styleOf({ z, d, b, m, body, c }: Style) {
 }
 
 const shatter = (parts: Part[]) =>
-  parts.flatMap(({ style, rings }) => {
+  parts.flatMap(({ style, rings, seeds = [] }) => {
     const [first] = rings as [Fragment]
-    // Bidang berlubang, misalnya huruf, tidak dipecah.
-    const pieces = rings.length > 1 ? [rings] : fracture(first, style.size, next).map((p) => [p])
+    // Bidang berlubang, misalnya huruf, tidak dibelah.
+    const pieces = rings.length > 1 ? [rings] : fracture(first, seeds).map((piece) => [piece])
     return pieces.flatMap((piece) => shard(styleOf(style), piece, first.outline, style.b))
   })
 const logos = [

@@ -39,9 +39,8 @@ void main() {
   // Ayunannya terbatas, supaya putarannya tetap pelan berapa pun lamanya halaman dibuka.
   float angle = e * (spin.w + .4 * sin(uTime * .4 + phase)) + crack * .1 * sin(phase);
   mat3 own = around(spin.xyz, angle);
-  // Kepingan mengecil dan menipis saat terbang, jadi tampak seperti serpihan.
   float size = mix(1., trait.x, e);
-  vec3 local = own * (aPosition * vec3(size, size, size * mix(1., .5, e)));
+  vec3 local = own * (aPosition * size);
   vec3 world = uTurn[logo] * (origin.xyz * (1. + crack * .045) + local) * home.z;
   world.xy += home.xy + vec2(cos(phase), sin(uTime * .35 + phase)) * 10. * e;
   world.xy += crack * 2.2 * vec2(sin(uTime * 71. + phase), cos(uTime * 83. + phase * 1.3));
@@ -73,7 +72,7 @@ void main() {
 
   const vec3 KEY = vec3(-.42, -.6, .68);
   float key = max(dot(n, KEY), 0.);
-  vec3 light = mix(uGround, uSky, .5 - .5 * n.y) * .5 + uKey * key * key * .75;
+  vec3 light = mix(uGround, uSky, .5 - .5 * n.y) * .5 + uKey * key * .56;
   // Kilau lebar yang tipis, seperti cat doff. Mengikuti warna dasarnya, supaya biru tua tidak pucat
   // saat logonya tepat menghadap ke depan.
   vec3 sheen = uKey * pow(max(dot(n, normalize(KEY + v)), 0.), 14.) * .05 * (.08 + base);
@@ -88,8 +87,10 @@ void main() {
 
   vec3 shade = base * light + sheen + uSky * rim * (.25 + base);
   shade += uGlow * near * (.012 + base * .5);
-  // Bekas pecahan menyala redup begitu terbuka, dan makin terang saat tenaga dikumpulkan.
-  vec3 inside = mix(base * light, uCore, .7) * (.5 + key * .5 + near) + uCore * uCharge * 2.4;
+  // Elemen biru tua yang melayang diberi sedikit cahaya, supaya tidak hilang di latar malam.
+  shade += uLine * uLine * vLoose * .07 * (.4 + key);
+  // Belahannya menyala redup begitu terbuka, dan makin terang saat tenaga dikumpulkan.
+  vec3 inside = mix(base, uCore, .4) * light * .8 + uCore * uCharge * 3.;
   if (core) shade = mix(shade, inside, max(vLoose, min(uCharge * 3., 1.)));
 
   shade = pow(1. - exp(-shade * 1.7), vec3(1. / 2.2));

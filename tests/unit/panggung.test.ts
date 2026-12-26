@@ -39,7 +39,7 @@ describe('LP-02 tahan klik', () => {
     hold.release()
     run(2, hold.step)
     expect(events).toEqual([true, false])
-    // Tepat nol, karena debunya hanya berhenti digambar jika logonya benar-benar utuh.
+    // Tepat nol, karena rangka garisnya hanya berhenti digambar jika logonya benar-benar utuh.
     expect(hold.step(0)).toEqual({ charge: 0, blast: 0 })
   })
 
@@ -55,8 +55,8 @@ describe('LP-02 tahan klik', () => {
   })
 })
 
-describe('LP-02 bentuk kepingan', () => {
-  const steps = buildMesh(500)
+describe('LP-02 elemen logo', () => {
+  const steps = buildMesh()
   let step = steps.next()
   while (!step.done) step = steps.next()
   const mesh = step.value
@@ -65,24 +65,23 @@ describe('LP-02 bentuk kepingan', () => {
     const count = mesh.positions.length / 3
     expect(mesh.positions.every(Number.isFinite)).toBe(true)
     expect(mesh.table.every(Number.isFinite)).toBe(true)
-    expect(mesh.dust.places.every(Number.isFinite)).toBe(true)
     expect(mesh.owners).toHaveLength(count)
     expect(mesh.triangles.every((corner) => corner < count)).toBe(true)
     expect(mesh.owners.every((owner) => owner < mesh.shardCount)).toBe(true)
   })
 
-  test('logo pecah menjadi ribuan keping kecil', () => {
-    expect(mesh.shardCount).toBeGreaterThan(1000)
+  test('logo terurai menurut elemennya, bukan menjadi ribuan serpihan', () => {
+    expect(mesh.shardCount).toBeGreaterThan(100)
+    expect(mesh.shardCount).toBeLessThan(250)
     // Titik tiap kepingan dihitung dari tengahnya, jadi yang terjauh adalah setengah ukurannya.
     const sizes = new Array<number>(mesh.shardCount).fill(0)
     mesh.owners.forEach((owner, i) => {
       const [x, y] = [mesh.positions[i * 3]!, mesh.positions[i * 3 + 1]!]
       sizes[owner] = Math.max(sizes[owner]!, Math.abs(x) * 2, Math.abs(y) * 2)
     })
-    sizes.sort((a, b) => a - b)
-    // Lebar logo himpunan 1.140 satuan. Kepingan biasa tidak sampai seperduapuluhnya.
-    expect(sizes[Math.floor(sizes.length / 2)]).toBeLessThan(57)
-    expect(sizes.at(-1)).toBeLessThan(114)
+    // Pin cip tetap menjadi elemen kecil, dan bohlamnya tetap satu elemen utuh. Lebar logonya 1.140.
+    expect(sizes.filter((size) => size < 20).length).toBeGreaterThan(15)
+    expect(Math.max(...sizes)).toBeGreaterThan(400)
   })
 })
 
