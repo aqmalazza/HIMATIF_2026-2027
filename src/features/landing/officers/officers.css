@@ -1,0 +1,264 @@
+/*
+ * Seluruh pengurus kabinet. Judulnya di tengah, dan kartunya berselang-seling gelap dan terang.
+ * Geraknya di officers-animation.ts.
+ */
+.pengurus {
+  padding-block: clamp(6rem, 16svh, 10rem) clamp(4rem, 14svh, 9rem);
+}
+
+.pengurus-isi {
+  width: min(84rem, 100% - 2 * var(--spacing-tepi));
+  margin-inline: auto;
+
+  @media (width >= 80rem) {
+    width: min(84rem, 84vw);
+  }
+}
+
+.pengurus-judul {
+  font-size: clamp(2.25rem, 5.6vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+
+.pengurus-keterangan {
+  margin-top: 1.25rem;
+  color: var(--color-teks-lembut);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pengurus-kelompok {
+  margin-block: clamp(3rem, 9svh, 5rem) 1.25rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.pengurus-baris {
+  display: grid;
+  gap: 0.75rem;
+  perspective: 1100px;
+
+  & > li {
+    transform-style: preserve-3d;
+  }
+
+  @media (width >= 64rem) {
+    gap: 1rem;
+  }
+}
+
+.pengurus-harian {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pengurus-departement {
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.kartu-pengurus {
+  --latar: linear-gradient(165deg, var(--color-kartu-gelap), var(--color-kartu-dasar));
+  --teks: #eef2fc;
+  --redup: #aab4d0;
+  --garis: rgb(255 255 255 / 0.12);
+  --lingkar: rgb(255 255 255 / 0.08);
+
+  position: relative;
+  height: 100%;
+  padding: clamp(0.875rem, 1.6vw, 1.5rem);
+  border-radius: 0.375rem;
+  color: var(--teks);
+  background: var(--latar);
+  transform-origin: 50% 0;
+
+  /* Isinya disusun dari atas ke bawah, dan nama atau jumlahnya selalu di dasar kartu. */
+  &:not(details),
+  & > summary {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & > summary {
+    height: 100%;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+}
+
+/* Berselang-seling, dan baris kedua mulai dari warna sebaliknya. */
+.pengurus-harian > li:nth-child(even) > .kartu-pengurus,
+.pengurus-departement > li:nth-child(odd) > .kartu-pengurus {
+  --latar: var(--color-kartu-terang);
+  --teks: #0d1129;
+  --redup: #4c546b;
+  --garis: rgb(13 17 41 / 0.14);
+  --lingkar: var(--color-kartu-lingkar);
+}
+
+/* Di HP kartu harian dua kolom, jadi selang-selingnya mengikuti papan catur. */
+@media (width < 48rem) {
+  .pengurus-harian > li:nth-child(4n + 3) > .kartu-pengurus {
+    --latar: var(--color-kartu-terang);
+    --teks: #0d1129;
+    --redup: #4c546b;
+    --garis: rgb(13 17 41 / 0.14);
+    --lingkar: var(--color-kartu-lingkar);
+  }
+
+  .pengurus-harian > li:nth-child(4n) > .kartu-pengurus {
+    --latar: linear-gradient(165deg, var(--color-kartu-gelap), var(--color-kartu-dasar));
+    --teks: #eef2fc;
+    --redup: #aab4d0;
+    --garis: rgb(255 255 255 / 0.12);
+    --lingkar: rgb(255 255 255 / 0.08);
+  }
+}
+
+.kartu-label {
+  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  font-weight: 500;
+}
+
+.kartu-nama {
+  font-size: clamp(0.9375rem, 1.45vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.kartu-wajah {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-block: clamp(0.75rem, 1.4vw, 1.25rem);
+  overflow: hidden;
+  border-radius: 0.25rem;
+  transition: opacity 0.3s;
+
+  [open] > summary > & {
+    opacity: 0.06;
+  }
+}
+
+.kartu-lingkar {
+  display: grid;
+  place-items: center;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lingkar);
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+/* Tanda tambah di pojok, yang berputar menjadi tanda silang saat kartunya dibuka. */
+.kartu-tanda {
+  position: absolute;
+  right: clamp(0.875rem, 1.6vw, 1.5rem);
+  top: clamp(1rem, 1.75vw, 1.65rem);
+  width: 0.75rem;
+  height: 0.75rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  transition: rotate 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  [open] > summary > & {
+    rotate: 135deg;
+  }
+}
+
+.kartu-rincian {
+  position: absolute;
+  inset: clamp(2.75rem, 5vw, 4.5rem) clamp(0.875rem, 1.6vw, 1.5rem) auto;
+  display: grid;
+  gap: 0.75rem;
+  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+  line-height: 1.45;
+}
+
+.kartu-departement {
+  & > .kartu-nama {
+    max-width: 20ch;
+    min-height: 3.6em;
+    margin-top: 1rem;
+    font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  /* Di tablet kartunya selebar layar, jadi divisinya bersebelahan. */
+  & > dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: 1.125rem;
+    margin-bottom: 1.5rem;
+
+    & > div {
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--garis);
+    }
+  }
+
+  & dt {
+    margin-bottom: 0.25rem;
+    color: var(--redup);
+    font-size: 0.8125rem;
+  }
+
+  & dd {
+    line-height: 1.7;
+  }
+}
+
+.kartu-jumlah {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+  color: var(--redup);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+
+  & .angka-gulir {
+    color: var(--teks);
+    font-size: clamp(3rem, 4.6vw, 4.25rem);
+  }
+}
+
+/* Tiap angka adalah lajur 0 sampai 9 yang digeser sampai angkanya terlihat. */
+.angka-gulir {
+  display: flex;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+  letter-spacing: -0.05em;
+
+  & > span {
+    display: grid;
+
+    & > span {
+      height: 1em;
+    }
+  }
+}
+
+@media print {
+  .kartu-pengurus {
+    border: 1px solid var(--color-garis);
+    break-inside: avoid;
+  }
+}

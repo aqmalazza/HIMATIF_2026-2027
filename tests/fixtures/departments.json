@@ -1,0 +1,17 @@
+[
+  {
+    "name": "[CONTOH] Pendidikan dan Riset",
+    "shortName": "RISET",
+    "head": "[CONTOH] Kepala Satu",
+    "divisions": [
+      { "name": "[CONTOH] Divisi A", "members": ["[CONTOH] Staf Satu", "[CONTOH] Staf Dua"] },
+      { "name": "[CONTOH] Divisi B", "members": ["[CONTOH] Staf Tiga"] }
+    ]
+  },
+  {
+    "name": "[CONTOH] Media dan Informasi",
+    "shortName": "MEDIA",
+    "head": "[CONTOH] Kepala Dua",
+    "divisions": [{ "name": "[CONTOH] Divisi C", "members": ["[CONTOH] Staf Empat"] }]
+  }
+]

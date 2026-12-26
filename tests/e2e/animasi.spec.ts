@@ -34,7 +34,7 @@ test('lompat lewat menu tidak meninggalkan isi yang tersembunyi', async ({ page 
 test('semua isi terlihat saat halaman dicetak', async ({ page }) => {
   await openPage(page, { waitUntil: 'networkidle' })
   await page.emulateMedia({ media: 'print' })
-  for (const card of await page.locator('main li').all())
+  for (const card of await page.locator('main li, .kartu-pengurus').all())
     await expect(card).toHaveCSS('opacity', '1')
 })
 
@@ -265,6 +265,24 @@ test('galeri: satu foto memenuhi layar, lalu ketujuh fotonya tampil bersama', as
     await expect(sentence).toBeAttached()
 })
 
+test('LP-08 kartu pengurus rebah lalu tegak saat digulir', async ({ page }) => {
+  await openPage(page, { waitUntil: 'networkidle' })
+  const cards = page.locator('.kartu-pengurus')
+  test.skip((await cards.count()) === 0, 'Pengurus belum diisi.')
+  const first = cards.first()
+  await expect(first).toHaveCSS('opacity', '0')
+  await expect(first).toHaveCSS('transform', /matrix3d/)
+
+  for (const card of await cards.all()) {
+    await card.evaluate((el) =>
+      el.parentElement!.scrollIntoView({ behavior: 'instant', block: 'start' }),
+    )
+    await expect(card).toHaveCSS('opacity', '1')
+    await expect(card).toHaveCSS('transform', /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/)
+  }
+  await expect(page.locator('[data-huruf-judul]').last()).toHaveCSS('opacity', '1')
+})
+
 test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', async ({ page }) => {
   const position = () => page.evaluate(() => scrollY)
   await openPage(page, { waitUntil: 'networkidle' })
@@ -316,7 +334,7 @@ test.describe('prefers-reduced-motion', () => {
     const names = await recordAnimations(page)
     await page.goto('/', { waitUntil: 'networkidle' })
     const items = await page
-      .locator('main li, .huruf-hero')
+      .locator('main li, .huruf-hero, .kartu-pengurus, [data-huruf-judul]')
       .evaluateAll((all) =>
         all.map((item) => getComputedStyle(item)).map((s) => s.opacity + s.transform),
       )

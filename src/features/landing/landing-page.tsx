@@ -11,7 +11,7 @@ import { LogoCanvas } from './logo-stage/logo-stage'
 import { Marquee } from './marquee/marquee'
 import { Motion } from './motion'
 import { Opening } from './opening/opening'
-import { Officers } from './officers'
+import { Officers } from './officers/officers'
 import { Posts } from './posts'
 import { Programs } from './programs'
 import { Projects } from './projects'
@@ -44,10 +44,17 @@ export function LandingPage({ data }: { data: LandingData }) {
         <About profile={data.profile} sentence={data.landing.heroSentence} />
         <Marquee text={data.landing.marquee} />
         {data.gallery.photos.length > 0 && <Gallery gallery={data.gallery} />}
+        {isVisible('pengurus') && (
+          <Officers
+            site={data.site}
+            profile={data.profile}
+            officers={data.officers}
+            departments={data.departments}
+          />
+        )}
         {isVisible('program-kerja') && <Programs programs={data.programs} />}
         <Events events={data.events} now={data.now} instagram={data.site.social.instagram} />
         {isVisible('karya') && <Projects projects={data.projects} />}
-        {isVisible('pengurus') && <Officers officers={data.officers} />}
         {isVisible('berita') && <Posts posts={data.posts} />}
         {isVisible('layanan') && (
           <Services services={data.landing.services} email={data.site.contact.email} />

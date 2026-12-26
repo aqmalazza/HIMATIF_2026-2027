@@ -12,4 +12,11 @@ describe('T-01 berkas di content/', () => {
     const files = readdirSync('content').filter((name) => name.endsWith('.json'))
     expect(files.sort()).toEqual(Object.keys(contentSchemas).sort())
   })
+
+  it('tidak memuat NIM atau nomor telepon (BHN-05)', () => {
+    for (const file of Object.keys(contentSchemas))
+      expect(readFileSync(`content/${file}`, 'utf8'), file).not.toMatch(
+        /\d{9,}|(\+62|\b08)[\d -]{7,}/,
+      )
+  })
 })

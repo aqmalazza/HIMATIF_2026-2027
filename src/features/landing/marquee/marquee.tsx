@@ -16,6 +16,7 @@ export function Marquee({ text }: { text: string }) {
   return (
     <div
       data-akhir-panggung
+      data-header-ringkas
       className="relative flex h-[70svh] items-center overflow-hidden md:h-[88svh]"
     >
       <div className="teks-berjalan flex w-max text-[clamp(5rem,17vw,19rem)] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap">

@@ -8,7 +8,13 @@ import type { Gallery as GalleryData } from '@/server/content'
  */
 export function Gallery({ gallery: { sentences, photos } }: { gallery: GalleryData }) {
   return (
-    <section id="galeri" data-galeri aria-labelledby="judul-galeri" className="galeri">
+    <section
+      id="galeri"
+      data-galeri
+      data-header-ringkas
+      aria-labelledby="judul-galeri"
+      className="galeri"
+    >
       <h2 id="judul-galeri" className="sr-only">
         Galeri foto
       </h2>

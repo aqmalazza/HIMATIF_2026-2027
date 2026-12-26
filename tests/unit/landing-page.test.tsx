@@ -12,7 +12,15 @@ const ids = (html: string) => [...html.matchAll(/<section id="([^"]+)"/g)].map((
 const anchors = (html: string) => [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])
 
 const gallery = { ...base.gallery, photos: [] }
-const emptyLists = { gallery, programs: [], events: [], projects: [], officers: [], posts: [] }
+const emptyLists = {
+  gallery,
+  programs: [],
+  events: [],
+  projects: [],
+  officers: [],
+  departments: [],
+  posts: [],
+}
 
 describe('T-04 semua daftar kosong', () => {
   const html = render(emptyLists)
@@ -38,7 +46,7 @@ describe('data kosong lainnya', () => {
 
   it('angka kosong atau 0 tidak tampil (LP-04)', () => {
     const profile = { ...base.profile, officerCount: 0, programCount: null, foundedYear: null }
-    const html = render({ profile })
+    const html = render({ profile, departments: [] })
     expect(html).not.toContain('<dl')
   })
 
@@ -59,6 +67,29 @@ it('kartu pengurus bisa dibuka hanya jika ada kutipan atau media sosial (LP-08)'
   expect(openable.length).toBeGreaterThan(0)
   expect(html.match(/<details/g)).toHaveLength(openable.length)
   expect(html.match(/<summary/g)).toHaveLength(openable.length)
+})
+
+it('seluruh pengurus tampil dengan nama kabinet, kampus, dan periodenya (LP-08)', () => {
+  const html = render()
+  const section = html.slice(html.indexOf('<section id="pengurus"'))
+  const names = base.departments.flatMap(({ name, shortName, head, divisions }) => [
+    name,
+    shortName,
+    head,
+    ...divisions.flatMap((division) => [division.name, ...division.members]),
+  ])
+  expect(names.length).toBeGreaterThan(10)
+  for (const text of [...names, ...base.officers.map((officer) => officer.name)])
+    expect(section).toContain(text)
+  expect(section).toContain(`aria-label="Pengurus ${base.profile.cabinetName}"`)
+  for (const text of [
+    base.site.headerName,
+    base.site.campus,
+    `Periode ${base.profile.periodLabel}`,
+  ])
+    expect(section).toContain(text)
+  // Kepala ikut dihitung: departement contoh pertama berisi empat orang.
+  expect(section).toContain('<span class="sr-only">4</span>')
 })
 
 it('maksimal 3 teknologi per karya (LP-07)', () => {

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Pendidikan, Penelitian, dan Pengembangan",
+    "shortName": "PELITBANG",
+    "head": "Muhamad Rizky Kholil",
+    "divisions": [
+      {
+        "name": "Riset, Inovasi dan Pengembangan",
+        "members": [
+          "Syahdan Ardiansyah",
+          "Muhammad Sigit Nurjaman",
+          "Deviana Raya Amalia",
+          "Lucky Kandariyana Nugraha"
+        ]
+      },
+      {
+        "name": "Keilmuan dan Kompetensi",
+        "members": [
+          "Lukman Hakim",
+          "Pinkhan Kholifatur Ristiantoro",
+          "Muhammad Irwansyah Putra",
+          "Deviani Raya Amalia"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pengembangan Sumber Daya Mahasiswa",
+    "shortName": "PSDM",
+    "head": "Nabil Muhammad Apsan",
+    "divisions": [
+      {
+        "name": "Aspirasi dan Minat Bakat",
+        "members": ["Nabila Keisya Azahrra", "Cep Rifky Maulana Haelani", "Revan Maulana"]
+      },
+      {
+        "name": "Kaderisasi",
+        "members": ["M. Zavad Adzdzikri", "Arya Sidik Permana"]
+      }
+    ]
+  },
+  {
+    "name": "Media, Komunikasi, dan Informasi",
+    "shortName": "MEDKOMINFO",
+    "head": "Rafi Fauzan",
+    "divisions": [
+      {
+        "name": "Media Kreatif dan Media Sosial",
+        "members": ["Afrizal Andriansyah", "Salma Muhsinah Malihah", "Jujun Abdul Latif"]
+      },
+      {
+        "name": "Publikasi Informasi dan Dokumentasi",
+        "members": ["Salwa Auliyya Nisya", "Suci Nurhayati"]
+      }
+    ]
+  }
+]
