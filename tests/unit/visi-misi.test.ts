@@ -30,10 +30,10 @@ describe('posisi baca Visi Misi', () => {
 
 it('benda berganti selama teks berikutnya naik, dan sudah utuh sebelum teksnya tiba', () => {
   expect(shiftOf(2)).toEqual({ from: 2, shift: 0 })
-  expect(shiftOf(2.28).shift).toBe(0)
-  expect(shiftOf(2.55).shift).toBeCloseTo(0.5)
-  expect(shiftOf(2.82).shift).toBe(1)
-  expect([2, 2.54, 2.56, 3].map(shownStep)).toEqual([2, 2, 3, 3])
+  expect(shiftOf(2.35).shift).toBeCloseTo(0)
+  expect(shiftOf(2.65).shift).toBeCloseTo(0.5)
+  expect(shiftOf(2.95).shift).toBeCloseTo(1)
+  expect([2, 2.64, 2.66, 3].map(shownStep)).toEqual([2, 2, 3, 3])
 })
 
 it('visi dan setiap misi punya bendanya sendiri', () => {

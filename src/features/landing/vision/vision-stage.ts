@@ -13,9 +13,9 @@ const TILES = 22
 
 /**
  * Bagian perjalanan teks berikutnya saat bendanya mulai dan selesai berganti: 0 di tepi bawah layar,
- * 1 di tempat bacanya. Bendanya diam sampai teks itu terlihat, dan selesai sedikit sebelum tiba.
+ * 1 di tempat bacanya. Bendanya diam sampai teks itu jelas terlihat, dan selesai tepat sebelum tiba.
  */
-const SWAP = { start: 0.28, end: 0.82 }
+const SWAP = { start: 0.35, end: 0.95 }
 
 /** Bagian pergantian yang sudah berjalan, dari posisi di antara dua langkah. */
 export const shiftOf = (place: number) => {

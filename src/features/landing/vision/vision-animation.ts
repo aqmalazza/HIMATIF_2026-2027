@@ -47,8 +47,8 @@ export function animateVision() {
   /** Tempat baca tiap teks: di laptop di tengah layar, di HP tertahan di bawah bendanya. */
   function measure() {
     rests = texts.map((text) => {
-      const pinned = parseFloat(getComputedStyle(text).top)
-      return Number.isNaN(pinned) ? (innerHeight - text.offsetHeight) / 2 : pinned
+      const { position, top } = getComputedStyle(text)
+      return position === 'sticky' ? parseFloat(top) : (innerHeight - text.offsetHeight) / 2
     })
   }
   const place = () =>
