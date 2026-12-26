@@ -133,6 +133,8 @@ Tahap aktif: 3
 - Memuat ulang halaman selalu mulai dari atas bersama animasi pembukanya. Tautan langsung ke satu section tetap menuju section itu.
 - Di HP, logo kabinet tetap tampil di header bersama tombol menu. Nama himpunan dilipat dua baris supaya tidak terpotong. Kotak di sekeliling tombol tema dihapus.
 - Section Pengurus pindah ke setelah galeri dan memuat ke-25 pengurus, atas keputusan pemilik produk di luar PRD (LP-08 membatasi 4 orang). Nama, jabatan, dan divisinya dari PDF susunan pengurus, tanpa NIM. Datanya di `content/departments.json`, dan pengujian menolak NIM atau nomor telepon di `content/`.
+- Di Safari, halaman tidak lagi melompat mundur sendiri setelah digulir. Browser mengoreksi posisi gulir saat isinya bergerak, dan koreksi itu kini dimatikan. Pengujian roda mouse memeriksa posisinya sekali lagi setelah gulir berhenti.
+- Pemeriksaan rilis di GitHub menjalankan pengujian satu per satu, karena mesinnya tidak punya kartu grafis dan dua browser sekaligus saling memperlambat.
 
 ## Hasil pemeriksaan akhir
 
