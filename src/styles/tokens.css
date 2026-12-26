@@ -34,13 +34,24 @@
   /* Huruf kode bawaan perangkat, jadi tidak ada unduhan tambahan. */
   --font-kode: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
+  /* Skala seluruh halaman. Teks, jarak, dan logo mengikutinya. HP sedikit lebih besar. */
+  --skala: 0.95;
+  /* Satu persen lebar layar yang ikut skala. Pakai ini, bukan vw, untuk ukuran huruf. */
+  --lebar: calc(1vw * var(--skala));
+
   --radius-kartu: 0.25rem;
   --spacing-navbar: 4.5rem;
 
-  /* Tepi halaman: 16 px di HP, 20 px di tablet, 34 px di laptop, paling lebar 56 px. */
+  /* Tepi halaman: sekitar 15 px di HP, 20 px di tablet, 34 px di laptop, paling lebar 52 px. */
   --spacing-tepi: clamp(1rem, 2.5vw, 3.5rem);
   /* Lebar isi. Di monitor yang sangat lebar, isi ikut melebar supaya sisinya tidak kosong. */
   --container-isi: max(112rem, 86vw);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --skala: 0.925;
+  }
 }
 
 /* Tema cerah. Dipilih lewat tombol di header. */

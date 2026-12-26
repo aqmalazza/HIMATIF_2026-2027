@@ -29,7 +29,7 @@ export function About({ profile, sentence }: AboutProps) {
           </span>
         </h2>
         <div className="lg:col-span-10">
-          <p className="indent-[2.5em] text-[clamp(1.6rem,4.3vw,5rem)] leading-[1.14] font-medium tracking-[-0.03em]">
+          <p className="indent-[2.5em] text-[clamp(1.6rem,4.3*var(--lebar),5rem)] leading-[1.14] font-medium tracking-[-0.03em]">
             <span data-menyala className="teks-menyala">
               {statement}
             </span>
