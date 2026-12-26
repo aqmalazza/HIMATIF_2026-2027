@@ -6,14 +6,14 @@
   position: relative;
   z-index: -1;
   width: 100%;
-  /* Satu huruf kapital rata-rata 0,58 kali ukurannya, jadi teksnya selalu muat utuh. */
+  /* Satu huruf kapital rata-rata 0,58 kali ukurannya, jadi teksnya muat satu layar. */
   font-size: min(calc((100vw - var(--tepi)) / (var(--huruf) * 0.58)), 46svh);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.05em;
   white-space: nowrap;
 
-  /* Salinan di kiri dan kanannya selebar layar juga, jadi tidak ikut terlihat saat teksnya diam. */
+  /* Salinan di kiri dan kanannya selebar layar juga, jadi sambungannya tidak pernah terlihat. */
   & > .ulangan {
     position: relative;
     display: grid;

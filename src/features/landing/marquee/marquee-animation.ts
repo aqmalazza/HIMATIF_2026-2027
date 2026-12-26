@@ -3,7 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { drawInk, type Ink } from './ink'
 import { createMarqueeMotion } from './marquee-motion'
 
-/** Teks melaju selama digulir lalu berhenti utuh, dan ditutup bilah satu per satu dari bawah. */
+/** Teks melaju terus, makin laju selama digulir, dan ditutup bilah satu per satu dari bawah. */
 export function animateMarquee(ink: Ink) {
   const section = document.querySelector('[data-akhir-panggung]')
   const track = section?.querySelector<HTMLElement>('[data-berjalan]')

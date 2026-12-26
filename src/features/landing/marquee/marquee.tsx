@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 /**
- * Teks raksasa yang utuh selebar layar saat diam, dan melaju saat halaman digulir. Setelah itu
+ * Teks raksasa selebar layar yang terus melaju, dan makin laju saat halaman digulir. Setelah itu
  * ditutup bilah mendatar. Geraknya di marquee-animation.ts. Tiga salinan cukup supaya sambungannya
  * tidak terlihat, dan hanya yang di tengah yang dibacakan pembaca layar.
  */
