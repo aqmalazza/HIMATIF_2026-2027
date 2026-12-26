@@ -4,8 +4,8 @@ import { useState } from 'react'
 import { ActionForm, errorOf } from '@/components/panel/action-form'
 import { Button } from '@/components/panel/button'
 import { Checkbox } from '@/components/panel/checkbox'
-import { ConfirmButton } from '@/components/panel/confirm-button'
 import { Dialog } from '@/components/panel/dialog'
+import { DialogButton } from '@/components/panel/dialog-button'
 import { PasswordField } from '@/components/panel/field'
 import { useAction } from '@/components/panel/use-action'
 import { activateAccount, deactivateAccount, resetPassword } from '../actions'
@@ -21,7 +21,7 @@ export function AccountActions({ account, address }: AccountActionsProps) {
   const { id, name, active } = account
   if (!active)
     return (
-      <ConfirmButton
+      <DialogButton
         label="Aktifkan lagi"
         title="Aktifkan akun?"
         action={activateAccount}
@@ -29,12 +29,12 @@ export function AccountActions({ account, address }: AccountActionsProps) {
         waiting="Mengaktifkan..."
       >
         <p>{name} bisa masuk lagi dengan kata sandinya yang terakhir.</p>
-      </ConfirmButton>
+      </DialogButton>
     )
   return (
     <>
       <ResetPassword account={account} address={address} />
-      <ConfirmButton
+      <DialogButton
         label="Nonaktifkan"
         title="Nonaktifkan akun?"
         action={deactivateAccount}
@@ -46,7 +46,7 @@ export function AccountActions({ account, address }: AccountActionsProps) {
           {name} langsung keluar dari semua perangkat dan tidak bisa masuk lagi. Akun dan riwayatnya
           tetap tersimpan, dan bisa diaktifkan lagi.
         </p>
-      </ConfirmButton>
+      </DialogButton>
     </>
   )
 }

@@ -8,7 +8,7 @@ describe('AUD-02 isi catatan yang bisa dibaca orang', () => {
       describeChanges({ role: 'Notulis', endsOn: null }, { role: 'Penulis', endsOn: '2027-06-30' }),
     ).toEqual([
       { label: 'Peran', from: 'Notulis', to: 'Penulis' },
-      { label: 'Bertugas sampai', from: 'kosong', to: '30 Juni 2027' },
+      { label: 'Berakhir', from: 'kosong', to: '30 Juni 2027' },
     ])
   })
 

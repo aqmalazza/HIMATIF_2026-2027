@@ -4,10 +4,13 @@
  */
 export const auditFields = {
   name: 'Nama',
+  shortName: 'Singkatan',
   description: 'Keterangan',
   email: 'Email',
   role: 'Peran',
-  endsOn: 'Bertugas sampai',
+  active: 'Aktif',
+  startsOn: 'Mulai',
+  endsOn: 'Berakhir',
   permissions: 'Hak',
   twoFactorRemoved: 'Kode dua langkah dimatikan',
   /** Perangkat yang dikeluarkan dari akunnya. */

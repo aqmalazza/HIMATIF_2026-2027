@@ -1,3 +1,10 @@
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+
 .baris {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

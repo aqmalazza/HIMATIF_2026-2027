@@ -21,7 +21,10 @@ export const currentPassword = z
   .min(1, 'Isi kata sandi.')
   .max(300, 'Terlalu panjang.')
 
-/** Tanggal yang boleh dikosongkan, misalnya "2027-06-30". */
+/** Tanggal yang wajib diisi, misalnya "2027-06-30". */
+export const requiredDate = (missing: string) => z.iso.date(missing)
+
+/** Tanggal yang boleh dikosongkan. */
 export const optionalDate = z
   .string()
   .default('')

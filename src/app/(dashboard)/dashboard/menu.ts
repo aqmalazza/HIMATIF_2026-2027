@@ -23,6 +23,7 @@ const menu: { label?: string; pages: Page[] }[] = [
         icon: 'audit',
         access: 'audit.view',
       },
+      { href: '/dashboard/pengaturan', label: 'Pengaturan', icon: 'settings', access: 'admin' },
     ],
   },
 ]

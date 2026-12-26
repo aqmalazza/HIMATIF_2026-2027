@@ -35,6 +35,7 @@ const adminPages = [
   ['akun-pengurus', 'Akun pengurus', 'Tambah akun'],
   ['akun-pengurus/[akun]', '[CONTOH]', 'Atur ulang kata sandi'],
   ['jejak-audit', 'Jejak audit'],
+  ['pengaturan', 'Pengaturan', 'Tambah periode'],
   ['peran', 'Peran'],
   ['peran/baru', 'Tambah peran'],
   ['peran/[peran]', 'Peran'],

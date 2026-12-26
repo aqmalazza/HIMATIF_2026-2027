@@ -32,6 +32,22 @@ export const auditCatalog = {
       delete: 'Menghapus peran',
     },
   },
+  period: {
+    label: 'Periode',
+    actions: {
+      create: 'Menambah periode',
+      update: 'Mengubah periode',
+      delete: 'Menghapus periode',
+    },
+  },
+  department: {
+    label: 'Departemen',
+    actions: {
+      create: 'Menambah departemen',
+      update: 'Mengubah departemen',
+      delete: 'Menghapus departemen',
+    },
+  },
   audit: { label: 'Jejak audit', actions: { export: 'Mengekspor jejak audit' } },
 } as const satisfies Record<string, { label: string; actions: Record<string, string> }>
 

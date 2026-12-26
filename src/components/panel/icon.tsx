@@ -30,6 +30,13 @@ const shapes = {
       <path d="M3.1 3.4v3.5h3.5M10 6.4v4l2.7 1.5" />
     </>
   ),
+  settings: (
+    <>
+      <path d="M3 6.25h7.5M15.5 6.25H17M3 13.75h1.5M9.5 13.75H17" />
+      <circle cx="13" cy="6.25" r="2.25" />
+      <circle cx="7" cy="13.75" r="2.25" />
+    </>
+  ),
   search: (
     <>
       <circle cx="9" cy="9" r="5.25" />

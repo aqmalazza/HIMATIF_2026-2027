@@ -1,11 +1,11 @@
 import { sql } from 'drizzle-orm'
 import { users } from '../db/schema'
+import { today } from '../db/today'
 
-// Dipakai di kueri yang membaca `users`. Tanggalnya dihitung dengan jam di Indonesia barat.
+// Dipakai di kueri yang membaca `users`.
 
 /** Masa tugasnya sudah lewat. Pada tanggal berakhirnya sendiri, akunnya masih bisa dipakai. */
-export const isEnded = sql<boolean>`coalesce(
-  ${users}.ends_on < (now() AT TIME ZONE 'Asia/Jakarta')::date, false)`
+export const isEnded = sql<boolean>`coalesce(${users}.ends_on < ${today}, false)`
 
 /** Kata sandi sementaranya tidak pernah diganti sampai batas waktunya (PRN-06). */
 export const isExpired = sql<boolean>`coalesce(${users}.temporary_until < now(), false)`

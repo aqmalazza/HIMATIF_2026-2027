@@ -12,6 +12,7 @@ Posisi sekarang: Tahap 2 (ringkasan, peran, dan jejak audit) sedang dikerjakan. 
 | Peran | Tambah, ubah, salin, dan hapus peran di `/dashboard/peran`, dengan satu baris centang per fitur, lima contoh siap pakai, dan pratinjau menu |
 | Akun pengurus | Tambah, ubah, cari, dan nonaktifkan akun di `/dashboard/akun-pengurus`. Kata sandi sementaranya tampil satu kali di pesan yang siap dikirim, dan berhenti berlaku setelah tujuh hari jika tidak dipakai |
 | Jejak audit | Semua catatan di `/dashboard/jejak-audit`, dengan saringan orang, kegiatan, dan tanggal, rincian sebelum dan sesudah, serta ekspor CSV. Peran dan akun punya riwayatnya sendiri. Catatan yang lebih tua dari dua tahun terhapus otomatis saat ada yang masuk |
+| Pengaturan | Periode kepengurusan dan departemen di `/dashboard/pengaturan`. Tanggal dua periode tidak bisa bertabrakan. Daftar departemen yang masih kosong bisa diisi dari landing page |
 
 ## Wajib sebelum dirilis ke server
 
