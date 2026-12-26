@@ -94,6 +94,8 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
     if (quality.skips()) return
     const milliseconds = Math.min(50, now - last)
     last = now
+    // Dinilai sebelum menggambar, karena mengubah ketajaman mengosongkan kanvasnya.
+    quality.record(milliseconds)
     advance(milliseconds / 1000)
     draw()
     // Tirainya baru dibuka setelah gambar pertamanya jadi.
@@ -101,7 +103,6 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
       root.toggleAttribute('data-panggung', true)
       opening.open()
     }
-    quality.record(milliseconds)
   }
 
   function wake() {
