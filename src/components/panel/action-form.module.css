@@ -1,9 +1,15 @@
 .form {
   max-width: 27rem;
+
+  /* Kabar yang masih kosong tidak memakan tempat. */
+  & > p:empty {
+    min-height: 0;
+    margin: 0;
+  }
 }
 
 .isian {
   display: grid;
-  gap: 1.4rem;
-  margin-bottom: 1.5rem;
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
 }

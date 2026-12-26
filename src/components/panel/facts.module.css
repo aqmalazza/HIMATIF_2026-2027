@@ -1,75 +1,60 @@
 .fakta {
   display: grid;
   grid-template-columns: repeat(var(--banyak), minmax(0, 1fr));
-  border-top: 1px solid var(--color-garis);
+  border: 1px solid var(--color-garis);
+  border-radius: 0.75rem;
+  background: var(--color-bidang);
 
   & > li {
     position: relative;
-    border-left: 1px solid var(--color-garis);
 
-    &:first-child {
-      border-left: 0;
+    & + li {
+      border-left: 1px solid var(--color-garis);
     }
-  }
 
-  & > li + li::before {
-    content: '';
-    position: absolute;
-    top: -0.5rem;
-    left: -0.5rem;
-    width: 0.95rem;
-    height: 0.95rem;
-    background:
-      linear-gradient(var(--color-teks), var(--color-teks)) 50% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--color-teks), var(--color-teks)) 0 50% / 100% 1px no-repeat;
+    /* Tanda tambah di pertemuan garisnya, seperti di landing page. */
+    & + li::before {
+      content: '';
+      position: absolute;
+      top: -0.35rem;
+      left: -0.35rem;
+      width: 0.63rem;
+      height: 0.63rem;
+      background:
+        linear-gradient(var(--color-teks-lembut), var(--color-teks-lembut)) 50% 0 / 1px 100%
+          no-repeat,
+        linear-gradient(var(--color-teks-lembut), var(--color-teks-lembut)) 0 50% / 100% 1px
+          no-repeat;
+    }
   }
 
   & a {
-    display: block;
-    padding: 1.1rem 1.5rem 1.4rem;
+    display: grid;
+    gap: 0.15rem;
+    height: 100%;
+    padding: 0.9rem 1.1rem 1rem;
+    border-radius: 0.7rem;
+    outline-offset: -2px;
+    transition: background 0.2s;
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-teks) 4%, transparent);
+    }
   }
 
-  & > li:first-child > a {
-    padding-left: 0;
-  }
-
-  & span {
-    display: flex;
-    justify-content: space-between;
+  & :is(span, small) {
     color: var(--color-teks-lembut);
-
-    &::after {
-      content: '\2197' / '';
-      opacity: 0;
-      translate: -0.4rem 0.4rem;
-      transition: 0.35s var(--halus);
-    }
-  }
-
-  & a:is(:hover, :focus-visible) span::after {
-    color: var(--color-teks);
-    opacity: 1;
-    translate: 0;
-  }
-
-  & strong {
-    display: block;
-    margin-block: 0.35rem 0.3rem;
-    overflow: hidden;
-    font-size: clamp(3.75rem, 7 * var(--lebar), 8rem);
-    font-weight: 400;
-    letter-spacing: -0.07em;
-    line-height: 1.02;
-
-    & > i {
-      display: inline-block;
-      font-style: normal;
-    }
   }
 
   & small {
-    color: var(--color-teks-lembut);
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
+  }
+
+  & strong {
+    font-size: 1.875rem;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.25;
   }
 }
 
@@ -77,56 +62,27 @@
 @media (width < 40rem) {
   .fakta {
     grid-template-columns: minmax(0, 1fr);
-    border-top: 0;
 
-    & > li {
+    & > li + li {
       border-top: 1px solid var(--color-garis);
       border-left: 0;
-    }
 
-    & > li::before {
-      display: none;
+      &::before {
+        display: none;
+      }
     }
 
     & a {
-      display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
+      align-content: center;
       column-gap: 1.5rem;
-      padding: 1rem 0 1.05rem;
+      padding-block: 0.8rem;
     }
 
     & strong {
       grid-row: 1 / 3;
       grid-column: 2;
       align-self: center;
-      margin: 0;
-      font-size: 3.25rem;
     }
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .fakta {
-    animation: tergambar 1s var(--halus) backwards;
-
-    & strong > i {
-      animation: naik 0.9s var(--halus) 0.12s backwards;
-    }
-  }
-}
-
-@keyframes tergambar {
-  from {
-    clip-path: inset(-1rem 100% 0 0);
-  }
-
-  to {
-    clip-path: inset(-1rem 0 0 0);
-  }
-}
-
-@keyframes naik {
-  from {
-    transform: translateY(105%);
   }
 }
