@@ -240,9 +240,7 @@ test.describe('LP-02 panggung kedua logo', () => {
   })
 })
 
-test('teks berjalan melaju saat digulir dan selalu berhenti utuh di tengah layar', async ({
-  page,
-}) => {
+test('teks berjalan tetap bergerak saat halaman tidak digulir', async ({ page }) => {
   for (const [width, height] of [
     [320, 568],
     [768, 1024],
@@ -252,21 +250,21 @@ test('teks berjalan melaju saat digulir dan selalu berhenti utuh di tengah layar
     await page.setViewportSize({ width, height })
     await openPage(page, { waitUntil: 'networkidle' })
     const word = page.locator('[data-tinta]')
-    /** Jarak tengah teks ke tengah layar. */
-    const offset = () =>
-      word.evaluate((el) => {
-        const { left, right } = el.getBoundingClientRect()
-        return Math.abs((left + right - document.documentElement.clientWidth) / 2)
-      })
     await word.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
-    // Digulir lagi sedikit, supaya teksnya sedang bergeser saat mulai diukur.
-    await page.evaluate(() => scrollBy({ top: innerHeight / 3, behavior: 'instant' }))
-    await expect.poll(offset, { message: `lebar ${width}` }).toBeGreaterThan(8)
-    await expect.poll(offset, { message: `lebar ${width}` }).toBeLessThan(1)
-    await expect(word).toBeInViewport({ ratio: 1 })
-    // Salinan di sebelahnya tidak ikut mengintip di tepi layar.
-    for (const copy of await page.locator('.ulangan[aria-hidden="true"] > span').all())
-      await expect(copy).not.toBeInViewport()
+    const left = () => word.evaluate((el) => el.getBoundingClientRect().left)
+    const scrolled = await page.evaluate(() => scrollY)
+    // Diperiksa beberapa kali, supaya yang sempat bergerak lalu berhenti tetap ketahuan.
+    for (let check = 0; check < 3; check++) {
+      const before = await left()
+      await expect
+        .poll(async () => Math.abs((await left()) - before), { message: `lebar ${width}` })
+        .toBeGreaterThan(8)
+      await page.waitForTimeout(400)
+    }
+    expect(await page.evaluate(() => scrollY)).toBe(scrolled)
+    // Tulisannya tetap muat satu layar.
+    const size = await word.evaluate((el) => el.getBoundingClientRect().width)
+    expect(size).toBeLessThanOrEqual(width)
   }
 })
 

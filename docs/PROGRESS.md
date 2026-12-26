@@ -136,7 +136,7 @@ Tahap aktif: 3
 - Di Safari, halaman tidak lagi melompat mundur sendiri setelah digulir. Browser mengoreksi posisi gulir saat isinya bergerak, dan koreksi itu kini dimatikan. Pengujian roda mouse memeriksa posisinya sekali lagi setelah gulir berhenti.
 - Seluruh halaman dikecilkan atas keputusan pemilik produk: 92,5% di laptop dan 95% di HP. Diatur satu angka di `src/styles/tokens.css`.
 - Menu header muncul lagi mulai section Pengurus, tanpa garis, dengan jarak antarmenu yang lebih longgar.
-- Teks "HIMATIF GLORY" selalu tampil utuh satu layar, melaju saat digulir, dan berhenti utuh. Pecahan logo yang lewat di depannya membiaskan hurufnya seperti kaca.
+- Teks "HIMATIF GLORY" muat satu layar dan terus melaju, juga saat halaman diam, atas keputusan pemilik produk. Digulir, lajunya bertambah, dan arahnya mengikuti gulir terakhir. Pada gerakan minimal teksnya diam. Pecahan logo yang lewat di depannya membiaskan hurufnya seperti kaca.
 - Section Pengurus menjadi pohon: tiga pengurus harian terpusat ke Ketua Umum, dan staf tiap divisi terpusat ke kepala departementnya. Setiap orang punya tempat foto. Kolom baru `photo` di `content/departments.json`.
 - Section Visi Misi ditambahkan setelah Pengurus, atas keputusan pemilik produk di luar PRD. Benda 3D di sampingnya pecah menjadi petak lalu berganti di setiap langkah. Teksnya dari Pasal 14 dan 15 draf Mubes yang sudah disahkan. Judul satu kata tiap misi diambil dari kalimatnya sendiri.
 - Program kerja menjadi jalur mendatar dan menampilkan semua program, sebelumnya paling banyak tiga (LP-05).
@@ -159,13 +159,13 @@ Tahap aktif: 3
 - Bagian atas footer disusun ulang menjadi ajakan, tombol, dan lima kelompok informasi yang sejajar. Tombol WhatsApp membuka percakapan dengan admin HIMATIF (LP-12).
 - Kolom baru `contact.whatsapp` di `site.json` berisi nomor resmi admin dari pemilik produk. Pengujian BHN-05 tetap menolak nomor telepon di `content/`, dengan satu pengecualian: nomor itu, di kolom itu.
 - Tombol di Kegiatan terdekat yang dipilih dengan keyboard kini selalu terlihat. Sebelumnya bisa tertinggal di luar layar saat section-nya masih bergeser masuk.
-- Benda di Visi Misi kini berganti bersama naiknya teks berikutnya, dan utuh tepat saat teks itu tiba. Sebelumnya berganti terlalu cepat.
+- Benda di Visi Misi berganti bersama naiknya teks berikutnya. Secepat apa pun digulir, pergantiannya berjalan paling sedikit sekitar satu setengah detik supaya petaknya terlihat, jadi pada gulir cepat bendanya selesai sesaat setelah teksnya tiba. Label di atasnya berpindah bersama bendanya.
 - Benda di Visi Misi menjadi komponen mesin, atas keputusan pemilik produk: diafragma lensa (visi), bantalan peluru (kekeluargaan), corong pengeras suara (aspirasi), silinder hidrolik (potensi), roda gigi (kolaborasi), dan giroskop (kebermaknaan). Lambang garisnya ikut diganti.
 - Kegiatan terdekat masuk dengan tema yang sama dengan halamannya. Pergantian terang ke gelapnya dihapus (LP-05).
 - Kalimat keterangan di bawah kisi berita dihapus, dan berita sebelumnya digulir biasa tanpa transisi (LP-10).
 - Baris hak cipta di footer ditebalkan dan sedikit dibesarkan (LP-12).
-- Tema berganti lewat efek glitch: ratusan baris tipis menyapu layar, ditemani garis yang menggeser isi di belakangnya dan serpih cyan serta biru. Tema aslinya diganti di tengah sapuan. Pada gerakan minimal, temanya langsung berganti.
-- Pergantian tema tidak lagi memakai View Transitions, karena fitur itu menghentikan layar 107–178 ms. Bagian yang di luar layar juga diistirahatkan selama temanya dihitung. Jeda terpanjang sekarang biasanya 17–40 ms, dan pernah 59 ms pada percobaan pertama (laptop i3, 1366×768).
+- Tema berganti lewat efek glitch: baris tipis, sedang, dan tebal (2 sampai 42 piksel) menyapu layar, ditemani garis yang menggeser isi di belakangnya dan serpih cyan serta biru. Tema aslinya diganti di tengah sapuan. Pada gerakan minimal, temanya langsung berganti.
+- Pergantian tema tidak lagi memakai View Transitions, karena fitur itu menghentikan layar 107–178 ms. Bagian yang di luar layar juga diistirahatkan selama temanya dihitung. Jeda terpanjang sekarang biasanya 17–40 ms. Pergantian pertama di Berita, section terberat, 55–73 ms (laptop i3, 1366×768).
 - Efek glitch belum dilihat di Safari asli. WebKit untuk Windows tidak menggambar `backdrop-filter`, jadi di sana hanya serpih warnanya yang tampak, dan temanya tetap berganti dengan benar.
 
 ## Hasil pemeriksaan akhir

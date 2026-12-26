@@ -1,8 +1,20 @@
 import { expect, it } from 'vitest'
-import { maskAt, rowsOf } from '@/components/theme/glitch'
+import { maskAt, rowsOf, thickness } from '@/components/theme/glitch'
 import { random } from '@/components/motion/math'
 
-const rows = rowsOf(14, random(5))
+const rows = rowsOf(800, random(5))
+
+it('garisnya bercampur antara tipis, sedang, dan tebal', () => {
+  const next = random(9)
+  const sizes = Array.from({ length: 400 }, () => thickness(next))
+  const share = (from: number, to: number) =>
+    sizes.filter((size) => size >= from && size < to).length / sizes.length
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(2)
+  expect(Math.max(...sizes)).toBeLessThanOrEqual(42)
+  expect(share(0, 7)).toBeGreaterThan(0.4)
+  expect(share(8, 20)).toBeGreaterThan(0.25)
+  expect(share(22, 50)).toBeGreaterThan(0.1)
+})
 
 it('baris-barisnya memenuhi layar tanpa celah', () => {
   expect(rows[0]!.top).toBe(0)

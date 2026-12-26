@@ -7,11 +7,18 @@ const SETTLE = 300
 const TOTAL = SWEEP + SETTLE
 /** Tema aslinya diganti di sini (0 sampai 1), saat kira-kira separuh layar sudah tersapu. */
 const TRADE = 0.34
-/** Tinggi rata-rata satu baris sapuan, dalam piksel. */
-const ROW = 5
+/**
+ * Tebal baris dan garisnya dalam piksel: paling tipis, paling tebal, dan sampai bagian mana dari
+ * semuanya (0 sampai 1) ukuran itu dipakai. Separuhnya tipis, sebagian sedang, sisanya tebal.
+ */
+const SIZES = [
+  { least: 2, most: 6, until: 0.5 },
+  { least: 9, most: 18, until: 0.84 },
+  { least: 24, most: 42, until: 1 },
+]
 /** Banyaknya garis yang menggeser isi di belakangnya, dan serpih warna. */
-const LINES = 32
-const CHIPS = 46
+const LINES = 26
+const CHIPS = 40
 /** Setiap garis pindah tempat sekian milidetik sekali. */
 const HOP = 65
 /** Sejauh apa isi di belakang garis bergeser, dari yang lemah ke yang kuat, dan pisah warnanya. */
@@ -24,10 +31,21 @@ const SHIFTS = [
   [-68, 7],
 ] as const
 
-/** Baris-baris layar yang tingginya tidak sama, dari atas ke bawah. Semua satuannya bagian layar. */
-export function rowsOf(count: number, next: () => number) {
-  const heights = Array.from({ length: count }, () => 0.35 + next() * 1.65)
-  const total = heights.reduce((sum, height) => sum + height, 0)
+/** Tebal satu garis: tipis, sedang, atau tebal, secara acak. */
+export function thickness(next: () => number) {
+  const kind = next()
+  const { least, most } = SIZES.find(({ until }) => kind <= until)!
+  return least + (most - least) * next()
+}
+
+/** Baris-baris setinggi `screen` piksel, dari atas ke bawah. Hasilnya dalam bagian layar. */
+export function rowsOf(screen: number, next: () => number) {
+  const heights: number[] = []
+  let total = 0
+  while (total < screen) {
+    heights.push(thickness(next))
+    total += heights.at(-1)!
+  }
   let top = 0
   return heights.map((height) => {
     const row = { top, height: height / total, delay: next() * 0.42, fromRight: next() > 0.5 }
@@ -123,7 +141,7 @@ function addLine(layer: HTMLElement, strength: number) {
 }
 
 /**
- * Mengisi lapisannya dengan garis tipis dan serpih warna. Seluruh geraknya dijadwalkan di depan dan
+ * Mengisi lapisannya dengan garis tipis dan tebal serta serpih warna. Seluruh geraknya dijadwalkan di depan dan
  * hanya memakai transform dan opacity, jadi dijalankan kartu grafis dan tidak ikut berhenti saat
  * peramban sibuk menghitung tema barunya.
  */
@@ -146,14 +164,14 @@ function scatter(layer: HTMLElement, next: () => number) {
     const at = ((next() + next()) / 2) * 0.78
     const strength = (1 - clamp(Math.abs(at - 0.3) / 0.5)) * (0.45 + 0.55 * next())
     const line = addLine(layer, strength)
-    line.style.height = `${(1 + next() ** 2 * 7).toFixed(0)}px`
+    line.style.height = `${thickness(next).toFixed(0)}px`
     flicker(line, at, 120 + next() * 220, () => 0)
   }
   for (let index = 0; index < CHIPS; index++) {
     const chip = document.createElement('i')
     chip.className = 'gangguan-serpih'
     chip.style.width = `${(10 + next() ** 2 * 150).toFixed(0)}px`
-    chip.style.height = `${(1 + next() * 2).toFixed(0)}px`
+    chip.style.height = `${Math.max(1, thickness(next) / 5).toFixed(0)}px`
     layer.append(chip)
     flicker(chip, next() * 0.8, 90 + next() * 200, () => next() * width)
   }
@@ -198,7 +216,7 @@ export async function glitchTo(change: () => void) {
   scatter(layer, next)
 
   const [width, height] = [layer.clientWidth, layer.clientHeight]
-  const rows = rowsOf(Math.round(height / ROW), next)
+  const rows = rowsOf(height, next)
   function sweep(from: number, to: number, rest: boolean) {
     const steps = Array.from({ length: 13 }, (_, index) => from + ((to - from) * index) / 12)
     const clipPath = steps.map((step) => maskAt(rows, step, width, height, rest))

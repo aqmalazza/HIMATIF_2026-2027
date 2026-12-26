@@ -1,7 +1,7 @@
 import { waitForContext } from '@/components/webgl/context'
 import { createProgram } from '@/components/webgl/program'
 import { createQuality } from '@/components/webgl/quality'
-import { approach, clamp, smooth } from '@/components/motion/math'
+import { approach, clamp } from '@/components/motion/math'
 import { themes } from '../logo-stage/config'
 import { objects } from './shaders/objects'
 import { objectFragment, screenVertex } from './shaders/scene'
@@ -15,16 +15,29 @@ const TILES = 22
  * Bagian perjalanan teks berikutnya saat bendanya mulai dan selesai berganti: 0 di tepi bawah layar,
  * 1 di tempat bacanya. Bendanya diam sampai teks itu jelas terlihat, dan selesai tepat sebelum tiba.
  */
-const SWAP = { start: 0.35, end: 0.95 }
+const SWAP = { start: 0.2, end: 0.95 }
+
+/**
+ * Laju pergantian tercepat, dalam langkah per detik. Secepat apa pun digulir, petaknya tetap sempat
+ * terlihat: satu pergantian penuh berjalan paling sedikit satu setengah detik.
+ */
+const PACE = 0.5
 
 /** Bagian pergantian yang sudah berjalan, dari posisi di antara dua langkah. */
 export const shiftOf = (place: number) => {
   const from = Math.floor(place)
-  return { from, shift: smooth(SWAP.start, SWAP.end, place - from) }
+  return { from, shift: clamp((place - from - SWAP.start) / (SWAP.end - SWAP.start)) }
 }
 
 /** Langkah yang bendanya sedang tampil. Berpindah di tengah pergantian. */
 export const shownStep = (place: number) => Math.floor(place + 1 - (SWAP.start + SWAP.end) / 2)
+
+/** Posisi benda berikutnya saat mengejar posisi baca. Yang tertinggal jauh mengejar lebih cepat. */
+export function follow(now: number, goal: number, seconds: number) {
+  const left = goal - now
+  const most = PACE * Math.max(1, Math.abs(left)) ** 2 * seconds
+  return now + clamp(left * approach(seconds, 9), -most, most)
+}
 
 function pose(time: number, tiltX: number, tiltY: number) {
   const [ry, rx] = [0.5 * Math.sin(time * 0.3) + 0.35 + tiltX * 0.45, 0.42 + tiltY * 0.3]
@@ -35,9 +48,13 @@ function pose(time: number, tiltX: number, tiltY: number) {
 /**
  * Menggambar benda setiap langkah Visi Misi. `place` memberi posisi baca: 0 saat visi dibaca, 1
  * saat misi pertama, dan seterusnya. Kartu grafisnya baru dipakai saat section ini sudah
- * dekat, dan berhenti menggambar begitu tidak terlihat.
+ * dekat, dan berhenti menggambar begitu tidak terlihat. `show` dipanggil dengan posisi bendanya.
  */
-export function startVisionStage(canvas: HTMLCanvasElement, place: () => number) {
+export function startVisionStage(
+  canvas: HTMLCanvasElement,
+  place: () => number,
+  show: (now: number) => void,
+) {
   const root = document.documentElement
   const stop = new AbortController()
   const { signal } = stop
@@ -82,12 +99,15 @@ export function startVisionStage(canvas: HTMLCanvasElement, place: () => number)
     if (!visible || document.hidden || !programs.length) return
     frame = requestAnimationFrame(tick)
     if (quality.skips()) return
-    const milliseconds = Math.min(50, stamp - last)
+    const passed = stamp - last
+    const milliseconds = Math.min(50, passed)
     last = stamp
     quality.record(milliseconds)
     const seconds = milliseconds / 1000
     time += seconds
-    now += (place() - now) * approach(seconds, 9)
+    // Di perangkat lambat pun lamanya sama, jadi waktunya tidak dibatasi seperti gerak lainnya.
+    now = follow(now, place(), Math.min(1, passed / 1000))
+    show(now)
     tiltX += (goalX - tiltX) * approach(seconds, 3)
     tiltY += (goalY - tiltY) * approach(seconds, 3)
     draw()

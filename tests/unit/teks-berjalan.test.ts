@@ -17,35 +17,40 @@ function run(motion: ReturnType<typeof createMarqueeMotion>, frames: number, scr
 }
 
 describe('teks berjalan', () => {
-  test('diam di posisi utuh selama halaman tidak digulir', () => {
+  test('tetap melaju dengan laju yang sama selama halaman tidak digulir', () => {
     const motion = createMarqueeMotion()
-    run(motion, 120, 0)
-    expect(motion.x).toBe(0)
+    const first = run(motion, 60, 0)
+    expect(first).toBeLessThan(-60)
+    run(motion, 1200, 0)
+    expect(run(motion, 60, 0)).toBeCloseTo(first)
   })
 
   test('melaju searah gulir, dan makin cepat digulir makin laju', () => {
+    const still = run(createMarqueeMotion(), 60, 0)
     const slow = run(createMarqueeMotion(), 60, 4)
     const fast = run(createMarqueeMotion(), 60, 20)
-    expect(slow).toBeLessThan(-60)
+    expect(slow).toBeLessThan(still * 1.5)
     expect(fast).toBeLessThan(slow * 2)
-    expect(run(createMarqueeMotion(), 60, -4)).toBeCloseTo(-slow)
+    expect(run(createMarqueeMotion(), 60, -4)).toBeGreaterThan(60)
   })
 
-  test('berhenti di posisi utuh setelah digulir sejauh apa pun', () => {
-    for (const frames of [7, 40, 95, 200]) {
+  test('setelah digulir, melaju terus ke arah gulir terakhir', () => {
+    for (const scrolled of [14, -14]) {
       const motion = createMarqueeMotion()
-      run(motion, frames, 14)
-      run(motion, 150, 0)
-      expect(Math.abs(motion.x)).toBeLessThan(1)
+      run(motion, 40, scrolled)
+      run(motion, 180, 0)
+      expect(run(motion, 60, 0) * Math.sign(scrolled)).toBeLessThan(-60)
     }
   })
 
-  test('di perangkat lambat pun sudah utuh lagi tiga detik setelah digulir', () => {
+  test('di perangkat lambat pun geserannya tidak melewati setengah ulangan', () => {
     for (const rate of [2, 5, 12, 60]) {
       const motion = createMarqueeMotion()
       motion.step(1 / rate, 900, PERIOD)
-      for (let i = 0; i < rate * 3; i++) motion.step(1 / rate, 0, PERIOD)
-      expect(Math.abs(motion.x), `${rate} frame per detik`).toBeLessThan(1)
+      for (let i = 0; i < rate * 30; i++) {
+        motion.step(1 / rate, 0, PERIOD)
+        expect(Math.abs(motion.x), `${rate} frame per detik`).toBeLessThanOrEqual(PERIOD / 2)
+      }
     }
   })
 })
