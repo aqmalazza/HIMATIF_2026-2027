@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 const nonceOf = (csp: string | undefined) => csp?.match(/script-src [^;]*'nonce-([^']+)'/)?.[1]
 
-for (const path of ['/', '/alamat-yang-tidak-ada', '/images/tidak-ada.webp']) {
+for (const path of ['/', '/asup', '/alamat-yang-tidak-ada', '/images/tidak-ada.webp']) {
   test(`SEC-01 ${path} memakai nonce baru di setiap permintaan`, async ({ request }) => {
     const nonces: string[] = []
     for (let i = 0; i < 2; i++) {

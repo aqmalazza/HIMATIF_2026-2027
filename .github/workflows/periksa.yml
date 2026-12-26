@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Database uji. Kosong dan hanya hidup selama pemeriksaan, jadi tidak memakai kata sandi (UJI-02).
-    services:
+    services: &database
       postgres:
         image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
         env:
@@ -26,7 +26,7 @@ jobs:
           --health-interval 2s
           --health-timeout 5s
           --health-retries 30
-    env:
+    env: &alamat-database
       DATABASE_ADMIN_URL: postgres://postgres@localhost:5432/postgres
       DATABASE_OWNER_URL: postgres://himatif_owner@localhost:5432/himatif
       DATABASE_URL: postgres://himatif_app@localhost:5432/himatif
@@ -49,6 +49,8 @@ jobs:
   halaman:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services: *database
+    env: *alamat-database
     steps:
       - uses: actions/checkout@v7
         with:
@@ -58,6 +60,7 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - run: npm run db:setup -- --uji
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

@@ -1,13 +1,19 @@
 import { defineConfig, devices } from '@playwright/test'
+import { testDatabase } from './tests/database-address'
 
 // Tanpa BASE_URL, pengujian menjalankan hasil build produksi sendiri, supaya CSP yang diuji sama
 // dengan yang dirilis. BASE_URL dipakai untuk menguji situs yang sudah berjalan di belakang Nginx.
 const target = process.env.BASE_URL
 const port = 3100
+// Akun pemilik tabel sengaja tidak diberikan, karena situs tidak boleh membutuhkannya (AMN-12).
+const { DATABASE_URL, AUTH_SECRET } = testDatabase('himatif_e2e')
 const baseURL = target ?? `http://127.0.0.1:${port}`
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  // Uji dashboard mengisi dan mengosongkan databasenya, jadi tidak pernah ke situs yang dirilis.
+  testIgnore: target ? 'dashboard/**' : undefined,
+  globalSetup: target ? undefined : './tests/e2e/dashboard/siapkan.ts',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   // WebKit di mesin tanpa kartu grafis melukis dengan prosesor. Dua sekaligus saling memperlambat
@@ -24,7 +30,12 @@ export default defineConfig({
     ? undefined
     : {
         command: 'npm run start',
-        env: { PORT: String(port), APP_URL: 'https://contoh.kampus.ac.id' },
+        env: {
+          PORT: String(port),
+          APP_URL: 'https://contoh.kampus.ac.id',
+          DATABASE_URL,
+          AUTH_SECRET,
+        },
         url: baseURL,
         reuseExistingServer: false,
       },
