@@ -65,6 +65,13 @@
   }
 }
 
+/* Selama tirai menutup halaman, lognya belum disusun. Tanpa ini, ia terus dilukis tanpa terlihat. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not([data-dibuka]) .log {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Log baru disusun setelah hero tampil, supaya tidak menunda isi utama. */
   .log-isi {
