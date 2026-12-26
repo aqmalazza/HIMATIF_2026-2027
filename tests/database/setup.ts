@@ -9,16 +9,23 @@ declare module 'vitest' {
 
 /** Memeriksa database uji satu kali. Di komputer sendiri boleh mati, di GitHub harus menyala. */
 export default async function setup(project: TestProject) {
-  const client = new Client({
-    connectionString: project.config.env.DATABASE_OWNER_URL,
-    connectionTimeoutMillis: 3_000,
-  })
-  const ready = await client.connect().then(
-    () => true,
-    () => false,
-  )
-  if (ready) await client.end()
-  else if (process.env.CI) throw new Error('Database uji tidak bisa dihubungi.')
-  else console.warn('Database uji mati, jadi ujinya dilewati. Nyalakan dengan: npm run db:start')
+  const ready = await isReachable(project.config.env.DATABASE_OWNER_URL)
+  if (!ready) {
+    if (process.env.CI) throw new Error('Database uji tidak bisa dihubungi.')
+    console.warn('Database uji mati, jadi ujinya dilewati. Nyalakan dengan: npm run db:start')
+  }
   project.provide('databaseReady', ready)
+}
+
+async function isReachable(connectionString: string | undefined) {
+  // Tanpa alamat, pg menyambung ke PostgreSQL bawaan komputer, yang bukan milik proyek ini.
+  if (!connectionString) return false
+  const client = new Client({ connectionString, connectionTimeoutMillis: 3_000 })
+  try {
+    await client.connect()
+    await client.end()
+    return true
+  } catch {
+    return false
+  }
 }

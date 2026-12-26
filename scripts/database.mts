@@ -43,6 +43,10 @@ async function setup(withTests = process.argv.includes('--uji')) {
   const admin = process.env.DATABASE_ADMIN_URL ? setting('DATABASE_ADMIN_URL') : undefined
   const owner = setting('DATABASE_OWNER_URL')
   const app = setting('DATABASE_URL')
+  // Hak di berkas migrasi ditulis untuk nama ini.
+  if (app.username !== 'himatif_app' || owner.username === app.username) {
+    throw new Error('DATABASE_URL harus memakai akun himatif_app, bukan akun pemilik tabel.')
+  }
   const names = [app.pathname.slice(1), ...(withTests ? testDatabases : [])]
   await withClient(admin, async (client) => {
     for (const { username, password } of [owner, app]) {
