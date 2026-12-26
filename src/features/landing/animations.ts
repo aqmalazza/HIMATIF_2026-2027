@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { startGrain } from '@/components/background/grain'
 import { runWhenIdle } from '@/components/motion/idle-queue'
 import { animateReveals } from '@/components/motion/reveal-animation'
+import { animateRisingTitles } from '@/components/motion/rising-title-animation'
 import { startSmoothScroll } from '@/components/motion/smooth-scroll'
 import { animateAbout } from './about/about-animation'
 import { animateGallery } from './gallery/gallery-animation'
@@ -14,6 +15,7 @@ import { createInk } from './marquee/ink'
 import { animateMarquee } from './marquee/marquee-animation'
 import { animateOfficers } from './officers/officers-animation'
 import { createOpening } from './opening/curtain'
+import { animateEvents } from './events/events-animation'
 import { animatePrograms } from './programs/programs-animation'
 import { animateVision } from './vision/vision-animation'
 
@@ -38,6 +40,8 @@ export default function Animations() {
         animateOfficers,
         animateVision,
         animatePrograms,
+        animateEvents,
+        animateRisingTitles,
         animateReveals,
       ]
       // Lewat context.add, setiap animasi ikut dibersihkan saat halaman ditinggalkan.

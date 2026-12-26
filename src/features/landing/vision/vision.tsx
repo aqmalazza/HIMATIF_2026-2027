@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { RisingTitle } from '@/components/motion/rising-title'
 import type { Vision as VisionData } from '@/server/content'
 import { numberWord, twoDigits } from '../format'
 import { VisionIcon } from './vision-icon'
@@ -22,13 +23,7 @@ export function Vision({ vision: { vision, missions } }: { vision: VisionData })
 
   return (
     <section id="visi-misi" aria-labelledby="judul-visi-misi" className="bidang visi">
-      <h2 id="judul-visi-misi" aria-label={title} className="visi-judul wadah">
-        {title.split(' ').map((word) => (
-          <span key={word} aria-hidden="true" className="visi-kata">
-            <span data-kata>{word}</span>
-          </span>
-        ))}
-      </h2>
+      <RisingTitle id="judul-visi-misi" text={title} className="wadah" />
       <div className="visi-susunan wadah">
         <div
           aria-hidden="true"

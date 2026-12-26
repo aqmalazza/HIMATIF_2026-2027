@@ -4,14 +4,16 @@ import {
   coreOfficers,
   featuredProjects,
   latestPosts,
+  publishedEvents,
   publishedPrograms,
-  upcomingEvents,
 } from '@/server/content/select'
+import { upcomingEvents } from '@/features/landing/events/calendar'
 
 const titles = (items: { title: string }[]) => items.map((item) => item.title)
 
 describe('T-02 upcomingEvents', () => {
-  const now = new Date('2027-01-15T10:00:00+07:00')
+  const now = Date.parse('2027-01-15T10:00:00+07:00')
+  const upcoming = (events: LandingEvent[], at = now) => upcomingEvents(publishedEvents(events), at)
   const event = (
     title: string,
     startAt: string,
@@ -32,7 +34,7 @@ describe('T-02 upcomingEvents', () => {
   it('hanya yang berjalan dan akan datang, urut dari terdekat', () => {
     const past = event('lewat', '2027-01-14T09:00:00+07:00', '2027-01-14T10:00:00+07:00')
     const hidden = event('draf', '2027-01-15T12:00:00+07:00', '2027-01-15T13:00:00+07:00', false)
-    expect(titles(upcomingEvents([later, past, hidden, soon, ongoing], now))).toEqual([
+    expect(titles(upcoming([later, past, hidden, soon, ongoing]))).toEqual([
       'berjalan',
       'segera',
       'nanti',
@@ -40,11 +42,11 @@ describe('T-02 upcomingEvents', () => {
   })
 
   it('kegiatan hilang tepat saat waktunya selesai', () => {
-    expect(upcomingEvents([ongoing], new Date(ongoing.endAt))).toEqual([])
+    expect(upcoming([ongoing], Date.parse(ongoing.endAt))).toEqual([])
   })
 
   it('maksimal 3 kegiatan', () => {
-    expect(upcomingEvents([later, soon, ongoing, later], now)).toHaveLength(3)
+    expect(upcoming([later, soon, ongoing, later])).toHaveLength(3)
   })
 })
 

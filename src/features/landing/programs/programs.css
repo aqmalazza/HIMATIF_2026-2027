@@ -19,17 +19,9 @@
 .program-pembuka > h2 {
   font-size: clamp(4rem, 11 * var(--lebar), 12rem);
   line-height: 0.92;
-  letter-spacing: -0.06em;
 
   & > span {
     display: block;
-    overflow: hidden;
-    margin-bottom: -0.18em;
-    padding-bottom: 0.18em;
-
-    & > span {
-      display: inline-block;
-    }
   }
 
   /* Kata kedua menjorok, supaya judulnya tersusun seperti tangga. */

@@ -12,24 +12,13 @@ export function readingPlace(centers: number[], middle: number) {
   return next - 1 + (middle - from) / (centers[next]! - from)
 }
 
-/** Judulnya naik kata demi kata, lalu teks tiap langkah menyala dan bendanya berganti. */
+/** Teks tiap langkah menyala saat dibaca, dan benda di sampingnya berganti. */
 export function animateVision() {
   const section = document.getElementById('visi-misi')
   const canvas = section?.querySelector<HTMLCanvasElement>('[data-benda]')
   const panel = section?.querySelector<HTMLElement>('[data-panel]')
   if (!section || !canvas || !panel) return
   const steps = [...section.querySelectorAll<HTMLElement>('[data-langkah]')]
-
-  gsap.from(section.querySelectorAll('[data-kata]'), {
-    yPercent: 115,
-    rotate: 5,
-    transformOrigin: '0% 100%',
-    duration: 1.1,
-    ease: 'power4.out',
-    stagger: 0.09,
-    clearProps: 'transform',
-    scrollTrigger: { trigger: section.querySelector('h2'), start: 'top 85%', once: true },
-  })
 
   for (const step of steps) {
     const scrub = { trigger: step, scrub: 0.3 }
@@ -39,7 +28,7 @@ export function animateVision() {
       {
         '--baca': 1,
         ease: 'none',
-        scrollTrigger: { ...scrub, start: 'top 48%', end: 'top -8%' },
+        scrollTrigger: { ...scrub, start: 'top 52%', end: 'top 4%' },
       },
     )
     gsap.fromTo(

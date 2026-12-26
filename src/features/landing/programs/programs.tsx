@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { RisingTitle } from '@/components/motion/rising-title'
 import { ImageBox } from '@/components/ui/image-box'
 import type { Program } from '@/server/content'
 import { formatMonth, twoDigits } from '../format'
@@ -31,13 +32,7 @@ export function Programs({ programs }: { programs: Program[] }) {
       <div data-layar className="program-layar">
         <div data-jalur className="program-jalur">
           <div className="program-pembuka">
-            <h2 id="judul-program-kerja" aria-label="Program kerja">
-              {['Program', 'kerja'].map((word) => (
-                <span key={word} aria-hidden="true">
-                  <span data-kata>{word}</span>
-                </span>
-              ))}
-            </h2>
+            <RisingTitle id="judul-program-kerja" text="Program kerja" />
             <dl className="program-rekap">
               {counts.map(({ label, count }) => (
                 <div key={label}>

@@ -13,15 +13,6 @@ export function animatePrograms() {
   if (!section || !screen || !track) return
   const cards = [...section.querySelectorAll<HTMLElement>('[data-program]')]
 
-  gsap.from(section.querySelectorAll('[data-kata]'), {
-    yPercent: 110,
-    duration: 1.1,
-    ease: 'power4.out',
-    stagger: 0.12,
-    clearProps: 'transform',
-    scrollTrigger: { trigger: section, start: 'top 55%', once: true },
-  })
-
   gsap.matchMedia().add(TALL, () => {
     const bar = section.querySelector<HTMLElement>('.program-maju')!
     const number = section.querySelector('[data-nomor]')!

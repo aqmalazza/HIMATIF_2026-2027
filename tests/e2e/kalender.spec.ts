@@ -1,0 +1,50 @@
+import { expect, test, type Page } from '@playwright/test'
+import { openPage } from './bantuan'
+
+const today = (page: Page) => page.locator('#kegiatan td[aria-current="date"] time')
+const month = (page: Page) => page.locator('.kalender-kepala > p')
+
+test('LP-06 hari, minggu, dan bulan di kalender berganti sendiri tepat tengah malam WIB', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2027-01-31T23:59:50+07:00') })
+  await openPage(page)
+  await page.clock.runFor(1500)
+  await expect(today(page)).toHaveAttribute('datetime', '2027-01-31')
+  await expect(month(page)).toHaveText('Januari 2027')
+  await expect(page.locator('.hari-ini')).toContainText('Minggu ke-4')
+
+  await page.clock.runFor(12_000)
+  await expect(today(page)).toHaveAttribute('datetime', '2027-02-01')
+  await expect(month(page)).toHaveText('Februari 2027')
+  await expect(page.locator('.hari-ini')).toContainText('Senin')
+  await expect(page.locator('.hari-ini')).toContainText('Minggu ke-5')
+  // Minggu yang sedang berjalan ikut pindah.
+  await expect(page.locator('tr[data-minggu-ini] [aria-current="date"]')).toHaveCount(1)
+})
+
+test('LP-06 bulan bisa diganti, dan memilih tanggal menampilkan kegiatannya', async ({ page }) => {
+  await openPage(page)
+  const now = await month(page).textContent()
+  const next = page.getByRole('button', { name: 'Bulan berikutnya' })
+  await next.click()
+  await expect(month(page)).not.toHaveText(now!)
+  await page.getByRole('button', { name: 'Hari ini' }).click()
+  await expect(month(page)).toHaveText(now!)
+
+  // Cari bulan yang punya kegiatan, paling jauh setahun ke depan.
+  const days = page.locator('#kegiatan td button')
+  for (let tries = 0; tries < 12 && !(await days.count()); tries++) await next.click()
+  test.skip(!(await days.count()), 'Belum ada kegiatan setahun ke depan.')
+  const day = days.first()
+  const label = (await day.getAttribute('aria-label'))!
+  await day.focus()
+  await page.keyboard.press('Enter')
+  await expect(day).toHaveAttribute('aria-pressed', 'true')
+  const list = page.locator('.agenda-daftar')
+  await expect(list.locator('.agenda-judul')).toContainText(label.split(':')[0]!)
+  for (const title of await list.locator('h3').all())
+    expect(label).toContain((await title.textContent())!.replace(' (membuka tab baru)', ''))
+  await page.getByRole('button', { name: 'Kembali ke yang terdekat' }).click()
+  await expect(day).toHaveAttribute('aria-pressed', 'false')
+})

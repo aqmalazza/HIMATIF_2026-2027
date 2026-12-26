@@ -7,24 +7,6 @@
   padding-block: clamp(5rem, 16svh, 10rem) clamp(3rem, 10svh, 6rem);
 }
 
-.visi-judul {
-  font-size: clamp(2.75rem, 8.6 * var(--lebar), 9.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.055em;
-}
-
-/* Tiap kata naik dari balik garis dasarnya. Ruang di bawahnya untuk ekor huruf. */
-.visi-kata {
-  display: inline-block;
-  overflow: hidden;
-  margin: 0 0.2em -0.16em 0;
-  padding-bottom: 0.16em;
-
-  & > span {
-    display: inline-block;
-  }
-}
-
 .visi-panel {
   display: none;
 }

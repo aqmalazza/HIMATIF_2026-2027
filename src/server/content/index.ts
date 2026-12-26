@@ -14,8 +14,8 @@ import {
   coreOfficers,
   featuredProjects,
   latestPosts,
+  publishedEvents,
   publishedPrograms,
-  upcomingEvents,
 } from './select'
 
 export type * from './schema'
@@ -45,8 +45,8 @@ export async function getPrograms() {
   return publishedPrograms(contentSchemas['programs.json'].parse(programsJson))
 }
 
-export async function getUpcomingEvents(now = new Date()) {
-  return upcomingEvents(contentSchemas['events.json'].parse(eventsJson), now)
+export async function getEvents() {
+  return publishedEvents(contentSchemas['events.json'].parse(eventsJson))
 }
 
 export async function getFeaturedProjects() {
@@ -87,7 +87,7 @@ export async function getLandingData(now = new Date()) {
     getProfile(),
     getVision(),
     getPrograms(),
-    getUpcomingEvents(now),
+    getEvents(),
     getFeaturedProjects(),
     getCoreOfficers(),
     getDepartments(),

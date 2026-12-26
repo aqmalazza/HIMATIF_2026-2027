@@ -7,6 +7,7 @@
 
 /* Komponen bersama. */
 @import '../components/background/background.css';
+@import '../components/motion/rising-title.css';
 @import '../components/layout/navbar/navbar.css';
 @import '../components/theme/theme-toggle.css';
 @import '../components/ui/cover.css';
@@ -23,3 +24,4 @@
 @import '../features/landing/officers/tree.css';
 @import '../features/landing/vision/vision.css';
 @import '../features/landing/programs/programs.css';
+@import '../features/landing/events/events.css';
