@@ -20,6 +20,8 @@
     "db:stop": "node scripts/database.mts stop",
     "db:setup": "node scripts/database.mts setup",
     "db:migrate": "node scripts/database.mts migrate",
+    "account:create": "node scripts/akun.mts create",
+    "account:recover": "node scripts/akun.mts recover",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

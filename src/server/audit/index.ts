@@ -1,8 +1,8 @@
-import { db } from '../db'
-import { auditLog } from '../db/schema'
+import { db } from '../db/index.ts'
+import { auditLog } from '../db/schema/index.ts'
 import type { Origin } from '../request/origin'
 import type { AuditAction } from './actions'
-import { redact } from './redact'
+import { redact } from './redact.ts'
 
 export type Actor = { id: string | null; name: string; role: string }
 
