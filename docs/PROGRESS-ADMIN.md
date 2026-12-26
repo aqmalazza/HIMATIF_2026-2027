@@ -28,6 +28,17 @@ Posisi sekarang: Tahap 1 (fondasi dan login) selesai dikerjakan pada 27 Desember
 - Isi database yang bocor tidak cukup untuk masuk, karena cookie sesi ditandatangani dengan kunci yang tidak ada di database. Terbukti.
 - Pengolah gambar Next.js bisa membaca foto dari `/media/` (`AMN-06`). Belum diperiksa, dan dipindahkan ke awal Tahap 3.
 
+### Langkah pertama Ketua, dicoba dari awal
+
+Dicoba 27 Desember 2026 di komputer pemilik produk, dengan database uji.
+
+| Langkah | Hasil |
+| --- | --- |
+| Membuat dan memulihkan akun di konsol Windows yang asli | Berjalan. Kata sandinya tidak pernah tampil |
+| Masuk dan menyiapkan akun lewat `npm run dev` | Dialog tertutup sendiri begitu dibuka. Sudah dibetulkan |
+| Membaca isi kode QR | Nama situsnya tertulis `HIMATIF+UNINUS`. Sudah dibetulkan |
+| Menyalakan database setelah mati mendadak | Pulih sendiri dalam 5 detik, dan situs yang sedang menyala tersambung lagi |
+
 ### Yang belum terbukti
 
 - Pemindaian kode QR dengan HP dan aplikasi autentikator asli.
