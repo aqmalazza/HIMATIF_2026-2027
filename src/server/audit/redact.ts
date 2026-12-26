@@ -31,10 +31,11 @@ export function redact(values: Values): Values {
 }
 
 /** Hanya kolom yang nilainya benar-benar berubah. */
-export function changedOnly(before: Values, after: Values) {
+export function changedOnly<Next extends Values>(before: Values, after: Next) {
   const names = Object.keys(after).filter(
     (name) => JSON.stringify(before[name]) !== JSON.stringify(after[name]),
   )
-  const pick = (values: Values) => Object.fromEntries(names.map((name) => [name, values[name]]))
+  const pick = (values: Values) =>
+    Object.fromEntries(names.map((name) => [name, values[name]])) as Partial<Next>
   return { before: pick(before), after: pick(after) }
 }

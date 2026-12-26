@@ -7,6 +7,7 @@ import { classes } from './classes'
 import field from './field.module.css'
 import css from './filters.module.css'
 import { Icon } from './icon'
+import { CURSOR } from './pager'
 
 type FiltersProps = {
   /** Banyaknya yang cocok, misalnya "12 akun". */
@@ -22,6 +23,7 @@ export function Filters({ found, children }: FiltersProps) {
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
+  const filtered = [...params.keys()].some((name) => name !== CURSOR)
   const [pending, startTransition] = useTransition()
   const form = useRef<HTMLFormElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -68,7 +70,7 @@ export function Filters({ found, children }: FiltersProps) {
       className={css.saringan}
     >
       {children}
-      {params.size > 0 && (
+      {filtered && (
         <Button look="teks" onClick={clear}>
           Hapus saringan
         </Button>
@@ -114,5 +116,29 @@ export function SelectFilter({ label, className, ...select }: SelectFilterProps)
       className={classes(field.isi, field.pilihan, css.pilih, className)}
       {...select}
     />
+  )
+}
+
+type DateFilterProps = Omit<ComponentProps<'input'>, 'type'> & { label: string }
+
+export function DateFilter({ label, className, ...input }: DateFilterProps) {
+  const params = useSearchParams()
+  return (
+    <label className={classes(field.isi, css.tanggal, className)}>
+      {label}
+      <input type="date" defaultValue={params.get(input.name ?? '') ?? ''} {...input} />
+    </label>
+  )
+}
+
+/** Saringan yang datang dari tautan di halaman lain, misalnya "Hanya Notulis". */
+export function FixedFilter({ name, children }: { name: string; children: ReactNode }) {
+  const params = useSearchParams()
+  if (!params.has(name)) return null
+  return (
+    <span className={css.tetap}>
+      {children}
+      <input type="hidden" name={name} defaultValue={params.get(name)!} />
+    </span>
   )
 }

@@ -1,0 +1,124 @@
+.jejak {
+  display: grid;
+  gap: 1.25rem;
+
+  & h2 {
+    margin: 0 0 0.5rem 0.1rem;
+    color: var(--color-teks-lembut);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  & li + li {
+    border-top: 1px solid var(--color-garis);
+  }
+}
+
+.catatan {
+  --jam: 3rem;
+
+  & > summary {
+    display: grid;
+    grid-template-columns: var(--jam) minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 0.7rem;
+    outline-offset: -2px;
+    list-style: none;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-teks) 4%, transparent);
+    }
+
+    & > time {
+      color: var(--color-teks-lembut);
+      font-variant-numeric: tabular-nums;
+    }
+
+    & > svg {
+      grid-row: 1;
+      grid-column: 3;
+      align-self: center;
+      color: var(--color-teks-lembut);
+      transition: rotate 0.25s var(--halus);
+    }
+  }
+
+  &[open] > summary > svg {
+    rotate: 180deg;
+  }
+
+  & > dl {
+    display: grid;
+    gap: 0.45rem;
+    /* Rinciannya sejajar dengan kegiatannya. */
+    padding: 0.35rem 1.1rem 1.1rem calc(var(--jam) + 1.85rem);
+
+    & > div {
+      display: grid;
+      gap: 0 1rem;
+    }
+
+    & dt {
+      color: var(--color-teks-lembut);
+    }
+  }
+}
+
+.kegiatan {
+  & > b {
+    font-weight: 600;
+  }
+
+  &[data-gagal] {
+    color: var(--color-galat);
+  }
+}
+
+.pelaku {
+  grid-column: 2;
+  color: var(--color-teks-lembut);
+  font-size: 0.875rem;
+
+  & > small {
+    font-size: inherit;
+
+    &::before {
+      content: '· ';
+    }
+  }
+}
+
+@media (width >= 48rem) {
+  .catatan {
+    & > summary {
+      grid-template-columns: var(--jam) minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      column-gap: 1.1rem;
+    }
+
+    & > summary > svg {
+      grid-column: 4;
+    }
+
+    & > dl {
+      padding-left: calc(var(--jam) + 2.2rem);
+    }
+
+    & > dl > div {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+  }
+
+  .pelaku {
+    grid-column: 3;
+    font-size: inherit;
+  }
+}

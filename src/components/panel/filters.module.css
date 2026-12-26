@@ -52,14 +52,60 @@
   max-width: 13rem;
 }
 
+.tanggal {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: auto;
+  color: var(--color-teks-lembut);
+
+  & > input {
+    min-width: 0;
+    outline: none;
+    background: none;
+    color: var(--color-teks);
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--color-fokus);
+    border-color: transparent;
+  }
+}
+
+.tetap {
+  max-width: 16rem;
+  overflow: hidden;
+  padding-inline: 0.35rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 @media (width < 40rem) {
   .cari {
     flex-basis: 100%;
     max-width: none;
   }
 
-  .pilih {
-    flex: 1;
+  .pilih,
+  .tanggal {
+    flex: 1 1 calc(50% - 0.3rem);
+    min-width: 0;
     max-width: none;
+  }
+
+  /* Label tanggalnya pindah ke atas, supaya dua tanggal tetap muat bersebelahan. */
+  .tanggal {
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 0;
+    height: 3.4rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+
+    & > input {
+      width: 100%;
+      font-size: 1rem;
+    }
   }
 }

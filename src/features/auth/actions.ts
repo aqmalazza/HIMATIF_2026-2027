@@ -70,7 +70,7 @@ export const endSession = defineAction({
       .returning({ userAgent: sessions.userAgent })
     if (!ended) return fail('Perangkat itu sudah keluar.')
     const device = describeDevice(ended.userAgent) ?? 'Perangkat tidak dikenal'
-    await audit({ ...ownEntry(session, 'account.session-end'), after: { perangkat: device } })
+    await audit({ ...ownEntry(session, 'account.session-end'), after: { device } })
     return done(undefined, `${device} sudah dikeluarkan.`)
   },
 })
@@ -83,7 +83,7 @@ export const endOtherSessions = defineAction({
     if (!rowCount) return fail('Tidak ada perangkat lain.')
     await audit({
       ...ownEntry(session, 'account.session-end'),
-      after: { perangkat: `${rowCount} perangkat lain` },
+      after: { device: `${rowCount} perangkat lain` },
     })
     return done(undefined, `${rowCount} perangkat lain sudah dikeluarkan.`)
   },

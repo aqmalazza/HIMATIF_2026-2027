@@ -34,6 +34,7 @@ async function expectUsable(page: Page) {
 const adminPages = [
   ['akun-pengurus', 'Akun pengurus', 'Tambah akun'],
   ['akun-pengurus/[akun]', '[CONTOH]', 'Atur ulang kata sandi'],
+  ['jejak-audit', 'Jejak audit'],
   ['peran', 'Peran'],
   ['peran/baru', 'Tambah peran'],
   ['peran/[peran]', 'Peran'],

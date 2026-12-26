@@ -9,6 +9,8 @@ import { AccountActions } from '@/features/accounts/account-detail/account-actio
 import { AccountFacts } from '@/features/accounts/account-detail/account-facts'
 import { EditAccount } from '@/features/accounts/account-detail/edit-account'
 import { getAccount, getRoleOptions } from '@/features/accounts/queries'
+import { History } from '@/features/audit/history/history'
+import { getHistory } from '@/features/audit/queries'
 import { appUrl } from '@/server/app-url'
 import { requireSession } from '@/server/auth/session'
 
@@ -48,6 +50,7 @@ export default async function AccountPage({ params }: PageProps<'/dashboard/akun
             today={isoDate(now)}
           />
         </Panel>
+        <History id={id} entries={await getHistory('account', id)} now={now} />
       </Split>
     </>
   )

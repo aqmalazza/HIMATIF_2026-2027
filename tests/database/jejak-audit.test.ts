@@ -13,10 +13,11 @@ describeDatabase('jejak audit', () => {
   beforeAll(resetDatabase)
 
   it('mencatat pelaku, waktu, alamat, dan perubahannya tanpa rahasia', async () => {
+    const secrets = { password: 'rahasia', secret: 'rahasia' }
     await writeAudit(actor, origin, {
       ...entry,
-      before: { email: 'lama@contoh.test', active: true },
-      after: { email: 'baru@contoh.test', active: false, password: 'rahasia', secret: 'rahasia' },
+      before: { email: 'lama@contoh.test', name: 'Lama' },
+      after: { email: 'baru@contoh.test', name: 'Baru', ...secrets },
     })
     const [row] = await db.select().from(auditLog)
     expect(row).toMatchObject({
@@ -25,8 +26,8 @@ describeDatabase('jejak audit', () => {
       action: 'account.sign-in',
       ip: '203.0.113.7',
       device: 'Chrome di Windows',
-      before: { email: 'l•••@contoh.test', active: true },
-      after: { email: 'b•••@contoh.test', active: false },
+      before: { email: 'l•••@contoh.test', name: 'Lama' },
+      after: { email: 'b•••@contoh.test', name: 'Baru' },
     })
     expect(Date.now() - row!.at.getTime()).toBeLessThan(10_000)
   })

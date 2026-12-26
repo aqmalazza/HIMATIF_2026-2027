@@ -17,6 +17,12 @@ const menu: { label?: string; pages: Page[] }[] = [
         access: 'admin',
       },
       { href: '/dashboard/peran', label: 'Peran', icon: 'roles', access: 'admin' },
+      {
+        href: '/dashboard/jejak-audit',
+        label: 'Jejak audit',
+        icon: 'audit',
+        access: 'audit.view',
+      },
     ],
   },
 ]

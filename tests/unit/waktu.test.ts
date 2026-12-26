@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   formatDate,
   formatDay,
+  formatDayHeading,
+  formatExact,
   formatMoment,
   formatMomentAlone,
+  formatSortable,
   greeting,
   isoDate,
 } from '@/components/panel/time'
@@ -16,6 +19,14 @@ describe('waktu di dashboard', () => {
   it('memakai tanggal WIB, bukan tanggal di server', () => {
     expect(formatDay(now)).toBe('Jumat, 1 Januari 2027')
     expect(isoDate(now)).toBe('2027-01-01')
+  })
+
+  it('menulis judul harian, waktu yang tepat, dan waktu yang bisa diurutkan', () => {
+    expect(formatDayHeading(now, now)).toBe('Hari ini')
+    expect(formatDayHeading(wib('2026-12-31T23:59:00'), now)).toBe('Kemarin')
+    expect(formatDayHeading(wib('2026-12-24T10:00:00'), now)).toBe('Kamis, 24 Desember 2026')
+    expect(formatExact(now)).toBe('Jumat, 1 Januari 2027 00.30.00 WIB')
+    expect(formatSortable(now)).toBe('2027-01-01 00:30:00')
   })
 
   it('tanggal tanpa jam tidak bergeser harinya', () => {

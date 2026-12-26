@@ -24,6 +24,12 @@ const shapes = {
       <path d="m7.4 9.9 1.9 1.9 3.3-3.6" />
     </>
   ),
+  audit: (
+    <>
+      <path d="M3.55 6.7a7 7 0 1 1-.4 4.8" />
+      <path d="M3.1 3.4v3.5h3.5M10 6.4v4l2.7 1.5" />
+    </>
+  ),
   search: (
     <>
       <circle cx="9" cy="9" r="5.25" />
@@ -33,6 +39,7 @@ const shapes = {
   menu: <path d="M3.5 6.75h13M3.5 13.25h13" />,
   close: <path d="m5 5 10 10M15 5 5 15" />,
   back: <path d="M11.75 4.75 6.5 10l5.25 5.25" />,
+  open: <path d="M4.75 7.75 10 13l5.25-5.25" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof shapes

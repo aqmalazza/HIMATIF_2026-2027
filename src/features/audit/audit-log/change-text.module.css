@@ -1,0 +1,8 @@
+.lama {
+  color: var(--color-teks-lembut);
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+}
+
+.baru {
+  text-decoration: none;
+}

@@ -33,7 +33,7 @@ export async function confirmPassword(
     entity: 'account',
     entityId: user.id,
     entityName: user.name,
-    after: { langkah: 'konfirmasi kata sandi' },
+    after: { step: 'konfirmasi kata sandi' },
   })
   return 'Kata sandi ini salah.'
 }

@@ -110,7 +110,7 @@ describeDatabase('MSK-10 Akun saya', () => {
       message: 'Terlalu banyak percobaan. Coba lagi dalam 1 menit.',
     })
     const [failure] = await db.select().from(auditLog).orderBy(desc(auditLog.id)).limit(1)
-    expect(failure).toMatchObject({ actorId: account.id, after: { langkah: expect.any(String) } })
+    expect(failure).toMatchObject({ actorId: account.id, after: { step: expect.any(String) } })
   })
 
   it('mengingat kapan dan dari mana terakhir masuk', async () => {

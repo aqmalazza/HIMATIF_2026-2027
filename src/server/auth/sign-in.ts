@@ -60,7 +60,10 @@ export async function findAccount(where: SQL): Promise<Account | undefined> {
   return found
 }
 
-/** Mencatat keberhasilan, menghapus hitungan salahnya, dan mengingat perangkatnya. */
+/**
+ * Mencatat keberhasilan, menghapus hitungan salahnya, dan mengingat perangkatnya. Sesi yang habis dan
+ * jejak audit yang sudah dua tahun ikut dibersihkan di sini, jadi tidak perlu jadwal di server (AUD-08).
+ */
 export async function finish(
   { id, name, email, role }: Account,
   origin: Origin,
@@ -75,6 +78,7 @@ export async function finish(
   await clearAttempts(await countersFor(email, origin))
   await rememberDevice(email)
   await db.delete(sessions).where(lt(sessions.expiresAt, sql`now()`))
+  await db.execute(sql`SELECT purge_audit_log()`)
   return { step: 'done' }
 }
 
@@ -84,5 +88,5 @@ export const recordFailure = (origin: Origin, id: string | undefined, name: stri
     entity: 'account',
     entityId: id,
     entityName: name,
-    after: { langkah: step },
+    after: { step },
   })

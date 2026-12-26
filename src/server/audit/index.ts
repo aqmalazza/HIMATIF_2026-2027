@@ -2,6 +2,7 @@ import { db } from '../db/index.ts'
 import { auditLog } from '../db/schema/index.ts'
 import type { Origin } from '../request/origin'
 import type { AuditAction } from './actions'
+import type { AuditValues } from './fields'
 import { redact } from './redact.ts'
 
 export type Actor = { id: string | null; name: string; role: string }
@@ -12,8 +13,8 @@ export type AuditEntry = {
   entityId?: string
   /** Nama datanya saat itu, misalnya judul berita, supaya tetap terbaca setelah datanya dihapus. */
   entityName: string
-  before?: Record<string, unknown>
-  after?: Record<string, unknown>
+  before?: AuditValues
+  after?: AuditValues
 }
 
 /** Menulis satu baris jejak audit. Dipanggil di transaksi yang sama dengan perubahannya (AUD-03). */
