@@ -112,7 +112,7 @@ src/app/
     menu.ts                    daftar halaman di menu beserta haknya
     error.tsx                  halaman gagal, misalnya karena database mati
     mulai/                     penyiapan akun, tanpa menu
-    (utama)/                   halaman biasa: header, isi, dan 404 dashboard
+    (utama)/                   halaman biasa: sisi kiri, isi, dan 404 dashboard
 src/features/
   auth/                        login, penyiapan, dan Akun saya
     schema.ts                  aturan isian
@@ -233,11 +233,15 @@ Jejak audit untuk pengurus, catatan server untuk pengembang. Keduanya tidak pern
 
 Aturannya ada di PRD bagian 6. Warna dan hurufnya sama dengan landing page, dan token tambahannya di `src/components/panel/panel.css`. Setiap komponen punya CSS Module sendiri, jadi nama kelasnya tidak bertabrakan dengan landing page.
 
+Login dan dashboard memakai komponen yang sama dengan ukuran berbeda. Tinggi tombol dan isian (`--kendali`) serta lengkung sudutnya (`--lengkung`) diatur di `panel.css` untuk login, lalu dikecilkan di `src/app/(dashboard)/layout.module.css`. Butirannya juga lebih tipis daripada landing page, lewat `startFaintGrain` di `src/components/background/grain.ts`.
+
 | Komponen | Untuk |
 | --- | --- |
-| `PageTitle` | Judul besar di awal halaman, dengan keterangan atau tombol di kanannya |
-| `Facts` | Angka utama dengan garis dan tanda "+" |
-| `Section` | Satu bagian: judul di kiri, isi di kanan |
+| `Shell`, `PlainShell` | Kerangka halaman: sisi kiri dan isinya, atau bilah atas saja untuk penyiapan akun |
+| `Icon`, `IconButton` | Ikon buatan sendiri, dan tombol yang hanya berisi ikon |
+| `PageTitle` | Judul di awal halaman, dengan keterangan atau tombol di kanannya |
+| `Facts` | Angka utama dalam satu panel |
+| `Section` | Satu bagian pengaturan: judul di kiri, isi dalam panel di kanan |
 | `Rows`, `Row` | Daftar dengan garis rambut |
 | `Button`, `ButtonLink` | `look`: `utama`, `garis`, atau `teks`. Satu tombol `utama` per form |
 | `Field`, `PasswordField` | Isian dengan label, petunjuk, dan keterangan salah |
@@ -247,7 +251,7 @@ Aturannya ada di PRD bagian 6. Warna dan hurufnya sama dengan landing page, dan 
 | `StatusLine`, `ActionStatus` | Kabar yang dibacakan pembaca layar |
 | `formatDay`, `formatMoment`, `greeting` | Waktu dalam WIB |
 
-Kelas `terbalik` di `surface.module.css` membuat bidang yang temanya kebalikan halaman. Pakai paling banyak satu per layar (`TMP-03`), di luar menu dan dialog.
+Kelas `melayang` di `surface.module.css` dipakai semua yang berada di atas halaman: menu, dialog, dan panel Menu di HP.
 
 ## 10. Pengujian
 
@@ -274,7 +278,7 @@ Jika databasenya mati, uji yang membutuhkannya dilewati di komputer sendiri dan 
 2. Tambah tabelnya (bagian 7), lalu nama tindakannya di `audit/actions.ts`.
 3. Buat `src/features/<nama>/` berisi `schema.ts`, `queries.ts`, `actions.ts`, dan satu folder untuk setiap layarnya.
 4. Buat halamannya di `src/app/(dashboard)/dashboard/(utama)/<nama>/page.tsx`. Isinya hanya memanggil `requireSession(hak)`, membaca data, dan menyusun komponen.
-5. Tambah satu baris di `menu.ts`, dan hapus barisnya dari `src/features/overview/upcoming.tsx`.
+5. Tambah satu baris di `menu.ts`, dan ikonnya di `src/components/panel/icon.tsx`.
 6. Tulis ujinya: yang boleh, yang harus ditolak, dan alurnya di peramban.
 7. Tambah bagiannya di `docs/PANDUAN-ADMIN.md`.
 
@@ -296,6 +300,5 @@ Jika databasenya mati, uji yang membutuhkannya dilewati di komputer sendiri dan 
 
 ## 13. Yang belum terbukti
 
-- Pemindaian kode QR dengan HP dan aplikasi asli. Isi kode QR sudah dibaca dengan pembaca yang ditulis terpisah, dan kodenya cocok dengan hitungan RFC 6238.
 - Masuk lewat Safari. Tampilannya diuji di WebKit, tetapi masuknya baru bisa diuji setelah POST dibuka di Nginx (`AMN-03`, Tahap 5).
 - Foto dari `/media/` lewat pengolah gambar Next.js (`AMN-06`). Dibuktikan di awal Tahap 3, saat fotonya mulai ada.

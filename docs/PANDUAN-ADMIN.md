@@ -9,7 +9,7 @@ Untuk Ketua dan pengurus. Tidak perlu tahu cara kerja kodenya. Setiap fitur dita
 | Akun saya: perangkat, kode dua langkah, dan kata sandi | 5 |
 | Jika ada masalah | 6 |
 
-Fitur lainnya menyusul. Urutannya tampil di halaman Ringkasan.
+Fitur lainnya menyusul. Menu di sisi kiri bertambah setiap kali satu fitur selesai.
 
 ## 1. Menyalakan dashboard di komputer sendiri
 
@@ -62,7 +62,7 @@ Kode dua langkah wajib untuk Ketua, karena akunnya bisa membuka semua fitur. Pen
 
 Anda diminta masuk lagi setelah satu jam tanpa kegiatan, dan paling lama 12 jam sejak masuk. Jika itu terjadi saat sebuah form sedang diisi, tulisan Anda tidak hilang. Tekan **Masuk di tab baru**, masuk di sana, lalu kembali ke tab sebelumnya dan simpan sekali lagi.
 
-Di komputer yang dipakai bersama, tekan **Keluar** setelah selesai. Tombolnya ada di menu akun, yaitu ikon orang di kanan atas. Di HP, tombolnya ada di **Menu**.
+Di komputer yang dipakai bersama, tekan **Keluar** setelah selesai. Tombolnya muncul setelah nama Anda di kiri bawah diklik. Di HP, tombolnya ada di menu kanan atas.
 
 ## 4. Ringkasan
 
@@ -70,15 +70,15 @@ Halaman pertama setelah masuk. Selama fitur lain belum ada, isinya keadaan akun 
 
 | Angka | Artinya | Kapan perlu ditindak |
 | --- | --- | --- |
-| Perangkat masuk | Banyaknya peramban yang sedang masuk ke akun Anda | Lebih banyak daripada yang Anda pakai |
+| Perangkat masuk | Banyaknya peramban yang sedang masuk ke akun Anda, dan kapan terakhir kali masuk sebelum ini | Lebih banyak daripada yang Anda pakai |
 | Kode pemulihan | Kode yang belum terpakai | Tinggal dua atau kurang |
 | Gagal masuk | Kata sandi atau kode yang salah dalam tujuh hari terakhir | Angkanya bertambah, padahal bukan Anda |
 
-Klik angkanya untuk membuka tempat mengaturnya. Di kanan atas tertulis kapan dan dari perangkat apa akun Anda terakhir masuk.
+Klik angkanya untuk membuka tempat mengaturnya.
 
 ## 5. Akun saya
 
-Buka dari menu akun, lalu **Akun saya**.
+Klik nama Anda di kiri bawah, lalu **Akun saya**.
 
 **Perangkat.** Semua peramban yang sedang masuk ke akun Anda. Tekan **Keluarkan** pada yang tidak Anda kenal, lalu ganti kata sandi.
 

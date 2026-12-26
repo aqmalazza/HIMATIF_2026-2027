@@ -2,7 +2,7 @@
 
 Syarat untuk halaman login sampai fitur admin. Untuk pekerjaan ini, dokumen ini didahulukan jika berbeda dengan `docs/PRD.md`.
 
-**Status: disetujui pemilik produk pada 26 Desember 2026.** Kemajuannya ada di `docs/PROGRESS-ADMIN.md`.
+**Status: disetujui pemilik produk pada 26 Desember 2026.** Susunan dan ukuran dashboard diubah atas permintaannya pada 27 Desember 2026 (`ADM-12`). Kemajuannya ada di `docs/PROGRESS-ADMIN.md`.
 
 Bagian 1 dan 2 berisi ringkasan dan keputusan. Bagian 3 dan seterusnya adalah rincian untuk yang mengerjakan.
 
@@ -24,8 +24,6 @@ Bagian 1 dan 2 berisi ringkasan dan keputusan. Bagian 3 dan seterusnya adalah ri
 | Muncul di Google | `GGL` | 3 dan 5 |
 | Struktur modular dan dokumentasi | `STR` | Setiap tahap |
 
-Contoh tampilan untuk halaman yang belum jadi bisa dibuka langsung di peramban: `docs/contoh/dashboard.html`. Nama, angka, dan tanggal di dalamnya bukan data nyata. Berkas itu dihapus setelah semua halaman aslinya jadi. Contoh login sudah dihapus, karena halamannya sudah ada.
-
 ## 2. Keputusan
 
 ### Sudah diputuskan pemilik produk
@@ -42,10 +40,13 @@ Contoh tampilan untuk halaman yang belum jadi bisa dibuka langsung di peramban: 
 | ADM-05 | Halaman login | Susunannya seperti handhold.io/login, gayanya mengikuti landing page. Kartu kanan berisi siluet jalur bus dan log debugging yang bergerak, dan temanya selalu kebalikan halaman: terang di tema gelap, gelap di tema cerah | 26 Des 2026 |
 | ADM-06 | Peran bawaan | Hanya Admin, dipakai oleh Ketua HIMATIF, dan memiliki semua fitur | 26 Des 2026 |
 | ADM-07 | Peran lain | Hanya Admin yang bisa menambah peran dan memilih fiturnya | 26 Des 2026 |
-| ADM-08 | Gaya dashboard | Mengikuti landing page dan rujukannya, trionn.com. Contoh Neumorphism sudah dilihat dan ditolak | 26 Des 2026 |
+| ADM-08 | Gaya dashboard | Warna, huruf, dan rasanya mengikuti landing page dan rujukannya, trionn.com. Contoh Neumorphism sudah dilihat dan ditolak | 26 Des 2026 |
 | ADM-09 | Fitur | Berita, program kerja, notulensi, database, inventaris, anggota, kalender kegiatan, dan jejak audit | 26 Des 2026 |
 | ADM-10 | Mutu | Fitur lengkap sesuai praktik terbaik, struktur modular, dokumentasi lengkap | 26 Des 2026 |
 | ADM-11 | Google | HIMATIF muncul paling atas saat dicari. Batasnya ada di bagian 10 | 26 Des 2026 |
+| ADM-12 | Susunan dashboard | Menu di sisi kiri, dengan susunan seperti dashboard profesional. Tidak terlalu besar, tetap bersih, dan teks yang tidak penting dihapus | 27 Des 2026 |
+| ADM-13 | Butiran latar | Sedikit dikurangi di halaman login dan dashboard. Landing page tetap | 27 Des 2026 |
+| ADM-14 | Data percobaan | Semua data dihapus sebelum dirilis ke server | 27 Des 2026 |
 
 ### Usulan yang disetujui pada 26 Desember 2026
 
@@ -280,10 +281,10 @@ Data asli tidak pernah masuk ke repositori, uji, tangkapan layar, atau laporan. 
 
 Acuannya landing page dan [trionn.com](https://trionn.com/), rujukan pemilik produk saat landing page dibuat.
 
-- `TMP-01` Warna, huruf Plus Jakarta Sans, butiran, dan cahaya mengikuti landing page. Tema bawaannya gelap, dan pilihannya sama dengan landing page.
-- `TMP-02` Susunannya terbuka: judul dan angka besar, garis setipis rambut dengan tanda "+" di pertemuannya, dan ruang kosong. Tidak ada bayangan lembut, dan tidak setiap hal dibungkus kotak.
-- `TMP-03` Hal terpenting di satu layar boleh memakai bidang yang temanya kebalikan halaman, seperti kartu login. Contohnya Menunggu Anda di Ringkasan. Paling banyak satu bidang per layar.
-- `TMP-04` Menu berada di atas dengan susunan header landing page, dan halaman yang sedang dibuka ditandai satu titik. Di layar kecil menunya menjadi panel.
+- `TMP-01` Warna, huruf Plus Jakarta Sans, butiran, dan cahaya mengikuti landing page. Butirannya lebih tipis dan cahayanya lebih redup, karena dashboard dipakai membaca dan mengisi data. Tema bawaannya gelap, dan pilihannya sama dengan landing page.
+- `TMP-02` Ukurannya untuk alat kerja: judul kecil, jarak rapat, dan isi yang langsung terlihat tanpa menggulir. Data dikelompokkan dalam panel bergaris tipis. Pertemuan garisnya boleh memakai tanda "+" seperti landing page. Tidak ada bayangan lembut di halaman.
+- `TMP-03` Setiap teks harus membantu pengguna memutuskan sesuatu. Penjelasan yang mengulang judulnya dihapus.
+- `TMP-04` Menu berada di sisi kiri, dikelompokkan, dengan ikon. Halaman yang sedang dibuka ditandai bidang terang dan satu titik. Akun, tema, dan tombol keluar ada di bawahnya. Di layar kecil, sisi kiri menjadi bilah atas dan menunya menjadi panel.
 - `TMP-05` Data yang punya sampul memakai sampul landing page. Kemajuan digambar di garis pemisahnya, jadi tidak ada batang tambahan.
 - `TMP-06` Setiap isian punya garis tepi dengan kontras paling sedikit 3:1, teks paling sedikit 4,5:1, dan status selalu memakai kata, tidak hanya warna.
 - `TMP-07` Lebar terkecil yang didukung 360 piksel. Tabel menjadi daftar di layar kecil.
@@ -293,13 +294,14 @@ Acuannya landing page dan [trionn.com](https://trionn.com/), rujukan pemilik pro
 
 | Teks | Ukuran | Tebal |
 | --- | --- | --- |
-| Judul halaman | 2,75 sampai 7 rem, mengikuti lebar layar | 500 |
-| Angka utama | 3,75 sampai 8 rem, mengikuti lebar layar | 400 |
-| Judul bagian | 1,5 sampai 2,25 rem | 500 |
-| Judul baris | 1,19 sampai 2 rem | 500 |
-| Isi | 1 rem | 400 |
-| Keterangan | 0,94 sampai 0,97 rem | 400 |
+| Judul halaman | 1,5 rem | 600 |
+| Angka utama | 1,875 rem | 500 |
+| Judul bagian dan dialog | 1 sampai 1,125 rem | 600 |
+| Isi dan judul baris | 0,9375 rem | 400 dan 600 |
+| Keterangan | 0,875 rem | 400 |
 | Paling kecil | 0,8125 rem | 400 |
+
+Satu rem di laptop sama dengan 14,8 piksel, jadi isi dashboard sekitar 14 piksel. Halaman login tetap memakai ukuran yang lebih besar.
 
 ## 7. Pengaman
 
@@ -365,7 +367,7 @@ src/features/
     actions.ts         mengubah data lewat satu pintu
     <nama layar>/      tampilan dan CSS setiap layar, misalnya auth/sign-in/
 src/components/
-  panel/               judul, angka, daftar, tombol, isian, dialog, dan header
+  panel/               judul, angka, daftar, tombol, isian, dialog, dan sisi kiri
 src/server/
   action/              satu pintu untuk semua perubahan data
   db/                  sambungan, tabel, dan berkas SQL bernomor
@@ -502,6 +504,8 @@ Selesai jika: satu rapat bisa dijalankan dari undangan sampai notulensi final, d
 
 Selesai jika: cadangan yang dibuat di satu tempat berhasil dipulihkan di tempat lain, dan semua pemeriksaan rilis hijau.
 
+**Wajib sebelum dirilis ke server (`ADM-14`): semua data percobaan dihapus**, termasuk akun, peran, isi, foto, dan jejak auditnya. Penghapusannya permanen, jadi dilakukan sekali di akhir, setelah pemilik produk memastikannya lagi. Database di server dimulai kosong, lalu akun Ketua dibuat dengan `npm run account:create`.
+
 ## 12. Pengujian
 
 - `UJI-01` Aturan isi, hitungan kuorum, stok, kemajuan, dan tanggal diuji sebagai fungsi.
@@ -526,7 +530,7 @@ Dibaca pada 26 Desember 2026.
 - Susunan halaman login: [handhold.io](https://handhold.io/login)
 - Kata sandi dan sesi: [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b/authenticators), OWASP [Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) dan [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 - Unggahan dan pencatatan: OWASP [File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) dan [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
-- Gaya dashboard: [trionn.com](https://trionn.com/) dan [WCAG 2.2 tentang kontras selain teks](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- Gaya dashboard: [trionn.com](https://trionn.com/) dan [WCAG 2.2 tentang kontras selain teks](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Susunan menunya: [dashboard Vercel](https://vercel.com/changelog/dashboard-navigation-redesign-rollout), yang juga pindah dari menu atas ke sisi kiri pada Februari 2026
 - Database: [status rilis Prisma](https://www.prisma.io/docs/orm/release-status), [migrasi Drizzle](https://orm.drizzle.team/docs/migrations), dan [hak akses PostgreSQL 18](https://www.postgresql.org/docs/18/ddl-priv.html)
 - Login: [Better Auth](https://better-auth.com/docs/reference/options)
 - Google: [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [nama situs](https://developers.google.com/search/docs/appearance/site-names), dan [tidak ada jaminan peringkat](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)

@@ -174,3 +174,5 @@ Setelah itu:
 Halaman `/asup` dan `/dashboard` sudah ada di dalam kode, tetapi belum bisa dipakai di server: Nginx masih menolak pengiriman form, dan layanan databasenya belum ada. Keduanya ditambahkan di Tahap 5, beserta panduan cadangan dan pemulihannya (`docs/PRD-ADMIN.md` bagian 11).
 
 Sampai saat itu, jangan melonggarkan `nginx.conf` sendiri. Halaman loginnya bisa dibuka, tetapi tidak ada yang bisa masuk.
+
+**Database di server dimulai kosong.** Pemilik produk meminta semua data percobaan dihapus sebelum rilis (`ADM-14`), jadi jangan menyalin folder `.data/` atau isi database dari komputer pengembang.

@@ -2,7 +2,17 @@
 
 Syaratnya ada di `docs/PRD-ADMIN.md`. Kemajuan landing page tetap di `docs/PROGRESS.md`.
 
-Posisi sekarang: Tahap 1 (fondasi dan login) selesai dikerjakan pada 27 Desember 2026. Tahap 2 dimulai setelah pemilik produk menulis "Tahap 1 selesai, lanjut".
+Posisi sekarang: Tahap 2 (ringkasan, peran, dan jejak audit) sedang dikerjakan. Pada 27 Desember 2026 pemilik produk meminta tampilan dashboard dirombak lebih dulu, lalu Tahap 2 diselesaikan sampai akhir.
+
+## Tahap 2
+
+| Bagian | Hasilnya |
+| --- | --- |
+| Tampilan baru | Menu di sisi kiri, ukuran untuk alat kerja, dan teks yang tidak penting dihapus (`ADM-12`). Butiran di login dan dashboard lebih tipis (`ADM-13`) |
+
+## Wajib sebelum dirilis ke server
+
+- **Hapus semua data percobaan** (`ADM-14`), diminta pemilik produk pada 27 Desember 2026. Belum dikerjakan, karena datanya masih dipakai mencoba. Tanyakan sekali lagi sebelum menghapus, karena tidak bisa dibatalkan.
 
 ## Tahap 1
 
@@ -20,7 +30,7 @@ Posisi sekarang: Tahap 1 (fondasi dan login) selesai dikerjakan pada 27 Desember
 
 - Ada satu cookie tambahan, yaitu penanda perangkat yang pernah berhasil masuk (`MSK-06`). Tanpa itu, orang yang sengaja salah terus dari Wi-Fi yang sama bisa membuat Ketua ikut tertahan.
 - Ada aturan baru `AMN-18`. Saat database sengaja dimatikan, catatan server ternyata ikut menulis token sesi. Sekarang nilainya disembunyikan, dan diuji.
-- Ringkasan berisi keadaan akun dan daftar fitur berikutnya. Isi sebenarnya (`DSB-02` sampai `DSB-08`) menyusul bersama fiturnya.
+- Ringkasan baru berisi keadaan akun. Isi sebenarnya (`DSB-02` sampai `DSB-08`) menyusul bersama fiturnya.
 
 ### Yang diperiksa di awal tahap
 
@@ -41,7 +51,6 @@ Dicoba 27 Desember 2026 di komputer pemilik produk, dengan database uji.
 
 ### Yang belum terbukti
 
-- Pemindaian kode QR dengan HP dan aplikasi autentikator asli.
 - Masuk lewat Safari, dan lewat Nginx di server. Nginx masih menolak pengiriman form sampai Tahap 5 (`AMN-03`), jadi untuk sementara dashboard hanya bisa dipakai di komputer sendiri.
 
 ## Data contoh
@@ -52,10 +61,8 @@ Tidak ada data contoh di dashboard. Nama kabinet dan logonya diambil dari `conte
 
 - Branch `dashboard` dibuat dari `main` pada 26 Desember 2026, dan GitHub memeriksa setiap push ke sana.
 - `AGENTS.md` mengizinkan pekerjaan dashboard hanya di branch `dashboard`.
-- Contoh tampilan dibuat di `docs/contoh/`. Versi pertama memakai Neumorphism dan ditolak. Versi kedua mengikuti landing page dan trionn.com, dan itulah yang dipakai. Berkas `dashboard.html` disimpan sampai Berita, Kalender, dan Notulensi jadi.
+- Contoh tampilan dibuat di `docs/contoh/`. Versi pertama memakai Neumorphism dan ditolak. Versi kedua mengikuti landing page dan trionn.com. Keduanya sudah dihapus: login sudah jadi, dan susunan dashboard diganti pada 27 Desember 2026.
 
 ## Menunggu pemilik produk
 
-- Membuat akun Ketua dengan `npm run account:create`, lalu mencoba masuk dengan HP sendiri.
-- Konfirmasi "Tahap 1 selesai, lanjut".
 - Pendaftaran alamat `himatif.uninus.ac.id` ke pihak kampus.
