@@ -159,6 +159,12 @@ Tahap aktif: 3
 - Bagian atas footer disusun ulang menjadi ajakan, tombol, dan lima kelompok informasi yang sejajar. Tombol WhatsApp membuka percakapan dengan admin HIMATIF (LP-12).
 - Kolom baru `contact.whatsapp` di `site.json` berisi nomor resmi admin dari pemilik produk. Pengujian BHN-05 tetap menolak nomor telepon di `content/`, dengan satu pengecualian: nomor itu, di kolom itu.
 - Tombol di Kegiatan terdekat yang dipilih dengan keyboard kini selalu terlihat. Sebelumnya bisa tertinggal di luar layar saat section-nya masih bergeser masuk.
+- Benda di Visi Misi kini berganti bersama naiknya teks berikutnya, dan utuh tepat saat teks itu tiba. Sebelumnya berganti terlalu cepat.
+- Benda di Visi Misi menjadi komponen mesin, atas keputusan pemilik produk: diafragma lensa (visi), bantalan peluru (kekeluargaan), corong pengeras suara (aspirasi), silinder hidrolik (potensi), roda gigi (kolaborasi), dan giroskop (kebermaknaan). Lambang garisnya ikut diganti.
+- Kegiatan terdekat masuk dengan tema yang sama dengan halamannya. Pergantian terang ke gelapnya dihapus (LP-05).
+- Kalimat keterangan di bawah kisi berita dihapus, dan berita sebelumnya digulir biasa tanpa transisi (LP-10).
+- Baris hak cipta di footer ditebalkan dan sedikit dibesarkan (LP-12).
+- Tema berganti lewat efek glitch: layar bergeser per pita, warnanya terpisah menjadi cyan dan biru, lalu merapat lagi. Pada gerakan minimal, temanya langsung berganti. Di Safari dan Firefox pita yang bergeser mungkin tidak tampil, jadi yang terlihat hanya sapuan baris dan garis warnanya.
 
 ## Hasil pemeriksaan akhir
 
