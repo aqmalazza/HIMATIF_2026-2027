@@ -1,7 +1,7 @@
 import type { Ink } from '../../marquee/ink'
 import type { StageTheme } from '../config'
 import { TABLE_WIDTH, type Mesh } from '../mesh/build-mesh'
-import { createProgram, type Uniform } from './program'
+import { createProgram, type Uniform } from '@/components/webgl/program'
 import { frameFragment, frameVertex } from './shaders/frame'
 import { shardFragment, shardVertex } from './shaders/shard'
 

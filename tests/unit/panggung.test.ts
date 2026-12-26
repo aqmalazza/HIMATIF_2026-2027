@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { HOLD, OPENING } from '@/features/landing/logo-stage/config'
 import { createHold } from '@/features/landing/logo-stage/hold'
 import { buildMesh } from '@/features/landing/logo-stage/mesh/build-mesh'
-import { createQuality } from '@/features/landing/logo-stage/quality'
+import { createQuality } from '@/components/webgl/quality'
 import { spreadTarget } from '@/features/landing/logo-stage/timeline'
 
 const opened = OPENING.float + OPENING.assemble
