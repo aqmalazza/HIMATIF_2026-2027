@@ -9,8 +9,8 @@ Ditulis 26 Desember 2026 pada `main` commit `2a6a9b8`. Cara kerja kodenya ada di
 1. Landing page selesai secara kode dan sudah ada di `main`. Data asli dan rilis masih menunggu.
 2. Belum ada satu baris pun kode login, admin, atau database.
 3. Pada 26 Desember 2026, pemilik produk memutuskan ada sesi kerja terpisah yang fokus dari halaman login sampai fitur-fitur admin. Pekerjaan landing page tetap di sesi lama.
-4. **`AGENTS.md` dan PRD masih melarang login, dashboard, dan database.** Larangan itu dibuat untuk tahap landing page. Pastikan `AGENTS.md` sudah diperbarui oleh pemilik produk, atau minta persetujuannya, sebelum menulis kode.
-5. **Belum ada dokumen syarat untuk admin.** Menurut PRD bagian 1, rencananya tersimpan di "tab Arsip" milik pemilik produk, dan AI tidak boleh membaca atau mengerjakan isinya. Jadi mintalah syaratnya lewat daftar pertanyaan di bagian 8.
+4. `AGENTS.md` mengizinkan login, admin, dan database hanya di branch `dashboard`. Larangan di `docs/PRD.md` tetap berlaku untuk pekerjaan landing page.
+5. Syarat admin ditulis di `docs/PRD-ADMIN.md`. Isinya baru keputusan awal: fiturnya masih direncanakan pemilik produk. Rencana lama di "tab Arsip" (PRD bagian 1) tidak boleh dibaca atau dikerjakan AI, kecuali pemilik produk sendiri yang membagikannya.
 
 Urutan membaca: `AGENTS.md`, dokumen ini, `docs/DOKUMENTASI.md`, `docs/PROGRESS.md`, lalu PRD bagian 5 dan 6.
 
@@ -37,7 +37,7 @@ Seluruhnya dikerjakan 25 dan 26 Desember 2026.
 - Nomor WhatsApp dan email himpunan di `content/site.json` adalah kontak resmi, jadi boleh tampil.
 - Kas dan toko tidak akan dibuat (PRD bagian 1).
 - Pustaka boleh dipasang jika memang dibutuhkan. Izin ini diberikan saat mengerjakan landing page, jadi untuk admin tanyakan lagi dan sebutkan alasannya.
-- Izin merge otomatis ke `main` saat hijau juga diberikan untuk landing page. Untuk admin, tanyakan lagi.
+- Merge ke `main` boleh langsung dilakukan jika semua pemeriksaan hijau, untuk landing page maupun dashboard.
 
 ### Cara kerja yang disukai pemilik produk
 
@@ -50,25 +50,24 @@ Seluruhnya dikerjakan 25 dan 26 Desember 2026.
 
 ## 3. Bekerja berdampingan dengan sesi landing page
 
-Jangan memakai folder yang sama untuk dua sesi. Keduanya akan saling menimpa hasil build, dan commit satu sesi bisa ikut membawa perubahan sesi lain. Pakai folder kerja terpisah:
+Pemilik produk memutuskan kedua pekerjaan memakai folder lokal yang sama, tanpa worktree. Yang membedakan hanya branch-nya: `landing-page` atau `dashboard`. Folder hanya bisa membuka satu branch, jadi kedua sesi harus bergantian.
 
 ```sh
+git status                      # harus bersih sebelum pindah
+git switch dashboard            # atau landing-page
 git fetch personal
-git worktree add --no-track -b admin ../HIMATIF-APPS-admin personal/main
-cd ../HIMATIF-APPS-admin
-npm ci
-npm run dev -- --port 3001
-git push -u personal admin      # push pertama, setelah ada commit
+git merge personal/main         # ambil hasil terbaru dari pekerjaan lain
 ```
+
+- Commit dan push dulu semua perubahan sebelum berpindah branch.
+- Periksa branch yang aktif sebelum menulis kode. Commit di branch yang salah akan ikut terbawa ke pekerjaan lain.
+- Jika `package-lock.json` berbeda antarbranch, jalankan `npm ci` setelah pindah.
 
 Nama remote di komputer pemilik produk adalah `personal`. Jika berbeda, sesuaikan.
 
 - Port 3000 dipakai pemilik produk, 3100 dipakai uji browser, dan 3210 dipakai sesi landing page.
-- Uji browser di kedua folder memakai port 3100, jadi jangan dijalankan bersamaan.
-- Folder `bahan/` tidak ikut ke folder baru. Baca dari folder utama, dan jangan mengubahnya.
 - Komputer pemilik produk hanya punya RAM 8 GB dan ruang disk yang sempit. Jangan menjalankan dua build bersamaan.
-- Tambahkan `admin` ke `on.push.branches` di `.github/workflows/periksa.yml`. Tanpa itu, push ke branch `admin` tidak diperiksa.
-- Sering-sering gabungkan `personal/main` ke branch `admin`, supaya bentroknya kecil.
+- Sering-sering gabungkan `personal/main` ke branch `dashboard`, supaya bentroknya kecil.
 - Pakai `git add` dengan nama berkas, bukan `git add -A`.
 
 ### Pembagian wilayah
@@ -79,7 +78,7 @@ Nama remote di komputer pemilik produk adalah `personal`. Jika berbeda, sesuaika
 | Folder baru untuk admin, login, dan database | Sesi admin |
 | `src/proxy.ts`, `next.config.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `src/styles/`, `src/server/content/`, `package.json`, `.github/`, `deploy/`, `Dockerfile` | Bersama. Ubah sekecil mungkin dalam commit tersendiri, lalu cepat gabungkan |
 
-Untuk catatan kemajuan, sesi admin sebaiknya memakai berkasnya sendiri, misalnya `docs/PROGRESS-ADMIN.md`. `docs/PROGRESS.md` sering berubah dan mudah bentrok.
+Catatan kemajuan dashboard ada di `docs/PROGRESS-ADMIN.md`, terpisah dari `docs/PROGRESS.md` yang sering berubah dan mudah bentrok.
 
 ## 4. Yang sudah disiapkan
 
@@ -146,7 +145,7 @@ Aturan tambahan yang sebaiknya dipakai sejak awal:
 
 Usulan ini baru berlaku setelah disetujui pemilik produk. Setiap baris bisa dirilis sendiri tanpa merusak landing page.
 
-1. Tulis syarat admin di `docs/PRD-ADMIN.md` dari jawaban bagian 8, lalu minta persetujuan.
+1. Lengkapi `docs/PRD-ADMIN.md` dari rencana fitur pemilik produk, lalu minta persetujuan.
 2. Siapkan branch, pemeriksaan otomatis, dan perubahan pengaman yang sudah disetujui, beserta ujinya.
 3. Pasang PostgreSQL dan struktur tabel untuk akun, sesi, dan catatan perubahan.
 4. Buat login, keluar, dan pembatasan percobaan. Uji juga yang gagal: kata sandi salah, sesi habis, peran tidak cukup.
@@ -158,6 +157,8 @@ Usulan ini baru berlaku setelah disetujui pemilik produk. Setiap baris bisa diri
 Tanda selesai untuk setiap langkah: format, lint, tipe, uji unit, build, dan uji browser lulus, serta semua uji landing page tetap hijau.
 
 ## 8. Yang harus ditanyakan ke pemilik produk
+
+`A-09` dan alamat login di `A-08` sudah dijawab. Jawaban dan usulan untuk yang lain ada di `docs/PRD-ADMIN.md`.
 
 | Kode | Pertanyaan | Kenapa penting |
 | --- | --- | --- |
@@ -174,9 +175,9 @@ Tanda selesai untuk setiap langkah: format, lint, tipe, uji unit, build, dan uji
 
 ## 9. Daftar periksa sebelum menulis kode
 
-- [ ] `AGENTS.md` sudah mengizinkan login, admin, dan database
+- [x] `AGENTS.md` sudah mengizinkan login, admin, dan database
 - [ ] Bagian 8 sudah dijawab, paling tidak `A-01` sampai `A-05`
-- [ ] Folder kerja dan branch terpisah sudah siap
-- [ ] `git config core.hooksPath` menjawab `.githooks`
-- [ ] `npm ci`, `npm test`, dan `npm run build` lulus di folder baru
+- [x] Branch `dashboard` sudah siap
+- [x] `git config core.hooksPath` menjawab `.githooks`
+- [x] `npm test` dan `npm run build` lulus di branch `dashboard`
 - [ ] Perubahan pengaman di bagian 5 sudah disetujui
