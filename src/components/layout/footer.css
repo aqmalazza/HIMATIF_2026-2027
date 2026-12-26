@@ -1,0 +1,89 @@
+.kaki {
+  position: relative;
+  overflow: clip;
+  padding-top: clamp(4rem, 12svh, 8rem);
+  border-top: 1px solid var(--color-garis);
+  background:
+    radial-gradient(
+      80% 60% at 50% 110%,
+      color-mix(in srgb, var(--color-cahaya-1) 85%, transparent),
+      transparent
+    ),
+    var(--color-latar);
+}
+
+.kaki-email {
+  display: inline-block;
+  margin-bottom: clamp(3rem, 9svh, 6rem);
+  font-size: clamp(1rem, 6 * var(--lebar), 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  /* Garis bawahnya ditarik ulang dari kiri saat disentuh kursor. */
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @media (width >= 48rem) {
+    font-size: clamp(2.5rem, 4.9 * var(--lebar), 5.5rem);
+  }
+
+  &:hover {
+    animation: garis-ditarik 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+}
+
+@keyframes garis-ditarik {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+
+  45% {
+    background-position: 100% 100%;
+    background-size: 0% 1px;
+  }
+
+  46% {
+    background-position: 0 100%;
+    background-size: 0% 1px;
+  }
+
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* --geser tiap garis diisi footer-animation.ts, dalam piksel. */
+.kata-garis {
+  position: relative;
+  display: grid;
+  margin-top: clamp(2.5rem, 8svh, 5rem);
+  font-size: calc((100vw - 2 * var(--spacing-tepi)) / (var(--huruf) * 0.56));
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+
+  & > span {
+    --geser: 0;
+    --atas: calc(var(--ke) / var(--banyak) * 100%);
+
+    grid-area: 1 / 1;
+    color: color-mix(
+      in oklab,
+      var(--color-royal) calc(var(--ke) / var(--banyak) * 100%),
+      var(--color-teks)
+    );
+    clip-path: inset(var(--atas) -100vw calc(100% - var(--atas) - 72% / var(--banyak)));
+    transform: translateX(calc(var(--geser) * 1px));
+  }
+}
+
+@media print {
+  .kata-garis {
+    display: none;
+  }
+}

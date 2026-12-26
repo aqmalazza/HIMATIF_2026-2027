@@ -9,6 +9,7 @@
 @import '../components/background/background.css';
 @import '../components/motion/rising-title.css';
 @import '../components/layout/navbar/navbar.css';
+@import '../components/layout/footer.css';
 @import '../components/theme/theme-toggle.css';
 @import '../components/ui/cover.css';
 

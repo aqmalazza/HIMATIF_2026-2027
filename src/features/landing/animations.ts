@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { startGrain } from '@/components/background/grain'
+import { animateFooter } from '@/components/layout/footer-animation'
 import { runWhenIdle } from '@/components/motion/idle-queue'
 import { animateReveals } from '@/components/motion/reveal-animation'
 import { animateRisingTitles } from '@/components/motion/rising-title-animation'
@@ -47,6 +48,7 @@ export default function Animations() {
         animatePosts,
         animateRisingTitles,
         animateReveals,
+        animateFooter,
       ]
       // Lewat context.add, setiap animasi ikut dibersihkan saat halaman ditinggalkan.
       return runWhenIdle(jobs.map((job) => () => context.add(job)))

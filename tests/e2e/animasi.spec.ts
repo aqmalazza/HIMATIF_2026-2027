@@ -370,6 +370,97 @@ test('LP-05 semua program lewat di layar, sebanyak apa pun jumlahnya', async ({ 
   }
 })
 
+/** Menggulir sampai bagian `share` (0 sampai 1) dari panjang gulir sebuah panggung. */
+const scrollInside = (page: Page, selector: string, share: number) =>
+  page.locator(selector).evaluate((el, share) => {
+    const { top, height } = el.getBoundingClientRect()
+    scrollTo({ top: scrollY + top + (height - innerHeight) * share, behavior: 'instant' })
+  }, share)
+
+test('LP-07 setiap karya terlihat utuh sebelum ditutupi karya berikutnya', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [1366, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const sheets = await page.locator('[data-karya]').all()
+    test.skip(sheets.length === 0, 'Karya belum diisi.')
+    for (const [index, sheet] of sheets.entries()) {
+      // Tepat saat lembarnya berhenti di bawah header, sebelum yang berikutnya naik.
+      await page.locator('.karya').evaluate((list, index) => {
+        const place = list.children[0] as HTMLElement
+        const rest = parseFloat(getComputedStyle(place).top)
+        const top = scrollY + list.getBoundingClientRect().top + index * place.offsetHeight - rest
+        scrollTo({ top, behavior: 'instant' })
+      }, index)
+      const article = sheet.locator('.karya-lembar')
+      await expect(article).toHaveCSS('--buka', '1')
+      await expect(article).toBeInViewport({ ratio: 0.97 })
+      // Letaknya dibulatkan ke piksel, jadi boleh kurang sedikit.
+      await expect(sheet.locator('h3')).toBeInViewport({ ratio: 0.99 })
+      const { cut } = await article.evaluate((el) => ({ cut: el.scrollHeight - el.clientHeight }))
+      expect(cut, `karya ${index + 1} di lebar ${width}`).toBeLessThanOrEqual(1)
+    }
+  }
+})
+
+test('LP-10 berita berputar sebagai cincin, lalu tersusun utuh di satu layar', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [1366, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const cards = page.locator('[data-cincin] > li')
+    test.skip((await cards.count()) === 0, 'Berita belum diisi.')
+
+    await scrollInside(page, '[data-berita]', 0)
+    await expect(cards.first()).toHaveCSS('transform', /matrix3d/)
+    await expect(page.locator('#berita h2')).toBeInViewport()
+
+    await scrollInside(page, '[data-berita]', 1)
+    for (const card of await cards.all()) {
+      await expect(card).toHaveCSS('transform', 'none')
+      await expect(card).toBeInViewport({ ratio: 1 })
+      await expect(card.locator('.berita-teks')).toHaveCSS('opacity', '1')
+      await expect(card.locator('h3')).toBeInViewport({ ratio: 1 })
+    }
+  }
+  // Tautan berita yang dipilih dengan keyboard selalu tampil di susunan akhirnya.
+  const link = page.locator('[data-cincin] a').first()
+  test.skip((await link.count()) === 0, 'Belum ada berita yang punya tautan.')
+  const title = page.locator('[data-cincin] h3', { has: page.locator('a') }).first()
+  await scrollInside(page, '[data-berita]', 0)
+  await page.keyboard.press('Tab')
+  await link.focus()
+  await expect(link).toBeFocused()
+  await expect(title).toBeInViewport({ ratio: 1 })
+  await expect(page.locator('[data-cincin] > li').first()).toHaveCSS('transform', 'none')
+})
+
+test('LP-12 kata raksasa di footer tersibak oleh kursor lalu merapat lagi', async ({ page }) => {
+  await openPage(page, { waitUntil: 'networkidle' })
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  const word = page.locator('[data-kata-garis]')
+  /** Geseran terjauh dari semua garisnya, dalam piksel. */
+  const spread = () =>
+    word.evaluate((el) =>
+      Math.max(
+        ...[...el.children].map((line) =>
+          Math.abs(Number(getComputedStyle(line).getPropertyValue('--geser'))),
+        ),
+      ),
+    )
+  await expect.poll(spread).toBeLessThan(1)
+  const box = (await word.boundingBox())!
+  const y = Math.min(box.y + box.height / 2, page.viewportSize()!.height - 20)
+  await page.mouse.move(200, y)
+  await page.mouse.move(900, y, { steps: 12 })
+  await expect.poll(spread, { intervals: [50] }).toBeGreaterThan(10)
+  await expect.poll(spread).toBeLessThan(1)
+})
+
 test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', async ({ page }) => {
   const position = () => page.evaluate(() => scrollY)
   await openPage(page, { waitUntil: 'networkidle' })
