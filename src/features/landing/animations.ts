@@ -8,6 +8,7 @@ import { runWhenIdle } from '@/components/motion/idle-queue'
 import { animateReveals } from '@/components/motion/reveal-animation'
 import { startSmoothScroll } from '@/components/motion/smooth-scroll'
 import { animateAbout } from './about/about-animation'
+import { animateGallery } from './gallery/gallery-animation'
 import { startLogoStage } from './logo-stage/stage'
 import { animateMarquee } from './marquee/marquee-animation'
 import { createOpening } from './opening/curtain'
@@ -28,6 +29,7 @@ export default function Animations() {
         () => startLogoStage(opening),
         animateAbout,
         animateMarquee,
+        animateGallery,
         animateReveals,
       ]
       // Lewat context.add, setiap animasi ikut dibersihkan saat halaman ditinggalkan.

@@ -1,0 +1,33 @@
+{
+  "sentences": ["Dimulai dari yang kecil dulu,", "lalu dibesarkan."],
+  "photos": [
+    {
+      "src": "/images/contoh-galeri-1.webp",
+      "alt": "[CONTOH] Foto kegiatan himpunan 1"
+    },
+    {
+      "src": "/images/contoh-galeri-2.webp",
+      "alt": "[CONTOH] Foto kegiatan himpunan 2"
+    },
+    {
+      "src": "/images/contoh-galeri-3.webp",
+      "alt": "[CONTOH] Foto kegiatan himpunan 3"
+    },
+    {
+      "src": "/images/contoh-galeri-4.webp",
+      "alt": "[CONTOH] Foto kegiatan himpunan 4"
+    },
+    {
+      "src": "/images/contoh-galeri-5.webp",
+      "alt": "[CONTOH] Foto kegiatan himpunan 5"
+    },
+    {
+      "src": "/images/contoh-galeri-6.webp",
+      "alt": "[CONTOH] Foto kegiatan himpunan 6"
+    },
+    {
+      "src": "/images/contoh-galeri-7.webp",
+      "alt": "[CONTOH] Foto kegiatan himpunan 7"
+    }
+  ]
+}

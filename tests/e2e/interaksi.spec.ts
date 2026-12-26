@@ -76,6 +76,7 @@ test.describe('tanpa JavaScript', () => {
   test('isi semua section tetap terbaca', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('.pembuka')).toBeHidden()
+    for (const photo of await page.locator('#galeri li').all()) await expect(photo).toBeAttached()
     await expect(page.getByRole('navigation', { name: 'Menu utama' })).toHaveCSS('opacity', '1')
     for (const heading of await page.locator('h1, h2').all()) await expect(heading).toBeVisible()
     await expect(page.locator('#kegiatan')).toContainText(

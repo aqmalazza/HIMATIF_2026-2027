@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 
-/** Header tampil ringkas selama hero, Tentang, dan teks berjalan di layar. */
+/** Header tampil ringkas dari hero sampai galeri foto, sebelum section biasa yang pertama. */
 export function useCompact() {
   const [compact, setCompact] = useState(true)
   /** Benar sebelum ada teks yang lewat di bawah header. */
   const [top, setTop] = useState(true)
 
   useEffect(() => {
-    const opening = document.querySelector('[data-akhir-panggung]')
+    const opening = document.querySelector('main > .bidang')?.previousElementSibling
     if (!opening) return
-    // Selesai begitu tepi bawah teks berjalan melewati tengah layar. Beberapa laporan bisa datang
+    // Selesai begitu tepi bawah bagian pembuka yang terakhir melewati tengah layar. Beberapa laporan bisa datang
     // sekaligus saat halaman digulir begitu dibuka, jadi yang dipakai selalu yang terakhir.
     const observer = new IntersectionObserver((all) => setCompact(all.at(-1)!.isIntersecting), {
       rootMargin: '-50% 0px 1000000px 0px',

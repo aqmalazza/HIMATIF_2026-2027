@@ -240,6 +240,31 @@ test.describe('LP-02 panggung kedua logo', () => {
   })
 })
 
+test('galeri: satu foto memenuhi layar, lalu ketujuh fotonya tampil bersama', async ({ page }) => {
+  await openPage(page, { waitUntil: 'networkidle' })
+  const photos = page.locator('#galeri li')
+  test.skip((await photos.count()) === 0, 'Galeri belum diisi.')
+  /** Menggulir ke titik tertentu di sepanjang galeri: 0 = baru memenuhi layar, 1 = selesai. */
+  const scrollTo = (share: number) =>
+    page.locator('#galeri').evaluate((section, share) => {
+      const { offsetTop, offsetHeight } = section as HTMLElement
+      window.scrollTo({
+        top: offsetTop + (offsetHeight - innerHeight) * share,
+        behavior: 'instant',
+      })
+    }, share)
+
+  await scrollTo(0)
+  // Posisi gulir dibulatkan ke piksel, jadi boleh kurang sedikit.
+  await expect(photos.first()).toBeInViewport({ ratio: 0.99 })
+  for (const photo of (await photos.all()).slice(1)) await expect(photo).not.toBeInViewport()
+
+  await scrollTo(1)
+  for (const photo of await photos.all()) await expect(photo).toBeInViewport()
+  for (const sentence of await page.locator('[data-kalimat]').all())
+    await expect(sentence).toBeAttached()
+})
+
 test('gulir roda mouse dihaluskan dan berhenti di tempat yang benar', async ({ page }) => {
   await openPage(page, { waitUntil: 'networkidle' })
   await expect(html(page)).toHaveClass(/lenis/)

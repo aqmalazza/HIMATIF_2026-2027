@@ -22,6 +22,22 @@ describe('alamat layanan', () => {
   )
 })
 
+describe('jumlah foto galeri', () => {
+  const gallery = (count: number) => ({
+    sentences: ['Kalimat satu', 'Kalimat dua'],
+    photos: Array.from({ length: count }, (_, i) => ({ src: `/images/${i}.webp`, alt: 'Contoh' })),
+  })
+
+  it.each([
+    [0, true],
+    [6, false],
+    [7, true],
+    [8, false],
+  ])('%i foto', (count, valid) => {
+    expect(contentSchemas['gallery.json'].safeParse(gallery(count)).success).toBe(valid)
+  })
+})
+
 describe('kolom yang tidak dikenal ditolak', () => {
   it.each(Object.entries(contentSchemas))('%s', (file, schema) => {
     const content = JSON.parse(readFileSync(`tests/fixtures/${file}`, 'utf8'))

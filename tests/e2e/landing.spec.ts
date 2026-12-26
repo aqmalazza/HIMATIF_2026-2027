@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 const sectionIds = [
   'beranda',
   'tentang',
+  'galeri',
   'program-kerja',
   'kegiatan',
   'karya',
@@ -12,7 +13,7 @@ const sectionIds = [
 ]
 
 // Section ini disembunyikan jika datanya kosong (LP-R2).
-const optionalIds = ['program-kerja', 'karya', 'pengurus', 'berita']
+const optionalIds = ['galeri', 'program-kerja', 'karya', 'pengurus', 'berita']
 
 test('section tampil sesuai urutan, satu h1, dan satu h2 per section', async ({ page }) => {
   await page.goto('/')
@@ -20,14 +21,19 @@ test('section tampil sesuai urutan, satu h1, dan satu h2 per section', async ({ 
   expect(ids).toEqual(sectionIds.filter((id) => ids.includes(id)))
   for (const id of sectionIds) if (!optionalIds.includes(id)) expect(ids).toContain(id)
 
-  // Menu navbar sama persis dengan section yang tampil.
+  // Menu navbar sama persis dengan section yang tampil. Galeri hanya pameran foto, tanpa tautan.
   const menu = await page
     .getByRole('banner')
     .locator('nav')
     .first()
     .locator('a')
     .evaluateAll((all) => all.map((link) => link.getAttribute('href')))
-  expect(menu).toEqual(ids.slice(1).map((id) => `#${id}`))
+  expect(menu).toEqual(
+    ids
+      .slice(1)
+      .filter((id) => id !== 'galeri')
+      .map((id) => `#${id}`),
+  )
   await expect(page.locator('h1')).toHaveCount(1)
   for (const id of ids.slice(1)) await expect(page.locator(`#${id} h2`)).toHaveCount(1)
 })

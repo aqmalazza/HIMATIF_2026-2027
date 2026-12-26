@@ -11,7 +11,8 @@ const render = (changes: Partial<LandingData> = {}) =>
 const ids = (html: string) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1])
 const anchors = (html: string) => [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])
 
-const emptyLists = { programs: [], events: [], projects: [], officers: [], posts: [] }
+const gallery = { ...base.gallery, photos: [] }
+const emptyLists = { gallery, programs: [], events: [], projects: [], officers: [], posts: [] }
 
 describe('T-04 semua daftar kosong', () => {
   const html = render(emptyLists)

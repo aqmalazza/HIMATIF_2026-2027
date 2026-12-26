@@ -18,6 +18,7 @@ export function sampleData(now = new Date('2027-01-01T00:00:00+07:00')): Landing
     now,
     site: contentSchemas['site.json'].parse(read('site.json')),
     landing: contentSchemas['landing.json'].parse(read('landing.json')),
+    gallery: contentSchemas['gallery.json'].parse(read('gallery.json')),
     profile: contentSchemas['profile.json'].parse(read('profile.json')),
     programs: featuredPrograms(contentSchemas['programs.json'].parse(read('programs.json'))),
     events: upcomingEvents(contentSchemas['events.json'].parse(read('events.json')), now),
