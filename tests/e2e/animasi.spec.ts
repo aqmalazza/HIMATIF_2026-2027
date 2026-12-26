@@ -369,9 +369,14 @@ test('LP-05 semua program lewat di layar, sebanyak apa pun jumlahnya', async ({ 
     const left = () => agenda.evaluate((el) => Math.round(el.getBoundingClientRect().left))
     await scrollInside(page, '#program-kerja', 1)
     await expect.poll(left).toBe(0)
-    await expect(agenda).not.toHaveAttribute('data-tema')
     await page.evaluate(() => scrollBy({ top: -innerWidth / 2, behavior: 'instant' }))
     await expect.poll(left).toBeGreaterThan(width * 0.4)
+    // Selama masuk, temanya sama dengan seluruh halaman.
+    const background = (selector: string) =>
+      page
+        .locator(selector)
+        .evaluate((el) => getComputedStyle(el).getPropertyValue('--color-latar'))
+    expect(await background('.kegiatan-layar')).toBe(await background('html'))
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     )
@@ -419,13 +424,6 @@ test('LP-07 setiap karya terlihat utuh sebelum ditutupi karya berikutnya', async
   }
 })
 
-/** Menggulir sampai kartu berita terakhir tiba di kisi. */
-const scrollStage = (page: Page) =>
-  page.locator('[data-berita]').evaluate((el) => {
-    const { bottom } = el.getBoundingClientRect()
-    scrollBy({ top: bottom - innerHeight * 2, behavior: 'instant' })
-  })
-
 test('LP-10 pita berita berputar, terurai, lalu kartunya tersusun utuh di satu layar', async ({
   page,
 }) => {
@@ -444,8 +442,7 @@ test('LP-10 pita berita berputar, terurai, lalu kartunya tersusun utuh di satu l
     await expect(cards.first()).toHaveCSS('opacity', '0')
     await expect(page.locator('#berita h2')).toBeInViewport()
 
-    // Panggungnya selesai satu layar sebelum lintasannya habis. Sisanya dipakai lanjutannya naik.
-    await scrollStage(page)
+    await scrollInside(page, '[data-berita]', 1)
     await expect(band).toHaveCount(0)
     for (const card of await cards.all()) {
       await expect(card).toHaveCSS('opacity', '1')
@@ -465,11 +462,18 @@ test('LP-10 pita berita berputar, terurai, lalu kartunya tersusun utuh di satu l
   await expect(title).toBeInViewport({ ratio: 1 })
   await expect(page.locator('[data-kisi] > li').first()).toHaveCSS('opacity', '1')
 
-  // Setelah itu lanjutannya naik menutupi seluruh panggung.
+  // Setelah itu halamannya digulir biasa: daftarnya tepat di bawah panggung dan langsung terlihat.
+  const older = page.locator('#berita-sebelumnya')
+  test.skip((await older.count()) === 0, 'Belum ada berita yang lebih lama.')
   await scrollInside(page, '[data-berita]', 1)
-  const top = () =>
-    page.locator('.berita-lanjutan').evaluate((el) => el.getBoundingClientRect().top)
-  await expect.poll(top).toBeLessThan(2)
+  await page.evaluate(() => scrollBy({ top: innerHeight / 2, behavior: 'instant' }))
+  const places = await page.evaluate(() =>
+    ['[data-berita]', '#berita-sebelumnya'].map((selector) =>
+      document.querySelector(selector)!.getBoundingClientRect(),
+    ),
+  )
+  expect(places[1]!.top).toBeCloseTo(places[0]!.bottom, 0)
+  await expect(older.locator('li').first()).toHaveCSS('opacity', '1')
 })
 
 test('LP-12 kata raksasa di footer tersibak oleh kursor lalu merapat lagi', async ({ page }) => {

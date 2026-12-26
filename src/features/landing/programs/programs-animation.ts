@@ -60,9 +60,6 @@ export function animatePrograms() {
       const { moved, entered } = slideAt(progress * (size.length + size.entry), size)
       track!.style.transform = `translate3d(${(-moved).toFixed(1)}px, 0, 0)`
       next?.style.setProperty('--sisa', (1 - entered).toFixed(4))
-      // Di tema gelap, section Kegiatan datang terang dan menggelap begitu menutup layar.
-      if (next && entered > 0.97) delete next.dataset.tema
-      else if (next) next.dataset.tema = 'cerah'
       cards.forEach(({ image, text }, index) => {
         const left = (places[index]! - moved) / size.width
         const shown = openness(left, 0.96, 0.62)
@@ -107,7 +104,6 @@ export function animatePrograms() {
       next?.removeEventListener('focusin', showChosen)
       track.style.removeProperty('transform')
       next?.style.removeProperty('--sisa')
-      delete next?.dataset.tema
       for (const { image, text } of cards) {
         image.style.removeProperty('--buka')
         text.style.removeProperty('opacity')

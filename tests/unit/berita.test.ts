@@ -62,7 +62,7 @@ describe('LP-10 pita berita', () => {
     }
   })
 
-  it('kartu datang bergiliran, dan semuanya sudah tiba sebelum panggungnya ditutup', () => {
+  it('kartu datang bergiliran, dan semuanya sudah tiba sebelum panggungnya selesai', () => {
     expect(arrival(0.2, 0)).toBe(0)
     expect(arrival(0.4, 0)).toBeGreaterThan(arrival(0.4, 1))
     expect(arrival(0.95, 5)).toBe(1)

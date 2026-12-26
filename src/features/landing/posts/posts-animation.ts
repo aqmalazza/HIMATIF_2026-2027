@@ -1,6 +1,6 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { clamp, smooth } from '@/components/motion/math'
+import { smooth } from '@/components/motion/math'
 import {
   arrival,
   flightAt,
@@ -111,24 +111,14 @@ function runStage(track: HTMLElement, stage: HTMLElement) {
     })
   }
 
-  // Bilah penutupnya menebal selama lanjutannya naik menutupi panggung.
-  const rest = track.nextElementSibling as HTMLElement | null
-  const cover = () => {
-    if (!rest) return
-    const top = rest.getBoundingClientRect().top / innerHeight
-    rest.style.setProperty('--tutup', clamp((1 - top) / 0.85).toFixed(3))
-  }
-
   const trigger = ScrollTrigger.create({
     trigger: track,
     start: 'top top',
-    // Layar terakhirnya dipakai lanjutannya untuk naik menutupi panggung.
-    end: 'bottom 200%',
+    end: 'bottom bottom',
     onRefresh(self) {
       measure()
       progress = self.progress
       draw()
-      cover()
     },
     onUpdate: (self) => (progress = self.progress),
   })
@@ -137,13 +127,9 @@ function runStage(track: HTMLElement, stage: HTMLElement) {
   draw()
 
   // Hanya dihitung selama panggungnya terlihat.
-  const step = () => {
-    draw()
-    cover()
-  }
   const watcher = new IntersectionObserver(([entry]) => {
-    gsap.ticker.remove(step)
-    if (entry!.isIntersecting) gsap.ticker.add(step)
+    gsap.ticker.remove(draw)
+    if (entry!.isIntersecting) gsap.ticker.add(draw)
   })
   watcher.observe(stage)
 
@@ -156,12 +142,11 @@ function runStage(track: HTMLElement, stage: HTMLElement) {
 
   return () => {
     watcher.disconnect()
-    gsap.ticker.remove(step)
+    gsap.ticker.remove(draw)
     grid.removeEventListener('focusin', showGrid)
     stage.removeAttribute('data-hidup')
     title.style.removeProperty('--belah')
     caption.style.removeProperty('opacity')
-    rest?.style.removeProperty('--tutup')
     for (const { sheet } of [...band, ...flights]) sheet.remove()
     for (const card of cards) card.removeAttribute('data-tiba')
   }
@@ -176,14 +161,4 @@ export function animatePosts() {
   const stage = track?.firstElementChild as HTMLElement | null | undefined
   if (!track || !stage) return
   gsap.matchMedia().add(TALL, () => runStage(track, stage))
-
-  gsap.from('.berita-arsip > ul > li', {
-    opacity: 0,
-    y: 40,
-    duration: 0.7,
-    ease: 'power3.out',
-    stagger: 0.1,
-    clearProps: 'opacity,transform',
-    scrollTrigger: { trigger: '.berita-arsip', start: 'top 80%', once: true },
-  })
 }

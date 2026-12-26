@@ -276,10 +276,6 @@
       color: var(--color-teks);
       pointer-events: auto;
       transform: translateX(calc(var(--sisa) * 100%));
-      /* Datang dengan tema cerah, lalu menggelap begitu menutup layar. */
-      transition-property:
-        --color-latar, --color-teks, --color-teks-lembut, --color-garis, --color-cahaya-1;
-      transition-duration: 0.7s;
 
       /* Tanda tambah di tengah tepi kirinya. */
       &::after {

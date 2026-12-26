@@ -12,10 +12,10 @@ const PIXELS = 620_000
 const TILES = 22
 
 /**
- * Bagian perjalanan ke langkah berikutnya saat bendanya mulai dan selesai berganti. Teks berikutnya
- * baru terbaca di sekitar 0,45, jadi saat itu bendanya sudah berubah.
+ * Bagian perjalanan teks berikutnya saat bendanya mulai dan selesai berganti: 0 di tepi bawah layar,
+ * 1 di tempat bacanya. Bendanya diam sampai teks itu jelas terlihat, dan selesai tepat sebelum tiba.
  */
-const SWAP = { start: 0.14, end: 0.4 }
+const SWAP = { start: 0.35, end: 0.95 }
 
 /** Bagian pergantian yang sudah berjalan, dari posisi di antara dua langkah. */
 export const shiftOf = (place: number) => {
@@ -33,8 +33,8 @@ function pose(time: number, tiltX: number, tiltY: number) {
 }
 
 /**
- * Menggambar benda setiap langkah Visi Misi. `place` memberi posisi baca: 0 saat visi di tengah
- * layar, 1 saat misi pertama, dan seterusnya. Kartu grafisnya baru dipakai saat section ini sudah
+ * Menggambar benda setiap langkah Visi Misi. `place` memberi posisi baca: 0 saat visi dibaca, 1
+ * saat misi pertama, dan seterusnya. Kartu grafisnya baru dipakai saat section ini sudah
  * dekat, dan berhenti menggambar begitu tidak terlihat.
  */
 export function startVisionStage(canvas: HTMLCanvasElement, place: () => number) {

@@ -159,6 +159,14 @@ Tahap aktif: 3
 - Bagian atas footer disusun ulang menjadi ajakan, tombol, dan lima kelompok informasi yang sejajar. Tombol WhatsApp membuka percakapan dengan admin HIMATIF (LP-12).
 - Kolom baru `contact.whatsapp` di `site.json` berisi nomor resmi admin dari pemilik produk. Pengujian BHN-05 tetap menolak nomor telepon di `content/`, dengan satu pengecualian: nomor itu, di kolom itu.
 - Tombol di Kegiatan terdekat yang dipilih dengan keyboard kini selalu terlihat. Sebelumnya bisa tertinggal di luar layar saat section-nya masih bergeser masuk.
+- Benda di Visi Misi kini berganti bersama naiknya teks berikutnya, dan utuh tepat saat teks itu tiba. Sebelumnya berganti terlalu cepat.
+- Benda di Visi Misi menjadi komponen mesin, atas keputusan pemilik produk: diafragma lensa (visi), bantalan peluru (kekeluargaan), corong pengeras suara (aspirasi), silinder hidrolik (potensi), roda gigi (kolaborasi), dan giroskop (kebermaknaan). Lambang garisnya ikut diganti.
+- Kegiatan terdekat masuk dengan tema yang sama dengan halamannya. Pergantian terang ke gelapnya dihapus (LP-05).
+- Kalimat keterangan di bawah kisi berita dihapus, dan berita sebelumnya digulir biasa tanpa transisi (LP-10).
+- Baris hak cipta di footer ditebalkan dan sedikit dibesarkan (LP-12).
+- Tema berganti lewat efek glitch: ratusan baris tipis menyapu layar, ditemani garis yang menggeser isi di belakangnya dan serpih cyan serta biru. Tema aslinya diganti di tengah sapuan. Pada gerakan minimal, temanya langsung berganti.
+- Pergantian tema tidak lagi memakai View Transitions, karena fitur itu menghentikan layar 107–178 ms. Bagian yang di luar layar juga diistirahatkan selama temanya dihitung. Jeda terpanjang sekarang biasanya 17–40 ms, dan pernah 59 ms pada percobaan pertama (laptop i3, 1366×768).
+- Efek glitch belum dilihat di Safari asli. WebKit untuk Windows tidak menggambar `backdrop-filter`, jadi di sana hanya serpih warnanya yang tampak, dan temanya tetap berganti dengan benar.
 
 ## Hasil pemeriksaan akhir
 

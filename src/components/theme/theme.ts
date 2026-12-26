@@ -1,3 +1,5 @@
+import { glitchTo } from './glitch'
+
 /**
  * Dijalankan sebelum halaman digambar supaya tema cerah tidak berkedip gelap dulu. Pilihannya
  * disimpan di browser pengunjung, bukan di cookie (SEC-08). Isinya sengaja tanpa tanda kutip dan
@@ -22,6 +24,8 @@ function apply(light: boolean) {
 }
 
 export function toggleTheme() {
+  // Temanya sedang berganti.
+  if (document.querySelector('.gangguan')) return
   const light = document.documentElement.dataset.tema !== 'cerah'
   try {
     localStorage.setItem('tema-situs', light ? 'cerah' : 'malam')
@@ -29,6 +33,6 @@ export function toggleTheme() {
     // Penyimpanan browser dimatikan: tema tetap berganti, hanya tidak diingat.
   }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (calm || !document.startViewTransition) apply(light)
-  else document.startViewTransition(() => apply(light))
+  if (calm) apply(light)
+  else void glitchTo(() => apply(light))
 }

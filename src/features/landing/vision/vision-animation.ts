@@ -3,14 +3,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { clamp } from '@/components/motion/math'
 import { shownStep, startVisionStage } from './vision-stage'
 
-/** Posisi baca di antara langkah: 0 saat langkah pertama di tengah layar, 1 saat yang kedua. */
-export function readingPlace(centers: number[], middle: number) {
-  const next = centers.findIndex((center) => center > middle)
-  if (next === 0) return 0
-  if (next < 0) return centers.length - 1
-  const from = centers[next - 1]!
-  return next - 1 + (middle - from) / (centers[next]! - from)
-}
+/**
+ * Posisi baca: 0 selama teks pertama dibaca, lalu bertambah satu setiap teks berikutnya sampai di
+ * tempat bacanya. Di antaranya, angkanya mengikuti perjalanan teks itu dari tepi bawah layar.
+ */
+export const readingPlace = (tops: number[], rests: number[], screen: number) =>
+  tops
+    .slice(1)
+    .reduce((sum, top, index) => sum + clamp((screen - top) / (screen - rests[index + 1]!)), 0)
 
 /** Teks tiap langkah menyala saat dibaca, dan benda di sampingnya berganti. */
 export function animateVision() {
@@ -42,13 +42,20 @@ export function animateVision() {
     )
   }
 
+  const texts = steps.map((step) => step.firstElementChild as HTMLElement)
+  let rests: number[] = []
+  /** Tempat baca tiap teks: di laptop di tengah layar, di HP tertahan di bawah bendanya. */
+  function measure() {
+    rests = texts.map((text) => {
+      const { position, top } = getComputedStyle(text)
+      return position === 'sticky' ? parseFloat(top) : (innerHeight - text.offsetHeight) / 2
+    })
+  }
   const place = () =>
     readingPlace(
-      steps.map((step) => {
-        const { top, height } = step.getBoundingClientRect()
-        return top + height / 2
-      }),
-      innerHeight / 2,
+      texts.map((text) => text.getBoundingClientRect().top),
+      rests,
+      innerHeight,
     )
   const icons = section.querySelectorAll<HTMLElement>('.visi-lambang')
   const mark = () => {
@@ -58,8 +65,12 @@ export function animateVision() {
     panel.style.setProperty('--maju', clamp((now + 1) / steps.length).toFixed(3))
     icons.forEach((icon, index) => (icon.style.opacity = index === active ? '1' : '0'))
   }
-  mark()
-  ScrollTrigger.create({ trigger: section, onUpdate: mark, onRefresh: mark })
+  const refresh = () => {
+    measure()
+    mark()
+  }
+  refresh()
+  ScrollTrigger.create({ trigger: section, onUpdate: mark, onRefresh: refresh })
 
   return startVisionStage(canvas, place)
 }

@@ -1,18 +1,13 @@
-import type { CSSProperties } from 'react'
 import { RisingTitle } from '@/components/motion/rising-title'
 import { ExternalLink } from '@/components/ui/external-link'
 import { ImageBox } from '@/components/ui/image-box'
 import type { Post } from '@/server/content'
-import { formatDate, numberWord } from '../format'
+import { formatDate } from '../format'
 
 /** Banyaknya berita di panggung. Sisanya masuk daftar di bawahnya. */
 const ON_STAGE = 6
 /** Banyaknya baris daftar yang langsung terlihat. */
 const IN_LIST = 4
-/** Banyaknya bilah yang menutup panggung dari bawah. */
-const BLINDS = 5
-
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 function Title({ post }: { post: Post }) {
   return (
@@ -71,47 +66,34 @@ export function Posts({ posts }: { posts: Post[] }) {
               </li>
             ))}
           </ul>
-          <div className="berita-tepi">
-            <p>
-              {capital(numberWord(stage.length))} berita terbaru
-              {list.length > 0 && ', yang lebih lama ada di daftar di bawah'}.
-            </p>
-            {list.length > 0 && (
-              <a href="#berita-sebelumnya">
-                Berita sebelumnya <span aria-hidden="true">↓</span>
-              </a>
-            )}
-          </div>
+          {list.length > 0 && (
+            <a href="#berita-sebelumnya" className="berita-tepi">
+              Berita sebelumnya <span aria-hidden="true">↓</span>
+            </a>
+          )}
         </div>
       </div>
 
-      <div className="bidang berita-lanjutan">
-        <div aria-hidden="true" className="berita-bilah">
-          {Array.from({ length: BLINDS }, (_, index) => (
-            <i key={index} style={{ '--ke': index } as CSSProperties} />
-          ))}
+      {list.length > 0 && (
+        <div id="berita-sebelumnya" className="berita-arsip wadah">
+          <p>Berita sebelumnya</p>
+          <ul>
+            {list.map((post) => (
+              <Row key={keyOf(post)} post={post} />
+            ))}
+          </ul>
+          {older.length > 0 && (
+            <details>
+              <summary>Tampilkan {older.length} berita lagi</summary>
+              <ul>
+                {older.map((post) => (
+                  <Row key={keyOf(post)} post={post} />
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
-        {list.length > 0 && (
-          <div id="berita-sebelumnya" className="berita-arsip wadah">
-            <p>Berita sebelumnya</p>
-            <ul>
-              {list.map((post) => (
-                <Row key={keyOf(post)} post={post} />
-              ))}
-            </ul>
-            {older.length > 0 && (
-              <details>
-                <summary>Tampilkan {older.length} berita lagi</summary>
-                <ul>
-                  {older.map((post) => (
-                    <Row key={keyOf(post)} post={post} />
-                  ))}
-                </ul>
-              </details>
-            )}
-          </div>
-        )}
-      </div>
+      )}
     </section>
   )
 }
