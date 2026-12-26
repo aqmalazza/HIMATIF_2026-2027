@@ -287,13 +287,10 @@
   }
 }
 
-/*
- * Muncul sekali saat masuk layar. officers-animation.ts memasang data-bergerak di section dan
- * data-masuk di tiap elemennya, jadi tanpa JavaScript semuanya langsung terlihat.
- */
+/* Muncul sekali saat masuk layar. Tandanya dipasang officers-animation.ts. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .pengurus[data-bergerak] :is([data-staf], [data-samping]) {
-    &:not([data-masuk]) {
+  :is([data-staf], [data-samping]) {
+    &[data-menunggu] {
       opacity: 0;
     }
 

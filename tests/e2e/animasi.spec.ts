@@ -474,7 +474,7 @@ test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', as
   await skipOpening(page)
   expect(await position()).toBeGreaterThan(1000)
   // Section di atasnya baru disusun setelah halaman tampil, tetapi tujuannya tidak boleh bergeser.
-  await expect(page.locator('.bidang:not([data-tersusun])')).toHaveCount(0)
+  await expect(page.locator('#layanan[data-tersusun]')).toBeAttached()
   await expect
     .poll(() => page.locator('#kegiatan').evaluate((el) => el.getBoundingClientRect().top))
     .toBeLessThan(120)

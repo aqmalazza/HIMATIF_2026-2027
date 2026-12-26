@@ -16,10 +16,7 @@ const columnOf = (place: Element) => {
   }).length
 }
 
-/**
- * Judul muncul huruf demi huruf dari buram. Setelah itu pohonnya tumbuh dari atas ke bawah: kartu
- * bangkit dari posisi rebah, garisnya merambat, lalu staf bermunculan di ujung rantingnya.
- */
+/** Judul muncul huruf demi huruf dari buram, dan kartu pemimpin bangkit dari posisi rebah. */
 export function animateOfficers() {
   const section = document.getElementById('pengurus')
   if (!section) return
@@ -44,9 +41,6 @@ export function animateOfficers() {
 
   // Letak semua kartu dibaca sekaligus sebelum ada yang digerakkan.
   const places = [...all('[data-kartu]')].map((place) => ({ place, column: columnOf(place) }))
-  const staff = [...all('[data-staf]')].map((place) => ({ place, column: columnOf(place) }))
-  growLines(section, [...all('[data-jalur]')])
-
   for (const { place, column } of places)
     gsap.fromTo(
       place.firstElementChild,
@@ -64,19 +58,21 @@ export function animateOfficers() {
         },
       },
     )
+}
+
+/** Garis pohon merambat dari atas ke bawah, lalu staf bermunculan di ujung rantingnya. */
+export function animateTree() {
+  const section = document.getElementById('pengurus')
+  if (!section) return
+  const all = (selector: string) => section.querySelectorAll<HTMLElement>(selector)
+  const staff = [...all('[data-staf]')].map((place) => ({ place, column: columnOf(place) }))
+  growLines(section, [...all('[data-jalur]')])
 
   // Staf dan judul departement digerakkan CSS begitu ditandai masuk layar (officers.css).
   for (const { place, column } of staff) place.style.setProperty('--kolom', String(column))
-  section.toggleAttribute('data-bergerak', true)
-  const stopMarking = markEntering(all('[data-staf], [data-samping]'))
-
   ScrollTrigger.create({
     trigger: section,
     onToggle: ({ isActive }) => section.toggleAttribute('data-hidup', isActive),
   })
-
-  return () => {
-    stopMarking()
-    section.removeAttribute('data-bergerak')
-  }
+  return markEntering(all('[data-staf], [data-samping]'))
 }

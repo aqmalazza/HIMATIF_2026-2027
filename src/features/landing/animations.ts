@@ -15,7 +15,7 @@ import { animateGallery } from './gallery/gallery-animation'
 import { startLogoStage } from './logo-stage/stage'
 import { createInk } from './marquee/ink'
 import { animateMarquee } from './marquee/marquee-animation'
-import { animateOfficers } from './officers/officers-animation'
+import { animateOfficers, animateTree } from './officers/officers-animation'
 import { createOpening } from './opening/curtain'
 import { animateEvents } from './events/events-animation'
 import { animatePosts } from './posts/posts-animation'
@@ -43,6 +43,7 @@ export default function Animations() {
         animateGallery,
         ...arrangeSections(),
         animateOfficers,
+        animateTree,
         animateVision,
         animatePrograms,
         animateEvents,

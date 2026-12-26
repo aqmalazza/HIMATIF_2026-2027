@@ -1,3 +1,6 @@
+/** Sama dengan pemilih di arrange.css. */
+const DEFERRED = '.bidang:not(.pengurus), .departement'
+
 /**
  * Pekerjaan untuk menyusun section yang ditunda (arrange.css), satu per section dari atas ke bawah.
  * Dikerjakan sebelum animasinya disiapkan, karena animasi membaca letak section-nya.
@@ -18,7 +21,7 @@ export function arrangeSections() {
     moved.abort()
   }
 
-  const jobs = [...document.querySelectorAll<HTMLElement>('.bidang')].map((section) => () => {
+  const jobs = [...document.querySelectorAll<HTMLElement>(DEFERRED)].map((section) => () => {
     section.toggleAttribute('data-tersusun', true)
     // Dibaca supaya section ini tersusun sekarang juga, tidak menumpuk dengan yang berikutnya.
     void section.offsetHeight
