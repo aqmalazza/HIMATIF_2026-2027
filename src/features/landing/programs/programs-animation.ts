@@ -14,13 +14,14 @@ export const openness = (left: number, from: number, to: number) =>
 
 /**
  * Sejauh apa jalurnya bergeser setelah digulir `scrolled` piksel. Kartunya habis dalam `length`
- * piksel gulir. Setelah itu section berikutnya masuk selebar layar dalam `entry` piksel.
+ * piksel gulir. Setelah itu section berikutnya masuk selebar layar dalam `entry` piksel. Masuknya
+ * selesai dua piksel lebih awal, karena posisi gulir di Safari dibulatkan ke bawah.
  */
 export function slideAt(
   scrolled: number,
   { distance, length, width, entry }: Record<'distance' | 'length' | 'width' | 'entry', number>,
 ) {
-  const entered = entry ? clamp((scrolled - length) / entry) : 0
+  const entered = entry ? clamp((scrolled - length) / (entry - 2)) : 0
   return { moved: clamp(scrolled / length) * distance + entered * width, entered }
 }
 
@@ -71,18 +72,19 @@ export function animatePrograms() {
       })
     }
 
-    /** Tautan di ujung jalur dibawa ke layar selama dipilih dengan tombol Tab. */
-    function showEnd() {
-      if (track!.querySelector(':focus-visible'))
+    /**
+     * Yang dipilih dengan tombol Tab dibawa ke layar: tautan di ujung jalur, atau isi section
+     * Kegiatan yang belum selesai bergeser masuk.
+     */
+    function showChosen() {
+      const chosen = document.activeElement
+      if (!chosen?.matches(':focus-visible')) return
+      if (track!.contains(chosen))
         window.scrollTo({ top: trigger.end - size.entry, behavior: 'instant' })
-    }
-
-    /** Yang dipilih dengan tombol Tab di section Kegiatan menunggu section-nya selesai masuk. */
-    function showNext({ target }: FocusEvent) {
-      const chosen = target as Element
-      if (!chosen.matches(':focus-visible') || window.scrollY >= trigger.end - 1) return
-      window.scrollTo({ top: trigger.end, behavior: 'instant' })
-      chosen.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      else if (next?.contains(chosen) && window.scrollY < trigger.end - 1) {
+        window.scrollTo({ top: trigger.end, behavior: 'instant' })
+        chosen.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      }
     }
 
     measure()
@@ -95,14 +97,14 @@ export function animatePrograms() {
       onUpdate: ({ progress }) => show(progress),
     })
     show(trigger.progress)
-    // Tautannya bisa saja sudah dipilih sebelum jalurnya siap digeser.
-    showEnd()
+    // Bisa saja sudah dipilih sebelum jalurnya siap digeser.
+    showChosen()
 
-    track.addEventListener('focusin', showEnd)
-    next?.addEventListener('focusin', showNext)
+    track.addEventListener('focusin', showChosen)
+    next?.addEventListener('focusin', showChosen)
     return () => {
-      track.removeEventListener('focusin', showEnd)
-      next?.removeEventListener('focusin', showNext)
+      track.removeEventListener('focusin', showChosen)
+      next?.removeEventListener('focusin', showChosen)
       track.style.removeProperty('transform')
       next?.style.removeProperty('--sisa')
       delete next?.dataset.tema

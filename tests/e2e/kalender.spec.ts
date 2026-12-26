@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openPage } from './bantuan'
+import { openPage, skipOpening } from './bantuan'
 
 const today = (page: Page) => page.locator('#kegiatan td[aria-current="date"] time')
 const month = (page: Page) => page.locator('.kalender-kepala > p')
@@ -27,13 +27,38 @@ test('LP-06 hari, minggu, dan bulan di kalender berganti sendiri tepat tengah ma
   await expect(page.locator('tr[data-minggu-ini] [aria-current="date"]')).toHaveCount(1)
 })
 
+test('LP-06 tombol yang dipilih dengan keyboard terlihat walau section-nya belum masuk', async ({
+  page,
+}) => {
+  const next = page.getByRole('button', { name: 'Bulan berikutnya' })
+  // Dipilih sebelum animasinya siap, seperti di perangkat yang lambat.
+  await page.goto('/')
+  await page.keyboard.press('Tab')
+  await next.focus()
+  await skipOpening(page)
+  await expect(page.locator('.kegiatan-layar')).toHaveAttribute('style', /--sisa/)
+  await expect(next).toBeInViewport({ ratio: 1 })
+  // Dipilih dari atas halaman setelah animasinya siap.
+  await next.blur()
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(next).not.toBeInViewport()
+  await page.keyboard.press('Tab')
+  await next.focus()
+  await expect(next).toBeInViewport({ ratio: 1 })
+})
+
 test('LP-06 bulan bisa diganti, dan memilih tanggal menampilkan kegiatannya', async ({ page }) => {
   await openPage(page)
   const now = await month(page).textContent()
   const next = page.getByRole('button', { name: 'Bulan berikutnya' })
-  // Section-nya masuk dari kanan. Tombol yang dipilih dari jauh dengan keyboard tetap tampil.
-  await page.keyboard.press('Tab')
-  await next.focus()
+  // Section-nya masuk dari kanan, jadi digulir sampai di tempatnya sebelum tombolnya diklik.
+  await expect(page.locator('.kegiatan-layar')).toHaveAttribute('style', /--sisa/)
+  await page.locator('#kegiatan').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+  // Diklik saat kalendernya masih bergerak, Playwright mencoba ulang sambil menggulir halaman, dan
+  // section-nya mundur lagi. Jadi ditunggu sampai gerak munculnya selesai.
+  const calendar = page.locator('.agenda-kalender')
+  await expect(calendar).toHaveAttribute('data-masuk')
+  await calendar.evaluate((el) => Promise.all(el.getAnimations().map((move) => move.finished)))
   await expect(next).toBeInViewport({ ratio: 1 })
   await next.click()
   await expect(month(page)).not.toHaveText(now!)
