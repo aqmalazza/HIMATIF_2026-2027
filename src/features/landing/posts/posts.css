@@ -75,30 +75,18 @@
 
 .berita-tepi {
   display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+  gap: 2.5rem;
+  width: fit-content;
   margin-top: 2rem;
-  color: var(--color-teks-lembut);
+  margin-left: auto;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-kode);
   font-size: 0.875rem;
+  transition: color 0.3s;
 
-  & > p {
-    max-width: 34ch;
-  }
-
-  & > a {
-    display: flex;
-    gap: 2.5rem;
-    padding-block: 0.625rem;
-    border-bottom: 1px solid currentColor;
-    color: var(--color-teks);
-    font-family: var(--font-kode);
-    transition: color 0.3s;
-
-    &:hover {
-      color: var(--color-aksen);
-    }
+  &:hover {
+    color: var(--color-aksen);
   }
 }
 
@@ -334,17 +322,8 @@
   .berita-tepi {
     position: absolute;
     z-index: 2;
-    inset: auto var(--spacing-tepi) 1.5rem;
+    inset: auto var(--spacing-tepi) 1.5rem auto;
     margin: 0;
-
-    /* Di HP tempatnya dipakai kartu. */
-    & > p {
-      max-width: 26ch;
-
-      @media (width < 48rem) {
-        display: none;
-      }
-    }
   }
 
   .berita-lanjutan {

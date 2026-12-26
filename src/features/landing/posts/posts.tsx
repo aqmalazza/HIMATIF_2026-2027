@@ -3,7 +3,7 @@ import { RisingTitle } from '@/components/motion/rising-title'
 import { ExternalLink } from '@/components/ui/external-link'
 import { ImageBox } from '@/components/ui/image-box'
 import type { Post } from '@/server/content'
-import { formatDate, numberWord } from '../format'
+import { formatDate } from '../format'
 
 /** Banyaknya berita di panggung. Sisanya masuk daftar di bawahnya. */
 const ON_STAGE = 6
@@ -11,8 +11,6 @@ const ON_STAGE = 6
 const IN_LIST = 4
 /** Banyaknya bilah yang menutup panggung dari bawah. */
 const BLINDS = 5
-
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 function Title({ post }: { post: Post }) {
   return (
@@ -71,17 +69,11 @@ export function Posts({ posts }: { posts: Post[] }) {
               </li>
             ))}
           </ul>
-          <div className="berita-tepi">
-            <p>
-              {capital(numberWord(stage.length))} berita terbaru
-              {list.length > 0 && ', yang lebih lama ada di daftar di bawah'}.
-            </p>
-            {list.length > 0 && (
-              <a href="#berita-sebelumnya">
-                Berita sebelumnya <span aria-hidden="true">↓</span>
-              </a>
-            )}
-          </div>
+          {list.length > 0 && (
+            <a href="#berita-sebelumnya" className="berita-tepi">
+              Berita sebelumnya <span aria-hidden="true">↓</span>
+            </a>
+          )}
         </div>
       </div>
 
