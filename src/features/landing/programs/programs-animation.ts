@@ -77,6 +77,14 @@ export function animatePrograms() {
         window.scrollTo({ top: trigger.end - size.entry, behavior: 'instant' })
     }
 
+    /** Yang dipilih dengan tombol Tab di section Kegiatan menunggu section-nya selesai masuk. */
+    function showNext({ target }: FocusEvent) {
+      const chosen = target as Element
+      if (!chosen.matches(':focus-visible') || window.scrollY >= trigger.end - 1) return
+      window.scrollTo({ top: trigger.end, behavior: 'instant' })
+      chosen.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    }
+
     measure()
     const trigger = ScrollTrigger.create({
       trigger: section,
@@ -91,8 +99,10 @@ export function animatePrograms() {
     showEnd()
 
     track.addEventListener('focusin', showEnd)
+    next?.addEventListener('focusin', showNext)
     return () => {
       track.removeEventListener('focusin', showEnd)
+      next?.removeEventListener('focusin', showNext)
       track.style.removeProperty('transform')
       next?.style.removeProperty('--sisa')
       delete next?.dataset.tema

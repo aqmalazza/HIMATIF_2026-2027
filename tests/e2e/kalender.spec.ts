@@ -31,6 +31,10 @@ test('LP-06 bulan bisa diganti, dan memilih tanggal menampilkan kegiatannya', as
   await openPage(page)
   const now = await month(page).textContent()
   const next = page.getByRole('button', { name: 'Bulan berikutnya' })
+  // Section-nya masuk dari kanan. Tombol yang dipilih dari jauh dengan keyboard tetap tampil.
+  await page.keyboard.press('Tab')
+  await next.focus()
+  await expect(next).toBeInViewport({ ratio: 1 })
   await next.click()
   await expect(month(page)).not.toHaveText(now!)
   await page.getByRole('button', { name: 'Hari ini' }).click()
