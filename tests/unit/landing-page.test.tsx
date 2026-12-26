@@ -75,8 +75,11 @@ it('seluruh pengurus tampil dengan nama kabinet, kampus, dan periodenya (LP-08)'
   const names = base.departments.flatMap(({ name, shortName, head, divisions }) => [
     name,
     shortName,
-    head,
-    ...divisions.flatMap((division) => [division.name, ...division.members]),
+    head.name,
+    ...divisions.flatMap((division) => [
+      division.name,
+      ...division.members.map((member) => member.name),
+    ]),
   ])
   expect(names.length).toBeGreaterThan(10)
   for (const text of [...names, ...base.officers.map((officer) => officer.name)])

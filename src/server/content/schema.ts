@@ -115,12 +115,14 @@ export const officerSchema = z.strictObject({
   published,
 })
 
+const personSchema = z.strictObject({ name: text(2, 80), photo: image })
+
 export const departmentSchema = z.strictObject({
   name: text(5, 80), // tanpa kata "Departement"
   shortName: text(2, 16),
-  head: text(2, 80),
+  head: personSchema,
   divisions: z
-    .array(z.strictObject({ name: text(3, 80), members: z.array(text(2, 80)).min(1).max(12) }))
+    .array(z.strictObject({ name: text(3, 80), members: z.array(personSchema).min(1).max(12) }))
     .min(1)
     .max(4),
 })
@@ -158,5 +160,6 @@ export type Program = z.infer<typeof programSchema>
 export type LandingEvent = z.infer<typeof eventSchema>
 export type Project = z.infer<typeof projectSchema>
 export type Officer = z.infer<typeof officerSchema>
+export type Person = z.infer<typeof personSchema>
 export type Department = z.infer<typeof departmentSchema>
 export type Post = z.infer<typeof postSchema>
