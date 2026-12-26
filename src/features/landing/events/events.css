@@ -1,10 +1,20 @@
 /*
- * Kegiatan dan kalender hidup. Di laptop, tanggal hari ini di kiri dan kalendernya di kanan, dengan
- * daftar kegiatan di bawahnya. Di HP, judul kegiatan di kalender menjadi garis kecil.
+ * Kegiatan dan kalender hidup. Di laptop, judul, tanggal hari ini, dan kalendernya muat di satu
+ * layar, dengan daftar kegiatan di bawahnya. Di HP, judul kegiatan di kalender menjadi garis kecil.
  */
+.kegiatan-layar {
+  padding-block: calc(var(--spacing-navbar) + 1.75rem) clamp(4rem, 12svh, 7rem);
+}
+
+.kegiatan-judul {
+  margin-bottom: clamp(1.75rem, 4.5svh, 2.75rem);
+  font-size: clamp(2rem, 3.8 * var(--lebar), 4rem);
+  letter-spacing: -0.045em;
+}
+
 .agenda {
   display: grid;
-  gap: 3.5rem 4rem;
+  gap: 2.5rem 4rem;
 
   @media (width >= 64rem) {
     grid-template-columns: 5fr 8fr;
@@ -34,7 +44,7 @@
 }
 
 .hari-ini-angka {
-  font-size: clamp(6rem, 13 * var(--lebar), 14rem);
+  font-size: clamp(4.5rem, 7.5 * var(--lebar), 8.5rem);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 0.8;
@@ -57,7 +67,7 @@
 
 .hitung-mundur {
   margin-top: 0.5rem;
-  font-size: clamp(1.75rem, 3 * var(--lebar), 3.25rem);
+  font-size: clamp(1.375rem, 1.9 * var(--lebar), 2rem);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.08;
@@ -72,7 +82,7 @@
   margin-bottom: 1rem;
 
   & > p {
-    font-size: clamp(1.375rem, 2.2 * var(--lebar), 2.25rem);
+    font-size: clamp(1.25rem, 1.6 * var(--lebar), 1.75rem);
     font-weight: 500;
     letter-spacing: -0.035em;
   }
@@ -140,7 +150,7 @@
     vertical-align: top;
 
     @media (width >= 48rem) {
-      height: clamp(4.25rem, 10.5svh, 6.25rem);
+      height: clamp(3.5rem, 9.2svh, 5.75rem);
     }
   }
 
@@ -269,6 +279,13 @@
 .agenda-daftar {
   @media (width >= 64rem) {
     grid-column: 1 / -1;
+
+    /* Beberapa lajur, supaya daftarnya ringkas. */
+    & > ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+      column-gap: 3rem;
+    }
   }
 }
 
@@ -290,44 +307,35 @@
 .agenda-baris {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.5rem 1.5rem;
+  gap: 0.25rem 1.25rem;
   align-items: baseline;
-  padding-block: 1.75rem;
+  padding-block: 1rem;
   border-top: 1px solid var(--color-garis);
 
-  &:last-child {
-    border-bottom: 1px solid var(--color-garis);
-  }
-
   & > time {
-    min-width: 5.5rem;
+    min-width: 4rem;
     color: var(--color-teks-lembut);
+    font-size: 0.875rem;
 
     & > b {
       color: var(--color-teks);
-      font-size: clamp(2.25rem, 4 * var(--lebar), 4.25rem);
+      font-size: 1.375rem;
       font-weight: 500;
       line-height: 1;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.03em;
     }
   }
 
   & > h3 {
-    font-size: clamp(1.25rem, 2.4 * var(--lebar), 2.5rem);
-    line-height: 1.12;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
   }
 
   & > p {
     grid-column: 2;
     color: var(--color-teks-lembut);
-  }
-
-  @media (width >= 64rem) {
-    grid-template-columns: 11rem 1fr 22rem;
-
-    & > p {
-      grid-column: 3;
-    }
+    font-size: 0.875rem;
   }
 }
 

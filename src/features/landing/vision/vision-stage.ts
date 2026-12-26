@@ -11,11 +11,20 @@ const PIXELS = 620_000
 /** Banyaknya petak di sisi terpendek kanvas saat bendanya berganti. */
 const TILES = 22
 
+/**
+ * Bagian perjalanan ke langkah berikutnya saat bendanya mulai dan selesai berganti. Teks berikutnya
+ * baru terbaca di sekitar 0,45, jadi saat itu bendanya sudah berubah.
+ */
+const SWAP = { start: 0.14, end: 0.4 }
+
 /** Bagian pergantian yang sudah berjalan, dari posisi di antara dua langkah. */
 export const shiftOf = (place: number) => {
   const from = Math.floor(place)
-  return { from, shift: smooth(0.2, 0.8, place - from) }
+  return { from, shift: smooth(SWAP.start, SWAP.end, place - from) }
 }
+
+/** Langkah yang bendanya sedang tampil. Berpindah di tengah pergantian. */
+export const shownStep = (place: number) => Math.floor(place + 1 - (SWAP.start + SWAP.end) / 2)
 
 function pose(time: number, tiltX: number, tiltY: number) {
   const [ry, rx] = [0.5 * Math.sin(time * 0.3) + 0.35 + tiltX * 0.45, 0.42 + tiltY * 0.3]
@@ -134,14 +143,14 @@ export function startVisionStage(canvas: HTMLCanvasElement, place: () => number)
   })
   watcher.observe(canvas)
 
-  // Kartu grafis dibuka saat jaraknya tinggal dua layar.
+  // Dibuka saat jaraknya tinggal empat layar, karena menyusun keenam bendanya butuh beberapa detik.
   const nearby = new IntersectionObserver(
     ([entry]) => {
       if (!entry!.isIntersecting) return
       nearby.disconnect()
       void waitForContext(canvas, signal, () => {}).then((context) => context && prepare(context))
     },
-    { rootMargin: '200% 0px' },
+    { rootMargin: '400% 0px' },
   )
   nearby.observe(canvas)
 

@@ -1,7 +1,7 @@
 .kaki {
   position: relative;
   overflow: clip;
-  padding-top: clamp(4rem, 12svh, 8rem);
+  padding-top: clamp(3.5rem, 11svh, 6.5rem);
   border-top: 1px solid var(--color-garis);
   background:
     radial-gradient(
@@ -12,45 +12,165 @@
     var(--color-latar);
 }
 
-.kaki-email {
-  display: inline-block;
-  margin-bottom: clamp(3rem, 9svh, 6rem);
-  font-size: clamp(1rem, 6 * var(--lebar), 2.5rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-  /* Garis bawahnya ditarik ulang dari kiri saat disentuh kursor. */
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  transition: background-size 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Ajakan di kiri, dan dua cara menghubungi di kanan. */
+.kaki-ajakan {
+  display: grid;
+  gap: 2rem 4rem;
+  padding-bottom: clamp(2.5rem, 8svh, 5rem);
 
-  @media (width >= 48rem) {
-    font-size: clamp(2.5rem, 4.9 * var(--lebar), 5.5rem);
+  & > p {
+    max-width: 16ch;
+    font-size: clamp(1.875rem, 3.9 * var(--lebar), 4.25rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
   }
 
-  &:hover {
-    animation: garis-ditarik 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+  @media (width >= 48rem) {
+    grid-template-columns: 1fr minmax(18rem, 24rem);
+    align-items: end;
   }
 }
 
-@keyframes garis-ditarik {
-  0% {
-    background-position: 100% 100%;
-    background-size: 100% 1px;
+.kaki-aksi {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+
+  & > span[aria-hidden] {
+    order: 1;
+    transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  45% {
-    background-position: 100% 100%;
-    background-size: 0% 1px;
+  &:hover {
+    border-color: currentColor;
+    color: var(--color-aksen);
+
+    & > span[aria-hidden] {
+      translate: 0.375rem;
+    }
+  }
+}
+
+/* Setiap kelompok mulai dari garis yang sama, dan lebarnya mengikuti isinya. */
+.kaki-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--color-garis);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+
+  @media (width < 48rem) {
+    & > :nth-child(-n + 3) {
+      grid-column: 1 / -1;
+    }
   }
 
-  46% {
-    background-position: 0 100%;
-    background-size: 0% 1px;
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 2.5rem;
+
+    & > * {
+      grid-column: span 2;
+    }
+
+    & > :nth-child(-n + 2) {
+      grid-column: span 3;
+    }
   }
 
-  100% {
-    background-position: 0 100%;
-    background-size: 100% 1px;
+  @media (width >= 80rem) {
+    grid-template-columns: 3.4fr 3fr 2.7fr 2.3fr 1.2fr;
+
+    & > :nth-child(n) {
+      grid-column: auto;
+    }
+  }
+}
+
+.kaki-nama {
+  display: flex;
+  gap: 1rem;
+
+  & > img {
+    flex: none;
+    align-self: start;
+  }
+
+  & > p {
+    max-width: 24ch;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+}
+
+.kaki-kelompok {
+  & > h2 {
+    margin-bottom: 0.875rem;
+    color: var(--color-teks-lembut);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  & > p + p {
+    margin-top: 0.625rem;
+  }
+
+  /* Baris pertamanya sejajar dengan kelompok lain, walau tiap barisnya diberi ruang sentuh. */
+  & > ul {
+    margin-top: -0.1875rem;
+  }
+
+  & li {
+    padding-block: 0.1875rem;
+  }
+
+  & a {
+    transition: color 0.25s;
+
+    &:hover {
+      color: var(--color-aksen);
+    }
+  }
+}
+
+.kaki-tautan {
+  column-gap: 1.25rem;
+
+  @media (width >= 48rem) {
+    columns: 2;
+  }
+
+  & > li {
+    break-inside: avoid;
+  }
+}
+
+.kaki-akhir {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.75rem;
+  color: var(--color-teks-lembut);
+  font-size: 0.875rem;
+
+  & > a:hover {
+    color: var(--color-aksen);
   }
 }
 
@@ -58,7 +178,7 @@
 .kata-garis {
   position: relative;
   display: grid;
-  margin-top: clamp(2.5rem, 8svh, 5rem);
+  margin-top: clamp(2.5rem, 7svh, 4.5rem);
   font-size: calc((100vw - 2 * var(--spacing-tepi)) / (var(--huruf) * 0.56));
   font-weight: 700;
   line-height: 0.92;

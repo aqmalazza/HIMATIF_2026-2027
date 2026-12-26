@@ -1,15 +1,32 @@
 {
+  "hiddenSections": ["karya"],
   "opening": ["Rancang", "Uji", "Rilis"],
   "heroSentence": "Wadah aspirasi, pengembangan intelektual, dan profesionalisme mahasiswa Teknik Informatika Universitas Islam Nusantara.",
   "marquee": "HIMATIF GLORY",
   "services": [
-    { "title": "Aspirasi", "description": "Sampaikan masukan, boleh tanpa nama", "href": null },
-    { "title": "Bank materi", "description": "Cari catatan dan bahan kuliah", "href": null },
+    {
+      "title": "Aspirasi",
+      "description": "Sampaikan masukan, boleh tanpa nama",
+      "preview": "aspirasi",
+      "href": null
+    },
+    {
+      "title": "Bank materi",
+      "description": "Cari catatan dan bahan kuliah",
+      "preview": "materi",
+      "href": null
+    },
     {
       "title": "Pengajuan surat",
       "description": "Ajukan surat dan pantau prosesnya",
+      "preview": "surat",
       "href": null
     },
-    { "title": "Info peluang", "description": "Lomba, beasiswa, dan magang", "href": null }
+    {
+      "title": "Info peluang",
+      "description": "Lomba, beasiswa, dan magang",
+      "preview": "peluang",
+      "href": null
+    }
   ]
 }

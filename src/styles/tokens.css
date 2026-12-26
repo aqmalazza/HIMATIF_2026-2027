@@ -75,6 +75,40 @@
   --color-kartu-lingkar: #e6ebf6;
 }
 
+/*
+ * Didaftarkan sebagai warna, supaya satu bagian halaman bisa berganti tema secara bertahap: saat
+ * section Kegiatan menutup layar (programs.css).
+ */
+@property --color-latar {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #070910;
+}
+
+@property --color-teks {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e9edf6;
+}
+
+@property --color-teks-lembut {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #9da5b8;
+}
+
+@property --color-garis {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #252b3a;
+}
+
+@property --color-cahaya-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1c2a78;
+}
+
 /* Di kertas, warna dibalik supaya teks tetap terbaca dan hemat tinta. */
 @media print {
   :root,

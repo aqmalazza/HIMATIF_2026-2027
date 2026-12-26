@@ -20,6 +20,11 @@ export const siteSchema = z.strictObject({
   contact: z.strictObject({
     address: text(5, 200).nullable(),
     email: z.email().nullable(),
+    // Nomor resmi himpunan, bukan nomor pribadi (BHN-05). Contoh: +62 812-3456-7890
+    whatsapp: z
+      .string()
+      .regex(/^\+62 \d{3}-\d{3,4}-\d{3,5}$/, 'Tulis seperti +62 812-3456-7890')
+      .nullable(),
     officeHours: text(3, 80).nullable(),
     mapsUrl: link,
   }),
@@ -32,7 +37,12 @@ export const siteSchema = z.strictObject({
   }),
 })
 
+/** Section landing page yang bisa disembunyikan sementara tanpa menghapus isinya. */
+const sectionIds = ['pengurus', 'program-kerja', 'karya', 'berita', 'layanan'] as const
+
 export const landingSchema = z.strictObject({
+  // Saklar section. Yang ditulis di sini tidak tampil di halaman maupun di menu.
+  hiddenSections: z.array(z.enum(sectionIds)).default([]),
   opening: z.array(text(2, 14)).length(3), // tiga kata di tirai pembuka
   heroSentence: text(10, 140),
   marquee: text(3, 30), // teks besar yang berjalan setelah section Tentang
@@ -41,6 +51,7 @@ export const landingSchema = z.strictObject({
       z.strictObject({
         title: text(3, 40),
         description: text(10, 100),
+        preview: z.enum(['aspirasi', 'materi', 'surat', 'peluang']), // peragaan di kartunya
         href: internalPath.nullable(), // null = tampil "Segera hadir"
       }),
     )

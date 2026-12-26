@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { clamp } from '@/components/motion/math'
-import { startVisionStage } from './vision-stage'
+import { shownStep, startVisionStage } from './vision-stage'
 
 /** Posisi baca di antara langkah: 0 saat langkah pertama di tengah layar, 1 saat yang kedua. */
 export function readingPlace(centers: number[], middle: number) {
@@ -37,7 +37,7 @@ export function animateVision() {
       {
         '--lewat': 1,
         ease: 'none',
-        scrollTrigger: { ...scrub, scrub: true, start: 'bottom 88%', end: 'bottom 66%' },
+        scrollTrigger: { ...scrub, scrub: true, start: 'bottom 98%', end: 'bottom 78%' },
       },
     )
   }
@@ -53,9 +53,9 @@ export function animateVision() {
   const icons = section.querySelectorAll<HTMLElement>('.visi-lambang')
   const mark = () => {
     const now = place()
-    const active = Math.round(now)
+    const active = shownStep(now)
     panel.style.setProperty('--langkah', String(active))
-    panel.style.setProperty('--maju', clamp((now + 0.5) / steps.length).toFixed(3))
+    panel.style.setProperty('--maju', clamp((now + 1) / steps.length).toFixed(3))
     icons.forEach((icon, index) => (icon.style.opacity = index === active ? '1' : '0'))
   }
   mark()

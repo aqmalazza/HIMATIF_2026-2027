@@ -2,30 +2,19 @@ import type { Department } from '@/server/content'
 import { Branch, Leaf } from './branch'
 import { LeaderFace } from './officer-card'
 import { Portrait } from './portrait'
-import { RollingNumber } from './rolling-number'
+import { TreeHead } from './tree-head'
 
 /** Satu departement: kepala di puncak, lalu tiap divisi, lalu semua stafnya. */
 export function DepartmentTree({ department }: { department: Department }) {
   const { name, shortName, head, divisions } = department
-  const count = divisions.reduce((sum, { members }) => sum + members.length, 1)
 
   return (
     <article className="departement">
-      <div className="departement-kepala">
-        <div data-samping className="departement-judul">
-          <p className="departement-singkat">{shortName}</p>
-          <h3>Departement {name}</h3>
+      <TreeHead short={shortName} title={`Departement ${name}`}>
+        <div className="kartu-pengurus">
+          <LeaderFace person={head} position="Kepala Departement" />
         </div>
-        <div data-kartu className="tempat-kartu">
-          <div className="kartu-pengurus">
-            <LeaderFace person={head} position="Kepala Departement" />
-          </div>
-        </div>
-        <p data-samping className="departement-jumlah">
-          <RollingNumber value={count} />
-          <span>orang di departement ini</span>
-        </p>
-      </div>
+      </TreeHead>
 
       <Branch count={divisions.length} className="cabang-divisi">
         {divisions.map((division) => (

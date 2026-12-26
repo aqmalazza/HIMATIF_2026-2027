@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { whatsappUrl } from '@/components/ui/whatsapp-url'
 import { LandingPage } from '@/features/landing/landing-page'
 import type { LandingData } from '@/server/content'
 import { sampleData } from '../fixtures/contoh'
@@ -33,6 +34,16 @@ describe('T-04 semua daftar kosong', () => {
   it('tidak ada tautan menuju section yang tersembunyi', () => {
     for (const id of anchors(html)) expect(ids(html)).toContain(id)
   })
+})
+
+it('section yang dimatikan hilang dari halaman, menu, dan footer, walau datanya ada (LP-R2)', () => {
+  expect(ids(render())).toContain('karya')
+  const html = render({ landing: { ...base.landing, hiddenSections: ['karya', 'berita'] } })
+  for (const id of ['karya', 'berita']) {
+    expect(ids(html)).not.toContain(id)
+    expect(anchors(html)).not.toContain(id)
+  }
+  expect(ids(html)).toContain('layanan')
 })
 
 describe('data kosong lainnya', () => {
@@ -91,14 +102,22 @@ it('seluruh pengurus tampil dengan nama kabinet, kampus, dan periodenya (LP-08)'
     `Periode ${base.profile.periodLabel}`,
   ])
     expect(section).toContain(text)
-  // Kepala ikut dihitung: departement contoh pertama berisi empat orang.
-  expect(section).toContain('<span class="sr-only">4</span>')
+  // Pengurus harian memakai judul yang sama dengan departement, tanpa jumlah orang.
+  expect(section.match(/class="pohon-singkat"/g)).toHaveLength(base.departments.length + 1)
+  expect(section).not.toMatch(/\d+ orang|orang di departement/)
 })
 
 it('maksimal 3 teknologi per karya (LP-07)', () => {
   const html = render()
   expect(html).toContain('Node.js')
   expect(html).not.toContain('PostgreSQL')
+})
+
+it('nomor WhatsApp langsung membuka ruang obrolannya, dan hilang jika kosong (LP-12)', () => {
+  expect(whatsappUrl('+62 851-1170-9558')).toBe('https://wa.me/6285111709558')
+  expect(render()).toContain(`href="${whatsappUrl(base.site.contact.whatsapp!)}"`)
+  const contact = { ...base.site.contact, whatsapp: null }
+  expect(render({ site: { ...base.site, contact } })).not.toContain('wa.me')
 })
 
 it('setiap tautan keluar aman (SEC-04)', () => {

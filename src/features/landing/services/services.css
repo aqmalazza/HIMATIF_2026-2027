@@ -1,42 +1,681 @@
-/* Satu layanan per baris. Judulnya bergeser dan barisnya disapu cahaya saat disentuh kursor. */
-.layanan-baris {
+/*
+ * Layanan. Setiap kartu memperagakan layanannya dengan bentuk sederhana. Gerakannya hanya memakai
+ * transform dan opacity, dan hanya berjalan selama section ini terlihat ([data-hidup]).
+ */
+.layanan {
+  padding-block: clamp(4.5rem, 14svh, 8rem) clamp(4rem, 12svh, 7rem);
+}
+
+.layanan-kepala {
   display: grid;
-  gap: 0.75rem 2rem;
-  justify-items: start;
-  padding-block: clamp(1.5rem, 4.5svh, 2.75rem);
-  border-top: 1px solid var(--color-garis);
-
-  &:last-child {
-    border-bottom: 1px solid var(--color-garis);
-  }
-
-  & > h3 {
-    font-size: clamp(2rem, 5.6 * var(--lebar), 6.25rem);
-    line-height: 1;
-    letter-spacing: -0.05em;
-    transition: translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
+  gap: 1.25rem 4rem;
+  margin-bottom: clamp(2rem, 6svh, 3.5rem);
 
   & > p {
+    max-width: 34ch;
     color: var(--color-teks-lembut);
+    font-size: 1.0625rem;
   }
 
   @media (width >= 48rem) {
-    grid-template-columns: 3.5rem 1fr 15rem 8.5rem;
-    align-items: center;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
 
-    & > :last-child {
-      justify-self: end;
+.layanan-judul {
+  font-size: clamp(2.5rem, 5.6 * var(--lebar), 6rem);
+}
+
+/* Dua kartu per baris. Di laptop lebarnya berselang-seling. */
+.layanan-daftar {
+  display: grid;
+  gap: 0.75rem;
+
+  @media (width >= 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+
+    & > li {
+      grid-column: span 7;
     }
 
-    &:hover > h3 {
-      translate: 1.5rem;
+    & > :nth-child(4n + 2),
+    & > :nth-child(4n + 3) {
+      grid-column: span 5;
     }
   }
 }
 
-.layanan-nomor {
-  color: var(--color-teks-lembut);
-  font-family: var(--font-kode);
-  font-size: 0.8125rem;
+.layanan-kartu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-garis);
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--color-navy) 78%, var(--color-latar)),
+    var(--color-latar) 82%
+  );
+  transition: border-color 0.4s;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-aksen) 60%, var(--color-garis));
+  }
+}
+
+.layanan-teks {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.25rem 1.5rem;
+  padding: 0 1.25rem 1.25rem;
+
+  & > h3 {
+    grid-column: 1;
+    font-size: clamp(1.375rem, 1.9 * var(--lebar), 2rem);
+    line-height: 1.1;
+  }
+
+  & > p {
+    grid-column: 1;
+    color: var(--color-teks-lembut);
+  }
+
+  & > :last-child:not(p) {
+    grid-area: 1 / 2 / span 2;
+    white-space: nowrap;
+  }
+}
+
+.layanan-kontak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+
+  & > p {
+    color: var(--color-teks-lembut);
+  }
+}
+
+/* Panggung peragaan. Semua warnanya dari biru kabinet. */
+.layanan-pratinjau {
+  --garis-isi: color-mix(in srgb, var(--color-teks) 20%, transparent);
+  --bidang: color-mix(in srgb, var(--color-teks) 7%, var(--color-latar));
+
+  position: relative;
+  display: grid;
+  place-content: center;
+  height: clamp(13rem, 34svh, 17rem);
+  color: var(--color-teks);
+  font-size: 0.875rem;
+  user-select: none;
+  transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  .layanan-kartu:hover > & {
+    scale: 1.04;
+  }
+
+  & i {
+    display: block;
+    height: 0.5rem;
+    border-radius: 1rem;
+    background: var(--garis-isi);
+  }
+}
+
+/* Aspirasi: masukan ditulis, namanya disembunyikan, lalu dikirim. */
+[data-pratinjau='aspirasi'] {
+  gap: 0.875rem;
+
+  & > .balon {
+    display: grid;
+    gap: 0.625rem;
+    width: min(21rem, 68vw);
+    padding: 1.25rem 1.25rem 1.375rem;
+    border-radius: 1.125rem 1.125rem 1.125rem 0.25rem;
+    background: linear-gradient(140deg, var(--color-royal), #2632c4);
+
+    & > i {
+      background: rgb(255 255 255 / 0.55);
+      transform-origin: 0 50%;
+    }
+
+    & > :nth-child(2) {
+      width: 82%;
+    }
+
+    & > :nth-child(3) {
+      width: 46%;
+    }
+  }
+
+  & > .kirim {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+    border: 1px solid var(--color-garis);
+    border-radius: 3rem;
+    background: var(--bidang);
+
+    & > b {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      margin-left: auto;
+      border-radius: 50%;
+      background: var(--color-teks);
+      color: var(--color-latar);
+      font-weight: 600;
+    }
+  }
+
+  & .sakelar {
+    position: relative;
+    width: 2.25rem;
+    height: 1.25rem;
+    border-radius: 1rem;
+    background: var(--color-royal);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0.1875rem auto 0.1875rem 0.1875rem;
+      width: 0.875rem;
+      border-radius: 50%;
+      background: #fff;
+      transform: translateX(1rem);
+    }
+  }
+}
+
+/* Bank materi: berkas dicari, lalu ketemu. */
+[data-pratinjau='materi'] {
+  gap: 0.75rem;
+
+  & > .cari {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: min(18rem, 66vw);
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-garis);
+    border-radius: 3rem;
+    background: var(--bidang);
+
+    & > svg {
+      width: 1rem;
+      color: var(--color-aksen);
+    }
+
+    & > i {
+      width: 45%;
+      transform-origin: 0 50%;
+    }
+  }
+
+  & > .berkas {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+
+    /* Sorotan yang berpindah dari berkas ke berkas. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2.25rem;
+      border: 1px solid color-mix(in srgb, var(--color-langit) 70%, transparent);
+      border-radius: 0.5rem;
+      background: color-mix(in srgb, var(--color-royal) 38%, transparent);
+      transform: translateY(5rem);
+    }
+
+    & > span {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1rem 1fr 3rem;
+      align-items: center;
+      gap: 0.75rem;
+      height: 2.25rem;
+      padding-inline: 0.875rem;
+
+      & > b {
+        height: 1.25rem;
+        border-radius: 0.1875rem 0.4375rem 0.1875rem 0.1875rem;
+        background: var(--color-langit);
+      }
+
+      &:nth-child(even) > b {
+        background: var(--color-cyan);
+      }
+
+      &:nth-child(2) > :nth-child(2) {
+        width: 70%;
+      }
+
+      &:nth-child(3) > :nth-child(2) {
+        width: 88%;
+      }
+
+      &:nth-child(4) > :nth-child(2) {
+        width: 58%;
+      }
+    }
+  }
+}
+
+/* Pengajuan surat: surat distempel, dan prosesnya bisa dipantau. */
+[data-pratinjau='surat'] {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+
+  & > .kertas {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    width: 8.5rem;
+    height: 11rem;
+    padding: 1rem;
+    border-radius: 0.375rem;
+    background: var(--color-kartu-terang);
+    rotate: -4deg;
+
+    & > i {
+      height: 0.3125rem;
+      background: rgb(13 17 41 / 0.2);
+    }
+
+    & > :first-child {
+      width: 45%;
+      height: 0.5rem;
+      margin-bottom: 0.375rem;
+      background: var(--color-royal);
+    }
+
+    & > :nth-child(6) {
+      width: 60%;
+    }
+
+    & > b {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border: 2px solid var(--color-royal);
+      border-radius: 50%;
+      color: var(--color-royal);
+      font-size: 1.25rem;
+      rotate: 12deg;
+    }
+  }
+
+  /* Tiga tahap yang menyala berurutan. */
+  & > .proses {
+    position: relative;
+    display: grid;
+    gap: 1.875rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0.5rem auto 0.5rem calc(50% - 1px);
+      width: 2px;
+      background: linear-gradient(var(--color-langit), var(--color-cyan));
+      transform-origin: 50% 0;
+    }
+
+    & > i {
+      position: relative;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 3px solid var(--color-latar);
+      border-radius: 50%;
+      background: var(--color-langit);
+    }
+
+    & > :last-child {
+      background: var(--color-cyan);
+    }
+  }
+}
+
+/* Info peluang: kabar baru yang bergantian naik ke depan. */
+[data-pratinjau='peluang'] {
+  & > .kabar {
+    --urut: 0;
+
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-items: center;
+    gap: 0.5rem 0.875rem;
+    width: min(18rem, 64vw);
+    padding: 1rem;
+    border: 1px solid var(--color-garis);
+    border-radius: 0.875rem;
+    background: var(--bidang);
+    font-weight: 500;
+    transform: translateY(calc(1.75rem - var(--urut) * 1.75rem)) scale(calc(1 - var(--urut) * 0.07));
+
+    & > b {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.625rem;
+      background: linear-gradient(140deg, var(--color-langit), var(--color-royal));
+    }
+
+    & > i {
+      grid-column: 1 / -1;
+    }
+
+    & > :last-child {
+      width: 62%;
+    }
+
+    &:nth-child(1) {
+      --urut: 0;
+
+      z-index: 3;
+    }
+
+    &:nth-child(2) {
+      --urut: 1;
+
+      z-index: 2;
+
+      & > b {
+        background: linear-gradient(140deg, var(--color-cyan), var(--color-langit));
+      }
+    }
+
+    &:nth-child(3) {
+      --urut: 2;
+
+      z-index: 1;
+
+      & > b {
+        background: linear-gradient(140deg, var(--color-royal), #141d6b);
+      }
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .layanan [data-pratinjau] :is(i, b, span, .berkas)::before,
+  .layanan [data-pratinjau] :is(i, b, span),
+  .layanan [data-pratinjau] .sakelar::after {
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .layanan:not([data-hidup]) [data-pratinjau] *,
+  .layanan:not([data-hidup]) [data-pratinjau] *::before,
+  .layanan:not([data-hidup]) [data-pratinjau] *::after {
+    animation-play-state: paused;
+  }
+
+  [data-pratinjau='aspirasi'] {
+    & .balon {
+      animation-name: balon-dikirim;
+    }
+
+    & .balon > i {
+      animation-name: baris-ditulis;
+    }
+
+    & .balon > :nth-child(2) {
+      animation-delay: 0.45s;
+    }
+
+    & .balon > :nth-child(3) {
+      animation-delay: 0.9s;
+    }
+
+    & .sakelar::after {
+      animation-name: sakelar-digeser;
+    }
+
+    & .kirim > b {
+      animation-name: tombol-ditekan;
+    }
+  }
+
+  [data-pratinjau='materi'] {
+    & .cari > i {
+      animation-name: baris-ditulis;
+    }
+
+    & .berkas::before {
+      animation-name: berkas-disorot;
+    }
+  }
+
+  [data-pratinjau='surat'] {
+    & .kertas > b {
+      animation-name: stempel-turun;
+    }
+
+    & .proses::before {
+      animation-name: proses-berjalan;
+    }
+
+    & .proses > i {
+      animation-name: tahap-menyala;
+    }
+
+    & .proses > :nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
+    & .proses > :nth-child(3) {
+      animation-delay: 1.4s;
+    }
+  }
+
+  [data-pratinjau='peluang'] .kabar {
+    animation-name: kabar-bergilir;
+
+    &:nth-child(2) {
+      animation-delay: -4s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: -2s;
+    }
+  }
+}
+
+@keyframes baris-ditulis {
+  0%,
+  6% {
+    transform: scaleX(0);
+  }
+
+  24%,
+  94% {
+    transform: scaleX(1);
+  }
+
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes balon-dikirim {
+  0% {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  5%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+
+  82%,
+  100% {
+    opacity: 0;
+    transform: translateY(-2.5rem) scale(0.94);
+  }
+}
+
+@keyframes sakelar-digeser {
+  0%,
+  44% {
+    transform: none;
+  }
+
+  50%,
+  100% {
+    transform: translateX(1rem);
+  }
+}
+
+@keyframes tombol-ditekan {
+  0%,
+  66%,
+  76%,
+  100% {
+    transform: none;
+  }
+
+  70% {
+    transform: scale(0.82);
+  }
+}
+
+@keyframes berkas-disorot {
+  0%,
+  22% {
+    transform: none;
+  }
+
+  30%,
+  44% {
+    transform: translateY(2.5rem);
+  }
+
+  52%,
+  70% {
+    transform: translateY(7.5rem);
+  }
+
+  78%,
+  94% {
+    transform: translateY(5rem);
+  }
+}
+
+@keyframes stempel-turun {
+  0%,
+  46% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+
+  54%,
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes proses-berjalan {
+  0%,
+  6% {
+    transform: scaleY(0);
+  }
+
+  40%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tahap-menyala {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+
+  10%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+/* Dari belakang ke tengah, ke depan, lalu melesat ke bawah. */
+@keyframes kabar-bergilir {
+  0% {
+    z-index: 3;
+    opacity: 1;
+    transform: translateY(1.75rem);
+  }
+
+  24% {
+    z-index: 3;
+    opacity: 1;
+    transform: translateY(1.75rem);
+  }
+
+  33% {
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(6rem);
+  }
+
+  33.01% {
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(-3rem) scale(0.8);
+  }
+
+  42%,
+  58% {
+    z-index: 1;
+    opacity: 1;
+    transform: translateY(-1.75rem) scale(0.86);
+  }
+
+  67%,
+  91% {
+    z-index: 2;
+    opacity: 1;
+    transform: translateY(0) scale(0.93);
+  }
+
+  100% {
+    z-index: 3;
+    opacity: 1;
+    transform: translateY(1.75rem);
+  }
 }

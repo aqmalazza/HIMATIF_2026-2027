@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { RisingTitle } from '@/components/motion/rising-title'
 import { ImageBox } from '@/components/ui/image-box'
 import type { Program } from '@/server/content'
-import { formatMonth, twoDigits } from '../format'
+import { formatMonth, numberWord, twoDigits } from '../format'
 
 const statuses = {
   ONGOING: { label: 'Berjalan', dot: 'bg-cyan' },
@@ -13,7 +13,7 @@ const statuses = {
 
 /**
  * Semua program kerja di satu jalur mendatar yang bergeser saat halaman digulir. Panjang gulirnya
- * mengikuti jumlah programnya. Tanpa JavaScript dan pada gerakan minimal menjadi kisi biasa. Letaknya
+ * mengikuti jumlah programnya, dan di ujungnya section Kegiatan masuk dari kanan. Tanpa JavaScript dan pada gerakan minimal menjadi kisi biasa. Letaknya
  * diatur di programs.css, geraknya di programs-animation.ts.
  */
 export function Programs({ programs }: { programs: Program[] }) {
@@ -76,16 +76,14 @@ export function Programs({ programs }: { programs: Program[] }) {
           </ul>
 
           <div className="program-penutup">
-            <p>Berikutnya</p>
+            <p>
+              Itu {numberWord(programs.length)} program dalam satu periode. Lihat yang paling dekat
+              waktunya.
+            </p>
             <a href="#kegiatan">
-              Kegiatan <span className="whitespace-nowrap">terdekat →</span>
+              Kegiatan terdekat <span aria-hidden="true">→</span>
             </a>
           </div>
-        </div>
-        <div aria-hidden="true" className="program-maju">
-          <span data-nomor>01</span>
-          <i />
-          <span>{twoDigits(programs.length)}</span>
         </div>
       </div>
     </section>

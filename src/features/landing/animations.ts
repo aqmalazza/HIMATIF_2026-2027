@@ -21,6 +21,7 @@ import { animateEvents } from './events/events-animation'
 import { animatePosts } from './posts/posts-animation'
 import { animatePrograms } from './programs/programs-animation'
 import { animateProjects } from './projects/projects-animation'
+import { animateServices } from './services/services-animation'
 import { animateVision } from './vision/vision-animation'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -50,6 +51,7 @@ export default function Animations() {
         animateEvents,
         animateProjects,
         animatePosts,
+        animateServices,
         animateRisingTitles,
         animateReveals,
         animateFooter,
