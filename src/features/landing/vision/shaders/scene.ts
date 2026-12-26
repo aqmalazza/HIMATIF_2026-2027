@@ -109,9 +109,11 @@ float random(vec2 p) {
 
 void main() {
   vec2 spot = gl_FragCoord.xy, tile = floor(spot / uCell);
-  // Pergantiannya merambat dari bawah ke atas, dengan urutan petak yang sedikit acak.
+  // Pergantiannya merambat dari bawah ke atas, dengan urutan petak yang sedikit acak. Setiap petak
+  // terlihat pecah selama LONG bagian dari seluruh pergantian.
+  const float LONG = .48;
   float turnOf = mix(random(tile), tile.y * uCell / uView.y, .62);
-  float local = clamp((uShift * 1.45 - turnOf) / .45, 0., 1.);
+  float local = clamp((uShift - turnOf * (1. - LONG)) / LONG, 0., 1.);
   if ((local < .5) != (uSide < .5)) discard;
 
   float rough = 1. - abs(local * 2. - 1.);

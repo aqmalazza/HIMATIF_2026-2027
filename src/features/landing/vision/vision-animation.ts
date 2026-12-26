@@ -58,12 +58,18 @@ export function animateVision() {
       innerHeight,
     )
   const icons = section.querySelectorAll<HTMLElement>('.visi-lambang')
+  let active = -1
+  const show = (now: number) => {
+    if (active === shownStep(now)) return
+    active = shownStep(now)
+    panel.style.setProperty('--langkah', String(active))
+    icons.forEach((icon, index) => (icon.style.opacity = index === active ? '1' : '0'))
+  }
   const mark = () => {
     const now = place()
-    const active = shownStep(now)
-    panel.style.setProperty('--langkah', String(active))
     panel.style.setProperty('--maju', clamp((now + 1) / steps.length).toFixed(3))
-    icons.forEach((icon, index) => (icon.style.opacity = index === active ? '1' : '0'))
+    // Selama bendanya digambar, labelnya menunggu benda itu, bukan mendahuluinya.
+    if (!canvas.hasAttribute('data-siap')) show(now)
   }
   const refresh = () => {
     measure()
@@ -72,5 +78,5 @@ export function animateVision() {
   refresh()
   ScrollTrigger.create({ trigger: section, onUpdate: mark, onRefresh: refresh })
 
-  return startVisionStage(canvas, place)
+  return startVisionStage(canvas, place, show)
 }
