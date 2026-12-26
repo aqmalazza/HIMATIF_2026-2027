@@ -2,7 +2,7 @@
  * Kegiatan dan kalender hidup. Di laptop, judul, tanggal hari ini, dan kalendernya muat di satu
  * layar, dengan daftar kegiatan di bawahnya. Di HP, judul kegiatan di kalender menjadi garis kecil.
  */
-.kegiatan {
+.kegiatan-layar {
   padding-block: calc(var(--spacing-navbar) + 1.75rem) clamp(4rem, 12svh, 7rem);
 }
 

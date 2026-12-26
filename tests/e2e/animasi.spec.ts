@@ -353,7 +353,10 @@ test('LP-05 semua program lewat di layar, sebanyak apa pun jumlahnya', async ({ 
         const { offsetLeft, offsetWidth } = cards[index]!
         const share =
           (offsetLeft + offsetWidth / 2 - innerWidth * 0.4) / (track.scrollWidth - innerWidth)
-        const length = (el as HTMLElement).offsetHeight - innerHeight
+        // Setelah kartunya habis, sisa gulirnya dipakai section Kegiatan yang masuk dari kanan.
+        const next = document.querySelector<HTMLElement>('#kegiatan')!
+        const entry = next.offsetHeight - next.querySelector<HTMLElement>('.bidang')!.offsetHeight
+        const length = (el as HTMLElement).offsetHeight - innerHeight - entry
         const top = el.getBoundingClientRect().top + scrollY + length * Math.min(1, share)
         scrollTo({ top, behavior: 'instant' })
       }, index)
@@ -361,6 +364,17 @@ test('LP-05 semua program lewat di layar, sebanyak apa pun jumlahnya', async ({ 
       await expect(card.locator('[data-teks]')).toHaveCSS('opacity', '1')
       await expect(card.locator('.program-gambar')).toHaveCSS('--buka', '1')
     }
+    // Section Kegiatan menutup layar dari kanan, lalu tepat berada di tempatnya.
+    const agenda = page.locator('#kegiatan .kegiatan-layar')
+    const left = () => agenda.evaluate((el) => Math.round(el.getBoundingClientRect().left))
+    await scrollInside(page, '#program-kerja', 1)
+    await expect.poll(left).toBe(0)
+    await expect(agenda).not.toHaveAttribute('data-tema')
+    await page.evaluate(() => scrollBy({ top: -innerWidth / 2, behavior: 'instant' }))
+    await expect.poll(left).toBeGreaterThan(width * 0.4)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    )
     // Tautan di ujungnya bisa dicapai dengan keyboard tanpa menggeser jalurnya.
     await openPage(page, { waitUntil: 'networkidle' })
     await page.keyboard.press('Tab')
