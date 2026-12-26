@@ -145,7 +145,7 @@ Tahap aktif: 3
 - Berita menampilkan enam yang terbaru sebagai cincin 3D yang menjadi kisi. Berita yang lebih lama pindah ke daftar di bawahnya, sebelumnya paling banyak tiga berita (LP-10).
 - Layanan menjadi baris-baris besar, dan footer ditutup nama HIMATIF dari garis mendatar yang tersibak oleh kursor (LP-11, LP-12).
 - Isi tanpa foto kini memakai sampul abstrak biru yang dibuat CSS, dengan ukuran kotak yang sama (LP-R6).
-- Pembukaan halaman diringankan setelah section baru membuatnya lebih berat. Bingkai tirai tidak lagi menggeser tata letak, section di bawah layar disusun satu per satu di balik tirai, dan gerak Pengurus, Program kerja, serta kalender memakai jauh lebih sedikit pemicu gulir. Tampilannya tidak berubah.
+- Pembukaan halaman diringankan setelah section baru membuatnya lebih berat. Bingkai tirai tidak lagi menggeser tata letak, section di bawah layar disusun satu per satu di balik tirai, log di latar hero baru berjalan saat tirai terbuka, dan gerak Pengurus, Program kerja, serta kalender memakai jauh lebih sedikit pemicu gulir. Tampilannya tidak berubah.
 - Pemeriksaan rilis di GitHub menjalankan pengujian satu per satu, karena mesinnya tidak punya kartu grafis dan dua browser sekaligus saling memperlambat.
 
 ## Hasil pemeriksaan akhir
