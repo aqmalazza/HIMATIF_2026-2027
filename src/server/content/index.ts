@@ -8,6 +8,7 @@ import profileJson from '../../../content/profile.json'
 import programsJson from '../../../content/programs.json'
 import projectsJson from '../../../content/projects.json'
 import siteJson from '../../../content/site.json'
+import visionJson from '../../../content/vision.json'
 import { contentSchemas } from './schema'
 import {
   coreOfficers,
@@ -34,6 +35,10 @@ export async function getGallery() {
 
 export async function getProfile() {
   return contentSchemas['profile.json'].parse(profileJson)
+}
+
+export async function getVision() {
+  return contentSchemas['vision.json'].parse(visionJson)
 }
 
 export async function getFeaturedPrograms() {
@@ -68,6 +73,7 @@ export async function getLandingData(now = new Date()) {
     landing,
     gallery,
     profile,
+    vision,
     programs,
     events,
     projects,
@@ -79,6 +85,7 @@ export async function getLandingData(now = new Date()) {
     getLanding(),
     getGallery(),
     getProfile(),
+    getVision(),
     getFeaturedPrograms(),
     getUpcomingEvents(now),
     getFeaturedProjects(),
@@ -92,6 +99,7 @@ export async function getLandingData(now = new Date()) {
     landing,
     gallery,
     profile,
+    vision,
     programs,
     events,
     projects,

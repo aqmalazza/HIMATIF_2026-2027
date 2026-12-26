@@ -20,6 +20,7 @@ export function sampleData(now = new Date('2027-01-01T00:00:00+07:00')): Landing
     landing: contentSchemas['landing.json'].parse(read('landing.json')),
     gallery: contentSchemas['gallery.json'].parse(read('gallery.json')),
     profile: contentSchemas['profile.json'].parse(read('profile.json')),
+    vision: contentSchemas['vision.json'].parse(read('vision.json')),
     programs: featuredPrograms(contentSchemas['programs.json'].parse(read('programs.json'))),
     events: upcomingEvents(contentSchemas['events.json'].parse(read('events.json')), now),
     projects: featuredProjects(contentSchemas['projects.json'].parse(read('projects.json'))),

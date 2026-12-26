@@ -30,6 +30,14 @@ export function countdownText(now: number, startAt: string, endAt: string) {
   return `${days} hari ${hours} jam ${minutes % 60} menit`
 }
 
+const numberWords = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan']
+
+/** Bilangan kecil sebagai kata, contoh: 4 menjadi "empat". */
+export const numberWord = (value: number) => numberWords[value] ?? String(value)
+
+/** Nomor urut dua angka, contoh: 1 menjadi "01". */
+export const twoDigits = (value: number) => String(value).padStart(2, '0')
+
 /** Inisial nama untuk pengurus tanpa foto, contoh: "Budi Santoso" menjadi "BS". */
 export const initials = (name: string) =>
   name

@@ -17,6 +17,7 @@ import { Programs } from './programs'
 import { Projects } from './projects'
 import { visibleSections } from './sections'
 import { Services } from './services'
+import { Vision } from './vision/vision'
 
 export function LandingPage({ data }: { data: LandingData }) {
   const links = visibleSections(data)
@@ -52,6 +53,7 @@ export function LandingPage({ data }: { data: LandingData }) {
             departments={data.departments}
           />
         )}
+        <Vision vision={data.vision} />
         {isVisible('program-kerja') && <Programs programs={data.programs} />}
         <Events events={data.events} now={data.now} instagram={data.site.social.instagram} />
         {isVisible('karya') && <Projects projects={data.projects} />}

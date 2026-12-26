@@ -26,7 +26,7 @@ describe('T-04 semua daftar kosong', () => {
   const html = render(emptyLists)
 
   it('kegiatan dan layanan tetap tampil, section kosong disembunyikan', () => {
-    expect(ids(html)).toEqual(['beranda', 'tentang', 'kegiatan', 'layanan'])
+    expect(ids(html)).toEqual(['beranda', 'tentang', 'visi-misi', 'kegiatan', 'layanan'])
     expect(html).toContain('Belum ada kegiatan terjadwal.')
   })
 

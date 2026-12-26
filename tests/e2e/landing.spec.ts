@@ -5,6 +5,7 @@ const sectionIds = [
   'tentang',
   'galeri',
   'pengurus',
+  'visi-misi',
   'program-kerja',
   'kegiatan',
   'karya',

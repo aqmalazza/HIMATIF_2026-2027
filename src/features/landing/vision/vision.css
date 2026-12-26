@@ -1,0 +1,223 @@
+/*
+ * Visi Misi. Bawaannya daftar biasa: visi dan setiap misi di petaknya sendiri. Jika gerakan boleh
+ * dipakai, panel bendanya tertahan di layar sementara teksnya digulir. --langkah dan --maju diisi
+ * vision-animation.ts: nomor langkah yang sedang dibaca, dan bagian yang sudah dilewati.
+ */
+.visi {
+  padding-block: clamp(5rem, 16svh, 10rem) clamp(3rem, 10svh, 6rem);
+}
+
+.visi-judul {
+  font-size: clamp(2.75rem, 8.6 * var(--lebar), 9.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+/* Tiap kata naik dari balik garis dasarnya. Ruang di bawahnya untuk ekor huruf. */
+.visi-kata {
+  display: inline-block;
+  overflow: hidden;
+  margin: 0 0.2em -0.16em 0;
+  padding-bottom: 0.16em;
+
+  & > span {
+    display: inline-block;
+  }
+}
+
+.visi-panel {
+  display: none;
+}
+
+.visi-langkah {
+  display: grid;
+  gap: 3.5rem 4rem;
+  margin-top: 3.5rem;
+
+  @media (width >= 48rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  & h3 {
+    margin-block: 1rem 0.75rem;
+    font-size: clamp(2.5rem, 5.2 * var(--lebar), 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  & h3 + p {
+    max-width: 30ch;
+    font-size: clamp(1.25rem, 2.2 * var(--lebar), 2.25rem);
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+  }
+
+  /* Visinya jauh lebih panjang daripada misi. */
+  & > :first-child h3 + p {
+    max-width: 38ch;
+    font-size: clamp(1.125rem, 1.75 * var(--lebar), 1.75rem);
+  }
+}
+
+.visi-berkas {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-aksen);
+  font-family: var(--font-kode);
+  font-size: 0.8125rem;
+
+  & > span {
+    color: var(--color-teks-lembut);
+  }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .visi-susunan {
+    display: grid;
+  }
+
+  .visi-panel {
+    --langkah: 0;
+    --maju: 0;
+
+    position: sticky;
+    top: var(--spacing-navbar);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: calc(52svh - var(--spacing-navbar));
+    pointer-events: none;
+  }
+
+  .visi-langkah {
+    display: block;
+    margin-top: 0;
+  }
+
+  /* Di HP teksnya tertahan di bawah benda, lalu memudar sebelum lewat di belakangnya. */
+  .visi-langkah > article {
+    height: 135svh;
+  }
+
+  .visi-isi {
+    --lewat: 0;
+
+    position: sticky;
+    top: 55svh;
+    opacity: calc(1 - var(--lewat));
+  }
+
+  .visi-label,
+  .visi-maju {
+    font-family: var(--font-kode);
+    font-size: 0.875rem;
+    color: var(--color-teks-lembut);
+  }
+
+  /* Label bergulir seperti angka penghitung. */
+  .visi-label {
+    height: 1.5em;
+    overflow: hidden;
+    line-height: 1.5;
+
+    & > span {
+      display: grid;
+      translate: 0 calc(var(--langkah) * -1.5em);
+      transition: translate 0.6s cubic-bezier(0.3, 0.9, 0.3, 1);
+    }
+  }
+
+  .visi-bingkai {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+
+    & > * {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    & > canvas {
+      opacity: 0;
+      transition: opacity 0.5s;
+
+      &[data-siap] {
+        opacity: 1;
+      }
+    }
+
+    &:has(> [data-siap]) > .visi-lambang {
+      visibility: hidden;
+    }
+  }
+
+  /* Pengganti selama bendanya belum bisa digambar. */
+  .visi-lambang {
+    padding: 14%;
+    color: var(--color-aksen);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .visi-maju {
+    display: flex;
+    gap: 0.375rem;
+
+    & > i {
+      position: relative;
+      flex: 1;
+      height: 1px;
+      background: var(--color-garis);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--color-aksen);
+        transform: scaleX(clamp(0, var(--maju) * var(--jumlah) - var(--ke), 1));
+        transform-origin: left;
+      }
+    }
+  }
+
+  @media (width >= 64rem) {
+    .visi-susunan {
+      grid-template-columns: 1fr 1.05fr;
+      column-gap: 4rem;
+    }
+
+    .visi-panel {
+      grid-area: 1 / 2;
+      top: 0;
+      height: 100svh;
+      padding-block: calc(var(--spacing-navbar) + 1rem) 2rem;
+    }
+
+    .visi-langkah {
+      grid-area: 1 / 1;
+
+      & > article {
+        display: grid;
+        align-items: center;
+        height: auto;
+        min-height: 100svh;
+      }
+    }
+
+    .visi-isi {
+      position: static;
+      opacity: 1;
+    }
+  }
+}
+
+@media print {
+  .visi-langkah > article {
+    break-inside: avoid;
+  }
+}

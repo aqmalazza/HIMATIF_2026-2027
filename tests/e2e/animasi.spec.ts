@@ -313,6 +313,28 @@ test('LP-08 kartu pengurus rebah lalu tegak saat digulir', async ({ page }) => {
   await expect(page.locator('[data-huruf-judul]').last()).toHaveCSS('opacity', '1')
 })
 
+test('Visi Misi: gambar di sampingnya berganti sesuai langkah yang dibaca', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [1366, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const steps = await page.locator('[data-langkah]').all()
+    expect(steps.length).toBeGreaterThan(1)
+    for (const [index, step] of steps.entries()) {
+      await step.evaluate((el) => {
+        const { top, height } = el.getBoundingClientRect()
+        scrollBy({ top: top + (height - innerHeight) / 2, behavior: 'instant' })
+      })
+      await expect(page.locator('.visi-lambang').nth(index)).toHaveCSS('opacity', '1')
+      await expect(page.locator('.visi-label > span > span').nth(index)).toBeInViewport()
+      await expect(step.locator('h3')).toBeInViewport({ ratio: 1 })
+      await expect(step.locator('[data-baca]')).toHaveCSS('--baca', '1')
+    }
+  }
+})
+
 test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', async ({ page }) => {
   const position = () => page.evaluate(() => scrollY)
   await openPage(page, { waitUntil: 'networkidle' })

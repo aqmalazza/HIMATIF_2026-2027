@@ -10,6 +10,7 @@ export function visibleSections(data: LandingData): SectionLink[] {
       label: 'Pengurus',
       visible: data.officers.length + data.departments.length > 0,
     },
+    { id: 'visi-misi', label: 'Visi Misi', visible: true },
     { id: 'program-kerja', label: 'Program Kerja', visible: data.programs.length > 0 },
     { id: 'kegiatan', label: 'Kegiatan', visible: true },
     { id: 'karya', label: 'Karya', visible: data.projects.length > 0 },
