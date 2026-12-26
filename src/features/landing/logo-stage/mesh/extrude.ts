@@ -15,6 +15,8 @@ export type Solid = {
   sides: Face[]
   /** Garis tepi logo, tanpa bekas pecahan. Tiap garis berupa dua titik. */
   outline: Vec3[]
+  /** Garis tepi muka depannya saja. */
+  contour: Vec3[]
 }
 
 type Normal = readonly [number, number]
@@ -41,7 +43,7 @@ function facingOf(points: Vec3[]): Vec3 {
 
 /** Menebalkan satu kepingan: tepi logonya miring, bekas pecahannya tegak. */
 export function extrude({ style: { z, d, b }, section, top, isInner, drop }: Shard): Solid {
-  const [sides, outline, middles]: [Face[], Vec3[], Vec3[]] = [[], [], []]
+  const [sides, outline, contour, middles]: [Face[], Vec3[], Vec3[], Vec3[]] = [[], [], [], []]
 
   section.rings.forEach((ring, r) => {
     const count = ring.length
@@ -98,13 +100,17 @@ export function extrude({ style: { z, d, b }, section, top, isInner, drop }: Sha
         const points = [...chain, to, from]
         // Sisi pecahan yang tidak sampai ke muka depan adalah bagian dari lereng di sebelahnya.
         const slope = core && chain.length === 1
-        const lean = (n: Normal): Vec3 => (core ? [...n, 0] : [n[0] / 2, n[1] / 2, 0.5])
+        // Tepi miringnya dibuat tampak membulat: arah atasnya ke depan, arah bawahnya ke samping.
+        const lean = ([nx, ny]: Normal, high: boolean): Vec3 => {
+          if (core) return [nx, ny, 0]
+          return high ? [0, 0, 1] : [nx * 0.94, ny * 0.94, 0.342]
+        }
         const facing = slope ? facingOf(points) : undefined
         sides.push({
           points,
           normals: points.map((_, k) => {
             const late = k === chain.length || (k > 0 && k === chain.length - 1)
-            return facing ?? lean(late ? end : start)
+            return facing ?? lean(late ? end : start, k < chain.length)
           }),
           core: core && !slope,
         })
@@ -119,13 +125,14 @@ export function extrude({ style: { z, d, b }, section, top, isInner, drop }: Sha
         core,
       })
       if (core) return
+      contour.push(from, to)
       outline.push(from, to, low, lowEnd)
       if (!inner.at(i - 1) && !blend(normals.at(i - 1)!, normal)) outline.push(from, low)
     })
   })
 
   const back = section.rings.flat().map(([x, y]): Vec3 => [x, y, z - d])
-  const shared = { sides, outline, back, backTriangles: section.triangles }
+  const shared = { sides, outline, contour, back, backTriangles: section.triangles }
   return top
     ? {
         ...shared,

@@ -126,18 +126,27 @@ Tahap aktif: 3
 - Status memuat di hero diganti tirai satu layar penuh: kedua logo terisi dari bawah, bingkainya tergambar, lalu bingkai itu melebar menjadi halaman. Tirai terbuka setelah animasinya siap, paling cepat 2 detik. Tombol "Lanjut tanpa animasi" muncul setelah 2 detik jika kartu grafis tidak bisa dipakai, atau 10 detik jika persiapannya lama. Tirai tidak tampil tanpa JavaScript dan pada gerakan minimal.
 - Menahan klik kini mengguncang dan meredupkan seluruh layar, lalu melempar logo, huruf judul, log, dan isi header. Semuanya kembali saat klik dilepas.
 - Section galeri foto ditambahkan setelah teks berjalan, atas keputusan pemilik produk di luar PRD. Satu foto selebar layar mengecil dan membuka enam foto lain, lalu memudar ke Program kerja. Isinya di `content/gallery.json`: tepat tujuh foto, atau kosong supaya section-nya tidak tampil. Header ringkas sampai Program kerja.
+- Bongkar pasang logo disetel ulang atas keputusan pemilik produk. Elemennya pergi paling jauh setengah lebar logo dan baru terbongkar penuh setelah digulir satu layar lebih, sebelumnya tersebar ke seluruh layar di setengah layar pertama. Elemen yang lepas menipis menjadi lembaran.
+- Rangka garis yang tertinggal kini lengkap: cincin, tulisan, jalur sirkuit, bohlam, chip, dan logo kabinet dengan warnanya sendiri.
+- Logo dibuat mengilap: lapisan bening yang memantulkan lampu studio, tepi yang membulat, dan dinding yang menggelap ke belakang. Kanvas digambar lebih rapat daripada layar supaya tepinya halus, paling banyak 2,6 juta piksel.
+- Kanvas logo tidak lagi berkedip kosong saat ketajamannya disetel ulang.
+- Memuat ulang halaman selalu mulai dari atas bersama animasi pembukanya. Tautan langsung ke satu section tetap menuju section itu.
+- Di HP, logo kabinet tetap tampil di header bersama tombol menu. Nama himpunan dilipat dua baris supaya tidak terpotong. Kotak di sekeliling tombol tema dihapus.
+- Section Pengurus pindah ke setelah galeri dan memuat ke-25 pengurus, atas keputusan pemilik produk di luar PRD (LP-08 membatasi 4 orang). Nama, jabatan, dan divisinya dari PDF susunan pengurus, tanpa NIM. Datanya di `content/departments.json`, dan pengujian menolak NIM atau nomor telepon di `content/`.
+- Di Safari, halaman tidak lagi melompat mundur sendiri setelah digulir. Browser mengoreksi posisi gulir saat isinya bergerak, dan koreksi itu kini dimatikan. Pengujian roda mouse memeriksa posisinya sekali lagi setelah gulir berhenti.
+- Pemeriksaan rilis di GitHub menjalankan pengujian satu per satu, karena mesinnya tidak punya kartu grafis dan dua browser sekaligus saling memperlambat.
 
 ## Hasil pemeriksaan akhir
 
-Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah tirai pembuka dan galeri ditambahkan, pada hasil build produksi tanpa Nginx.
+Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah logo dan section Pengurus diperbarui, pada hasil build produksi tanpa Nginx.
 
 | Pemeriksaan | Syarat | Hasil |
 | --- | --- | --- |
-| Lighthouse HP, Performance | Minimal 85 | 89, 89, dan 93 tanpa kartu grafis. Dengan kartu grafis 58, di bawah syarat, lihat catatan |
+| Lighthouse HP, Performance | Minimal 85 | 88, 93, dan 95 tanpa kartu grafis. Dengan kartu grafis 75, di bawah syarat, lihat catatan |
 | Lighthouse HP, Accessibility dan SEO | Minimal 95 | 100 dan 100 |
-| LCP di HP | Maksimal 2,5 detik | 2,0 detik dengan jaringan yang benar-benar dilambatkan, 2,7 detik menurut perkiraan Lighthouse. Yang dihitung adalah logo di balik tirai, lihat catatan |
+| LCP di HP | Maksimal 2,5 detik | 2,3 detik dengan jaringan yang benar-benar dilambatkan, 2,6 detik menurut perkiraan Lighthouse. Yang dihitung adalah logo di balik tirai, lihat catatan |
 | CLS | Maksimal 0,1 | 0 |
-| Berat halaman di HP | Maksimal 1,5 MB | 437 KiB |
+| Berat halaman di HP | Maksimal 1,5 MB | 440 KiB |
 | Pengujian otomatis di Chromium dan WebKit | Lulus | Lulus, termasuk lewat kontainer dan Nginx |
 | Keyboard | Semua bisa dipakai, fokus terlihat | Lulus di 360 dan 1366 px |
 | axe | Tanpa pelanggaran | 0 di 360, 768, dan 1366 px, termasuk saat tirai tampil. Halaman 404 diperiksa 25 Desember 2026 |
@@ -192,7 +201,7 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 
 ## Catatan untuk tahap berikutnya
 
-- Lighthouse di Chrome berkartu grafis bernilai 58 dalam satu kali ukur di laptop pengembang, di bawah syarat 85. Sebelum ada tirai dan galeri nilainya 62, 63, dan 76, dan dengan animasi diblokir pun hanya 73 dan 84. Di laptop yang sama galeri digulir 60 frame per detik di layar 1366 px dan 59 di 1920 px. Saat klik ditahan 59 frame per detik di 1366 px dan 51 di 1920 px, sebelum lapisan cahayanya diringankan. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
+- Lighthouse di Chrome berkartu grafis bernilai 75 dalam satu kali ukur di laptop pengembang, di bawah syarat 85. Pengukuran sebelumnya 58, 62, 63, dan 76, dan dengan animasi diblokir pun hanya 73 dan 84. Di laptop yang sama logo utuh, bongkar pasang, tahan klik, dan section Pengurus berjalan 60 frame per detik di layar 1366 px dan 1920 px, tanpa frame yang tersendat. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
 - LCP dari Lighthouse tidak menghitung tirai. Isi halaman baru terlihat setelah tirai terbuka, sekitar 2,0 sampai 2,6 detik di laptop pengembang ditambah 1,2 detik gerak membukanya. Lama minimalnya diatur di `src/features/landing/opening/curtain.ts`.
 - ESLint 9 sudah tidak didukung pembuatnya. Naikkan versinya setelah plugin `eslint-config-next` mendukung ESLint 10.
 - Node.js di komputer pengembang masih versi 24. GitHub Actions sudah memakai versi 26 sesuai PRD.

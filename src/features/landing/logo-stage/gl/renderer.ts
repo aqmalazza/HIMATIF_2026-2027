@@ -49,7 +49,10 @@ export function createRenderer(gl: WebGL2RenderingContext) {
         ],
         mesh.triangles,
       )
-      frame.upload([{ name: 'aPlace', values: mesh.frame, size: 4, type: f32 }])
+      frame.upload([
+        { name: 'aPlace', values: mesh.frame, size: 4, type: f32 },
+        { name: 'aTint', values: mesh.frameTints, size: 4, type: u8, normalized: true },
+      ])
       count = { shards: mesh.triangles.length, frame: mesh.frame.length / 4 }
 
       const rows = mesh.table.length / 4 / TABLE_WIDTH

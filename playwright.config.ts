@@ -10,6 +10,9 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
+  // WebKit di mesin tanpa kartu grafis melukis dengan prosesor. Dua sekaligus saling memperlambat
+  // sampai geraknya tinggal beberapa frame, jadi situs yang dirilis diuji satu per satu.
+  workers: target ? 1 : undefined,
   reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: { baseURL, ignoreHTTPSErrors: Boolean(target) },
   projects: [

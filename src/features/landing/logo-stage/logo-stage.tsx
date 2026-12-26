@@ -3,9 +3,8 @@ import Image from 'next/image'
 type LogoStageProps = { logo: string | null; cabinetLogo: string | null }
 
 /**
- * Tempat kedua logo di hero. Gambar ini tampil penuh tanpa JavaScript dan saat gerakan dimatikan.
- * Selama animasi disiapkan, gambarnya terisi sedikit demi sedikit sebagai tanda memuat, lalu
- * kepingan di kanvas menggantikannya. Nama keduanya tertulis di atasnya, jadi tidak perlu
+ * Tempat kedua logo di hero. Gambar ini tampil tanpa JavaScript dan saat gerakan dimatikan. Selain
+ * itu, logo 3D di kanvas menggantikannya. Nama keduanya tertulis di atasnya, jadi tidak perlu
  * dibacakan pembaca layar.
  */
 export function LogoStage({ logo, cabinetLogo }: LogoStageProps) {
@@ -26,9 +25,6 @@ export function LogoStage({ logo, cabinetLogo }: LogoStageProps) {
             />
           ),
       )}
-      <p className="pemuat">
-        <span className="pemuat-garis" />
-      </p>
     </div>
   )
 }

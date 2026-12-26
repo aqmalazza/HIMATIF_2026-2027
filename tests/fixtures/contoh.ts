@@ -24,6 +24,7 @@ export function sampleData(now = new Date('2027-01-01T00:00:00+07:00')): Landing
     events: upcomingEvents(contentSchemas['events.json'].parse(read('events.json')), now),
     projects: featuredProjects(contentSchemas['projects.json'].parse(read('projects.json'))),
     officers: coreOfficers(contentSchemas['officers.json'].parse(read('officers.json'))),
+    departments: contentSchemas['departments.json'].parse(read('departments.json')),
     posts: latestPosts(contentSchemas['posts.json'].parse(read('posts.json'))),
   }
 }

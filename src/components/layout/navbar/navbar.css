@@ -1,5 +1,5 @@
 /*
- * Header. Dari hero sampai galeri foto hanya tampil logo, nama, dan tombol tema. Menu dan garisnya
+ * Header. Dari hero sampai section Pengurus hanya tampil logo, nama, dan tombol tema. Menu dan garisnya
  * muncul mulai section Program kerja. Tanpa JavaScript, menu selalu tampil.
  */
 .kepala {
@@ -55,17 +55,34 @@
   .kepala[data-ringkas='lewat']::after {
     opacity: 0.96;
   }
+}
 
-  /* Di HP, logo kabinet dan tombol menu bergantian memakai tempat yang sama. */
-  .kepala:not([data-ringkas]) .logo-kabinet {
-    @media (width < 40rem) {
-      display: none;
-    }
+/* Tombol tema tanpa kotak: gambarnya, bukan bidang sentuhnya, yang sejajar dengan tepi isi. */
+.kepala[data-ringkas] .tombol-tema {
+  margin-right: -0.375rem;
+
+  @media (width >= 40rem) {
+    margin-right: -0.625rem;
+  }
+}
+
+@media (width >= 80rem) {
+  .kepala .tombol-tema {
+    margin-right: -0.625rem;
+  }
+}
+
+/* Di HP, nama himpunan dilipat menjadi dua baris saat tombol menu ikut tampil di sebelahnya. */
+@media (width < 40rem) {
+  .kepala:not([data-ringkas]) .nama-himpunan {
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 
 @media (width < 22.5rem) {
-  .kepala .logo-kabinet {
-    display: none;
+  .kepala .nama-himpunan {
+    white-space: normal;
+    text-wrap: balance;
   }
 }

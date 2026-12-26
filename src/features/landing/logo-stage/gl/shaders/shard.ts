@@ -1,7 +1,10 @@
 import { TABLE_WIDTH, TEXELS } from '../../mesh/build-mesh'
 import { motion, surface } from './common'
 
-/** Kepingan logo. Bahannya buram: cahaya hanya membentuk volume, tanpa pantulan mengilap. */
+/** Setengah tebal lembaran elemen yang lepas, dalam satuan logo. */
+const SHEET = 1.5
+
+/** Elemen logo: cat dan logam berlapis bening, yang memantulkan lampu studio di common.ts. */
 export const shardVertex = `${motion}
 uniform highp sampler2D uTable;
 in vec3 aPosition;
@@ -13,6 +16,7 @@ centroid out vec3 vNormal;
 centroid out vec3 vColor;
 centroid out float vMaterial;
 centroid out float vLoose;
+centroid out float vRise;
 
 vec4 row(int index) {
   int at = int(aOwner + .5) * ${TEXELS} + index;
@@ -40,17 +44,21 @@ void main() {
   float angle = e * (spin.w + .4 * sin(uTime * .4 + phase) + uDrift * .5) + crack * .1 * sin(phase);
   mat3 own = around(spin.xyz, angle);
   float size = mix(1., trait.x, e);
-  vec3 local = own * (aPosition * size);
-  vec3 world = uTurn[logo] * (origin.xyz * (1. + crack * .045) + local) * home.z;
+  // Begitu lepas, elemennya menipis menjadi lembaran. Muka depannya tetap di tempat.
+  float thin = mix(1., min(1., ${SHEET.toFixed(1)} / trait.z), smoothstep(0., .4, e));
+  vec3 sheet = vec3(aPosition.xy, aPosition.z * thin);
+  vec3 middle = origin.xyz + vec3(0., 0., trait.z * (1. - thin));
+  vec3 world = uTurn[logo] * (middle * (1. + crack * .045) + own * (sheet * size)) * home.z;
   world.xy += home.xy + vec2(cos(phase), sin(uTime * .35 + phase)) * 10. * e;
   world.xy += crack * 2.2 * vec2(sin(uTime * 71. + phase), cos(uTime * 83. + phase * 1.3));
-  world += fly(scatter.xy, scatter.z, trait.y, e);
+  world += fly(scatter.xy * home.z, scatter.z, trait.y, e);
 
   vPosition = world;
-  vNormal = uTurn[logo] * own * aNormal.xyz;
+  vNormal = uTurn[logo] * own * normalize(vec3(aNormal.xy, aNormal.z / thin));
   vColor = aColor.rgb;
   vMaterial = aNormal.w * 127.;
   vLoose = min(e * 4., 1.);
+  vRise = mix(aPosition.z / trait.z, 1., vLoose);
   gl_Position = project(world);
 }`
 
@@ -60,12 +68,14 @@ centroid in vec3 vNormal;
 centroid in vec3 vColor;
 centroid in float vMaterial;
 centroid in float vLoose;
+centroid in float vRise;
 out vec4 color;
 
 void main() {
   vec3 n = normalize(vNormal);
   vec3 v = normalize(vec3(uView * .5, uFocal * .8) - vPosition);
   vec3 base = pow(vColor, vec3(2.2));
+  bool metal = vMaterial > .5 && vMaterial < 1.5;
   bool acrylic = vMaterial > 1.5 && vMaterial < 2.5;
   bool core = vMaterial > 2.5;
   if (acrylic) base = mix(uPaper, base, .62);
@@ -73,11 +83,17 @@ void main() {
   const vec3 KEY = vec3(-.42, -.6, .68);
   float key = max(dot(n, KEY), 0.);
   vec3 light = mix(uGround, uSky, .5 - .5 * n.y) * .5 + uKey * key * .56;
-  // Kilau lebar yang tipis, seperti cat doff. Mengikuti warna dasarnya, supaya biru tua tidak pucat
-  // saat logonya tepat menghadap ke depan.
-  vec3 sheen = uKey * pow(max(dot(n, normalize(KEY + v)), 0.), 14.) * .05 * (.08 + base);
-  // Garis cahaya tipis di tepi benda.
-  float rim = pow(1. - clamp(dot(n, v), 0., 1.), 4.) * .16;
+  // Dinding makin gelap ke arah belakang, supaya tebalnya terbaca.
+  light *= mix(.5, 1., smoothstep(-1.1, .5, vRise));
+  // Lapisan beningnya makin memantul di permukaan yang miring.
+  float facing = clamp(dot(n, v), 0., 1.);
+  float mirror = mix(metal ? .13 : .045, 1., pow(1. - facing, 5.));
+  vec3 ray = reflect(-v, n);
+  vec3 gloss = uKey * vec3(.78, .9, 1.) * studio(vPosition, ray) * 2.7 + mix(uGround, uSky, .5 - .5 * ray.y) * .12;
+  // Titik terang yang tajam di tepi yang membulat.
+  float spark = pow(max(dot(n, normalize(KEY + v)), 0.), 50.);
+  vec3 sheen = gloss * mirror + uKey * spark * .35;
+  if (metal) base *= .8;
 
   // Lampu aksen berjalan pelan di depan panggung dan hanya menerangi yang dekat dengannya.
   vec3 lamp = vec3(uView * (.5 + vec2(.4 * cos(uTime * .23), .28 * sin(uTime * .31))), uFocal * .2);
@@ -85,7 +101,7 @@ void main() {
   float reach = .3 * length(uView);
   float near = exp(-dot(toLamp.xy, toLamp.xy) / (reach * reach)) * max(dot(n, normalize(toLamp)), 0.);
 
-  vec3 shade = base * light + sheen + uSky * rim * (.25 + base);
+  vec3 shade = base * light + sheen;
   shade += uGlow * near * (.012 + base * .5);
   // Elemen biru tua yang melayang diberi sedikit cahaya, supaya tidak hilang di latar malam.
   shade += uLine * uLine * vLoose * .07 * (.4 + key);

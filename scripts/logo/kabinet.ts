@@ -9,7 +9,7 @@ const START: Point = [675.366, 461.699]
 const paint = (end: Point, color: string): Style => ({
   z: 70,
   d: 140,
-  b: 16,
+  b: 24,
   m: 0,
   // Seperempat pertama gradasinya masih sewarna.
   c: {
@@ -17,9 +17,9 @@ const paint = (end: Point, color: string): Style => ({
     to: end,
     colors: [CYAN, color],
   },
-  body: true,
+  f: 2,
 })
-const layer = (z: number, c: string): Style => ({ z, d: 40, b: 6, m: 2, c, body: true })
+const layer = (z: number, c: string): Style => ({ z, d: 40, b: 7, m: 2, c, f: 2 })
 
 /** Satu bilah, dibelah menjadi `count` ruas dari pangkal ke ujungnya. */
 const arm = (ring: Ring, count: number, style: Style): Part => ({

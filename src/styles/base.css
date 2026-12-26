@@ -1,6 +1,8 @@
 @layer base {
   html {
     color-scheme: dark;
+    /* Browser tidak ikut mengoreksi posisi gulir. Isi yang bergerak membuatnya melompat mundur. */
+    overflow-anchor: none;
 
     &[data-tema='cerah'] {
       color-scheme: light;

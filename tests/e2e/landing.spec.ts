@@ -4,10 +4,10 @@ const sectionIds = [
   'beranda',
   'tentang',
   'galeri',
+  'pengurus',
   'program-kerja',
   'kegiatan',
   'karya',
-  'pengurus',
   'berita',
   'layanan',
 ]
@@ -69,14 +69,15 @@ test('judul 120 karakter dan kata panjang tetap muat di setiap lebar layar', asy
   await page.goto('/')
   await page.evaluate(() => {
     const title = 'Pertanggungjawaban keberlanjutan '.repeat(4).slice(0, 120)
-    for (const el of document.querySelectorAll('main h3, main li p')) el.textContent = title
+    for (const el of document.querySelectorAll('main :is(h3, h4, dt, dd), main li p'))
+      el.textContent = title
     const email = document.querySelector('footer a[href^="mailto:"]')
     if (email) email.textContent = `${'himpunan.mahasiswa.'.repeat(4)}@uninus.ac.id`
   })
   for (const width of [360, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 })
     const tooWide = await page
-      .locator('html, main h3, main li p, footer p')
+      .locator('html, main :is(h3, h4, dt, dd), main li p, footer p')
       .evaluateAll((all) =>
         all.filter((el) => el.scrollWidth > el.clientWidth).map((el) => el.tagName),
       )

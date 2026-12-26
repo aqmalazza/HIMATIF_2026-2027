@@ -30,9 +30,14 @@ Komponen, gaya, dan animasi satu bagian disimpan berdekatan. Contohnya `hero/her
 | Foto dan kalimat galeri | `content/gallery.json`. Fotonya disimpan di `public/images/` |
 | Letak foto galeri dan panjang gulirnya | `src/features/landing/gallery/gallery.css` |
 | Urutan gerak galeri | `src/features/landing/gallery/gallery-animation.ts` |
+| Pengurus harian: foto, kutipan, media sosial | `content/officers.json` |
+| Departement, kepala, divisi, dan stafnya | `content/departments.json`. Jumlah orangnya dihitung sendiri |
+| Tampilan dan gerak kartu pengurus | `src/features/landing/officers/officers.css` dan `officers-animation.ts` |
+| Sampai section mana header tampil ringkas | Atribut `data-header-ringkas` di komponen section |
 | Tiga kata di tirai pembuka | `content/landing.json`, kolom `opening` |
 | Lama dan tampilan tirai pembuka | `src/features/landing/opening/curtain.ts` dan `opening.css` |
-| Kecepatan bongkar pasang, lama tahan klik, cahaya | `src/features/landing/logo-stage/config.ts` |
+| Kecepatan dan jarak elemen logo saat terbongkar, lama tahan klik, cahaya | `src/features/landing/logo-stage/config.ts` |
+| Kilap logo dan tipisnya elemen yang lepas | `src/features/landing/logo-stage/gl/shaders/` (`common.ts` dan `shard.ts`) |
 | Seberapa jauh isi layar terlempar saat klik ditahan | `src/features/landing/logo-stage/debris.ts` |
 | Tebal logo dan cara membelahnya | `scripts/logo/himatif.ts` dan `scripts/logo/kabinet.ts`, lalu jalankan `node scripts/pecah-logo.mts` |
 | Isi log di latar hero | `src/features/landing/hero/log-entries.ts` |
@@ -47,7 +52,7 @@ Komponen, gaya, dan animasi satu bagian disimpan berdekatan. Contohnya `hero/her
 
 1. `scripts/pecah-logo.mts` mengurai kedua SVG menjadi elemen-elemennya di `mesh/pieces.json`: huruf, jalur sirkuit, pin cip, dan ruas bilah. Ini dijalankan manual hanya saat logo berganti.
 2. `stage.ts` menyiapkan kartu grafis (`gl/context.ts`) dan menyusun kepingan menjadi benda 3D (`mesh/`). Selama itu tirai di `opening/` menutup halaman.
-3. Setiap frame, `timeline.ts` menghitung seberapa jauh logo terbongkar dari waktu dan posisi gulir, dan `hold.ts` menghitung tahan klik. `debris.ts` melempar tulisan dan logo kecil di layar bersama logonya.
+3. Setiap frame, `timeline.ts` menghitung seberapa jauh logo terbongkar dari waktu dan posisi gulir, dan `hold.ts` menghitung tahan klik. `debris.ts` melempar tulisan dan logo kecil di layar bersama logonya. Elemen yang lepas menipis menjadi lembaran, dan rangka garis seluruh logo tertinggal di tempatnya.
 4. `scene.ts` mengubahnya menjadi angka untuk kartu grafis, lalu `gl/renderer.ts` menggambarnya dengan program di `gl/shaders/`.
 5. `quality.ts` menurunkan ketajaman jika perangkat lambat.
 
@@ -60,6 +65,14 @@ Penanda di `<html>` yang dibaca CSS:
 | `data-ledakan` | Isi layar siap atau sedang terlempar karena klik ditahan |
 
 Di komponen, `data-hempas` menandai benda yang ikut terlempar dan `data-getar` bagian yang ikut bergetar. Benda baru di hero cukup diberi `data-hempas`.
+
+Saat halaman dimuat ulang, `src/components/motion/restart.ts` dan tirai pembuka mengembalikannya ke atas supaya animasinya mulai dari awal.
+
+## Mengganti pengurus
+
+1. Ubah nama di `content/officers.json` (pengurus harian) dan `content/departments.json` (departement). Jangan menulis NIM atau nomor telepon.
+2. Ubah jumlah pengurus dan periodenya di `content/profile.json`.
+3. Jalankan `npm run check:content`.
 
 ## Mengganti foto galeri
 

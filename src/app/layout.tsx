@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from 'next/font/google'
 import { headers } from 'next/headers'
 import type { ReactNode } from 'react'
 import { appUrl } from '@/server/app-url'
+import { restartOnReload } from '@/components/motion/restart'
 import { restoreTheme } from '@/components/theme/theme'
 import { getSite } from '@/server/content'
 import './globals.css'
@@ -36,12 +37,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       lang="id"
       data-scroll-behavior="smooth"
       className={jakarta.variable}
-      // Tema pilihan pengunjung dipasang skrip di bawah, sebelum React berjalan.
+      // Tema pilihan pengunjung dan posisi awal halaman dipasang skrip di bawah, sebelum React berjalan.
       suppressHydrationWarning
     >
       <head>
         <script nonce={nonce} suppressHydrationWarning>
-          {restoreTheme}
+          {`${restoreTheme};${restartOnReload}`}
         </script>
       </head>
       {/* Ekstensi peramban sering menambahkan atribut di <body>. Itu bukan galat situs. */}

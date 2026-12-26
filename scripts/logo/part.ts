@@ -11,8 +11,8 @@ export type Style = {
   m: 0 | 1 | 2
   /** Warna, atau gradasi dari satu titik ke titik lain. */
   c: string | { from: Point; to: Point; colors: [string, string] }
-  /** Badan logo, yang rangka garisnya tetap terlihat saat logonya terbongkar. */
-  body?: boolean
+  /** Rangka garis yang tertinggal saat terbongkar: 2 seluruh tebalnya, 1 hanya garis mukanya. */
+  f?: 1 | 2
 }
 
 /**

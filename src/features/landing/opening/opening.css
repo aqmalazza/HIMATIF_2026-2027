@@ -33,6 +33,11 @@
 }
 
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Browser mengembalikan posisi gulir seketika, supaya tirainya bisa langsung menggulung ke atas. */
+  html:not([data-dibuka]) {
+    scroll-behavior: auto;
+  }
+
   .pembuka {
     --isi: max(var(--awal), var(--muat));
     --persen: calc(var(--isi) * 100);

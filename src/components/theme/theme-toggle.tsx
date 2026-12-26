@@ -15,7 +15,7 @@ export function ThemeToggle() {
       data-hempas
       onClick={toggleTheme}
       aria-label="Ganti tema cerah atau malam"
-      className="tombol-tema flex h-11 w-9 shrink-0 items-center justify-center rounded-kartu border-teks/40 transition-colors hover:border-teks sm:w-11 sm:border"
+      className="tombol-tema flex h-11 w-9 shrink-0 items-center justify-center rounded-kartu sm:w-11"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="w-6">
         <mask id="gigitan-bulan">

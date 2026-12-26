@@ -34,7 +34,7 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
             <Logo src={logo} size={44} className="size-9 sm:size-11" />
           </span>
           {cabinetLogo && (
-            <span data-hempas className="logo-kabinet shrink-0">
+            <span data-hempas className="shrink-0">
               <Logo src={cabinetLogo} size={44} className="h-8 w-auto sm:h-9" />
             </span>
           )}
@@ -47,7 +47,7 @@ export function Navbar({ title, subtitle, logo, cabinetLogo, links }: NavbarProp
             </span>{' '}
             <span
               data-hempas
-              className="block truncate text-[clamp(0.625rem,2.9vw,0.6875rem)] text-teks-lembut sm:text-[0.8125rem]"
+              className="nama-himpunan block truncate text-[clamp(0.625rem,2.9vw,0.6875rem)] text-teks-lembut sm:text-[0.8125rem]"
             >
               {subtitle}
             </span>

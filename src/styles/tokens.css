@@ -24,6 +24,12 @@
   --color-cahaya-2: #07404f;
   --color-cahaya-3: #0d1130;
 
+  /* Kartu pengurus: gradasi kartu gelap, dan kartu terang. */
+  --color-kartu-gelap: #232f6b;
+  --color-kartu-dasar: #11162b;
+  --color-kartu-terang: #dfe5f3;
+  --color-kartu-lingkar: #ffffff;
+
   --font-utama: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   /* Huruf kode bawaan perangkat, jadi tidak ada unduhan tambahan. */
   --font-kode: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
@@ -51,6 +57,11 @@
   --color-cahaya-1: #bac7fa;
   --color-cahaya-2: #b3e2ed;
   --color-cahaya-3: #ffffff;
+
+  --color-kartu-gelap: #1d2b86;
+  --color-kartu-dasar: #0e1440;
+  --color-kartu-terang: #ffffff;
+  --color-kartu-lingkar: #e6ebf6;
 }
 
 /* Di kertas, warna dibalik supaya teks tetap terbaca dan hemat tinta. */

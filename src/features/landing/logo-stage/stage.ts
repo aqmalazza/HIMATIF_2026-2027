@@ -1,6 +1,6 @@
 import { waitUntilIdle } from '@/components/motion/idle-queue'
 import type { createOpening } from '../opening/curtain'
-import { OPENING, PACE, themes } from './config'
+import { OPENING, PACE, PIXELS, themes } from './config'
 import { createDebris } from './debris'
 import { waitForContext } from './gl/context'
 import { createRenderer, type Renderer } from './gl/renderer'
@@ -44,7 +44,10 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
 
   function resize() {
     layout = measure(elements!)
-    ratio = Math.min(devicePixelRatio, layout.width < 768 ? 1.75 : 1.5) * quality.scale
+    // Digambar lebih rapat daripada layarnya supaya tepinya halus, dengan batas jumlah piksel.
+    const { width, height } = layout
+    const dense = Math.min(2, Math.max(1.5, devicePixelRatio), Math.sqrt(PIXELS / (width * height)))
+    ratio = Math.max(Math.min(1, devicePixelRatio), dense) * quality.scale
     canvas.width = Math.round(layout.width * ratio)
     canvas.height = Math.round(layout.height * ratio)
   }
@@ -75,7 +78,7 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
   function draw() {
     const spread = clamp(Math.max(motion.spread, motion.blast))
     const scene = composeScene(layout, { ...motion, spread }, ratio)
-    renderer!.draw(scene, smooth(0.15, 0.7, spread) * 0.2)
+    renderer!.draw(scene, smooth(0.04, 0.4, spread) * 0.95)
     canvas.style.setProperty('--terang', brightness(motion.scroll / layout.height).toFixed(2))
   }
 
@@ -91,6 +94,8 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
     if (quality.skips()) return
     const milliseconds = Math.min(50, now - last)
     last = now
+    // Dinilai sebelum menggambar, karena mengubah ketajaman mengosongkan kanvasnya.
+    quality.record(milliseconds)
     advance(milliseconds / 1000)
     draw()
     // Tirainya baru dibuka setelah gambar pertamanya jadi.
@@ -98,7 +103,6 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
       root.toggleAttribute('data-panggung', true)
       opening.open()
     }
-    quality.record(milliseconds)
   }
 
   function wake() {

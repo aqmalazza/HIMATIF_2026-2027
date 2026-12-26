@@ -14,10 +14,19 @@ export const HOLD = { charge: 1.3 }
  * Bagian layar yang sudah digulir (1 = satu layar penuh) saat logo mulai terbongkar dan saat
  * terbongkar penuh, lalu jaraknya ke teks berjalan saat mulai dan selesai terpasang lagi.
  */
-export const SCROLL = { start: 0.1, end: 0.55, rebuildStart: 0.95, rebuildEnd: 0.45 }
+export const SCROLL = { start: 0.08, end: 1.1, rebuildStart: 0.95, rebuildEnd: 0.4 }
+
+/**
+ * Sejauh apa elemen logo pergi, dalam lebar logonya: paling dekat, dan tambahan acaknya. Saat klik
+ * ditahan jaraknya dikali `blast`.
+ */
+export const REACH = { near: 0.1, far: 0.3, blast: 2.6 }
 
 /** Kecepatan mengejar tujuan. Makin besar makin cepat: 4,5 berarti selesai sekitar 0,7 detik. */
-export const PACE = { spread: 4.5, blast: 6.5, release: 4, pointer: 2 }
+export const PACE = { spread: 3.2, blast: 6.5, release: 4, pointer: 2 }
+
+/** Paling banyak piksel kanvas. Di atas ini kartu grafis laptop biasa mulai tersendat. */
+export const PIXELS = 2_600_000
 
 export type Color = readonly [number, number, number]
 export type StageTheme = Record<

@@ -17,7 +17,9 @@ describe('LP-02 waktu bongkar pasang logo', () => {
     expect(at(0, 0)).toBe(1)
     expect(at(opened, 0)).toBe(0)
     expect(at(opened, 0.3)).toBeGreaterThan(0)
-    expect(at(opened, 0.6)).toBe(1)
+    // Terbongkarnya pelan: di setengah layar pertama belum sampai separuh jalan.
+    expect(at(opened, 0.5)).toBeLessThan(0.5)
+    expect(at(opened, 1.2)).toBe(1)
     expect(at(opened, 1.8)).toBe(1)
     expect(at(opened, 2.7)).toBe(0)
   })
@@ -79,6 +81,39 @@ describe('LP-02 elemen logo', () => {
     // Pin cip tetap menjadi elemen kecil, dan bohlamnya tetap satu elemen utuh. Lebar logonya 1.140.
     expect(sizes.filter((size) => size < 20).length).toBeGreaterThan(15)
     expect(Math.max(...sizes)).toBeGreaterThan(400)
+  })
+})
+
+describe('LP-02 logo yang terbongkar', () => {
+  const steps = buildMesh()
+  let step = steps.next()
+  while (!step.done) step = steps.next()
+  const { table, frame, frameTints, shardCount } = step.value
+
+  test('elemennya tidak pergi lebih jauh dari setengah lebar logo', () => {
+    const away = Array.from({ length: shardCount }, (_, i) =>
+      Math.hypot(table[i * 16 + 4]!, table[i * 16 + 5]!),
+    )
+    expect(Math.max(...away)).toBeLessThan(1140 / 2)
+    expect(Math.min(...away)).toBeGreaterThan(50)
+  })
+
+  test('kerangkanya lengkap: cincin, tulisan, jalur, bohlam, chip, dan logo kabinet', () => {
+    const points = Array.from({ length: frame.length / 4 }, (_, i) => {
+      const [x, y, z, logo] = frame.slice(i * 4, i * 4 + 4) as unknown as number[]
+      return { away: Math.hypot(x!, y!), y: y!, z: z!, logo: logo! }
+    })
+    expect(frameTints).toHaveLength(frame.length)
+    const himatif = points.filter(({ logo }) => logo === 0)
+    const count = (matches: (point: (typeof points)[0]) => boolean) =>
+      himatif.filter(matches).length
+    expect(count(({ away }) => away > 560)).toBeGreaterThan(90)
+    // Tulisan melingkar berada di antara cincin dan piringan tengah.
+    expect(count(({ away }) => away > 350 && away < 530)).toBeGreaterThan(1000)
+    expect(count(({ away, z }) => away < 340 && z < 25)).toBeGreaterThan(100)
+    expect(count(({ z }) => z > 60 && z < 80)).toBeGreaterThan(100)
+    expect(count(({ z }) => z > 85)).toBeGreaterThan(100)
+    expect(points.length - himatif.length).toBeGreaterThan(100)
   })
 })
 

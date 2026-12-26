@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 
-/** Header tampil ringkas dari hero sampai galeri foto, sebelum section biasa yang pertama. */
+/** Header tampil ringkas dari hero sampai section terakhir yang bertanda data-header-ringkas. */
 export function useCompact() {
   const [compact, setCompact] = useState(true)
   /** Benar sebelum ada teks yang lewat di bawah header. */
   const [top, setTop] = useState(true)
 
   useEffect(() => {
-    const opening = document.querySelector('main > .bidang')?.previousElementSibling
+    const opening = [...document.querySelectorAll('[data-header-ringkas]')].at(-1)
     if (!opening) return
     // Selesai begitu tepi bawah bagian pembuka yang terakhir melewati tengah layar. Beberapa laporan bisa datang
     // sekaligus saat halaman digulir begitu dibuka, jadi yang dipakai selalu yang terakhir.
