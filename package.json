@@ -16,6 +16,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
+    "db:start": "node scripts/database.mts start",
+    "db:stop": "node scripts/database.mts stop",
+    "db:setup": "node scripts/database.mts setup",
+    "db:migrate": "node scripts/database.mts migrate",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

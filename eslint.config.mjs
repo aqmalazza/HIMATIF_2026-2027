@@ -44,6 +44,7 @@ export default defineConfig([
     '.next/**',
     'next-env.d.ts',
     'bahan/**',
+    '.data/**',
     'playwright-report/**',
     'test-results/**',
   ]),

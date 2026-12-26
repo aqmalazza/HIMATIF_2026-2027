@@ -9,6 +9,9 @@ bahan/**
 !bahan/**/
 !bahan/**/README.md
 
+# Database percobaan beserta kata sandinya
+.data
+
 # Hasil alat bantu
 next-env.d.ts
 *.tsbuildinfo
