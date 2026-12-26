@@ -369,9 +369,14 @@ test('LP-05 semua program lewat di layar, sebanyak apa pun jumlahnya', async ({ 
     const left = () => agenda.evaluate((el) => Math.round(el.getBoundingClientRect().left))
     await scrollInside(page, '#program-kerja', 1)
     await expect.poll(left).toBe(0)
-    await expect(agenda).not.toHaveAttribute('data-tema')
     await page.evaluate(() => scrollBy({ top: -innerWidth / 2, behavior: 'instant' }))
     await expect.poll(left).toBeGreaterThan(width * 0.4)
+    // Selama masuk, temanya sama dengan seluruh halaman.
+    const background = (selector: string) =>
+      page
+        .locator(selector)
+        .evaluate((el) => getComputedStyle(el).getPropertyValue('--color-latar'))
+    expect(await background('.kegiatan-layar')).toBe(await background('html'))
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     )
