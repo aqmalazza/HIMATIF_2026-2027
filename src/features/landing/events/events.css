@@ -175,6 +175,8 @@
 
 /* Hari ini: bulatan biru yang berdenyut pelan. */
 .kalender [aria-current='date'] time {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   width: 1.9rem;
@@ -330,7 +332,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .kalender [aria-current='date'] time {
+  /* Gelombangnya hanya memakai scale dan opacity, supaya tidak melukis ulang kalendernya. */
+  .kalender [aria-current='date'] time::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-royal);
     animation: hari-berdenyut 2.8s ease-out infinite;
   }
 
@@ -343,12 +352,13 @@
 
 @keyframes hari-berdenyut {
   from {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-royal) 70%, transparent);
+    opacity: 0.6;
   }
 
   70%,
   to {
-    box-shadow: 0 0 0 0.75rem transparent;
+    opacity: 0;
+    scale: 1.8;
   }
 }
 
