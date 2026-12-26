@@ -2,11 +2,13 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { drizzle, type NodePgQueryResultHKT } from 'drizzle-orm/node-postgres'
 import type { PgDatabase } from 'drizzle-orm/pg-core'
 import { Pool } from 'pg'
-import * as schema from './schema'
+import * as schema from './schema/index.ts'
 
 type Database = PgDatabase<NodePgQueryResultHKT, typeof schema>
 
-const current = new AsyncLocalStorage<Database>()
+type Running = { transaction: Database; afterCommit: (() => Promise<void>)[] }
+
+const current = new AsyncLocalStorage<Running>()
 // Disimpan di globalThis supaya `next dev` tidak menambah sambungan setiap kali kode berubah.
 const shared = globalThis as { himatifDatabase?: Database }
 
@@ -32,14 +34,26 @@ function connect(): Database {
  */
 export const db = new Proxy({} as Database, {
   get(_, name) {
-    const target = current.getStore() ?? (shared.himatifDatabase ??= connect())
+    const target = current.getStore()?.transaction ?? (shared.himatifDatabase ??= connect())
     const value: unknown = Reflect.get(target, name)
     return typeof value === 'function' ? value.bind(target) : value
   },
 })
 
 /** Semua perubahan di dalam `run` berhasil bersama atau batal bersama (AUD-03). */
-export function inTransaction<T>(run: () => Promise<T>): Promise<T> {
+export async function inTransaction<T>(run: () => Promise<T>): Promise<T> {
   if (current.getStore()) return run()
-  return db.transaction((transaction) => current.run(transaction, run))
+  const callbacks: Running['afterCommit'] = []
+  const result = await db.transaction((transaction) =>
+    current.run({ transaction, afterCommit: callbacks }, run),
+  )
+  for (const callback of callbacks) await callback()
+  return result
+}
+
+/** Menunda `run` sampai perubahannya benar-benar tersimpan, misalnya memasang cookie. */
+export async function afterCommit(run: () => Promise<void>) {
+  const running = current.getStore()
+  if (running) running.afterCommit.push(run)
+  else await run()
 }

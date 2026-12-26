@@ -15,7 +15,7 @@ export default defineConfig({
           name: 'database',
           include: ['tests/database/**/*.test.ts'],
           globalSetup: 'tests/database/setup.ts',
-          env: testDatabase('himatif_unit'),
+          env: { ...testDatabase('himatif_unit'), AUTH_SECRET: 'khusus-uji-'.repeat(4) },
           // Semua berkas memakai database yang sama, jadi dijalankan bergantian.
           fileParallelism: false,
         },
