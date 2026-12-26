@@ -2,6 +2,7 @@ import type { Department, Officer, Profile, Site } from '@/server/content'
 import { Branch, Leaf } from './branch'
 import { DepartmentTree } from './department-tree'
 import { OfficerCard } from './officer-card'
+import { TreeHead } from './tree-head'
 
 type OfficersProps = {
   site: Site
@@ -43,10 +44,9 @@ export function Officers({ site, profile, officers, departments }: OfficersProps
 
         {chair && (
           <article className="harian">
-            <h3 className="simpul-divisi">Badan Pengurus Harian</h3>
-            <div data-kartu className="tempat-kartu">
+            <TreeHead short="BPH" title="Badan Pengurus Harian">
               <OfficerCard officer={chair} />
-            </div>
+            </TreeHead>
             {core.length > 0 && (
               <Branch count={core.length} className="cabang-harian">
                 {core.map((officer) => (

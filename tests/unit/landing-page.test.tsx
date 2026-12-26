@@ -91,8 +91,9 @@ it('seluruh pengurus tampil dengan nama kabinet, kampus, dan periodenya (LP-08)'
     `Periode ${base.profile.periodLabel}`,
   ])
     expect(section).toContain(text)
-  // Kepala ikut dihitung: departement contoh pertama berisi empat orang.
-  expect(section).toContain('<span class="sr-only">4</span>')
+  // Pengurus harian memakai judul yang sama dengan departement, tanpa jumlah orang.
+  expect(section.match(/class="pohon-singkat"/g)).toHaveLength(base.departments.length + 1)
+  expect(section).not.toMatch(/\d+ orang|orang di departement/)
 })
 
 it('maksimal 3 teknologi per karya (LP-07)', () => {

@@ -32,11 +32,6 @@
 .harian {
   margin-top: clamp(3rem, 9svh, 5rem);
 
-  & > .tempat-kartu {
-    width: min(15rem, 62%);
-    margin: 1.25rem auto 0;
-  }
-
   & > .cabang {
     max-width: 52rem;
     margin-inline: auto;
@@ -52,8 +47,8 @@
   margin-top: clamp(5rem, 16svh, 9rem);
 }
 
-/* Kepala di tengah, nama departement di kiri, dan jumlah orangnya di kanan. */
-.departement-kepala {
+/* Kartu pemimpin di tengah. Namanya berselang-seling: kanan untuk pohon ganjil, kiri untuk genap. */
+.pohon-kepala {
   display: grid;
   gap: 1.5rem;
   justify-items: center;
@@ -66,10 +61,14 @@
 
   & > .tempat-kartu {
     width: min(14rem, 62vw);
+
+    @media (width >= 64rem) {
+      grid-area: 1 / 2;
+    }
   }
 }
 
-.departement-judul {
+.pohon-judul {
   text-align: center;
 
   & > h3 {
@@ -80,13 +79,24 @@
   }
 
   @media (width >= 64rem) {
+    grid-area: 1 / 1;
     justify-self: start;
     text-align: left;
+
+    article:nth-of-type(odd) & {
+      grid-area: 1 / 3;
+      justify-self: end;
+      text-align: right;
+
+      & > h3 {
+        margin-left: auto;
+      }
+    }
   }
 }
 
 /* Singkatannya besar dan hanya bergaris tepi, seperti rangka logo yang terbongkar. */
-.departement-singkat {
+.pohon-singkat {
   font-size: clamp(2.75rem, 5 * var(--lebar), 5rem);
   font-weight: 700;
   line-height: 1;
@@ -94,28 +104,6 @@
   overflow-wrap: normal;
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--color-aksen) 80%, transparent);
-}
-
-.departement-jumlah {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--color-teks-lembut);
-  font-size: 0.8125rem;
-  line-height: 1.35;
-
-  & > span:last-child {
-    max-width: 10ch;
-  }
-
-  & .angka-gulir {
-    color: var(--color-teks);
-    font-size: clamp(2.5rem, 4.2 * var(--lebar), 4.25rem);
-  }
-
-  @media (width >= 64rem) {
-    justify-self: end;
-  }
 }
 
 .kartu-pengurus {
@@ -263,23 +251,6 @@
   }
 }
 
-/* Tiap angka adalah lajur 0 sampai 9 yang digeser sampai angkanya terlihat. */
-.angka-gulir {
-  display: flex;
-  height: 1em;
-  overflow: hidden;
-  line-height: 1;
-  letter-spacing: -0.05em;
-
-  & > span {
-    display: grid;
-
-    & > span {
-      height: 1em;
-    }
-  }
-}
-
 @media print {
   .kartu-pengurus {
     border: 1px solid var(--color-garis);
@@ -302,10 +273,6 @@
       animation-name: staf-tersingkap;
       animation-delay: calc(var(--kolom) * 90ms);
     }
-
-    &[data-masuk] [data-angka] {
-      animation: angka-bergulir 1.3s cubic-bezier(0.7, 0, 0.25, 1) backwards;
-    }
   }
 }
 
@@ -325,11 +292,5 @@
 
   to {
     clip-path: inset(0);
-  }
-}
-
-@keyframes angka-bergulir {
-  from {
-    translate: 0 0;
   }
 }
