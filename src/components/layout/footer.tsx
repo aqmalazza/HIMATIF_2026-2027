@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react'
 import { ExternalLink } from '@/components/ui/external-link'
 import { Logo } from '@/components/ui/logo'
+import { whatsappUrl } from '@/components/ui/whatsapp-url'
 import type { SectionLink } from './section-link'
 import { StripedWord } from './striped-word'
 import type { Site } from '@/server/content'
@@ -14,8 +16,22 @@ const socialNames = {
 
 type FooterProps = { site: Site; links: SectionLink[]; year: string }
 
+/** Satu kelompok informasi di footer, dengan judul kecil di atasnya. */
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="kaki-kelompok">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  )
+}
+
+/**
+ * Penutup halaman: ajakan menghubungi himpunan, informasi per kelompok, lalu nama raksasa yang
+ * tersibak oleh kursor. Yang datanya kosong tidak tampil. Tampilannya di footer.css.
+ */
 export function Footer({ site, links, year }: FooterProps) {
-  const { address, email, officeHours, mapsUrl } = site.contact
+  const { address, email, whatsapp, officeHours, mapsUrl } = site.contact
   const socials = Object.entries(socialNames).flatMap(([key, name]) => {
     const href = site.social[key as keyof Site['social']]
     return href ? [{ name, href }] : []
@@ -23,54 +39,100 @@ export function Footer({ site, links, year }: FooterProps) {
 
   return (
     <footer className="kaki">
-      {email && (
-        <div className="wadah">
-          <a href={`mailto:${email}`} className="kaki-email">
-            {email}
-          </a>
+      {(whatsapp || email) && (
+        <div className="kaki-ajakan wadah">
+          <p>Ada yang ingin ditanyakan atau disampaikan?</p>
+          <div>
+            {whatsapp && (
+              <ExternalLink href={whatsappUrl(whatsapp)} className="kaki-aksi">
+                Chat admin di WhatsApp <span aria-hidden="true">→</span>
+              </ExternalLink>
+            )}
+            {email && (
+              <a href={`mailto:${email}`} className="kaki-aksi">
+                Kirim email <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
         </div>
       )}
-      <div className="wadah grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr]">
-        <div className="col-span-2 max-w-md space-y-4 text-teks-lembut md:col-span-1">
-          <Logo src={site.logo} size={72} />
-          <p className="text-xl font-medium text-teks">{site.name}</p>
-          {address && <p>{address}</p>}
-          {mapsUrl && (
-            <p>
-              <ExternalLink href={mapsUrl}>Lihat peta</ExternalLink>
-            </p>
+
+      <div className="wadah">
+        <div className="kaki-info">
+          <div className="kaki-nama">
+            <Logo src={site.logo} size={56} />
+            <p>{site.name}</p>
+          </div>
+
+          {(address || officeHours) && (
+            <Group title="Sekretariat">
+              {address && <p>{address}</p>}
+              {officeHours && <p>{officeHours}</p>}
+              {mapsUrl && (
+                <p>
+                  <ExternalLink href={mapsUrl}>Lihat peta</ExternalLink>
+                </p>
+              )}
+            </Group>
           )}
-          {officeHours && <p>Jam sekretariat: {officeHours}</p>}
+
+          {(whatsapp || email) && (
+            <Group title="Kontak">
+              <ul>
+                {whatsapp && (
+                  <li>
+                    <ExternalLink href={whatsappUrl(whatsapp)}>{whatsapp}</ExternalLink>
+                  </li>
+                )}
+                {email && (
+                  <li>
+                    <a href={`mailto:${email}`} className="tautan">
+                      {email}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </Group>
+          )}
+
+          {links.length > 0 && (
+            <nav aria-labelledby="judul-tautan" className="kaki-kelompok">
+              <h2 id="judul-tautan">Halaman</h2>
+              <ul className="kaki-tautan">
+                {links.map(({ id, label }) => (
+                  <li key={id}>
+                    <a href={`#${id}`}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          {socials.length > 0 && (
+            <Group title="Media sosial">
+              <ul>
+                {socials.map(({ name, href }) => (
+                  <li key={name}>
+                    <ExternalLink href={href} className="">
+                      {name}
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </Group>
+          )}
         </div>
-
-        {links.length > 0 && (
-          <nav aria-label="Tautan section">
-            <ul className="space-y-2">
-              {links.map(({ id, label }) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="tautan">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-
-        {socials.length > 0 && (
-          <ul aria-label="Media sosial" className="space-y-2">
-            {socials.map(({ name, href }) => (
-              <li key={name}>
-                <ExternalLink href={href}>{name}</ExternalLink>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
+
       <StripedWord text={site.shortName.split(' ')[0]!} />
-      <p className="wadah py-8 text-sm text-teks-lembut">
-        © {year} {site.name}
-      </p>
+      <div className="kaki-akhir wadah">
+        <p>
+          © {year} {site.name}
+        </p>
+        <a href="#beranda">
+          Kembali ke atas <span aria-hidden="true">↑</span>
+        </a>
+      </div>
     </footer>
   )
 }

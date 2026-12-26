@@ -13,10 +13,15 @@ describe('T-01 berkas di content/', () => {
     expect(files.sort()).toEqual(Object.keys(contentSchemas).sort())
   })
 
-  it('tidak memuat NIM atau nomor telepon (BHN-05)', () => {
-    for (const file of Object.keys(contentSchemas))
-      expect(readFileSync(`content/${file}`, 'utf8'), file).not.toMatch(
+  it('tidak memuat NIM atau nomor telepon, selain nomor resmi admin (BHN-05)', () => {
+    // Satu-satunya nomor yang boleh tampil, diberikan pemilik produk untuk footer. Nomor lain, atau
+    // nomor ini di tempat lain, tetap ditolak. Mengganti nomornya berarti mengubah baris ini juga.
+    const official = '"whatsapp": "+62 851-1170-9558"'
+    for (const file of Object.keys(contentSchemas)) {
+      const text = readFileSync(`content/${file}`, 'utf8')
+      expect(file === 'site.json' ? text.replace(official, '') : text, file).not.toMatch(
         /\d{9,}|(\+62|\b08)[\d -]{7,}/,
       )
+    }
   })
 })

@@ -20,6 +20,11 @@ export const siteSchema = z.strictObject({
   contact: z.strictObject({
     address: text(5, 200).nullable(),
     email: z.email().nullable(),
+    // Nomor resmi himpunan, bukan nomor pribadi (BHN-05). Contoh: +62 812-3456-7890
+    whatsapp: z
+      .string()
+      .regex(/^\+62 \d{3}-\d{3,4}-\d{3,5}$/, 'Tulis seperti +62 812-3456-7890')
+      .nullable(),
     officeHours: text(3, 80).nullable(),
     mapsUrl: link,
   }),

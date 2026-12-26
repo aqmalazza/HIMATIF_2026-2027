@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { whatsappUrl } from '@/components/ui/whatsapp-url'
 import { LandingPage } from '@/features/landing/landing-page'
 import type { LandingData } from '@/server/content'
 import { sampleData } from '../fixtures/contoh'
@@ -110,6 +111,13 @@ it('maksimal 3 teknologi per karya (LP-07)', () => {
   const html = render()
   expect(html).toContain('Node.js')
   expect(html).not.toContain('PostgreSQL')
+})
+
+it('nomor WhatsApp langsung membuka ruang obrolannya, dan hilang jika kosong (LP-12)', () => {
+  expect(whatsappUrl('+62 851-1170-9558')).toBe('https://wa.me/6285111709558')
+  expect(render()).toContain(`href="${whatsappUrl(base.site.contact.whatsapp!)}"`)
+  const contact = { ...base.site.contact, whatsapp: null }
+  expect(render({ site: { ...base.site, contact } })).not.toContain('wa.me')
 })
 
 it('setiap tautan keluar aman (SEC-04)', () => {
