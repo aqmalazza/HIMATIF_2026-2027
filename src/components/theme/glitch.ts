@@ -1,16 +1,28 @@
-import { clamp, random, smooth } from '@/components/motion/math'
+import { clamp, random } from '@/components/motion/math'
+import { restFarSections } from './rest-sections'
 
-/** Gangguannya menguat dulu di tema lama, lalu mereda selama tema baru menyapu masuk (milidetik). */
-const RISE = 190
-const SWEEP = 860
-/** Susunan pita diacak ulang setiap sekian milidetik. */
-const HOLD = 80
-/** Banyaknya baris yang berganti bergiliran, pita yang bergeser, dan garis warna. */
-const ROWS = 14
-const BANDS = 8
-const LINES = 3
-/** Jika satu frame lebih lama dari ini tiga kali berturut-turut, pitanya dilepas. */
-const SLOW = 45
+/** Baris-baris warna baru menyapu sampai menutup layar, lalu gangguannya mereda (milidetik). */
+const SWEEP = 620
+const SETTLE = 300
+const TOTAL = SWEEP + SETTLE
+/** Tema aslinya diganti di sini (0 sampai 1), saat kira-kira separuh layar sudah tersapu. */
+const TRADE = 0.34
+/** Tinggi rata-rata satu baris sapuan, dalam piksel. */
+const ROW = 5
+/** Banyaknya garis yang menggeser isi di belakangnya, dan serpih warna. */
+const LINES = 32
+const CHIPS = 46
+/** Setiap garis pindah tempat sekian milidetik sekali. */
+const HOP = 65
+/** Sejauh apa isi di belakang garis bergeser, dari yang lemah ke yang kuat, dan pisah warnanya. */
+const SHIFTS = [
+  [8, 2],
+  [-13, 3],
+  [22, 4],
+  [-34, 5],
+  [50, 6],
+  [-68, 7],
+] as const
 
 /** Baris-baris layar yang tingginya tidak sama, dari atas ke bawah. Semua satuannya bagian layar. */
 export function rowsOf(count: number, next: () => number) {
@@ -18,25 +30,30 @@ export function rowsOf(count: number, next: () => number) {
   const total = heights.reduce((sum, height) => sum + height, 0)
   let top = 0
   return heights.map((height) => {
-    const row = { top, height: height / total, delay: next() * 0.34, fromRight: next() > 0.5 }
+    const row = { top, height: height / total, delay: next() * 0.42, fromRight: next() > 0.5 }
     top += row.height
     return row
   })
 }
 
-/** Bagian tema baru yang sudah terlihat: setiap baris menyapu dari salah satu sisi layar. */
+/**
+ * Bagian layar yang sudah tersapu, atau dengan `rest` sisanya yang belum. Setiap baris menyapu dari
+ * salah satu sisi layar.
+ */
 export function maskAt(
   rows: ReturnType<typeof rowsOf>,
   progress: number,
   width: number,
   height: number,
+  rest = false,
 ) {
   const parts = rows.map(({ top, height: share, delay, fromRight }) => {
-    const swept = width * (1 - (1 - clamp((progress - delay) / 0.52)) ** 4)
-    const [from, to] = fromRight ? [width - swept, width] : [0, swept]
+    const swept = width * (1 - (1 - clamp((progress - delay) / 0.58)) ** 3)
+    const edge = fromRight ? width - swept : swept
+    const [from, to] = fromRight === rest ? [0, edge] : [edge, width]
     // Satu piksel lebih, supaya tidak ada celah di antara dua baris.
     const [y, bottom] = [top * height, (top + share) * height + 1]
-    return `M${[from, y].map((value) => value.toFixed(1)).join(' ')}H${to.toFixed(1)}V${bottom.toFixed(1)}H${from.toFixed(1)}Z`
+    return `M${from.toFixed(0)} ${y.toFixed(1)}H${to.toFixed(0)}V${bottom.toFixed(1)}H${from.toFixed(0)}Z`
   })
   return `path('${parts.join('')}')`
 }
@@ -51,27 +68,23 @@ function create(name: string, attributes: Record<string, string | number>, paren
 }
 
 /**
- * Saringan yang menggeser isi di belakang satu pita dan memisahkan warnanya. Merah hanya dipakai di
+ * Saringan yang menggeser isi di belakang satu garis dan memisahkan warnanya. Merah hanya dipakai di
  * tempat kedua salinannya bertemu, jadi tepi yang terpisah selalu cyan atau biru seperti logo
  * kabinet, di tema gelap maupun cerah.
  */
-function createFilter(id: string, parent: Element) {
+function createFilter(id: string, [moved, split]: readonly [number, number], parent: Element) {
   const box = { x: 0, y: 0, width: 1, height: 1 }
   const filter = create('filter', { id, ...box, 'color-interpolation-filters': 'sRGB' }, parent)
-  const left = create('feOffset', { in: 'SourceGraphic', result: 'kiri' }, filter)
-  const right = create('feOffset', { in: 'SourceGraphic', result: 'kanan' }, filter)
+  const offset = (dx: number, result: string) =>
+    create('feOffset', { in: 'SourceGraphic', dx, result }, filter)
   const blend = (a: string, b: string, mode: string, result: string) =>
     create('feBlend', { in: a, in2: b, mode, result }, filter)
-  const keep = (input: string, red: number, green: number, blue: number, result: string) =>
-    create(
-      'feColorMatrix',
-      {
-        in: input,
-        values: `${red} 0 0 0 0  0 ${green} 0 0 0  0 0 ${blue} 0 0  0 0 0 0 1`,
-        result,
-      },
-      filter,
-    )
+  const keep = (input: string, red: number, green: number, blue: number, result: string) => {
+    const values = `${red} 0 0 0 0  0 ${green} 0 0 0  0 0 ${blue} 0 0  0 0 0 0 1`
+    create('feColorMatrix', { in: input, values, result }, filter)
+  }
+  offset(moved - split, 'kiri')
+  offset(moved + split, 'kanan')
   blend('kiri', 'kanan', 'darken', 'irisan')
   blend('kiri', 'kanan', 'lighten', 'gabungan')
   keep('irisan', 1, 0, 0, 'merah')
@@ -79,105 +92,126 @@ function createFilter(id: string, parent: Element) {
   keep('gabungan', 0, 0, 1, 'biru')
   blend('merah', 'hijau', 'lighten', 'sebagian')
   blend('sebagian', 'biru', 'lighten', 'akhir')
-  return (moved: number, split: number) => {
-    left.setAttribute('dx', (moved - split).toFixed(1))
-    right.setAttribute('dx', (moved + split).toFixed(1))
-  }
 }
 
-/** Lapisan gangguan di atas seluruh halaman: pita-pita yang bergeser dan beberapa garis warna. */
-function createLayer(next: () => number) {
+/** Lapisan kosong di atas halaman, lengkap dengan saringannya. */
+function createLayer() {
   const layer = document.createElement('div')
   layer.className = 'gangguan'
   layer.ariaHidden = 'true'
   const svg = create('svg', { width: 0, height: 0 }, layer)
-  const add = (className: string) => {
-    const element = document.createElement('i')
-    element.className = className
-    layer.append(element)
-    return element
-  }
-  const bands = Array.from({ length: BANDS }, (_, index) => {
-    const push = createFilter(`gangguan-${index}`, svg)
-    const element = add('gangguan-pita')
-    element.style.setProperty('backdrop-filter', `url(#gangguan-${index})`)
-    return { element, push, reach: 0 }
-  })
-  const lines = Array.from({ length: LINES }, () => add('gangguan-garis'))
+  SHIFTS.forEach((shift, index) => createFilter(`gangguan-${index}`, shift, svg))
   document.body.append(layer)
+  return layer
+}
 
-  return {
-    remove: () => layer.remove(),
-    lighten: () => bands.splice(0).forEach(({ element }) => element.remove()),
-    /** Pita dan garisnya pindah tempat. Makin lemah gangguannya, makin tipis pitanya. */
-    shuffle(strength: number) {
-      bands.forEach((band, index) => {
-        band.reach = (next() * 2 - 1) * (0.25 + 0.75 * next())
-        const height = (1 + next() ** 2 * 15) * (0.35 + 0.65 * strength)
-        band.element.style.top = `${((index + next()) * (100 / BANDS)).toFixed(1)}%`
-        band.element.style.height = `${height.toFixed(1)}%`
-      })
-      for (const { style } of lines) {
-        style.top = `${(next() * 100).toFixed(1)}%`
-        style.left = `${(next() * 85).toFixed(1)}%`
-        style.width = `${(4 + next() * 22).toFixed(1)}%`
-      }
-    },
-    draw(strength: number, held: number) {
-      const width = innerWidth
-      const reach = Math.min(120, width * 0.11) * strength * (1 - 0.45 * held)
-      const split = Math.min(8, 2 + width * 0.0045) * strength
-      for (const band of bands) band.push(band.reach * reach, split)
-      layer.style.setProperty('--kuat', strength.toFixed(3))
-    },
-  }
+/** Lapisan yang membalik terang dan gelap di belakangnya. */
+function addSwap(layer: HTMLElement) {
+  const swap = document.createElement('i')
+  swap.className = 'gangguan-tukar'
+  layer.append(swap)
+  return swap
+}
+
+function addLine(layer: HTMLElement, strength: number) {
+  const line = document.createElement('i')
+  const index = Math.min(SHIFTS.length - 1, Math.floor(strength * SHIFTS.length))
+  line.className = 'gangguan-garis'
+  line.style.setProperty('backdrop-filter', `url(#gangguan-${index})`)
+  layer.append(line)
+  return line
 }
 
 /**
- * Menjalankan `change` (mengganti tema) di balik gangguan sinyal. Layarnya bergeser per pita dan
- * warnanya terpisah, baris-baris tema baru menyapu masuk bergiliran, lalu semuanya merapat lagi.
+ * Mengisi lapisannya dengan garis tipis dan serpih warna. Seluruh geraknya dijadwalkan di depan dan
+ * hanya memakai transform dan opacity, jadi dijalankan kartu grafis dan tidak ikut berhenti saat
+ * peramban sibuk menghitung tema barunya.
+ */
+function scatter(layer: HTMLElement, next: () => number) {
+  const [width, height] = [innerWidth, innerHeight]
+  /** Muncul di sekitar `at` (0 sampai 1), melompat-lompat di dekat situ, lalu hilang. */
+  function flicker(element: HTMLElement, at: number, life: number, x: () => number) {
+    const y = next() * height
+    const hops = Math.max(2, Math.round(life / HOP))
+    const frames = Array.from({ length: hops + 1 }, () => ({
+      transform: `translate3d(${x().toFixed(0)}px, ${(y + (next() - 0.5) * 70).toFixed(0)}px, 0)`,
+      opacity: 1,
+      easing: 'steps(1)',
+    }))
+    element.animate(frames, { delay: at * TOTAL, duration: life })
+  }
+
+  for (let index = 0; index < LINES; index++) {
+    // Paling ramai dan paling kuat di sekitar sepertiga jalan, lalu makin lemah.
+    const at = ((next() + next()) / 2) * 0.78
+    const strength = (1 - clamp(Math.abs(at - 0.3) / 0.5)) * (0.45 + 0.55 * next())
+    const line = addLine(layer, strength)
+    line.style.height = `${(1 + next() ** 2 * 7).toFixed(0)}px`
+    flicker(line, at, 120 + next() * 220, () => 0)
+  }
+  for (let index = 0; index < CHIPS; index++) {
+    const chip = document.createElement('i')
+    chip.className = 'gangguan-serpih'
+    chip.style.width = `${(10 + next() ** 2 * 150).toFixed(0)}px`
+    chip.style.height = `${(1 + next() * 2).toFixed(0)}px`
+    layer.append(chip)
+    flicker(chip, next() * 0.8, 90 + next() * 200, () => next() * width)
+  }
+}
+
+let warm = false
+
+/**
+ * Menyiapkan saringannya di kartu grafis saat tombolnya didekati, supaya pemakaian pertamanya tidak
+ * tersendat. Cukup dua garis setinggi satu piksel selama beberapa frame.
+ */
+export function warmGlitch() {
+  if (warm || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  warm = true
+  const layer = createLayer()
+  layer.classList.replace('gangguan', 'gangguan-pemanas')
+  for (const line of [addLine(layer, 0), addSwap(layer)]) line.style.height = '1px'
+  setTimeout(() => layer.remove(), 120)
+}
+
+/** Teks dan garis yang warnanya memudar pelan langsung memakai warna barunya. */
+function finishColors() {
+  for (const move of document.getAnimations())
+    if (move instanceof CSSTransition && move.transitionProperty.includes('color')) move.finish()
+}
+
+const wait = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds))
+
+/**
+ * Menjalankan `change` (mengganti tema) di balik gangguan sinyal. Lapisan penukar membalik terang
+ * gelap di belakangnya, dan hasilnya hampir sama dengan tema seberangnya. Mula-mula yang dibalik
+ * adalah baris yang sudah tersapu. Di tengah jalan tema aslinya diganti, dan di frame yang sama yang
+ * dibalik menjadi sisanya. Jadi gambar tidak pernah tampil negatif seluruhnya, dan di akhir tidak
+ * ada yang melompat.
  */
 export async function glitchTo(change: () => void) {
+  warm = true
   const next = random(Math.floor(performance.now()) + 1)
-  const layer = createLayer(next)
-  const start = performance.now()
-  let [frame, last, turn, slow, swept] = [0, start, -1, 0, 0]
+  const wake = restFarSections()
+  const layer = createLayer()
+  const swap = addSwap(layer)
+  scatter(layer, next)
 
-  function tick(now: number) {
-    frame = requestAnimationFrame(tick)
-    const strength = swept
-      ? 1 - smooth(0.2, 1, (now - swept) / SWEEP)
-      : smooth(0, 1, (now - start) / RISE)
-    slow = swept && now - last > SLOW ? slow + 1 : 0
-    last = now
-    if (slow > 2) layer.lighten()
-    const held = (now - start) / HOLD
-    if (Math.floor(held) !== turn) {
-      turn = Math.floor(held)
-      layer.shuffle(strength)
-    }
-    layer.draw(strength, held - turn)
+  const [width, height] = [layer.clientWidth, layer.clientHeight]
+  const rows = rowsOf(Math.round(height / ROW), next)
+  function sweep(from: number, to: number, rest: boolean) {
+    const steps = Array.from({ length: 13 }, (_, index) => from + ((to - from) * index) / 12)
+    const clipPath = steps.map((step) => maskAt(rows, step, width, height, rest))
+    const duration = SWEEP * (to - from)
+    const { finished } = swap.animate({ clipPath }, { duration, fill: 'both' })
+    return Promise.race([finished, wait(duration + 300)])
   }
-  frame = requestAnimationFrame(tick)
-
-  try {
-    await new Promise((done) => setTimeout(done, RISE))
-    const transition = document.startViewTransition(change)
-    await transition.ready
-    // Di HP, gambar halamannya bisa lebih tinggi daripada layar yang terlihat.
-    const [width, height] = [innerWidth, Math.max(innerHeight, screen.height)]
-    const rows = rowsOf(ROWS, next)
-    const steps = Array.from({ length: 31 }, (_, index) => index / 30)
-    document.documentElement.animate(
-      { clipPath: steps.map((step) => maskAt(rows, step, width, height)) },
-      { duration: SWEEP, pseudoElement: '::view-transition-new(root)' },
-    )
-    swept = performance.now()
-    await transition.finished
-  } catch {
-    // Peramban membatalkan geraknya, misalnya saat tabnya ditinggalkan. Temanya tetap berganti.
-  } finally {
-    cancelAnimationFrame(frame)
-    layer.remove()
-  }
+  await sweep(0, TRADE, false)
+  change()
+  finishColors()
+  await sweep(TRADE, 1, true)
+  swap.remove()
+  await wait(SETTLE)
+  layer.remove()
+  wake()
 }

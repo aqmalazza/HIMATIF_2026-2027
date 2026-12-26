@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { warmGlitch } from './glitch'
 import { matchBrowserBar, toggleTheme } from './theme'
 
 const rays = [0, 45, 90, 135, 180, 225, 270, 315]
@@ -14,6 +15,8 @@ export function ThemeToggle() {
       type="button"
       data-hempas
       onClick={toggleTheme}
+      onPointerEnter={warmGlitch}
+      onFocus={warmGlitch}
       aria-label="Ganti tema cerah atau malam"
       className="tombol-tema flex h-11 w-9 shrink-0 items-center justify-center rounded-kartu sm:w-11"
     >

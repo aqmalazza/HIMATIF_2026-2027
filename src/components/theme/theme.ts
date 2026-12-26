@@ -33,6 +33,6 @@ export function toggleTheme() {
     // Penyimpanan browser dimatikan: tema tetap berganti, hanya tidak diingat.
   }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (calm || !document.startViewTransition) apply(light)
+  if (calm) apply(light)
   else void glitchTo(() => apply(light))
 }

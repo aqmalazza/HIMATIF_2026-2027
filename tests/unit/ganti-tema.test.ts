@@ -25,3 +25,17 @@ it('tema baru belum terlihat di awal, dan menutup seluruh layar di akhir', () =>
   const [early, late] = [widths(0.3), widths(0.5)]
   early.forEach((width, index) => expect(late[index]).toBeGreaterThanOrEqual(width))
 })
+
+it('yang belum tersapu persis sisa dari yang sudah tersapu', () => {
+  const spans = (rest: boolean) =>
+    [...maskAt(rows, 0.4, 1000, 800, rest).matchAll(/M([\d.]+) [\d.]+H([\d.]+)/g)].map(
+      ([, from, to]) => [Number(from), Number(to)] as const,
+    )
+  const left = spans(true)
+  spans(false).forEach(([from, to], index) => {
+    const [restFrom, restTo] = left[index]!
+    expect([from, restFrom].toSorted((a, b) => a - b)[0]).toBe(0)
+    expect(to - from + restTo - restFrom).toBe(1000)
+    expect(from === restTo || to === restFrom).toBe(true)
+  })
+})
