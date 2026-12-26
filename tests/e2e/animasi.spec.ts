@@ -473,6 +473,12 @@ test('halaman yang dimuat ulang mulai lagi dari atas, tautan langsung tidak', as
   await page.goto('/#kegiatan', { waitUntil: 'networkidle' })
   await skipOpening(page)
   expect(await position()).toBeGreaterThan(1000)
+  // Section di atasnya baru disusun setelah halaman tampil, tetapi tujuannya tidak boleh bergeser.
+  await expect(page.locator('.bidang:not([data-tersusun])')).toHaveCount(0)
+  await expect
+    .poll(() => page.locator('#kegiatan').evaluate((el) => el.getBoundingClientRect().top))
+    .toBeLessThan(120)
+  await expect(page.locator('#kegiatan h2')).toBeInViewport()
   await page.reload({ waitUntil: 'networkidle' })
   await skipOpening(page)
   expect(await position()).toBe(0)

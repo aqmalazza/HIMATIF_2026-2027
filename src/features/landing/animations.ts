@@ -10,6 +10,7 @@ import { animateReveals } from '@/components/motion/reveal-animation'
 import { animateRisingTitles } from '@/components/motion/rising-title-animation'
 import { startSmoothScroll } from '@/components/motion/smooth-scroll'
 import { animateAbout } from './about/about-animation'
+import { arrangeSections } from './arrange'
 import { animateGallery } from './gallery/gallery-animation'
 import { startLogoStage } from './logo-stage/stage'
 import { createInk } from './marquee/ink'
@@ -40,6 +41,7 @@ export default function Animations() {
         animateAbout,
         () => animateMarquee(ink),
         animateGallery,
+        ...arrangeSections(),
         animateOfficers,
         animateVision,
         animatePrograms,

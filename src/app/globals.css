@@ -14,6 +14,7 @@
 @import '../components/ui/cover.css';
 
 /* Bagian landing page. */
+@import '../features/landing/arrange.css';
 @import '../features/landing/opening/opening.css';
 @import '../features/landing/logo-stage/logo-stage.css';
 @import '../features/landing/hero/hero.css';
