@@ -286,3 +286,53 @@
     break-inside: avoid;
   }
 }
+
+/*
+ * Muncul sekali saat masuk layar. officers-animation.ts memasang data-bergerak di section dan
+ * data-masuk di tiap elemennya, jadi tanpa JavaScript semuanya langsung terlihat.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pengurus[data-bergerak] :is([data-staf], [data-samping]) {
+    &:not([data-masuk]) {
+      opacity: 0;
+    }
+
+    &[data-masuk] {
+      animation: pengurus-naik 0.8s cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+    }
+
+    &[data-staf][data-masuk] {
+      animation-name: staf-tersingkap;
+      animation-delay: calc(var(--kolom) * 90ms);
+    }
+
+    &[data-masuk] [data-angka] {
+      animation: angka-bergulir 1.3s cubic-bezier(0.7, 0, 0.25, 1) backwards;
+    }
+  }
+}
+
+@keyframes pengurus-naik {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+@keyframes staf-tersingkap {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes angka-bergulir {
+  from {
+    translate: 0 0;
+  }
+}

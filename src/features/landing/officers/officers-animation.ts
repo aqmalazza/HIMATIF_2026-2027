@@ -1,5 +1,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { markEntering } from '@/components/motion/enter'
+import { growLines } from './growing-lines'
 
 /** Jarak giliran antarkartu di satu baris, dalam persen tinggi layar. */
 const TURN = 6
@@ -43,6 +45,7 @@ export function animateOfficers() {
   // Letak semua kartu dibaca sekaligus sebelum ada yang digerakkan.
   const places = [...all('[data-kartu]')].map((place) => ({ place, column: columnOf(place) }))
   const staff = [...all('[data-staf]')].map((place) => ({ place, column: columnOf(place) }))
+  growLines(section, [...all('[data-jalur]')])
 
   for (const { place, column } of places)
     gsap.fromTo(
@@ -62,49 +65,18 @@ export function animateOfficers() {
       },
     )
 
-  for (const line of all('[data-jalur]'))
-    gsap.fromTo(
-      line,
-      { '--tumbuh': 0 },
-      {
-        '--tumbuh': 1,
-        ease: 'none',
-        scrollTrigger: { trigger: line, start: 'top 88%', end: 'bottom 62%', scrub: 0.3 },
-      },
-    )
-
-  for (const { place, column } of staff)
-    gsap.from(place, {
-      opacity: 0,
-      y: 28,
-      clipPath: 'inset(0% 0% 100% 0%)',
-      duration: 0.75,
-      delay: column * 0.09,
-      ease: 'power3.out',
-      clearProps: 'opacity,transform,clipPath',
-      scrollTrigger: { trigger: place, start: 'top 90%', once: true },
-    })
-
-  for (const side of all('[data-samping]'))
-    gsap.from(side, {
-      opacity: 0,
-      y: 40,
-      duration: 0.8,
-      ease: 'power3.out',
-      clearProps: 'opacity,transform',
-      scrollTrigger: { trigger: side, start: 'top 88%', once: true },
-    })
-
-  for (const digit of all('[data-angka]'))
-    gsap.from(digit, {
-      translate: '0 0em',
-      duration: 1.3,
-      ease: 'power3.inOut',
-      scrollTrigger: { trigger: digit, start: 'top 96%', once: true },
-    })
+  // Staf dan judul departement digerakkan CSS begitu ditandai masuk layar (officers.css).
+  for (const { place, column } of staff) place.style.setProperty('--kolom', String(column))
+  section.toggleAttribute('data-bergerak', true)
+  const stopMarking = markEntering(all('[data-staf], [data-samping]'))
 
   ScrollTrigger.create({
     trigger: section,
     onToggle: ({ isActive }) => section.toggleAttribute('data-hidup', isActive),
   })
+
+  return () => {
+    stopMarking()
+    section.removeAttribute('data-bergerak')
+  }
 }
