@@ -1,19 +1,26 @@
 # Aturan kerja
 
-Acuan utama: docs/PRD.md. Kemajuan: docs/PROGRESS.md. Bahan dari pemilik produk: bahan/.
+Bahan dari pemilik produk: bahan/. Acuan dan catatan kemajuan mengikuti branch:
+
+- landing-page: docs/PRD.md dan docs/PROGRESS.md.
+- dashboard: docs/PRD-ADMIN.md dan docs/PROGRESS-ADMIN.md. Baca juga docs/SERAH-TERIMA.md.
 
 LINGKUP
-- Yang dikerjakan sekarang hanya landing page.
-- Jangan membuat dashboard, login, database, atau halaman lain.
+- Periksa branch yang aktif sebelum mengubah apa pun. Keduanya memakai folder yang sama.
+- Branch landing-page: hanya landing page. Jangan membuat dashboard, login, database,
+  atau halaman lain.
+- Branch dashboard: halaman login sampai fitur admin. Jangan mengubah landing page.
+  Kerjakan hanya fitur yang sudah tertulis di docs/PRD-ADMIN.md dan disetujui.
 
 WAJIB
-1. Baca docs/PROGRESS.md, lalu bagian PRD untuk tahap yang aktif.
+1. Baca catatan kemajuan, lalu bagian PRD untuk tahap yang aktif.
 2. Di awal tahap, tulis rencana dan daftar commit. Tunggu pemilik produk
    menulis "Setuju" sebelum menulis kode.
 3. Kerjakan satu perubahan. Jalankan lint, typecheck, test, dan build.
-4. Commit dan push setiap perubahan yang utuh, lalu perbarui docs/PROGRESS.md.
+4. Commit dan push setiap perubahan yang utuh, lalu perbarui catatan kemajuan.
+   Gabungkan ke main hanya jika semua pemeriksaan di GitHub hijau.
 5. Berhenti di akhir tahap dan laporkan hasilnya. Lanjut hanya setelah pemilik
-   produk menulis "Tahap [n] selesai, lanjut". Pekerjaan hanya punya 3 tahap.
+   produk menulis "Tahap [n] selesai, lanjut". Landing page hanya punya 3 tahap.
 6. Jika PRD atau bahan tidak jelas, berhenti dan tanyakan.
 
 BAHAN
@@ -32,7 +39,8 @@ KEAMANAN (PRD bagian 6)
 COMMIT
 - Format: jenis(area): perubahan (kode PRD), bahasa Indonesia, maksimal 72 karakter.
 - Satu commit satu perubahan. Push setiap selesai commit.
-- Jangan menulis Co-Authored-By, "Generated with", atau nama alat AI.
+- Jangan menulis Co-Authored-By, "Generated with", atau nama alat AI, baik di commit
+  maupun di pull request.
 - Jangan mengubah user.name dan user.email Git.
 - Jangan memakai --force atau --no-verify.
 
