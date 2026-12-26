@@ -5,20 +5,57 @@ import { twoDigits } from '../format'
 /** Sama dengan syarat di programs.css. Di layar yang pendek, programnya tampil sebagai kisi biasa. */
 const TALL = '(height >= 32rem)'
 
+/**
+ * Kemajuan kartu (0 sampai 1) saat sisi kirinya bergeser dari `from` ke `to`, dalam bagian lebar
+ * layar: 0 di tepi kiri, 1 di tepi kanan. Cepat di awal, lalu melambat.
+ */
+export const openness = (left: number, from: number, to: number) =>
+  1 - (1 - clamp((from - left) / (from - to))) ** 2
+
 /** Menggeser jalur program mengikuti gulir, dan membuka gambarnya dari garis tipis di tengah. */
 export function animatePrograms() {
   const section = document.getElementById('program-kerja')
   const screen = section?.querySelector<HTMLElement>('[data-layar]')
   const track = section?.querySelector<HTMLElement>('[data-jalur]')
   if (!section || !screen || !track) return
-  const cards = [...section.querySelectorAll<HTMLElement>('[data-program]')]
+  const cards = [...section.querySelectorAll<HTMLElement>('[data-program]')].map((card) => ({
+    card,
+    image: card.querySelector<HTMLElement>('.program-gambar')!,
+    text: card.querySelector<HTMLElement>('[data-teks]')!,
+  }))
 
   gsap.matchMedia().add(TALL, () => {
     const bar = section.querySelector<HTMLElement>('.program-maju')!
     const number = section.querySelector('[data-nomor]')!
-    const distance = () => track.scrollWidth - screen.clientWidth
+    let [distance, width] = [0, 0]
+    let places: number[] = []
+
+    function measure() {
+      width = screen!.clientWidth
+      distance = track!.scrollWidth - width
+      places = cards.map(({ card }) => card.offsetLeft)
+    }
+
+    /** Programnya bisa banyak, jadi satu pemicu mengatur semua kartu sekaligus. */
+    function show(progress: number) {
+      const moved = progress * distance
+      bar.style.setProperty('--maju', progress.toFixed(4))
+      cards.forEach(({ image, text }, index) => {
+        const left = (places[index]! - moved) / width
+        const shown = openness(left, 0.96, 0.62)
+        image.style.setProperty('--buka', String(+openness(left, 1.04, 0.58).toFixed(3)))
+        text.style.opacity = shown.toFixed(3)
+        text.style.translate = `0 ${((1 - shown) * 70).toFixed(1)}px`
+      })
+      // Nomor kartu yang sedang melewati tengah layar.
+      const passed = places.filter((place) => place < moved + width / 2).length
+      number.textContent = twoDigits(clamp(passed, 1, cards.length))
+    }
+
+    measure()
+    show(0)
     const slide = gsap.to(track, {
-      x: () => -distance(),
+      x: () => -distance,
       ease: 'none',
       scrollTrigger: {
         trigger: section,
@@ -26,38 +63,11 @@ export function animatePrograms() {
         end: 'bottom bottom',
         scrub: true,
         invalidateOnRefresh: true,
-        onUpdate({ progress }) {
-          bar.style.setProperty('--maju', progress.toFixed(4))
-          // Nomor kartu yang sedang melewati tengah layar.
-          const middle = progress * distance() + screen.clientWidth / 2
-          const passed = cards.filter((card) => card.offsetLeft < middle).length
-          number.textContent = twoDigits(clamp(passed, 1, cards.length))
-        },
+        onRefreshInit: measure,
+        onRefresh: ({ progress }) => show(progress),
+        onUpdate: ({ progress }) => show(progress),
       },
     })
-
-    for (const card of cards) {
-      const move = { trigger: card, containerAnimation: slide, scrub: true }
-      gsap.fromTo(
-        card.querySelector('.program-gambar'),
-        { '--buka': 0 },
-        {
-          '--buka': 1,
-          ease: 'power1.out',
-          scrollTrigger: { ...move, start: 'left 104%', end: 'left 58%' },
-        },
-      )
-      gsap.fromTo(
-        card.querySelector('[data-teks]'),
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          ease: 'power1.out',
-          scrollTrigger: { ...move, start: 'left 96%', end: 'left 62%' },
-        },
-      )
-    }
 
     // Tautan di ujung jalur dibawa ke layar saat dipilih dengan tombol Tab.
     const showEnd = ({ target }: FocusEvent) => {
@@ -65,6 +75,13 @@ export function animatePrograms() {
         window.scrollTo({ top: slide.scrollTrigger!.end, behavior: 'instant' })
     }
     track.addEventListener('focusin', showEnd)
-    return () => track.removeEventListener('focusin', showEnd)
+    return () => {
+      track.removeEventListener('focusin', showEnd)
+      for (const { image, text } of cards) {
+        image.style.removeProperty('--buka')
+        text.style.removeProperty('opacity')
+        text.style.removeProperty('translate')
+      }
+    }
   })
 }
