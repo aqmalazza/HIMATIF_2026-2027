@@ -56,6 +56,8 @@ Komponen, gaya, dan animasi satu bagian disimpan berdekatan. Contohnya `hero/her
 | Kehalusan gulir | `src/components/motion/smooth-scroll.ts` |
 | Kepekatan butiran latar | `src/components/background/grain.ts` |
 | Urutan persiapan semua animasi | `src/features/landing/animations.ts` |
+| Section yang baru disusun di balik tirai | `arrange.css` dan `arrange.ts` di `src/features/landing/` |
+| Tanda masuk layar untuk gerak yang diatur CSS | `src/components/motion/enter.ts` |
 
 ## Cara kerja panggung logo
 

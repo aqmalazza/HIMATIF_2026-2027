@@ -145,19 +145,20 @@ Tahap aktif: 3
 - Berita menampilkan enam yang terbaru sebagai cincin 3D yang menjadi kisi. Berita yang lebih lama pindah ke daftar di bawahnya, sebelumnya paling banyak tiga berita (LP-10).
 - Layanan menjadi baris-baris besar, dan footer ditutup nama HIMATIF dari garis mendatar yang tersibak oleh kursor (LP-11, LP-12).
 - Isi tanpa foto kini memakai sampul abstrak biru yang dibuat CSS, dengan ukuran kotak yang sama (LP-R6).
+- Pembukaan halaman diringankan setelah section baru membuatnya lebih berat. Bingkai tirai tidak lagi menggeser tata letak, section di bawah layar disusun satu per satu di balik tirai, dan gerak Pengurus, Program kerja, serta kalender memakai jauh lebih sedikit pemicu gulir. Tampilannya tidak berubah.
 - Pemeriksaan rilis di GitHub menjalankan pengujian satu per satu, karena mesinnya tidak punya kartu grafis dan dua browser sekaligus saling memperlambat.
 
 ## Hasil pemeriksaan akhir
 
-Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah logo dan section Pengurus diperbarui, pada hasil build produksi tanpa Nginx.
+Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfigurasi rilis. Lima baris pertama dan axe diukur ulang 26 Desember 2026 setelah semua section baru selesai, pada hasil build produksi tanpa Nginx.
 
 | Pemeriksaan | Syarat | Hasil |
 | --- | --- | --- |
-| Lighthouse HP, Performance | Minimal 85 | 88, 93, dan 95 tanpa kartu grafis. Dengan kartu grafis 75, di bawah syarat, lihat catatan |
+| Lighthouse HP, Performance | Minimal 85 | 90 dan 93 tanpa kartu grafis. Dengan kartu grafis 72, 82, dan 85, sebagian di bawah syarat, lihat catatan |
 | Lighthouse HP, Accessibility dan SEO | Minimal 95 | 100 dan 100 |
-| LCP di HP | Maksimal 2,5 detik | 2,3 detik dengan jaringan yang benar-benar dilambatkan, 2,6 detik menurut perkiraan Lighthouse. Yang dihitung adalah logo di balik tirai, lihat catatan |
+| LCP di HP | Maksimal 2,5 detik | 2,2 detik dengan jaringan yang benar-benar dilambatkan, 2,9 detik menurut perkiraan Lighthouse. Yang dihitung adalah logo di balik tirai, lihat catatan |
 | CLS | Maksimal 0,1 | 0 |
-| Berat halaman di HP | Maksimal 1,5 MB | 440 KiB |
+| Berat halaman di HP | Maksimal 1,5 MB | 415 KB saat dibuka, 563 KB setelah digulir sampai bawah |
 | Pengujian otomatis di Chromium dan WebKit | Lulus | Lulus, termasuk lewat kontainer dan Nginx |
 | Keyboard | Semua bisa dipakai, fokus terlihat | Lulus di 360 dan 1366 px |
 | axe | Tanpa pelanggaran | 0 di 360, 768, dan 1366 px, termasuk saat tirai tampil. Halaman 404 diperiksa 25 Desember 2026 |
@@ -212,7 +213,9 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 
 ## Catatan untuk tahap berikutnya
 
-- Lighthouse di Chrome berkartu grafis bernilai 75 dalam satu kali ukur di laptop pengembang, di bawah syarat 85. Pengukuran sebelumnya 58, 62, 63, dan 76, dan dengan animasi diblokir pun hanya 73 dan 84. Di laptop yang sama logo utuh, bongkar pasang, tahan klik, dan section Pengurus berjalan 60 frame per detik di layar 1366 px dan 1920 px, tanpa frame yang tersendat. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
+- Lighthouse di Chrome berkartu grafis bernilai 72, 82, dan 85 di laptop pengembang, sedangkan syaratnya 85. Ronde sebelumnya 58 sampai 76. Yang menahan nilainya adalah pembukaan 3D selama tirai terbuka. Ukur ulang dengan PageSpeed Insights dan HP sungguhan setelah situs tayang.
+- Semua section baru berjalan 59 sampai 60 frame per detik di layar 1366 px. Di 1920 px umumnya 58 sampai 60, dan kadang satu section turun ke 40 sampai 48 saat laptopnya mengerjakan program lain.
+- WebKit tanpa kartu grafis hanya mencapai 7 sampai 18 frame per detik, karena melukis dengan prosesor. Safari di perangkat sungguhan memakai kartu grafis, tetapi tetap perlu dicoba langsung.
 - LCP dari Lighthouse tidak menghitung tirai. Isi halaman baru terlihat setelah tirai terbuka, sekitar 2,0 sampai 2,6 detik di laptop pengembang ditambah 1,2 detik gerak membukanya. Lama minimalnya diatur di `src/features/landing/opening/curtain.ts`.
 - ESLint 9 sudah tidak didukung pembuatnya. Naikkan versinya setelah plugin `eslint-config-next` mendukung ESLint 10.
 - Node.js di komputer pengembang masih versi 24. GitHub Actions sudah memakai versi 26 sesuai PRD.
