@@ -7,7 +7,7 @@ describe('alamat layanan', () => {
     opening: ['Satu', 'Dua', 'Tiga'],
     heroSentence: 'Kalimat pengenal',
     marquee: 'SEMBOYAN',
-    services: [{ title: 'Aspirasi', description: 'Sampaikan masukan', href }],
+    services: [{ title: 'Aspirasi', description: 'Sampaikan masukan', preview: 'aspirasi', href }],
   })
 
   it.each([null, '/aspirasi'])('menerima %s', (href) => {

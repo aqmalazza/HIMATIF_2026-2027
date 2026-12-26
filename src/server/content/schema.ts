@@ -51,6 +51,7 @@ export const landingSchema = z.strictObject({
       z.strictObject({
         title: text(3, 40),
         description: text(10, 100),
+        preview: z.enum(['aspirasi', 'materi', 'surat', 'peluang']), // peragaan di kartunya
         href: internalPath.nullable(), // null = tampil "Segera hadir"
       }),
     )
