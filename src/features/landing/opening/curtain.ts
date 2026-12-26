@@ -5,9 +5,10 @@ const CATCH_UP = 550
 
 /**
  * Mengatur tirai pembuka. Tirainya bertahan sampai `open` dipanggil, atau sampai pengunjung memilih
- * melanjutkan tanpa animasi. Tampilannya di opening.css.
+ * melanjutkan tanpa animasi. `prepare` dijalankan tepat sebelum halamannya terlihat. Tampilannya di
+ * opening.css.
  */
-export function createOpening() {
+export function createOpening(prepare: () => void) {
   const root = document.documentElement
   const curtain = document.querySelector<HTMLElement>('[data-pembuka]')
   const stop = new AbortController()
@@ -15,6 +16,7 @@ export function createOpening() {
 
   const isOpen = () => root.hasAttribute('data-dibuka')
   function open() {
+    prepare()
     root.toggleAttribute('data-dibuka', true)
     // Ditahan restart.ts supaya mulai dari atas. Tombol Kembali tetap mengingat posisi terakhir.
     history.scrollRestoration = 'auto'

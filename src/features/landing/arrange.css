@@ -7,7 +7,7 @@
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   :is(.bidang:not(.pengurus), .departement):not([data-tersusun]) {
     content-visibility: auto;
-    /* Perkiraan tingginya, sampai yang sebenarnya diketahui. */
-    contain-intrinsic-block-size: 200svh;
+    /* Perkiraan tingginya, sampai yang sebenarnya diketahui lalu diingat. */
+    contain-intrinsic-block-size: auto 200svh;
   }
 }

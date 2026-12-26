@@ -33,7 +33,8 @@ export default function Animations() {
     media.add('screen', (context) => runWhenIdle([() => context.add(startGrain)]))
     // "screen" membatalkan animasi saat halaman dicetak, supaya tidak ada isi yang hilang.
     media.add('screen and (prefers-reduced-motion: no-preference)', (context) => {
-      const opening = createOpening()
+      const sections = arrangeSections()
+      const opening = createOpening(sections.finish)
       const ink = createInk()
       const jobs = [
         startSmoothScroll,
@@ -41,7 +42,7 @@ export default function Animations() {
         animateAbout,
         () => animateMarquee(ink),
         animateGallery,
-        ...arrangeSections(),
+        ...sections.jobs,
         animateOfficers,
         animateTree,
         animateVision,
