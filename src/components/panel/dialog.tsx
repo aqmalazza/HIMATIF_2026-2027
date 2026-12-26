@@ -25,7 +25,9 @@ export function Dialog({ title, onClose, children }: DialogProps) {
   return (
     <dialog
       ref={dialog}
-      onClose={onClose}
+      // Di mode pengembangan React memasang dialognya dua kali. Kabar tutup dari pemasangan pertama
+      // baru tiba setelah dialognya terbuka lagi, jadi kabar itu diabaikan.
+      onClose={({ currentTarget }) => !currentTarget.open && onClose()}
       aria-labelledby={titleId}
       className={classes(surface.terbalik, css.dialog)}
     >

@@ -290,6 +290,7 @@ Jika databasenya mati, uji yang membutuhkannya dilewati di komputer sendiri dan 
 - **Baca cookie lewat `cookies()`, bukan `headers()`.** Setelah sebuah tindakan memasang cookie baru, `headers()` masih berisi yang lama.
 - **Penolakan kode dua langkah tidak boleh dilempar ulang.** Transaksinya akan batal, dan hitungan salah kodenya ikut hilang.
 - **`<Link>` memakai `prefetch={false}`.** Tanpa itu, sesi dihitung aktif walaupun penggunanya tidak berbuat apa-apa.
+- **`npm run dev` memasang setiap komponen dua kali.** Efek yang membuka sesuatu harus aman diulang, dan kabar tertutupnya bisa datang terlambat, seperti di `Dialog`. Uji peramban memakai hasil build, jadi tidak menangkapnya. Coba layar baru di mode pengembangan juga.
 - **Perintah akun menolak Git Bash.** Git Bash di Windows tidak terbaca sebagai terminal, jadi pakai PowerShell.
 - **Jangan menjalankan dua build bersamaan**, dan paling banyak dua pemeriksaan berat sekaligus. Komputer pemilik produk hanya punya RAM 8 GB.
 
