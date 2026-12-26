@@ -1,8 +1,7 @@
 /*
  * Berita. Bawaannya kisi biasa. Jika gerakan boleh dipakai, panggungnya tertahan di layar: pita
- * gambarnya berputar di depan judul, terurai, lalu kartunya menyusun kisi. Setelah itu lanjutannya
- * naik menutupi panggung, didahului bilah-bilah yang menebal. Letak pita dan kartunya dihitung
- * ribbon.ts dan dipasang posts-animation.ts.
+ * gambarnya berputar di depan judul, terurai, lalu kartunya menyusun kisi. Setelah itu halamannya
+ * digulir seperti biasa. Letak pita dan kartunya dihitung ribbon.ts dan dipasang posts-animation.ts.
  */
 .berita-panggung {
   padding: clamp(5rem, 14svh, 9rem) var(--spacing-tepi) 4rem;
@@ -90,10 +89,6 @@
   }
 }
 
-.berita-bilah {
-  display: none;
-}
-
 .berita-arsip {
   padding-block: 2rem clamp(4rem, 12svh, 8rem);
 
@@ -156,9 +151,8 @@
 }
 
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 32rem) {
-  /* Layar terakhirnya dipakai lanjutannya untuk naik. */
   .berita-lintasan {
-    height: 560svh;
+    height: 460svh;
   }
 
   .berita-panggung {
@@ -324,34 +318,6 @@
     z-index: 2;
     inset: auto var(--spacing-tepi) 1.5rem auto;
     margin: 0;
-  }
-
-  .berita-lanjutan {
-    --tutup: 0;
-
-    z-index: 1;
-    min-height: 12svh;
-    margin-top: -100svh;
-  }
-
-  /* Bilah paling bawah menebal lebih dulu. */
-  .berita-bilah {
-    position: absolute;
-    inset: auto 0 100%;
-    display: grid;
-    height: 62svh;
-    pointer-events: none;
-
-    & > i {
-      margin-bottom: -1px;
-      background: var(--color-latar);
-      transform: scaleY(clamp(0, var(--tutup) * 2.1 - (4 - var(--ke)) * 0.26, 1));
-      transform-origin: 0 100%;
-    }
-  }
-
-  .berita-arsip {
-    padding-top: 5rem;
   }
 }
 

@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import { RisingTitle } from '@/components/motion/rising-title'
 import { ExternalLink } from '@/components/ui/external-link'
 import { ImageBox } from '@/components/ui/image-box'
@@ -9,8 +8,6 @@ import { formatDate } from '../format'
 const ON_STAGE = 6
 /** Banyaknya baris daftar yang langsung terlihat. */
 const IN_LIST = 4
-/** Banyaknya bilah yang menutup panggung dari bawah. */
-const BLINDS = 5
 
 function Title({ post }: { post: Post }) {
   return (
@@ -77,33 +74,26 @@ export function Posts({ posts }: { posts: Post[] }) {
         </div>
       </div>
 
-      <div className="bidang berita-lanjutan">
-        <div aria-hidden="true" className="berita-bilah">
-          {Array.from({ length: BLINDS }, (_, index) => (
-            <i key={index} style={{ '--ke': index } as CSSProperties} />
-          ))}
+      {list.length > 0 && (
+        <div id="berita-sebelumnya" className="berita-arsip wadah">
+          <p>Berita sebelumnya</p>
+          <ul>
+            {list.map((post) => (
+              <Row key={keyOf(post)} post={post} />
+            ))}
+          </ul>
+          {older.length > 0 && (
+            <details>
+              <summary>Tampilkan {older.length} berita lagi</summary>
+              <ul>
+                {older.map((post) => (
+                  <Row key={keyOf(post)} post={post} />
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
-        {list.length > 0 && (
-          <div id="berita-sebelumnya" className="berita-arsip wadah">
-            <p>Berita sebelumnya</p>
-            <ul>
-              {list.map((post) => (
-                <Row key={keyOf(post)} post={post} />
-              ))}
-            </ul>
-            {older.length > 0 && (
-              <details>
-                <summary>Tampilkan {older.length} berita lagi</summary>
-                <ul>
-                  {older.map((post) => (
-                    <Row key={keyOf(post)} post={post} />
-                  ))}
-                </ul>
-              </details>
-            )}
-          </div>
-        )}
-      </div>
+      )}
     </section>
   )
 }
