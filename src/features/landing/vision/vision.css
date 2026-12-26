@@ -169,19 +169,19 @@
 
   @media (width >= 64rem) {
     .visi-susunan {
-      grid-template-columns: 1fr 1.05fr;
+      grid-template-columns: 1.05fr 1fr;
       column-gap: 4rem;
     }
 
     .visi-panel {
-      grid-area: 1 / 2;
+      grid-area: 1 / 1;
       top: 0;
       height: 100svh;
       padding-block: calc(var(--spacing-navbar) + 1rem) 2rem;
     }
 
     .visi-langkah {
-      grid-area: 1 / 1;
+      grid-area: 1 / 2;
 
       & > article {
         display: grid;

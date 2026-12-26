@@ -16,79 +16,59 @@ float brick(vec3 p, vec3 size, float r) {
 }
 `
 
-/** Visi, wadah yang menyatukan: satu inti yang dikelilingi tiga cincin dan mahasiswanya. */
-const orbit = `
-mat3 ringTurn[3];
+/** Visi, rumah perjuangan dan ruang bertumbuh: rumah terbuka dengan tunas yang tumbuh di dalamnya. */
+const house = `
+mat2 lean, leaf;
+float grow;
 void prepare() {
-  for (int i = 0; i < 3; i++) {
-    float k = float(i), a = uTime * (.42 - k * .1) + k * 1.1, b = .55 + k * .75;
-    float ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);
-    ringTurn[i] = mat3(ca, sa, 0., -sa, ca, 0., 0., 0., 1.) *
-      mat3(1., 0., 0., 0., cb, sb, 0., -sb, cb) * mat3(ca, 0., -sa, 0., 1., 0., sa, 0., ca);
-  }
+  grow = .92 + .1 * sin(uTime * .9);
+  lean = turn(.06 * sin(uTime * 1.2));
+  leaf = turn(-.72 - .08 * sin(uTime * 1.2));
+}
+float blade(vec3 p, vec3 size) {
+  float a = length(p / size), b = length(p / (size * size));
+  return a * (a - 1.) / b;
 }
 vec2 map(vec3 p) {
-  vec2 best = vec2(length(p) - .4, 2.);
-  for (int i = 0; i < 3; i++) {
-    vec3 q = ringTurn[i] * p;
-    float radius = .66 + float(i) * .27;
-    float band = slab(vec2(abs(length(q.xy) - radius) - .012, abs(q.z) - .075), .014);
-    best = near(best, vec2(band, i == 1 ? 1. : i == 0 ? 3. : 0.));
-    vec3 seat = vec3(abs(q.x) - radius, q.yz);
-    best = near(best, vec2(length(seat) - .115, i == 1 ? 3. : 1.));
+  float x = abs(p.x);
+  float wall = max(max(x - .74, -p.y - .92), dot(vec2(x, p.y - .82), vec2(.66, .75126)));
+  vec2 best = vec2(slab(vec2(max(wall, -wall - .15), abs(p.z) - .3), .02), 0.);
+  // Atapnya lebih lebar daripada dindingnya.
+  vec2 q = vec2(x, p.y - 1.02);
+  float along = dot(q, vec2(.75126, -.66)), across = dot(q, vec2(.66, .75126));
+  best = near(best, vec2(slab(vec2(max(abs(across) - .05, along - 1.34), abs(p.z) - .42), .03), 1.));
+  best = near(best, vec2(brick(p + vec3(0., 1., 0.), vec3(.9, .06, .4), .04), 4.));
+  vec3 s = p + vec3(0., .78, 0.);
+  s.xy = lean * s.xy / grow;
+  float stem = length(vec3(s.x, s.y - clamp(s.y, 0., .74), s.z)) - .045;
+  best = near(best, vec2(stem * grow, 2.));
+  for (int i = 0; i < 2; i++) {
+    float side = i == 0 ? 1. : -1.;
+    vec3 l = vec3(s.x * side, s.y - (i == 0 ? .5 : .3), s.z);
+    l.xy = leaf * l.xy;
+    best = near(best, vec2(blade(l - vec3(.25, 0., 0.), vec3(.25, .105, .06)) * grow * .8, 2.));
   }
-  return best;
+  return near(best, vec2(length(s - vec3(0., .86, 0.)) * grow - .12, 3.));
 }`
 
-/** Bertaqwa: bintang bersudut delapan dengan cahaya di tengahnya. */
-const star = `
-mat2 spin;
-void prepare() { spin = turn(uTime * .5); }
-float octagram(vec2 p, float s) {
-  vec2 q = abs(p), r = abs(vec2(p.x + p.y, p.x - p.y)) * .70711;
-  return min(max(q.x, q.y), max(r.x, r.y)) - s;
-}
-float plate(float outline, float z, float depth, float bevel) {
-  float side = abs(z) - depth;
-  return max(max(outline, side), (outline + side + bevel) * .70711);
+/** Aspirasi: dua gelembung bicara yang saling menjawab. */
+const speech = `
+float beat[3];
+void prepare() { for (int i = 0; i < 3; i++) beat[i] = max(0., sin(uTime * 2.6 - float(i) * .7)); }
+float bubble(vec3 p, vec2 size, float side) {
+  vec2 q = p.xy + vec2(side * size.x * .42, size.y);
+  float tail = max(abs(q.x + side * (q.y - .1) * .45) - .2 - q.y * .6, max(-q.y - .33, q.y - .1));
+  return min(brick(p, vec3(size, .2), .19), max(tail * .8, abs(p.z) - .12));
 }
 vec2 map(vec3 p) {
-  float frame = max(octagram(p.xy, .84), -octagram(p.xy, .6));
-  vec2 best = vec2(plate(frame, p.z, .17, .06), 0.);
-  best = near(best, vec2(plate(max(octagram(p.xy, .52), -octagram(p.xy, .44)), p.z, .3, .03), 3.));
-  vec3 q = vec3(spin * p.xy, p.z);
-  best = near(best, vec2(plate(octagram(q.xy, .27), q.z, .15, .08), 2.));
-  float halo = slab(vec2(abs(length(p.xy) - 1.32) - .012, abs(p.z) - .05), .012);
-  return near(best, vec2(halo, 1.));
-}`
-
-/** Karakter: lampu berkerangka dengan gagasan yang menyala di dalamnya. */
-const bulb = `
-mat2 spin;
-void prepare() { spin = turn(uTime * .7); }
-float melt(float a, float b, float k) {
-  float h = max(k - abs(a - b), 0.) / k;
-  return min(a, b) - h * h * k * .25;
-}
-vec2 map(vec3 p) {
-  float r = length(p.xz), y = p.y - .3;
-  float glass = melt(length(vec2(r, y)) - .8, slab(vec2(r - .3, abs(y + .8) - .3), 0.), .45);
-  // Sepuluh rusuk, dilipat menjadi satu.
-  float part = 6.28318 / 10., a = atan(p.z, p.x);
-  a = mod(a + part * .5, part) - part * .5;
-  vec2 rib = vec2(cos(a), sin(a)) * r;
-  float ribs = length(vec2(glass, rib.y)) - .036;
-  ribs = max(ribs, -(y + .72));
-  vec2 best = vec2(ribs * .85, 1.);
-  float belt = length(vec2(glass, y - .02)) - .03;
-  best = near(best, vec2(belt, 3.));
-  float screw = slab(vec2(r - .31 - .022 * cos(p.y * 38.), abs(p.y + .82) - .22), .03);
-  best = near(best, vec2(screw * .8, 0.));
-  best = near(best, vec2(length(p - vec3(0., -1.08, 0.)) - .17, 3.));
-  vec3 q = p - vec3(0., .34, 0.);
-  q.xz = spin * q.xz;
-  q = abs(q);
-  return near(best, vec2((q.x + q.y + q.z - .42) * .57735 - .02, 2.));
+  vec2 best = vec2(bubble(p - vec3(-.22, .44, -.14), vec2(.9, .52), 1.), 0.);
+  for (int i = 0; i < 3; i++) {
+    vec3 q = p - vec3(-.58 + float(i) * .36, .46 + beat[i] * .1, .08);
+    best = near(best, vec2(length(q) - .11 - beat[i] * .02, 3.));
+  }
+  best = near(best, vec2(bubble(p - vec3(.46, -.46, .3), vec2(.6, .33), -1.), 2.));
+  float line = min(brick(p - vec3(.46, -.37, .51), vec3(.38, .045, .04), .04), brick(p - vec3(.34, -.55, .51), vec3(.26, .045, .04), .04));
+  return near(best, vec2(line, 4.));
 }`
 
 /** Potensi: undakan yang terus bertambah tinggi, dengan satu bola di puncaknya. */
@@ -134,5 +114,56 @@ vec2 map(vec3 p) {
   return near(vec2(link(q), 0.), vec2(link(w), 2.));
 }`
 
+/** Kolaborasi: dua roda gigi yang saling memutar. */
+const gears = `
+const float TOUCH = .51328;
+mat2 first, second;
+void prepare() {
+  float a = uTime * .28;
+  first = turn(-a);
+  second = turn(-(TOUCH + 3.14159 - (3.14159 - 12. * (TOUCH - a)) / 8.));
+}
+float gear(vec2 p, float radius, float teeth, float hole) {
+  float r = length(p), a = atan(p.y, p.x);
+  float rim = r - radius - .085 * clamp(cos(a * teeth) * 2.1, -1., 1.);
+  float ring = max(rim * .5, hole - r);
+  // Jari-jarinya dilipat menjadi satu.
+  float part = 6.28318 / (teeth * .5);
+  a = mod(a, part) - part * .5;
+  vec2 q = vec2(cos(a), sin(a)) * r;
+  float window = max(abs(r - radius * .57) - radius * .16, abs(q.y) - radius * .12);
+  return max(ring, -window);
+}
+vec2 map(vec3 p) {
+  vec2 a = first * (p.xy + vec2(.46, .2)), b = second * (p.xy - vec2(.64, .42));
+  vec2 best = vec2(slab(vec2(gear(a, .745, 12., .2), abs(p.z) - .2), .02), 0.);
+  best = near(best, vec2(slab(vec2(gear(b, .492, 8., .14), abs(p.z) - .2), .02), 2.));
+  float axle = min(slab(vec2(abs(length(a) - .2) - .035, abs(p.z) - .28), .02), slab(vec2(abs(length(b) - .14) - .03, abs(p.z) - .28), .02));
+  return near(best, vec2(axle, 3.));
+}`
+
+/** Kebermaknaan: kompas yang jarumnya terus mencari arah yang sama. */
+const compass = `
+mat2 needle;
+void prepare() { needle = turn(.35 * sin(uTime * .8) + .16 * sin(uTime * 2.1) - .5); }
+vec2 map(vec3 p) {
+  p.y += .14;
+  float r = length(p.xy);
+  vec2 best = vec2(slab(vec2(abs(r - 1.1) - .07, abs(p.z) - .2), .04), 0.);
+  best = near(best, vec2(slab(vec2(r - 1.05, abs(p.z + .1) - .03), .01), 4.));
+  // Gantungan di atasnya.
+  best = near(best, vec2(length(vec2(length(p.xy - vec2(0., 1.36)) - .13, p.z)) - .045, 3.));
+  // Mawar angin, lalu empat tanda arah yang dilipat menjadi satu.
+  vec2 q = abs(p.xy);
+  float rose = min(q.x + q.y * .24, q.y + q.x * .24) - .15;
+  best = near(best, vec2(slab(vec2(max(rose, r - .62) * .9, abs(p.z + .05) - .03), .01), 1.));
+  if (q.x < q.y) q = q.yx;
+  best = near(best, vec2(brick(vec3(q.x - .88, q.y, p.z + .02), vec3(.1, .035, .06), .015), 3.));
+  q = needle * p.xy;
+  float blade = (abs(q.x) + abs(q.y) * .25 - .2) * .92;
+  best = near(best, vec2(slab(vec2(blade, abs(p.z - .12) - .045), .012), q.y > 0. ? 2. : 3.));
+  return near(best, vec2(slab(vec2(r - .1, abs(p.z - .12) - .1), .02), 0.));
+}`
+
 /** Benda untuk visi, lalu untuk setiap misi secara berurutan. */
-export const objects = [orbit, star, bulb, steps, chain]
+export const objects = [house, chain, speech, steps, gears, compass]

@@ -5,8 +5,8 @@ import { numberWord, twoDigits } from '../format'
 import { VisionIcon } from './vision-icon'
 
 /**
- * Visi dan misi. Teksnya digulir di kiri, sementara benda di kanan berubah bentuk lewat petak-petak
- * kasar setiap kali langkahnya berganti. Bendanya digambar vision-stage.ts dan hanya hiasan, jadi
+ * Visi dan misi. Teksnya digulir di kanan, sementara benda di kiri berubah bentuk lewat petak-petak
+ * kasar sebelum langkah berikutnya terbaca. Bendanya digambar vision-stage.ts dan hanya hiasan, jadi
  * tanpa kartu grafis yang tampil adalah lambang garisnya. Geraknya di vision-animation.ts.
  */
 export function Vision({ vision: { vision, missions } }: { vision: VisionData }) {
