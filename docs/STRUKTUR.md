@@ -1,6 +1,6 @@
 # Struktur proyek
 
-Panduan singkat untuk pengurus yang merawat situs ini. Aturan lengkapnya ada di `docs/PRD.md`.
+Panduan singkat untuk pengurus yang merawat situs ini. Aturan lengkapnya ada di `docs/PRD.md`, dan penjelasan cara kerja kodenya untuk pengembang ada di `docs/DOKUMENTASI.md`.
 
 ## Isi tiap folder
 

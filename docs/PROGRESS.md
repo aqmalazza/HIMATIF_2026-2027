@@ -8,6 +8,10 @@ Tahap aktif: 3
 | 2. Isi, desain, dan animasi | Selesai, sebagian isi masih contoh | Belum. Pemilik produk meminta langsung lanjut ke Tahap 3 pada 25 Desember 2026 |
 | 3. Keamanan, mutu, dan rilis | Kode selesai. Rilis menunggu data asli dan server | Belum |
 
+## Sesi kerja lain
+
+Pada 26 Desember 2026 pemilik produk memutuskan membuka sesi kerja terpisah untuk halaman login sampai fitur-fitur admin. Sebelum menyentuh login, admin, atau database, baca `docs/SERAH-TERIMA.md`. Sesi landing page tetap di branch `landing-page`. Dokumentasi teknis untuk pengembang baru ada di `docs/DOKUMENTASI.md`.
+
 ## Perubahan di tahap aktif
 
 - Paket awal sudah ada di `main`. Pekerjaan Tahap 1 berjalan di branch `landing-page`.
@@ -228,6 +232,7 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 - Draf sidang Mubes 2026 sudah disahkan, jadi isinya dipakai sebagai sumber fakta.
 - Desain disusun dari dokumen filosofi logo kabinet dan disetujui (K-03).
 - Dashboard nanti memakai PostgreSQL, sesuai PRD bagian 5. Belum dipasang, karena database di luar lingkup landing page.
+- Login dan admin dikerjakan di sesi terpisah, diputuskan 26 Desember 2026. Syarat dan urutannya belum ditentukan, lihat pertanyaan `A-01` sampai `A-10` di `docs/SERAH-TERIMA.md`.
 
 ## Pertanyaan untuk pemilik produk
 
