@@ -57,6 +57,21 @@
   }
 }
 
+/* Tombol tema tanpa kotak: gambarnya, bukan bidang sentuhnya, yang sejajar dengan tepi isi. */
+.kepala[data-ringkas] .tombol-tema {
+  margin-right: -0.375rem;
+
+  @media (width >= 40rem) {
+    margin-right: -0.625rem;
+  }
+}
+
+@media (width >= 80rem) {
+  .kepala .tombol-tema {
+    margin-right: -0.625rem;
+  }
+}
+
 /* Di HP, nama himpunan dilipat menjadi dua baris saat tombol menu ikut tampil di sebelahnya. */
 @media (width < 40rem) {
   .kepala:not([data-ringkas]) .nama-himpunan {
