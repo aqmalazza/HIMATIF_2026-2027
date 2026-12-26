@@ -55,17 +55,19 @@
   .kepala[data-ringkas='lewat']::after {
     opacity: 0.96;
   }
+}
 
-  /* Di HP, logo kabinet dan tombol menu bergantian memakai tempat yang sama. */
-  .kepala:not([data-ringkas]) .logo-kabinet {
-    @media (width < 40rem) {
-      display: none;
-    }
+/* Di HP, nama himpunan dilipat menjadi dua baris saat tombol menu ikut tampil di sebelahnya. */
+@media (width < 40rem) {
+  .kepala:not([data-ringkas]) .nama-himpunan {
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 
 @media (width < 22.5rem) {
-  .kepala .logo-kabinet {
-    display: none;
+  .kepala .nama-himpunan {
+    white-space: normal;
+    text-wrap: balance;
   }
 }

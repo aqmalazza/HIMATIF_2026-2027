@@ -86,6 +86,23 @@ test('LP-01 menu tersembunyi di hero dan muncul mulai Program kerja', async ({ p
   await expect(menu).toHaveCSS('opacity', '0')
 })
 
+test('LP-01 di HP, kedua logo dan nama lengkap tetap tampil bersama tombol menu', async ({
+  page,
+}) => {
+  await openPage(page)
+  const header = page.getByRole('banner')
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 700 })
+    await showMenu(page)
+    await expect(header.locator('img')).toHaveCount(2)
+    for (const logo of await header.locator('img').all()) await expect(logo).toBeVisible()
+    const cut = await header
+      .locator('.nama-himpunan')
+      .evaluate((el) => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight + 1)
+    expect(cut, `nama terpotong di lebar ${width}`).toBe(false)
+  }
+})
+
 test('navbar tetap terlihat dan muat di setiap lebar layar', async ({ page }) => {
   for (const width of [360, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 640 })
