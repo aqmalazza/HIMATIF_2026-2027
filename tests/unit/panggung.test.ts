@@ -24,34 +24,31 @@ describe('LP-02 waktu bongkar pasang logo', () => {
 })
 
 describe('LP-02 tahan klik', () => {
-  test('meledak setelah tenaga penuh, lalu pulih setelah dilepas', () => {
-    const events: boolean[] = []
-    const hold = createHold((blasting) => events.push(blasting))
+  test('meledak setelah tenaga penuh, terus melayang, lalu pulih setelah dilepas', () => {
+    const hold = createHold()
     hold.press()
     run(HOLD.charge * 0.8, hold.step)
-    expect(events).toEqual([])
+    expect(hold.step(0)).toMatchObject({ blasting: false, drift: 0 })
     expect(hold.step(0).charge).toBeGreaterThan(0.7)
 
     run(HOLD.charge, hold.step)
-    expect(events).toEqual([true])
+    expect(hold.step(0).blasting).toBe(true)
     expect(hold.step(0).blast).toBeGreaterThan(0.9)
+    expect(hold.step(0).drift).toBeGreaterThan(0.5)
 
     hold.release()
-    run(2, hold.step)
-    expect(events).toEqual([true, false])
+    run(3, hold.step)
     // Tepat nol, karena rangka garisnya hanya berhenti digambar jika logonya benar-benar utuh.
-    expect(hold.step(0)).toEqual({ charge: 0, blast: 0 })
+    expect(hold.step(0)).toEqual({ blasting: false, charge: 0, blast: 0, drift: 0 })
   })
 
   test('klik sebentar tidak meledakkan logo', () => {
-    const events: boolean[] = []
-    const hold = createHold((blasting) => events.push(blasting))
+    const hold = createHold()
     hold.press()
     run(0.2, hold.step)
     hold.release()
     run(3, hold.step)
-    expect(events).toEqual([])
-    expect(hold.step(0).charge).toBeLessThan(0.01)
+    expect(hold.step(0)).toEqual({ blasting: false, charge: 0, blast: 0, drift: 0 })
   })
 })
 

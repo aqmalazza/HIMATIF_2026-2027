@@ -14,6 +14,7 @@
 
   display: block;
   width: fit-content;
+  white-space: pre;
   margin-inline: auto;
   color: transparent;
   background: linear-gradient(
@@ -40,6 +41,15 @@
   font-size: 0.76em;
   font-weight: 500;
   letter-spacing: 0.01em;
+}
+
+/* Tiap huruf berupa kotak sendiri, supaya bisa terlempar saat logo meledak. */
+.huruf-hero {
+  display: inline-block;
+
+  [data-ledakan] & {
+    color: var(--warna);
+  }
 }
 
 .kursor {

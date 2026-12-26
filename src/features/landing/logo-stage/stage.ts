@@ -1,6 +1,7 @@
 import { waitUntilIdle } from '@/components/motion/idle-queue'
 import type { createOpening } from '../opening/curtain'
 import { OPENING, PACE, themes } from './config'
+import { createDebris } from './debris'
 import { waitForContext } from './gl/context'
 import { createRenderer, type Renderer } from './gl/renderer'
 import { approach, createHold, follow } from './hold'
@@ -22,7 +23,8 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
   const root = document.documentElement
   const stop = new AbortController()
   const { signal } = stop
-  const hold = createHold((blasting) => root.toggleAttribute('data-ledakan', blasting))
+  const hold = createHold()
+  const debris = createDebris()
   const quality = createQuality(() => resize())
 
   let mesh: Mesh | undefined
@@ -35,6 +37,7 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
     spread: 1,
     blast: 0,
     charge: 0,
+    drift: 0,
     tiltX: 0,
     tiltY: 0,
   }
@@ -56,7 +59,9 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
     motion.scroll += (scrollY - motion.scroll) * approach(seconds, 14)
     motion.tiltX += (pointerX - motion.tiltX) * approach(seconds, PACE.pointer)
     motion.tiltY += (pointerY - motion.tiltY) * approach(seconds, PACE.pointer)
-    Object.assign(motion, hold.step(seconds))
+    const held = hold.step(seconds)
+    Object.assign(motion, held)
+    debris.step(seconds, held)
 
     const { height, end } = layout
     const goal = spreadTarget({
@@ -112,6 +117,7 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
     // Selama kanvasnya tidak bisa dipakai, gambar logo diam yang tampil.
     root.removeAttribute('data-panggung')
     hold.release()
+    debris.clear()
   }
 
   async function prepareMesh() {

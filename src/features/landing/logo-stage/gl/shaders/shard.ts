@@ -37,7 +37,7 @@ void main() {
   // Saat tenaga dikumpulkan, retakannya terbuka sedikit dan kepingannya bergetar.
   float crack = uCharge * uCharge * (1. - e);
   // Ayunannya terbatas, supaya putarannya tetap pelan berapa pun lamanya halaman dibuka.
-  float angle = e * (spin.w + .4 * sin(uTime * .4 + phase)) + crack * .1 * sin(phase);
+  float angle = e * (spin.w + .4 * sin(uTime * .4 + phase) + uDrift * .5) + crack * .1 * sin(phase);
   mat3 own = around(spin.xyz, angle);
   float size = mix(1., trait.x, e);
   vec3 local = own * (aPosition * size);
@@ -89,6 +89,8 @@ void main() {
   shade += uGlow * near * (.012 + base * .5);
   // Elemen biru tua yang melayang diberi sedikit cahaya, supaya tidak hilang di latar malam.
   shade += uLine * uLine * vLoose * .07 * (.4 + key);
+  // Seluruh logo meredup selama tenaga dikumpulkan, lalu menyala sekejap saat meledak.
+  shade *= (1. - .72 * uCharge) * (1. + 5. * uBlast * (1. - uBlast) * exp(-uDrift * 6.));
   // Belahannya menyala redup begitu terbuka, dan makin terang saat tenaga dikumpulkan.
   vec3 inside = mix(base, uCore, .4) * light * .8 + uCore * uCharge * 3.;
   if (core) shade = mix(shade, inside, max(vLoose, min(uCharge * 3., 1.)));

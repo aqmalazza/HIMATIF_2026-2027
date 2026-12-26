@@ -9,6 +9,8 @@ export type Motion = {
   spread: number
   blast: number
   charge: number
+  /** Detik melayang selama klik ditahan. */
+  drift: number
   /** Kemiringan mengikuti kursor, -1 sampai 1. */
   tiltX: number
   tiltY: number
@@ -47,6 +49,7 @@ export function composeScene(layout: Layout, motion: Motion, ratio: number): Sce
     uSpread: motion.spread,
     uBlast: motion.blast,
     uCharge: motion.charge,
+    uDrift: motion.drift,
     uTime: time,
   }
 }

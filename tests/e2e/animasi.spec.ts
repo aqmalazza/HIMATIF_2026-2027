@@ -147,19 +147,29 @@ test.describe('LP-02 panggung kedua logo', () => {
     await whole(draws)
   })
 
-  test('menahan klik meledakkan logo, dan melepasnya memasangnya lagi', async ({ page }) => {
+  test('menahan klik melempar seluruh isi layar, dan melepasnya mengembalikan semuanya', async ({
+    page,
+  }) => {
     const draws = await countDraws(page)
     await page.goto('/')
     await alive(page)
     await whole(draws)
+    /** Banyaknya benda yang sedang terlempar di dalam `place`. */
+    const thrown = (place: string) =>
+      page.locator(`${place} [data-hempas][style*="transform"]`).count()
 
     await page.mouse.move(180, 250)
     await page.mouse.down()
     await expect(html(page)).toHaveAttribute('data-ledakan', '', { timeout: 20000 })
     await broken(draws)
+    // Bukan hanya logonya: header, setiap huruf judul, dan log di latar ikut terlempar.
+    await expect.poll(() => thrown('header'), { timeout: 20000 }).toBeGreaterThan(3)
+    expect(await thrown('h1')).toBe(await page.locator('h1 [data-hempas]').count())
+    expect(await thrown('.log')).toBeGreaterThan(3)
 
     await page.mouse.up()
-    await expect(html(page)).not.toHaveAttribute('data-ledakan')
+    await expect(html(page)).not.toHaveAttribute('data-ledakan', { timeout: 20000 })
+    expect(await thrown('body')).toBe(0)
     await whole(draws)
   })
 

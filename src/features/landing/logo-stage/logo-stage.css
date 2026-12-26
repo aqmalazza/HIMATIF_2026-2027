@@ -66,32 +66,9 @@
   opacity: 0;
 }
 
-/* Saat logo meledak, semua yang ada di sekitarnya ikut terhempas, lalu kembali setelah dilepas. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  [data-hempas] {
-    transition: transform 0.9s cubic-bezier(0.2, 1, 0.3, 1);
-  }
-
-  [data-ledakan] [data-hempas] {
-    transform: perspective(60rem) var(--hempas);
-    transition: transform 0.55s cubic-bezier(0.1, 0.9, 0.2, 1);
-  }
-
-  [data-hempas='kepala'] {
-    --hempas: translate3d(1%, 1rem, 2rem) rotateX(-24deg) rotateY(3deg) rotateZ(-2.4deg);
-  }
-
-  [data-hempas='judul'] {
-    --hempas: translate3d(-3%, 0.75rem, 5rem) rotateX(34deg) rotateY(-14deg) rotateZ(5deg);
-  }
-
-  [data-hempas='kiri'] {
-    --hempas: translate3d(-12%, 4%, -6rem) rotateY(38deg) rotateZ(-7deg);
-  }
-
-  [data-hempas='kanan'] {
-    --hempas: translate3d(12%, -4%, -6rem) rotateY(-38deg) rotateZ(7deg);
-  }
+/* Tiap benda yang akan terlempar punya lapisan sendiri supaya geraknya ringan. */
+[data-ledakan] [data-hempas] {
+  will-change: transform;
 }
 
 @media print {

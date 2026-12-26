@@ -16,6 +16,7 @@ export type Scene = Record<
   | 'uSpread'
   | 'uBlast'
   | 'uCharge'
+  | 'uDrift'
   | 'uTime',
   Uniform
 >
