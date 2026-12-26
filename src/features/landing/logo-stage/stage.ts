@@ -1,6 +1,6 @@
 import { waitUntilIdle } from '@/components/motion/idle-queue'
 import type { createOpening } from '../opening/curtain'
-import { OPENING, PACE, themes } from './config'
+import { OPENING, PACE, PIXELS, themes } from './config'
 import { createDebris } from './debris'
 import { waitForContext } from './gl/context'
 import { createRenderer, type Renderer } from './gl/renderer'
@@ -44,7 +44,10 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
 
   function resize() {
     layout = measure(elements!)
-    ratio = Math.min(devicePixelRatio, layout.width < 768 ? 1.75 : 1.5) * quality.scale
+    // Digambar lebih rapat daripada layarnya supaya tepinya halus, dengan batas jumlah piksel.
+    const { width, height } = layout
+    const dense = Math.min(2, Math.max(1.5, devicePixelRatio), Math.sqrt(PIXELS / (width * height)))
+    ratio = Math.max(Math.min(1, devicePixelRatio), dense) * quality.scale
     canvas.width = Math.round(layout.width * ratio)
     canvas.height = Math.round(layout.height * ratio)
   }

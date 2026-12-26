@@ -41,6 +41,19 @@ uniform vec4 uQuiet;
 uniform float uFocal, uPassing, uRatio, uTime, uCharge, uBlast, uDrift;
 uniform vec3 uSky, uGround, uKey, uGlow, uCore, uLine, uPaper;
 
+/**
+ * Pantulan lampu studio di permukaan mengilap: satu bidang lampu lebar dan satu garis tipis yang
+ * miring, berulang di depan panggung. Pantulannya menyapu permukaan begitu logonya berputar.
+ */
+float studio(vec3 place, vec3 ray) {
+  float away = (uFocal * .85 - place.z) / max(ray.z, .08);
+  vec2 hit = (place.xy + ray.xy * away - uView * .5) / max(uView.x, uView.y);
+  float at = fract(dot(hit, vec2(.86, .5)) * 1.15 + uTime * .012 + .1);
+  float wide = smoothstep(.0, .09, at) * smoothstep(.34, .2, at);
+  float thin = smoothstep(.4, .415, at) * smoothstep(.45, .435, at);
+  return (wide + thin * .8) * smoothstep(-.1, .25, ray.z);
+}
+
 /** Yang lewat di belakang judul dibuat samar supaya judulnya terbaca. */
 float clearing(float loose) {
   vec2 screen = vec2(gl_FragCoord.x, uView.y * uRatio - gl_FragCoord.y) / uRatio;

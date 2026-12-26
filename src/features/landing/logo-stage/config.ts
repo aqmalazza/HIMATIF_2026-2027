@@ -25,6 +25,9 @@ export const REACH = { near: 0.1, far: 0.3, blast: 2.6 }
 /** Kecepatan mengejar tujuan. Makin besar makin cepat: 4,5 berarti selesai sekitar 0,7 detik. */
 export const PACE = { spread: 3.2, blast: 6.5, release: 4, pointer: 2 }
 
+/** Paling banyak piksel kanvas. Di atas ini kartu grafis laptop biasa mulai tersendat. */
+export const PIXELS = 2_600_000
+
 export type Color = readonly [number, number, number]
 export type StageTheme = Record<
   /** Cahaya dari atas dan dari bawah. */

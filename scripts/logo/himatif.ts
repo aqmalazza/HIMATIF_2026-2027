@@ -7,11 +7,11 @@ const NAVY = '#00007e'
 const WHITE = '#ffffff'
 /** Piringan biru di dalam cincin. Tidak punya garis sendiri, karena tepinya adalah cincin itu. */
 const ENAMEL: Style = { z: 0, d: 128, b: 6, m: 0, c: NAVY }
-const RIM: Style = { z: 24, d: 176, b: 10, m: 1, c: WHITE, f: 2 }
-const LETTER: Style = { z: 20, d: 21, b: 1.6, m: 1, c: WHITE, f: 1 }
-const CIRCUIT: Style = { z: 20, d: 21, b: 1.8, m: 1, c: WHITE, f: 1 }
-const BULB: Style = { z: 56, d: 60, b: 9, m: 1, c: WHITE, f: 2 }
-const TRACE: Style = { z: 64, d: 10, b: 1.2, m: 0, c: NAVY, f: 1 }
+const RIM: Style = { z: 30, d: 182, b: 13, m: 1, c: WHITE, f: 2 }
+const LETTER: Style = { z: 20, d: 21, b: 2.4, m: 1, c: WHITE, f: 1 }
+const CIRCUIT: Style = { z: 20, d: 21, b: 2.4, m: 1, c: WHITE, f: 1 }
+const BULB: Style = { z: 56, d: 60, b: 16, m: 1, c: WHITE, f: 2 }
+const TRACE: Style = { z: 64, d: 10, b: 1.6, m: 0, c: NAVY, f: 1 }
 /** Titik potong piringan di belakang bohlam: satu di tengah, enam di sekelilingnya. */
 const PLATES: Ring = [
   [570, 560],
@@ -20,8 +20,11 @@ const PLATES: Ring = [
   }),
 ]
 
-/** Cincin logo, dibagi rata menjadi beberapa juring supaya tidak berlubang. */
-function sectors(inner: number, outer: number, count: number, style: Style): Part[] {
+/**
+ * Cincin logo, dibagi rata menjadi beberapa juring supaya tidak berlubang. `flush` = tepi dalamnya
+ * menyambung rata dengan bidang di dalamnya.
+ */
+function sectors(inner: number, outer: number, count: number, style: Style, flush = false): Part[] {
   const steps = 96 / count
   return Array.from({ length: count }, (_, i) => {
     const [from, to] = [i, i + 1].map((n) => (n * 2 * Math.PI) / count) as [number, number]
@@ -31,7 +34,7 @@ function sectors(inner: number, outer: number, count: number, style: Style): Par
     ]
     // Sisi lurus di antara dua juring bukan tepi logo, jadi tidak diberi tepi miring.
     const corners = ring.map((at, side): Corner => {
-      return { at, side, inner: side % (steps + 1) === steps }
+      return { at, side, inner: side % (steps + 1) === steps || (flush && side > steps) }
     })
     return { style, rings: [ringOf(corners, style)] }
   })
@@ -114,13 +117,14 @@ export function himatif(): Part[] {
     },
   )
 
+  const disc = arc(570, 570, 331, 0, 2 * Math.PI, 96)
+    .slice(1)
+    .map((at, side): Corner => ({ at, side, inner: true }))
+
   return [
     ...sectors(537, 570, 8, RIM),
-    ...sectors(331, 537, 8, ENAMEL),
-    {
-      ...part([arc(570, 570, 331, 0, 2 * Math.PI, 96).slice(1)], ENAMEL, 0.05),
-      seeds: PLATES,
-    },
+    ...sectors(331, 537, 8, ENAMEL, true),
+    { style: ENAMEL, rings: [ringOf(disc, ENAMEL)], seeds: PLATES },
     ...letters,
     ...circuits,
     part([shapes('M570 255.891')[0]!.ring], BULB),

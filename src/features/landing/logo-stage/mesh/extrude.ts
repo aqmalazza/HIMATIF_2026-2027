@@ -100,13 +100,17 @@ export function extrude({ style: { z, d, b }, section, top, isInner, drop }: Sha
         const points = [...chain, to, from]
         // Sisi pecahan yang tidak sampai ke muka depan adalah bagian dari lereng di sebelahnya.
         const slope = core && chain.length === 1
-        const lean = (n: Normal): Vec3 => (core ? [...n, 0] : [n[0] / 2, n[1] / 2, 0.5])
+        // Tepi miringnya dibuat tampak membulat: arah atasnya ke depan, arah bawahnya ke samping.
+        const lean = ([nx, ny]: Normal, high: boolean): Vec3 => {
+          if (core) return [nx, ny, 0]
+          return high ? [0, 0, 1] : [nx * 0.94, ny * 0.94, 0.342]
+        }
         const facing = slope ? facingOf(points) : undefined
         sides.push({
           points,
           normals: points.map((_, k) => {
             const late = k === chain.length || (k > 0 && k === chain.length - 1)
-            return facing ?? lean(late ? end : start)
+            return facing ?? lean(late ? end : start, k < chain.length)
           }),
           core: core && !slope,
         })
