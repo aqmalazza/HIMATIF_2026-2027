@@ -128,7 +128,7 @@ describe('pemilih lain', () => {
     expect(coreOfficers(officers).map((o) => o.order)).toEqual([1, 2, 3, 4])
   })
 
-  it('berita: tanggal terbaru dulu, maksimal 3', () => {
+  it('berita: tanggal terbaru dulu, semuanya tampil', () => {
     const post = (title: string, publishedAt: string): Post => ({
       title,
       publishedAt,
@@ -144,6 +144,6 @@ describe('pemilih lain', () => {
       post('a', '2026-03-01'),
       post('c', '2026-01-01'),
     ]
-    expect(titles(latestPosts(posts))).toEqual(['a', 'b', 'c'])
+    expect(titles(latestPosts(posts))).toEqual(['a', 'b', 'c', 'd'])
   })
 })

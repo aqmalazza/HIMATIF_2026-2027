@@ -16,6 +16,7 @@ import { animateMarquee } from './marquee/marquee-animation'
 import { animateOfficers } from './officers/officers-animation'
 import { createOpening } from './opening/curtain'
 import { animateEvents } from './events/events-animation'
+import { animatePosts } from './posts/posts-animation'
 import { animatePrograms } from './programs/programs-animation'
 import { animateProjects } from './projects/projects-animation'
 import { animateVision } from './vision/vision-animation'
@@ -43,6 +44,7 @@ export default function Animations() {
         animatePrograms,
         animateEvents,
         animateProjects,
+        animatePosts,
         animateRisingTitles,
         animateReveals,
       ]

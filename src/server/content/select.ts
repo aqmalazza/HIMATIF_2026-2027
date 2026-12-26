@@ -28,8 +28,5 @@ export const coreOfficers = (officers: Officer[], limit = 4) =>
     .sort((a, b) => a.order - b.order)
     .slice(0, limit)
 
-export const latestPosts = (posts: Post[], limit = 3) =>
-  posts
-    .filter(isPublished)
-    .sort((a, b) => newestDate(a.publishedAt, b.publishedAt))
-    .slice(0, limit)
+export const latestPosts = (posts: Post[]) =>
+  posts.filter(isPublished).sort((a, b) => newestDate(a.publishedAt, b.publishedAt))
