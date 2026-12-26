@@ -6,6 +6,9 @@ export function smooth(from: number, to: number, value: number) {
   return t * t * (3 - 2 * t)
 }
 
+/** Bagian jarak ke tujuan yang ditempuh dalam `seconds`, sama halusnya di laju frame berapa pun. */
+export const approach = (seconds: number, pace: number) => 1 - Math.exp(-seconds * pace)
+
 /** Bilangan acak yang urutannya selalu sama, supaya bentuk pecahannya bisa diatur dan diuji. */
 export function random(seed: number) {
   return () => {

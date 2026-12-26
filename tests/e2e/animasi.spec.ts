@@ -240,6 +240,36 @@ test.describe('LP-02 panggung kedua logo', () => {
   })
 })
 
+test('teks berjalan melaju saat digulir dan selalu berhenti utuh di tengah layar', async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [320, 568],
+    [768, 1024],
+    [1366, 768],
+    [1920, 1080],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPage(page, { waitUntil: 'networkidle' })
+    const word = page.locator('[data-tinta]')
+    /** Jarak tengah teks ke tengah layar. */
+    const offset = () =>
+      word.evaluate((el) => {
+        const { left, right } = el.getBoundingClientRect()
+        return Math.abs((left + right - document.documentElement.clientWidth) / 2)
+      })
+    await word.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+    // Digulir lagi sedikit, supaya teksnya sedang bergeser saat mulai diukur.
+    await page.evaluate(() => scrollBy({ top: innerHeight / 3, behavior: 'instant' }))
+    await expect.poll(offset, { message: `lebar ${width}` }).toBeGreaterThan(8)
+    await expect.poll(offset, { message: `lebar ${width}` }).toBeLessThan(1)
+    await expect(word).toBeInViewport({ ratio: 1 })
+    // Salinan di sebelahnya tidak ikut mengintip di tepi layar.
+    for (const copy of await page.locator('.ulangan[aria-hidden="true"] > span').all())
+      await expect(copy).not.toBeInViewport()
+  }
+})
+
 test('galeri: satu foto memenuhi layar, lalu ketujuh fotonya tampil bersama', async ({ page }) => {
   await openPage(page, { waitUntil: 'networkidle' })
   const photos = page.locator('#galeri li')

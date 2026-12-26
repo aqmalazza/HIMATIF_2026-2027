@@ -26,6 +26,11 @@ export function createProgram(gl: WebGL2RenderingContext, vertex: string, fragme
 
   return {
     program,
+    /** Menunjuk tempat gambar yang dibaca program. */
+    useSampler(name: string, unit: number) {
+      gl.useProgram(program)
+      gl.uniform1i(gl.getUniformLocation(program, name), unit)
+    },
     /** Mengirim data tiap titik ke kartu grafis, sekali saja. */
     upload(attributes: Attribute[], triangles?: Uint32Array<ArrayBuffer>) {
       gl.bindVertexArray(shape)

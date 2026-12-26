@@ -18,6 +18,7 @@
     var(--color-latar);
 
   position: fixed;
+  z-index: -2;
   inset: 0 0 auto;
   height: 100lvh;
   pointer-events: none;

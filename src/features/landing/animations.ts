@@ -10,6 +10,7 @@ import { startSmoothScroll } from '@/components/motion/smooth-scroll'
 import { animateAbout } from './about/about-animation'
 import { animateGallery } from './gallery/gallery-animation'
 import { startLogoStage } from './logo-stage/stage'
+import { createInk } from './marquee/ink'
 import { animateMarquee } from './marquee/marquee-animation'
 import { animateOfficers } from './officers/officers-animation'
 import { createOpening } from './opening/curtain'
@@ -25,11 +26,12 @@ export default function Animations() {
     // "screen" membatalkan animasi saat halaman dicetak, supaya tidak ada isi yang hilang.
     media.add('screen and (prefers-reduced-motion: no-preference)', (context) => {
       const opening = createOpening()
+      const ink = createInk()
       const jobs = [
         startSmoothScroll,
-        () => startLogoStage(opening),
+        () => startLogoStage(opening, ink),
         animateAbout,
-        animateMarquee,
+        () => animateMarquee(ink),
         animateGallery,
         animateOfficers,
         animateReveals,
