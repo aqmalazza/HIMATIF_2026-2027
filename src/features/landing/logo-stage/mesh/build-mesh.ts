@@ -1,3 +1,4 @@
+import { REACH } from '../config'
 import { random } from '../math'
 import { extrude } from './extrude'
 import { colorAt, logos, unpack } from './pieces'
@@ -23,6 +24,8 @@ export type Mesh = {
   shardCount: number
   /** Rangka garis logo: x, y, z, nomor logo. */
   frame: Float32Array<ArrayBuffer>
+  /** Warna rangka garis. Tanpa warna (alfa 0) berarti memakai warna garis tema. */
+  frameTints: Uint8Array<ArrayBuffer>
 }
 
 export const logoSizes = logos.map(({ width, height }) => ({ width, height }))
@@ -40,6 +43,7 @@ export function* buildMesh(): Generator<number, Mesh> {
   const triangles: number[] = []
   const table: number[] = []
   const frame: number[] = []
+  const frameTints: number[] = []
   const work = logos.flatMap(({ width, height, shards }, logo) =>
     shards.map((packed) => ({ packed, logo, mx: width / 2, my: height / 2 })),
   )
@@ -82,22 +86,28 @@ export function* buildMesh(): Generator<number, Mesh> {
       points.forEach((point, i) => vertex(point, directions[i]!, core ? CORE : style.m))
       for (let i = 1; i < points.length - 1; i++) triangles.push(start, start + i + 1, start + i)
     }
-    if (style.body) for (const [x, y, z] of solid.outline) frame.push(x - mx, y - my, z, logo)
+    // Badan logo tampil dengan seluruh tebalnya, elemen lain cukup garis mukanya.
+    if (style.f)
+      for (const [x, y, z] of style.f === 2 ? solid.outline : solid.contour) {
+        frame.push(x - mx, y - my, z, logo)
+        frameTints.push(...colorAt(style.c, x, y), logo ? 255 : 0)
+      }
 
     const [x, y] = [cx - mx, cy - my]
-    const angle = Math.atan2(y, x) + (next() - 0.5) * 1.7
-    const reach = 0.12 + next() * 0.46
+    const angle = Math.atan2(y, x) + (next() - 0.5) * 1.6
+    // Yang di tepi sudah jauh dari tengah, jadi arahnya keluar dan jaraknya ikut sedikit bertambah.
+    const reach = (REACH.near + REACH.far * next()) * mx * 2 + 0.15 * Math.hypot(x, y)
     const axis = [next() - 0.5, next() - 0.5, (next() - 0.5) * 0.7]
     const length = Math.hypot(...axis) || 1
     // Elemen terdepan lepas lebih dulu, baru piringan dan cincin di belakangnya.
     const delay = 0.4 * next() + 0.6 * (1 - Math.min(1, Math.max(0, style.z) / 100))
     table.push(x, y, cz, logo)
-    table.push(Math.cos(angle) * reach, Math.sin(angle) * reach, next() * 1.4 - 0.7, delay)
-    table.push(...axis.map((v) => v / length), 1.4 + next() * 2.2)
-    // Ukurannya saat melayang, belokan jalurnya, dan satu bilangan acak. Elemen besar mengecil dan
-    // elemen kecil seperti pin cip membesar, supaya semuanya terlihat jelas.
-    const size = (130 / Math.max(right - left, bottom - top)) ** 0.4
-    table.push(Math.min(2.2, Math.max(0.55, size)), (next() - 0.5) * 0.6, 0, next())
+    table.push(Math.cos(angle) * reach, Math.sin(angle) * reach, next() * 2 - 1, delay)
+    table.push(...axis.map((v) => v / length), 0.7 + next() * 1.5)
+    // Ukurannya saat melayang, belokan jalurnya, setengah tebalnya, dan satu bilangan acak. Elemen
+    // besar mengecil dan elemen kecil seperti pin cip membesar, supaya semuanya terlihat jelas.
+    const size = (150 / Math.max(right - left, bottom - top)) ** 0.25
+    table.push(Math.min(1.6, Math.max(0.75, size)), (next() - 0.5) * 0.6, style.d / 2, next())
 
     if (index % STEP === STEP - 1) yield (index + 1) / work.length
   }
@@ -115,5 +125,6 @@ export function* buildMesh(): Generator<number, Mesh> {
     table: padded,
     shardCount: work.length,
     frame: new Float32Array(frame),
+    frameTints: new Uint8Array(frameTints),
   }
 }

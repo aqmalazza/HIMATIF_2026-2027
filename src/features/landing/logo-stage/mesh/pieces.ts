@@ -12,8 +12,8 @@ export type Style = {
   m: number
   /** Nomor warna, atau gradasi: x0, y0, warna0, x1, y1, warna1. */
   c: number | number[]
-  /** Badan logo, yang rangka garisnya tetap terlihat saat logonya terbongkar. */
-  body?: boolean
+  /** Rangka garisnya: 2 seluruh tebalnya, 1 hanya garis mukanya. Kosong berarti tanpa garis. */
+  f?: 1 | 2
 }
 /**
  * Kepingan dalam bentuk ringkas. Koordinatnya selisih antartitik dalam satuan setengah. Segitiga
@@ -76,7 +76,7 @@ export function unpack({ g, i: inner, r, t, u, d }: PackedShard): Shard {
   const section = plate(r, t)
   const sides = u ? u.s : undefined
   return {
-    style: data.styles[g]!,
+    style: data.styles[g]! as Style,
     section,
     top:
       u === 0

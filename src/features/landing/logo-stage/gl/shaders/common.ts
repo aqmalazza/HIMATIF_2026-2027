@@ -1,3 +1,5 @@
+import { REACH } from '../../config'
+
 /*
  * Potongan program kartu grafis yang dipakai bersama. Semua gerak dihitung di kartu grafis, jadi
  * prosesor hanya mengirim beberapa angka tiap frame. Sumbu y mengarah ke bawah, seperti di layar.
@@ -11,16 +13,18 @@ uniform float uFocal, uSpread, uBlast, uCharge, uDrift, uTime;
 
 /** Tiap kepingan berangkat bergiliran, lalu melambat dengan halus di kedua ujungnya. */
 float journey(float delay) {
-  float e = clamp(uSpread * 1.6 - delay * .6, 0., 1.);
-  return e * e * e * (e * (e * 6. - 15.) + 10.);
+  float e = clamp(uSpread * 1.5 - delay * .5, 0., 1.);
+  return e * e * (3. - 2. * e);
 }
 
-/** Tempat setelah terbang sejauh e. Ledakan melemparnya lebih jauh, lalu terus melayang pelan. */
-vec3 fly(vec2 reach, float depth, float bend, float e) {
-  vec2 way = reach * uView;
+/**
+ * Tempat setelah terbang sejauh e, dengan jarak dalam piksel layar. Ledakan melemparnya lebih jauh,
+ * lalu terus melayang pelan.
+ */
+vec3 fly(vec2 way, float depth, float bend, float e) {
   vec2 curve = vec2(-way.y, way.x) * bend * sin(e * 3.1416);
-  float push = 1. + uBlast * .4 + uDrift * .06;
-  return vec3((way * e + curve) * push, depth * uFocal * .34 * e * (1. + .6 * uBlast));
+  float push = 1. + uBlast * ${(REACH.blast - 1).toFixed(2)} + uDrift * .08;
+  return vec3((way * e + curve) * push, depth * uFocal * .16 * e * (1. + 1.4 * uBlast));
 }
 
 vec4 project(vec3 world) {

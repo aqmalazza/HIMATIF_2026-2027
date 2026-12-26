@@ -23,7 +23,7 @@ function turn(ry: number, rx: number) {
 }
 
 /** Seluruh panggung meredup di belakang teks Tentang supaya teksnya terbaca. */
-export const brightness = (page: number) => 1 - 0.58 * smooth(0.4, 0.85, page)
+export const brightness = (page: number) => 1 - 0.5 * smooth(0.4, 0.95, page)
 
 /** Menerjemahkan keadaan gerak menjadi angka untuk kartu grafis. */
 export function composeScene(layout: Layout, motion: Motion, ratio: number): Scene {

@@ -15,6 +15,8 @@ export type Solid = {
   sides: Face[]
   /** Garis tepi logo, tanpa bekas pecahan. Tiap garis berupa dua titik. */
   outline: Vec3[]
+  /** Garis tepi muka depannya saja. */
+  contour: Vec3[]
 }
 
 type Normal = readonly [number, number]
@@ -41,7 +43,7 @@ function facingOf(points: Vec3[]): Vec3 {
 
 /** Menebalkan satu kepingan: tepi logonya miring, bekas pecahannya tegak. */
 export function extrude({ style: { z, d, b }, section, top, isInner, drop }: Shard): Solid {
-  const [sides, outline, middles]: [Face[], Vec3[], Vec3[]] = [[], [], []]
+  const [sides, outline, contour, middles]: [Face[], Vec3[], Vec3[], Vec3[]] = [[], [], [], []]
 
   section.rings.forEach((ring, r) => {
     const count = ring.length
@@ -119,13 +121,14 @@ export function extrude({ style: { z, d, b }, section, top, isInner, drop }: Sha
         core,
       })
       if (core) return
+      contour.push(from, to)
       outline.push(from, to, low, lowEnd)
       if (!inner.at(i - 1) && !blend(normals.at(i - 1)!, normal)) outline.push(from, low)
     })
   })
 
   const back = section.rings.flat().map(([x, y]): Vec3 => [x, y, z - d])
-  const shared = { sides, outline, back, backTriangles: section.triangles }
+  const shared = { sides, outline, contour, back, backTriangles: section.triangles }
   return top
     ? {
         ...shared,

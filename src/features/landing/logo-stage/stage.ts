@@ -75,7 +75,7 @@ export function startLogoStage(opening: ReturnType<typeof createOpening>) {
   function draw() {
     const spread = clamp(Math.max(motion.spread, motion.blast))
     const scene = composeScene(layout, { ...motion, spread }, ratio)
-    renderer!.draw(scene, smooth(0.15, 0.7, spread) * 0.2)
+    renderer!.draw(scene, smooth(0.04, 0.4, spread) * 0.95)
     canvas.style.setProperty('--terang', brightness(motion.scroll / layout.height).toFixed(2))
   }
 

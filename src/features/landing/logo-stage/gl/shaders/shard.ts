@@ -1,6 +1,9 @@
 import { TABLE_WIDTH, TEXELS } from '../../mesh/build-mesh'
 import { motion, surface } from './common'
 
+/** Setengah tebal lembaran elemen yang lepas, dalam satuan logo. */
+const SHEET = 1.5
+
 /** Kepingan logo. Bahannya buram: cahaya hanya membentuk volume, tanpa pantulan mengilap. */
 export const shardVertex = `${motion}
 uniform highp sampler2D uTable;
@@ -40,14 +43,17 @@ void main() {
   float angle = e * (spin.w + .4 * sin(uTime * .4 + phase) + uDrift * .5) + crack * .1 * sin(phase);
   mat3 own = around(spin.xyz, angle);
   float size = mix(1., trait.x, e);
-  vec3 local = own * (aPosition * size);
-  vec3 world = uTurn[logo] * (origin.xyz * (1. + crack * .045) + local) * home.z;
+  // Begitu lepas, elemennya menipis menjadi lembaran. Muka depannya tetap di tempat.
+  float thin = mix(1., min(1., ${SHEET.toFixed(1)} / trait.z), smoothstep(0., .4, e));
+  vec3 sheet = vec3(aPosition.xy, aPosition.z * thin);
+  vec3 middle = origin.xyz + vec3(0., 0., trait.z * (1. - thin));
+  vec3 world = uTurn[logo] * (middle * (1. + crack * .045) + own * (sheet * size)) * home.z;
   world.xy += home.xy + vec2(cos(phase), sin(uTime * .35 + phase)) * 10. * e;
   world.xy += crack * 2.2 * vec2(sin(uTime * 71. + phase), cos(uTime * 83. + phase * 1.3));
-  world += fly(scatter.xy, scatter.z, trait.y, e);
+  world += fly(scatter.xy * home.z, scatter.z, trait.y, e);
 
   vPosition = world;
-  vNormal = uTurn[logo] * own * aNormal.xyz;
+  vNormal = uTurn[logo] * own * normalize(vec3(aNormal.xy, aNormal.z / thin));
   vColor = aColor.rgb;
   vMaterial = aNormal.w * 127.;
   vLoose = min(e * 4., 1.);

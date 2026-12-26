@@ -5,12 +5,13 @@ import { flatten, pathsOf } from './svg.ts'
 
 const NAVY = '#00007e'
 const WHITE = '#ffffff'
-const ENAMEL: Style = { z: 0, d: 128, b: 6, m: 0, c: NAVY, body: true }
-const RIM: Style = { z: 24, d: 176, b: 10, m: 1, c: WHITE, body: true }
-const LETTER: Style = { z: 20, d: 21, b: 1.6, m: 1, c: WHITE }
-const CIRCUIT: Style = { z: 20, d: 21, b: 1.8, m: 1, c: WHITE }
-const BULB: Style = { z: 56, d: 60, b: 9, m: 1, c: WHITE, body: true }
-const TRACE: Style = { z: 64, d: 10, b: 1.2, m: 0, c: NAVY }
+/** Piringan biru di dalam cincin. Tidak punya garis sendiri, karena tepinya adalah cincin itu. */
+const ENAMEL: Style = { z: 0, d: 128, b: 6, m: 0, c: NAVY }
+const RIM: Style = { z: 24, d: 176, b: 10, m: 1, c: WHITE, f: 2 }
+const LETTER: Style = { z: 20, d: 21, b: 1.6, m: 1, c: WHITE, f: 1 }
+const CIRCUIT: Style = { z: 20, d: 21, b: 1.8, m: 1, c: WHITE, f: 1 }
+const BULB: Style = { z: 56, d: 60, b: 9, m: 1, c: WHITE, f: 2 }
+const TRACE: Style = { z: 64, d: 10, b: 1.2, m: 0, c: NAVY, f: 1 }
 /** Titik potong piringan di belakang bohlam: satu di tengah, enam di sekelilingnya. */
 const PLATES: Ring = [
   [570, 560],
@@ -102,6 +103,7 @@ export function himatif(): Part[] {
           b: i ? 0.8 : 5,
           m: white ? 1 : 0,
           c: WHITE,
+          f: 1,
         }
         const edge: Style = { ...TRACE, z: z + 1.5, d: 5, b: 0.5 }
         return [

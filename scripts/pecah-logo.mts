@@ -104,8 +104,8 @@ function shard(style: number, rings: Fragment[], whole: Corner[], bevel: number)
 
 const styles: unknown[] = []
 const keys: string[] = []
-function styleOf({ z, d, b, m, body, c }: Style) {
-  const rest = { z, d, b, m, body }
+function styleOf({ z, d, b, m, f, c }: Style) {
+  const rest = { z, d, b, m, f }
   const paint =
     typeof c === 'string'
       ? color(c)
