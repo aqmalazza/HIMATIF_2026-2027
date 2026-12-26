@@ -11,6 +11,8 @@ test('LP-06 hari, minggu, dan bulan di kalender berganti sendiri tepat tengah ma
   // Tirainya tidak dibuka: jam palsu ikut mengganti pengatur frame, dan di WebKit animasi pembukanya
   // kadang tidak maju. Kalender di baliknya tetap berjalan. Tirai diuji di animasi.spec.ts.
   await page.goto('/')
+  // Jam baru dihentikan setelah kalendernya hidup dan membaca jam palsu.
+  await expect(today(page)).toHaveAttribute('datetime', '2027-01-31')
   await page.clock.pauseAt(new Date('2027-01-31T23:59:59+07:00'))
   await expect(today(page)).toHaveAttribute('datetime', '2027-01-31')
   await expect(month(page)).toHaveText('Januari 2027')
