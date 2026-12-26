@@ -196,7 +196,7 @@ Diukur 25 Desember 2026 pada hasil build produksi di belakang Nginx dengan konfi
 ## Yang menunggu manusia
 
 - Ganti semua data contoh, lalu jalankan `npm run check:release` sampai lulus.
-- Pastikan alamat situs (K-05) dan jenis akses server (K-04), lalu ikuti `deploy/README.md`.
+- Daftarkan alamat `himatif.uninus.ac.id` (K-05), lalu ikuti `deploy/README.md`. Server menyediakan SSH dan Docker (K-04).
 - Setelah tayang: SSL Labs, Mozilla HTTP Observatory, pemindaian port dari luar, serta coba di Chrome Android dan Safari iPhone.
 - Lindungi branch `main` (SEC-16), aktifkan pemindaian rahasia dan peringatan pustaka di GitHub (SEC-17), dan pakai verifikasi dua langkah (SEC-15).
 - Simpan salinan `bahan/` di tempat lain, karena isinya tidak ikut ke repositori.
@@ -219,7 +219,6 @@ Atas izin pemilik produk, isi yang belum ada memakai data contoh. Semuanya harus
 - Jumlah program kerja (`profile.json`). Angka tidak bisa diberi tanda contoh, jadi dibiarkan kosong dan tidak tampil.
 - Foto ke-25 pengurus. Tanpa foto, yang tampil adalah inisial. Alamatnya ditulis di kolom `photo` pada `officers.json` dan `departments.json`.
 - Gambar program kerja, karya, dan berita. Tanpa gambar, yang tampil adalah sampul abstrak.
-- Alamat situs (K-05) dan jenis akses server (K-04). Kop surat menyebut `himatif.uninus.ac.id`, perlu dipastikan.
 - Titik peta. Tautannya mencari alamat kampus di Google Maps, jadi titik gedungnya perlu diperiksa.
 
 ## Jawaban dan keputusan pemilik produk

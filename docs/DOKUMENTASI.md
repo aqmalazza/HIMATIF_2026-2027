@@ -296,7 +296,7 @@ Branch dengan nama lain tidak diperiksa sampai dibuatkan pull request, atau samp
 ## 11. Git dan commit
 
 - Nama remote di komputer pemilik produk adalah `personal`, bukan `origin`. Cek dengan `git remote`.
-- Pekerjaan landing page ada di branch `landing-page`. `main` hanya menerima commit yang semua pemeriksaannya hijau.
+- Pekerjaan landing page ada di branch `landing-page`, sedangkan login dan admin di branch `dashboard`. `main` hanya menerima commit yang semua pemeriksaannya hijau.
 - Satu commit berisi satu perubahan yang utuh, dan langsung di-push.
 - Formatnya `jenis(area): perubahan (kode PRD)`, dalam bahasa Indonesia, paling panjang 72 karakter. Jenisnya `feat`, `fix`, `style`, `refactor`, `perf`, `test`, `docs`, atau `chore`.
 - Tidak ada `Co-Authored-By`, "Generated with", atau nama alat AI di commit, pull request, dan komentar kode.
@@ -358,7 +358,7 @@ Daftar lengkapnya selalu ada di `docs/PROGRESS.md`. Ringkasnya:
 
 - Program kerja, kegiatan, karya, berita, dan foto galeri masih data contoh. Begitu juga jam sekretariat, media sosial, serta kutipan pengurus.
 - Foto ke-25 pengurus belum ada, jadi yang tampil inisialnya.
-- Alamat situs (`K-05`) dan jenis akses server (`K-04`) belum dipastikan.
+- Alamat situs `himatif.uninus.ac.id` (`K-05`) belum didaftarkan.
 - Belum pernah dicoba di iPhone atau Safari asli.
 - Lighthouse di laptop berkartu grafis bernilai 79 dari syarat 85, dan LCP 2,8–3,6 detik dari syarat 2,5 detik. Penyebabnya pembukaan 3D. Belum diukur ulang setelah perbaikan-perbaikan terakhir pada 26 Desember 2026.
 - Pengaman di GitHub, yaitu perlindungan branch `main` dan pemindaian rahasia, perlu dinyalakan oleh pemilik repositori.
