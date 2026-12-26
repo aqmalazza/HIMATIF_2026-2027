@@ -17,6 +17,7 @@ import { animateOfficers } from './officers/officers-animation'
 import { createOpening } from './opening/curtain'
 import { animateEvents } from './events/events-animation'
 import { animatePrograms } from './programs/programs-animation'
+import { animateProjects } from './projects/projects-animation'
 import { animateVision } from './vision/vision-animation'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -41,6 +42,7 @@ export default function Animations() {
         animateVision,
         animatePrograms,
         animateEvents,
+        animateProjects,
         animateRisingTitles,
         animateReveals,
       ]
