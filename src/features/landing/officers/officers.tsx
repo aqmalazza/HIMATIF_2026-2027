@@ -22,12 +22,7 @@ export function Officers({ site, profile, officers, departments }: OfficersProps
   ]
 
   return (
-    <section
-      id="pengurus"
-      data-header-ringkas
-      aria-labelledby="judul-pengurus"
-      className="bidang pengurus"
-    >
+    <section id="pengurus" aria-labelledby="judul-pengurus" className="bidang pengurus">
       <div className="pengurus-isi">
         <h2 id="judul-pengurus" aria-label={title} className="pengurus-judul">
           {title.split(' ').map((word, index) => (

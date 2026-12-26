@@ -1,27 +1,18 @@
 /*
- * Header. Dari hero sampai section Pengurus hanya tampil logo, nama, dan tombol tema. Menu dan garisnya
- * muncul mulai section Program kerja. Tanpa JavaScript, menu selalu tampil.
+ * Header tanpa garis dan tanpa kotak. Dari hero sampai galeri hanya tampil logo, nama, dan tombol
+ * tema. Menunya muncul mulai section Pengurus. Tanpa JavaScript, menu selalu tampil.
  */
 .kepala {
-  &::before,
-  &::after {
+  /* Isi yang lewat di bawah header memudar, jadi tidak bertabrakan dengan logo dan menu. */
+  &::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 0 0 -1.25rem;
     z-index: -1;
+    background: linear-gradient(var(--color-latar) 58%, transparent);
+    opacity: 0.96;
     transition: opacity 0.4s;
-  }
-
-  &::before {
-    background: var(--color-latar);
-    border-bottom: 1px solid var(--color-garis);
-  }
-
-  /* Teks yang lewat di bawah header ringkas memudar, jadi tidak bertabrakan dengan logo. */
-  &::after {
-    bottom: -1rem;
-    background: linear-gradient(var(--color-latar) 62%, transparent);
-    opacity: 0;
+    pointer-events: none;
   }
 
   & .menu-utama,
@@ -33,11 +24,11 @@
 }
 
 @media (scripting: enabled) {
-  .kepala[data-ringkas] {
-    &::before {
-      opacity: 0;
-    }
+  .kepala[data-ringkas='atas']::before {
+    opacity: 0;
+  }
 
+  .kepala[data-ringkas] {
     /* Tetap bisa dicapai dengan tombol Tab: menunya muncul saat mendapat fokus. */
     & .menu-utama:not(:has(:focus-visible)),
     & .tombol-menu:not(:focus-visible) {
@@ -51,9 +42,54 @@
       right: var(--spacing-tepi);
     }
   }
+}
 
-  .kepala[data-ringkas='lewat']::after {
-    opacity: 0.96;
+/* Tautan menu berjauhan. Yang sedang dibaca ditandai satu titik, seperti bantalan jalur sirkuit. */
+.menu-utama ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.75rem, 1.6vw, 2.25rem);
+  font-size: 0.875rem;
+}
+
+.tautan-menu {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.75rem;
+  color: var(--color-teks-lembut);
+  transition: color 0.25s;
+
+  &:hover,
+  &[aria-current] {
+    color: var(--color-teks);
+  }
+
+  .menu-utama &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0.35rem;
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 50%;
+    background: var(--color-aksen);
+    translate: -50%;
+    scale: 0;
+    transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .menu-utama &[aria-current]::after {
+    scale: 1;
+  }
+
+  dialog & {
+    padding-inline: 0.75rem;
+    color: var(--color-teks);
+
+    &[aria-current] {
+      color: var(--color-aksen);
+    }
   }
 }
 

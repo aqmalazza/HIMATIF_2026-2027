@@ -9,8 +9,8 @@ export function useCompact() {
   useEffect(() => {
     const opening = [...document.querySelectorAll('[data-header-ringkas]')].at(-1)
     if (!opening) return
-    // Selesai begitu tepi bawah bagian pembuka yang terakhir melewati tengah layar. Beberapa laporan bisa datang
-    // sekaligus saat halaman digulir begitu dibuka, jadi yang dipakai selalu yang terakhir.
+    // Selesai begitu tepi bawah bagian pembuka yang terakhir melewati tengah layar. Beberapa laporan
+    // bisa datang sekaligus saat halaman digulir begitu dibuka, jadi yang dipakai yang terakhir.
     const observer = new IntersectionObserver((all) => setCompact(all.at(-1)!.isIntersecting), {
       rootMargin: '-50% 0px 1000000px 0px',
     })
